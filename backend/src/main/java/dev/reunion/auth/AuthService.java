@@ -1,0 +1,346 @@
+package dev.reunion.auth;
+
+import dev.reunion.clock.AppClock;
+import dev.reunion.error.ApiException;
+import dev.reunion.error.ErrorCode;
+import dev.reunion.notification.EmailSender;
+import dev.reunion.registry.Registry;
+import dev.reunion.registry.RegistryEvent;
+import dev.reunion.security.StudentPrincipal;
+import dev.reunion.text.Texts;
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.jdbc.core.simple.JdbcClient;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.context.SecurityContext;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.web.context.SecurityContextRepository;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionTemplate;
+
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import java.sql.Timestamp;
+import java.time.Duration;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+
+@Service
+public class AuthService {
+    private final JdbcClient jdbc;
+    private final PasswordEncoder passwords;
+    private final AuthenticationManager authenticationManager;
+    private final SecurityContextRepository securityContexts;
+    private final Registry registry;
+    private final AppClock clock;
+    private final EmailSender email;
+    private final Texts texts;
+    private final LoginRateLimiter limiter;
+    private final TransactionTemplate transactions;
+    private final String baseUrl;
+
+    public AuthService(
+            JdbcClient jdbc,
+            PasswordEncoder passwords,
+            AuthenticationManager authenticationManager,
+            SecurityContextRepository securityContexts,
+            Registry registry,
+            AppClock clock,
+            EmailSender email,
+            Texts texts,
+            LoginRateLimiter limiter,
+            TransactionTemplate transactions,
+            @org.springframework.beans.factory.annotation.Value("${app.base-url}") String baseUrl) {
+        this.jdbc = jdbc;
+        this.passwords = passwords;
+        this.authenticationManager = authenticationManager;
+        this.securityContexts = securityContexts;
+        this.registry = registry;
+        this.clock = clock;
+        this.email = email;
+        this.texts = texts;
+        this.limiter = limiter;
+        this.transactions = transactions;
+        this.baseUrl = baseUrl;
+    }
+
+    public void register(String fullName, String email, String password, String className) {
+        validatePassword(password);
+        if (fullName == null || fullName.isBlank() || fullName.length() > 200) {
+            throw new ApiException(ErrorCode.VALIDATION, Map.of("fields", List.of("fullName")));
+        }
+        String normalized = email == null ? "" : email.trim().toLowerCase(Locale.ROOT);
+        if (!normalized.contains("@") || normalized.length() > 200) {
+            throw new ApiException(ErrorCode.VALIDATION, Map.of("fields", List.of("email")));
+        }
+        String hash = passwords.encode(password);
+        long studentId;
+        try {
+            studentId = transactions.execute(status -> insertAccount(fullName.trim(), normalized, hash, className));
+        } catch (DataIntegrityViolationException exception) {
+            throw new ApiException(ErrorCode.VALIDATION, Map.of("fields", List.of("email")));
+        }
+        String token = TokenHasher.newToken();
+        transactions.executeWithoutResult(status -> storeToken(studentId, "email_verify", token, Duration.ofHours(24), null));
+        var language = "fr";
+        this.email.send(normalized, texts.text("email.verify.subject", language),
+                texts.text("email.verify.body", language, baseUrl + "/verify?token=" + token));
+    }
+
+    private long insertAccount(String fullName, String email, String hash, String className) {
+        Long existingClass = jdbc.sql("SELECT id FROM classrooms LIMIT 1").query(Long.class).optional().orElse(null);
+        if (existingClass == null) {
+            long studentId = jdbc.sql("SELECT nextval('students_id_seq')").query(Long.class).single();
+            long classId = jdbc.sql("SELECT nextval('classrooms_id_seq')").query(Long.class).single();
+            String name = (className == null || className.isBlank()) ? "Classe" : className.trim();
+            jdbc.sql("""
+                            INSERT INTO students (id, class_id, full_name, email, password_hash)
+                            VALUES (:id, :classId, :name, :email, :hash)
+                            """)
+                    .param("id", studentId)
+                    .param("classId", classId)
+                    .param("name", fullName)
+                    .param("email", email)
+                    .param("hash", hash)
+                    .update();
+            jdbc.sql("INSERT INTO classrooms (id, name, owner_id) VALUES (:id, :name, :owner)")
+                    .param("id", classId)
+                    .param("name", name)
+                    .param("owner", studentId)
+                    .update();
+            jdbc.sql("INSERT INTO admin_grants (class_id, student_id, nominated_by) VALUES (:classId, :studentId, NULL)")
+                    .param("classId", classId)
+                    .param("studentId", studentId)
+                    .update();
+            registry.append(RegistryEvent.ADMIN_GRANTED, studentId, classId, List.of(studentId),
+                    Map.of("studentId", studentId, "nominatedBy", ""));
+            return studentId;
+        }
+        long studentId = jdbc.sql("""
+                        INSERT INTO students (class_id, full_name, email, password_hash)
+                        VALUES (:classId, :name, :email, :hash)
+                        RETURNING id
+                        """)
+                .param("classId", existingClass)
+                .param("name", fullName)
+                .param("email", email)
+                .param("hash", hash)
+                .query(Long.class)
+                .single();
+        return studentId;
+    }
+
+    @Transactional
+    public void verifyEmail(String token) {
+        long studentId = consume(token, "email_verify");
+        jdbc.sql("UPDATE students SET email_verified = true WHERE id = :id").param("id", studentId).update();
+    }
+
+    public StudentPrincipal login(String email, String password, HttpServletRequest request, HttpServletResponse response) {
+        String normalized = email == null ? "" : email.trim().toLowerCase(Locale.ROOT);
+        limiter.check(normalized);
+        try {
+            var authentication = authenticationManager.authenticate(
+                    new UsernamePasswordAuthenticationToken(normalized, password));
+            var principal = (StudentPrincipal) authentication.getPrincipal();
+            if (!principal.verified()) {
+                throw new ApiException(ErrorCode.EMAIL_NOT_VERIFIED);
+            }
+            if (!principal.active()) {
+                throw new ApiException(ErrorCode.DROITS);
+            }
+            limiter.succeed(normalized);
+            SecurityContext context = SecurityContextHolder.createEmptyContext();
+            context.setAuthentication(authentication);
+            SecurityContextHolder.setContext(context);
+            securityContexts.saveContext(context, request, response);
+            transactions.executeWithoutResult(status -> {
+                registry.append(RegistryEvent.LOGIN, principal.id(), principal.classId(), List.of(principal.id()), Map.of());
+                jdbc.sql("UPDATE students SET last_active_at = :now WHERE id = :id")
+                        .param("now", Timestamp.from(clock.now()))
+                        .param("id", principal.id())
+                        .update();
+            });
+            return principal;
+        } catch (BadCredentialsException exception) {
+            limiter.fail(normalized);
+            transactions.executeWithoutResult(status -> recordFailure(normalized));
+            throw new ApiException(ErrorCode.AUTH_INVALID);
+        }
+    }
+
+    private void recordFailure(String email) {
+        var row = jdbc.sql("SELECT id, class_id FROM students WHERE email = :email")
+                .param("email", email)
+                .query((rs, n) -> new long[]{rs.getLong("id"), rs.getLong("class_id")})
+                .optional();
+        if (row.isPresent()) {
+            registry.append(RegistryEvent.LOGIN_FAILED, row.get()[0], row.get()[1], List.of(row.get()[0]), Map.of());
+        }
+    }
+
+    public void logout(HttpServletRequest request) {
+        var session = request.getSession(false);
+        if (session != null) {
+            session.invalidate();
+        }
+        SecurityContextHolder.clearContext();
+    }
+
+    public void forgotPassword(String email) {
+        String normalized = email == null ? "" : email.trim().toLowerCase(Locale.ROOT);
+        var row = jdbc.sql("""
+                        SELECT id, preferred_language, email_verified
+                        FROM students WHERE email = :email AND active
+                        """)
+                .param("email", normalized)
+                .query((rs, n) -> new Object[]{rs.getLong("id"), rs.getString("preferred_language"), rs.getBoolean("email_verified")})
+                .optional();
+        if (row.isEmpty() || !(Boolean) row.get()[2]) {
+            return;
+        }
+        long studentId = (Long) row.get()[0];
+        String language = (String) row.get()[1];
+        String token = TokenHasher.newToken();
+        transactions.executeWithoutResult(status -> storeToken(studentId, "password_reset", token, Duration.ofHours(1), null));
+        this.email.send(normalized, texts.text("email.reset.subject", language),
+                texts.text("email.reset.body", language, baseUrl + "/reset?token=" + token));
+    }
+
+    @Transactional
+    public void resetPassword(String token, String password) {
+        validatePassword(password);
+        long studentId = consume(token, "password_reset");
+        var located = locate(studentId);
+        jdbc.sql("UPDATE students SET password_hash = :hash WHERE id = :id")
+                .param("hash", passwords.encode(password))
+                .param("id", studentId)
+                .update();
+        registry.append(RegistryEvent.PASSWORD_CHANGED, studentId, located[1], List.of(studentId), Map.of());
+    }
+
+    @Transactional
+    public void changePassword(StudentPrincipal actor, String current, String next) {
+        validatePassword(next);
+        var hash = jdbc.sql("SELECT password_hash FROM students WHERE id = :id")
+                .param("id", actor.id()).query(String.class).single();
+        if (!passwords.matches(current, hash)) {
+            throw new ApiException(ErrorCode.AUTH_INVALID);
+        }
+        jdbc.sql("UPDATE students SET password_hash = :hash WHERE id = :id")
+                .param("hash", passwords.encode(next))
+                .param("id", actor.id())
+                .update();
+        registry.append(RegistryEvent.PASSWORD_CHANGED, actor.id(), actor.classId(), List.of(actor.id()), Map.of());
+    }
+
+    public void requestEmailChange(StudentPrincipal actor, String password, String nextEmail) {
+        var hash = jdbc.sql("SELECT password_hash FROM students WHERE id = :id")
+                .param("id", actor.id()).query(String.class).single();
+        if (!passwords.matches(password, hash)) {
+            throw new ApiException(ErrorCode.AUTH_INVALID);
+        }
+        String normalized = nextEmail == null ? "" : nextEmail.trim().toLowerCase(Locale.ROOT);
+        if (!normalized.contains("@")) {
+            throw new ApiException(ErrorCode.VALIDATION, Map.of("fields", List.of("email")));
+        }
+        String token = TokenHasher.newToken();
+        transactions.executeWithoutResult(status ->
+                storeToken(actor.id(), "email_change", token, Duration.ofHours(24), normalized));
+        email.send(normalized, texts.text("email.change.subject", actor.language()),
+                texts.text("email.change.body", actor.language(), baseUrl + "/verify?token=" + token + "&purpose=email"));
+    }
+
+    @Transactional
+    public void confirmEmailChange(String token) {
+        var row = jdbc.sql("""
+                        SELECT id, student_id, payload->>'email' AS email
+                        FROM auth_tokens
+                        WHERE token_hash = :hash AND purpose = 'email_change' AND consumed_at IS NULL AND expires_at > :now
+                        """)
+                .param("hash", TokenHasher.hash(token))
+                .param("now", Timestamp.from(clock.now()))
+                .query((rs, n) -> new Object[]{rs.getLong("id"), rs.getLong("student_id"), rs.getString("email")})
+                .optional()
+                .orElseThrow(() -> new ApiException(ErrorCode.FORME));
+        long studentId = (Long) row[1];
+        String email = (String) row[2];
+        var located = locate(studentId);
+        jdbc.sql("UPDATE students SET email = :email WHERE id = :id")
+                .param("email", email)
+                .param("id", studentId)
+                .update();
+        jdbc.sql("UPDATE auth_tokens SET consumed_at = :now WHERE id = :id")
+                .param("now", Timestamp.from(clock.now()))
+                .param("id", (Long) row[0])
+                .update();
+        registry.append(RegistryEvent.EMAIL_CHANGED, studentId, located[1], List.of(studentId), Map.of());
+    }
+
+    @Transactional
+    public void updateProfile(StudentPrincipal actor, String fullName, String language) {
+        if (language != null && !language.equals("fr") && !language.equals("en")) {
+            throw new ApiException(ErrorCode.VALIDATION, Map.of("fields", List.of("language")));
+        }
+        if (fullName != null && (fullName.isBlank() || fullName.length() > 200)) {
+            throw new ApiException(ErrorCode.VALIDATION, Map.of("fields", List.of("fullName")));
+        }
+        if (fullName != null) {
+            jdbc.sql("UPDATE students SET full_name = :name WHERE id = :id")
+                    .param("name", fullName.trim()).param("id", actor.id()).update();
+        }
+        if (language != null) {
+            jdbc.sql("UPDATE students SET preferred_language = :language WHERE id = :id")
+                    .param("language", language).param("id", actor.id()).update();
+        }
+    }
+
+    private void storeToken(long studentId, String purpose, String token, Duration ttl, String email) {
+        jdbc.sql("""
+                        INSERT INTO auth_tokens (student_id, purpose, token_hash, expires_at, payload)
+                        VALUES (:student, :purpose, :hash, :expires, CAST(:payload AS jsonb))
+                        """)
+                .param("student", studentId)
+                .param("purpose", purpose)
+                .param("hash", TokenHasher.hash(token))
+                .param("expires", Timestamp.from(clock.now().plus(ttl)))
+                .param("payload", email == null ? "{}" : "{\"email\":\"" + email.replace("\"", "") + "\"}")
+                .update();
+    }
+
+    private long consume(String token, String purpose) {
+        if (token == null || token.isBlank()) {
+            throw new ApiException(ErrorCode.FORME);
+        }
+        var id = jdbc.sql("""
+                        UPDATE auth_tokens
+                        SET consumed_at = :now
+                        WHERE token_hash = :hash AND purpose = :purpose AND consumed_at IS NULL AND expires_at > :now
+                        RETURNING student_id
+                        """)
+                .param("now", Timestamp.from(clock.now()))
+                .param("hash", TokenHasher.hash(token))
+                .param("purpose", purpose)
+                .query(Long.class)
+                .optional()
+                .orElseThrow(() -> new ApiException(ErrorCode.FORME));
+        return id;
+    }
+
+    private long[] locate(long studentId) {
+        return jdbc.sql("SELECT id, class_id FROM students WHERE id = :id")
+                .param("id", studentId)
+                .query((rs, n) -> new long[]{rs.getLong("id"), rs.getLong("class_id")})
+                .single();
+    }
+
+    private static void validatePassword(String password) {
+        if (password == null || password.length() < 12 || password.length() > 200) {
+            throw new ApiException(ErrorCode.VALIDATION, Map.of("fields", List.of("password")));
+        }
+    }
+}

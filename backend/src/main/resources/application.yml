@@ -1,0 +1,53 @@
+spring:
+  application:
+    name: kam
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://127.0.0.1:5432/kam}
+    username: ${DB_USER:reunion_app}
+    password: ${DB_PASSWORD:}
+    hikari:
+      connection-init-sql: SET TIME ZONE 'UTC'
+  flyway:
+    url: ${DB_URL:jdbc:postgresql://127.0.0.1:5432/kam}
+    user: ${DB_MIGRATION_USER:postgres}
+    password: ${DB_MIGRATION_PASSWORD:}
+  jackson:
+    use-jackson2-defaults: false
+  messages:
+    basename:
+      - i18n/messages
+    encoding: UTF-8
+    fallback-to-system-locale: false
+  mail:
+    host: ${SMTP_HOST:localhost}
+    port: ${SMTP_PORT:1025}
+    username: ${SMTP_USER:}
+    password: ${SMTP_PASSWORD:}
+
+server:
+  port: ${PORT:8080}
+  forward-headers-strategy: framework
+  servlet:
+    session:
+      cookie:
+        http-only: true
+        same-site: lax
+        name: KAM_SESSION
+      timeout: 12h
+
+app:
+  base-url: ${APP_BASE_URL:http://127.0.0.1:8080}
+  viability:
+    url: ${VIABILITY_URL:http://viability:8090}
+    key: ${VIABILITY_KEY:}
+    debounce-seconds: 3
+  vapid:
+    public-key: ${VAPID_PUBLIC_KEY:}
+    private-key: ${VAPID_PRIVATE_KEY:}
+    subject: ${VAPID_SUBJECT:mailto:kam@localhost}
+  email:
+    from: ${EMAIL_FROM:noreply@localhost}
+    webhook-secret: ${EMAIL_WEBHOOK_SECRET:}
+  security:
+    login-max-failures: 5
+    login-window-minutes: 15
