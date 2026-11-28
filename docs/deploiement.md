@@ -4,11 +4,60 @@ Quatre conteneurs : Caddy, l'API, le service de viabilité, PostgreSQL. Rien d'a
 
 Images épinglées, tags vérifiés sur Docker Hub le 28 novembre 2026 : `caddy:2.11.9`, `postgres:16.15`, `eclipse-temurin:21.0.13_9-jre-jammy`, `maven:3.9.11-eclipse-temurin-21`, `python:3.12.12-slim-bookworm`, `node:22.23.4-bookworm-slim`. Aucune n'utilise `latest`. Les images n'ont pas été construites dans cet environnement : Docker n'y est pas installé.
 
+## Répartition
+
+Le frontend est sur Vercel. La base est le Postgres de Supabase. L'API et le service de viabilité sont deux images Docker sur Azure Container Apps. Compose local, avec Caddy et PostgreSQL, reste le chemin sans compte cloud.
+
+Ce chemin cloud n'a pas été exécuté ici : aucun compte Vercel, Supabase ou Azure n'est branché sur cette machine.
+
+## Supabase
+
+Projet dans la région `eu-west-3` (Paris). Dans Authentication, l'API automatique du schéma `public` doit rester fermée : KAM n'utilise pas la clé `anon`.
+
+1. Ouvrir l'éditeur SQL et lancer `deploy/supabase/bootstrap.sql` après avoir remplacé le mot de passe de `reunion_app`.
+2. Settings, Database : copier l'hôte du pooler en mode session, port 5432. Le port 6543 est le mode transaction, incompatible avec Flyway.
+3. Les utilisateurs du pooler portent le suffixe du projet : `reunion_app.<ref>` et `postgres.<ref>`.
+4. Les URL JDBC se terminent par `?sslmode=require`. `DB_URL` et `FLYWAY_URL` peuvent être identiques.
+
+Le premier démarrage de l'API applique Flyway, y compris le retrait des droits `anon` et `authenticated` s'ils existent.
+
+## Vercel
+
+Le répertoire racine du projet Vercel est `frontend`. Le fichier `frontend/vercel.json` sert l'interface sur toutes les routes.
+
+Variable de build, sans slash final :
+
+```
+VITE_API_URL=https://<nom-de-l-api>.azurecontainerapps.io
+```
+
+Vite la grave au moment du build. Un changement d'URL demande un nouveau déploiement Vercel. En local, laisser la variable vide : le proxy de Vite envoie `/api` vers `127.0.0.1:8080`.
+
+`APP_BASE_URL` et `CORS_ORIGINS`, côté API, valent l'origine Vercel exacte, par exemple `https://kam.vercel.app`.
+
+## Azure et Docker
+
+`deploy/azure/deploy.sh` exige Docker et le CLI `az`, déjà connecté (`az login`). Il lit `deploy/.env.cloud`, créé depuis `deploy/.env.cloud.example`.
+
+Le script crée un registre de conteneurs et une identité qui a le droit de tirer les images, construit `kam-api` et `kam-viability`, les pousse, puis crée deux Container Apps. L'API est publique en HTTPS. La viabilité n'a pas d'entrée publique : l'API l'appelle sur le réseau interne.
+
+La commande affiche l'URL à coller dans `VITE_API_URL`. Le cookie de session est `SameSite=None` et `Secure`, parce que le navigateur sur Vercel appelle Azure sur un autre site. `GET /api/auth/csrf` renvoie le jeton dans le JSON : la page Vercel ne peut pas lire le cookie posé sur le domaine Azure.
+
+Pour essayer les mêmes images contre Supabase sans Azure :
+
+```sh
+cd deploy
+cp .env.cloud.example .env.cloud
+# remplir .env.cloud
+set -a; . ./.env.cloud; set +a
+docker compose -f docker-compose.cloud.yml up --build
+```
+
+L'API locale est alors sur `http://127.0.0.1:8080`. Le cookie `Secure` du profil `prod` n'est accepté par le navigateur que depuis une page HTTPS, donc cet essai Docker sert au health check et aux clients HTTP, pas à l'interface Vercel.
+
 ## Hébergeur
 
-Aucun serveur n'est loué et aucun domaine n'est inventé. Recommandation : Hetzner CX22. Les deux autres candidats étaient OVH VPS Starter et Scaleway DEV1-S. Système Ubuntu LTS, utilisateur sans administration pour lancer Compose, SSH par clé, pare-feu limité à 22, 80 et 443, mises à jour de sécurité automatiques.
-
-`SITE_ADDRESS` vaut `http://localhost` pour un essai local, ou le nom de domaine seul (`exemple.fr`) pour que Caddy obtienne un certificat et redirige le HTTP. `APP_BASE_URL` est l'origine publique, celle des liens d'e-mail.
+Aucun serveur n'est loué et aucun domaine n'est inventé. Azure Container Apps porte les deux conteneurs. `APP_BASE_URL` est l'origine Vercel, celle des liens d'e-mail.
 
 ## Secrets
 
@@ -34,6 +83,6 @@ Recommandation de copie, non branchée : restic vers un bucket S3 du même hébe
 
 ## Livraison
 
-`./deploy.sh` construit, démarre, attend `/api/health`, et relance l'étiquette précédente si la santé échoue. Le déploiement de production se lance à la main. L'intégration continue ne déploie pas.
+`./deploy.sh` construit la pile locale (Caddy, API, viabilité, PostgreSQL), attend `/api/health`, et relance l'étiquette précédente si la santé échoue. Le cloud se lance avec `azure/deploy.sh`. L'intégration continue ne déploie pas.
 
 Clés VAPID : les produire hors du dépôt, par exemple avec l'outil du fournisseur Web Push, et les coller dans le `.env` du serveur.

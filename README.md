@@ -41,7 +41,15 @@ cd frontend && npm test && npm run build
 
 ## Lancer avec Docker
 
-Voir `docs/deploiement.md`. Le script unique est `deploy/deploy.sh`. Aucun secret n'est dans le dépôt : partir de `deploy/.env.example`.
+Voir `docs/deploiement.md`.
+
+- Pile locale, avec PostgreSQL et Caddy : `deploy/deploy.sh`, secrets dans `deploy/.env` à partir de `deploy/.env.example`.
+- Images de l'API et de la viabilité contre Supabase : `deploy/docker-compose.cloud.yml`.
+- Azure Container Apps : `deploy/azure/deploy.sh`.
+
+## Vercel, Supabase, Azure
+
+L'interface se déploie depuis le dossier `frontend` sur Vercel (`VITE_API_URL`). La base est Supabase, préparée avec `deploy/supabase/bootstrap.sql`. L'API et la viabilité sont les images Docker poussées sur Azure. Le détail, et ce qui n'a pas été exécuté, est dans `docs/deploiement.md`.
 
 ## Décisions
 

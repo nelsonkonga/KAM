@@ -21,6 +21,7 @@ Date des essais : 28 novembre 2026. Java 21.0.13, Spring Boot 4.2.0, PostgreSQL 
 - Les deux langues et les deux modes sur les écrans après connexion. Les écrans publics, eux, ont été ouverts.
 - 200 utilisateurs. Seuil proposé, non mesuré : p95 lecture sous 500 ms, p95 annonce sous 1,5 s.
 - Construction des images, redémarrage des conteneurs, restauration sur une machine vierge. Docker n'est pas installé ici. La sauvegarde n'est donc pas déclarée prouvée.
+- Vercel, Supabase et Azure. Les fichiers de déploiement sont écrits. Aucun compte n'a été utilisé, aucune image n'a été poussée.
 - SMTP réel, webhook réel, push réel.
 
 ## Intégration continue

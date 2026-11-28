@@ -152,6 +152,12 @@ Question : le détail d'une demande existe, pas sa liste. Les chefs n'ont pas l'
 Décision : `GET /api/group-changes` renvoie les demandes où l'étudiant est partie, chef de départ, chef d'arrivée, ou administrateur.
 Raison : l'écran de changement de groupe doit pouvoir s'ouvrir.
 
+## 2026-11-28 — Hébergement Vercel, Supabase, Azure
+
+Question : où faire tourner l'interface, la base et l'API.
+Décision **provisoire** : Vercel sert le frontend, Supabase fournit PostgreSQL, Azure Container Apps exécute les deux images Docker (API et viabilité). Le Compose local avec Caddy et PostgreSQL reste le chemin sans compte cloud.
+Raison : le navigateur et l'API ne partagent plus l'origine. Le cookie est `SameSite=None` en HTTPS, et le jeton CSRF est aussi renvoyé dans le JSON. Flyway parle au pooler Supabase en mode session, port 5432. Les rôles `anon` et `authenticated` perdent les droits sur `public` lorsqu'ils existent.
+
 ## 2026-11-28 — Horloge de test
 
 Décision : `POST /api/test/clock` n'existe que si le profil Spring `test` est actif. Le profil `prod` ne charge pas ce contrôleur.

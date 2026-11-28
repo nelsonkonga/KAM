@@ -6,6 +6,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.constraints.NotBlank;
 import org.springframework.jdbc.core.simple.JdbcClient;
+import org.springframework.security.web.csrf.CsrfToken;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -48,8 +49,8 @@ public class AuthController {
     }
 
     @GetMapping("/api/auth/csrf")
-    public Map<String, String> csrf() {
-        return Map.of("status", "ok");
+    public Map<String, String> csrf(CsrfToken token) {
+        return Map.of("status", "ok", "token", token.getToken());
     }
 
     @PostMapping("/api/auth/register")

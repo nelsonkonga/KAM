@@ -7,6 +7,12 @@ export class ApiError extends Error {
   }
 }
 
+const apiBase = String(import.meta.env.VITE_API_URL || '').replace(/\/$/, '')
+
+function url(path) {
+  return apiBase + path
+}
+
 let csrfToken = ''
 
 function readCookie(name) {
@@ -19,8 +25,18 @@ function readCookie(name) {
 
 async function ensureCsrf() {
   if (csrfToken) return
-  await fetch('/api/auth/csrf', { credentials: 'include' })
-  csrfToken = readCookie('XSRF-TOKEN')
+  const response = await fetch(url('/api/auth/csrf'), { credentials: 'include' })
+  const text = await response.text()
+  let data = null
+  if (text) {
+    try {
+      data = JSON.parse(text)
+    } catch {
+      data = null
+    }
+  }
+  csrfToken = (data && data.token) || readCookie('XSRF-TOKEN')
+  if (!csrfToken) throw new ApiError('CSRF', response.status, data)
 }
 
 export async function api(path, options = {}) {
@@ -37,7 +53,7 @@ export async function api(path, options = {}) {
   if (csrfToken && method !== 'GET' && method !== 'HEAD') headers['X-XSRF-TOKEN'] = csrfToken
   let response
   try {
-    response = await fetch(path, { method, headers, body, credentials: 'include' })
+    response = await fetch(url(path), { method, headers, body, credentials: 'include' })
   } catch {
     throw new ApiError('NETWORK', 0, null)
   }
