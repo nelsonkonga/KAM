@@ -1,0 +1,100 @@
+name: kam
+
+services:
+  caddy:
+    image: kam-caddy:${KAM_VERSION:-current}
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.caddy
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:-http://localhost}
+      ACME_EMAIL: ${ACME_EMAIL:-internal}
+    depends_on:
+      api:
+        condition: service_healthy
+    networks: [edge, internal]
+    restart: unless-stopped
+    mem_limit: 128m
+    healthcheck:
+      test: ["CMD", "caddy", "version"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  api:
+    image: kam-api:${KAM_VERSION:-current}
+    build:
+      context: ../backend
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      PORT: "8080"
+      DB_URL: jdbc:postgresql://postgres:5432/kam
+      DB_USER: reunion_app
+      DB_PASSWORD: ${DB_PASSWORD:?}
+      DB_MIGRATION_USER: postgres
+      DB_MIGRATION_PASSWORD: ${DB_MIGRATION_PASSWORD:?}
+      VIABILITY_URL: http://viability:8090
+      VIABILITY_KEY: ${VIABILITY_KEY:?}
+      VAPID_PUBLIC_KEY: ${VAPID_PUBLIC_KEY:?}
+      VAPID_PRIVATE_KEY: ${VAPID_PRIVATE_KEY:?}
+      VAPID_SUBJECT: ${VAPID_SUBJECT:-mailto:kam@localhost}
+      EMAIL_WEBHOOK_SECRET: ${EMAIL_WEBHOOK_SECRET:?}
+      SMTP_HOST: ${SMTP_HOST:?}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      EMAIL_FROM: ${EMAIL_FROM:-noreply@localhost}
+      APP_BASE_URL: ${APP_BASE_URL:-http://localhost}
+      JAVA_TOOL_OPTIONS: -XX:MaxRAMPercentage=75
+    expose:
+      - "8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      viability:
+        condition: service_healthy
+    networks: [internal]
+    restart: unless-stopped
+    mem_limit: 768m
+
+  viability:
+    image: kam-viability:${KAM_VERSION:-current}
+    build:
+      context: ../viability
+    environment:
+      VIABILITY_KEY: ${VIABILITY_KEY:?}
+    expose:
+      - "8090"
+    networks: [internal]
+    restart: unless-stopped
+    mem_limit: 512m
+
+  postgres:
+    image: postgres:16.15
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${DB_MIGRATION_PASSWORD:?}
+      POSTGRES_DB: kam
+      DB_APP_PASSWORD: ${DB_PASSWORD:?}
+    volumes:
+      - db:/var/lib/postgresql/data
+      - ./postgres/init-role.sh:/docker-entrypoint-initdb.d/00-role.sh:ro
+    networks: [internal]
+    restart: unless-stopped
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d kam"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  db:
+
+networks:
+  edge:
+  internal:
+    internal: true
