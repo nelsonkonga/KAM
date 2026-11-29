@@ -7,6 +7,7 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 @RestControllerAdvice
@@ -30,6 +31,16 @@ public class ApiExceptionHandler {
     @ExceptionHandler(Exception.class)
     public ResponseEntity<Map<String, Object>> unexpected(Exception exception) {
         log.error("request failed", exception);
-        return ResponseEntity.internalServerError().body(Map.of("code", "ERREUR"));
+        Throwable root = exception;
+        while (root.getCause() != null && root.getCause() != root) {
+            root = root.getCause();
+        }
+        var body = new LinkedHashMap<String, Object>();
+        body.put("code", "ERREUR");
+        body.put("hint", root.getClass().getSimpleName());
+        if (root.getMessage() != null && !root.getMessage().isBlank()) {
+            body.put("detail", root.getMessage());
+        }
+        return ResponseEntity.internalServerError().body(body);
     }
 }
