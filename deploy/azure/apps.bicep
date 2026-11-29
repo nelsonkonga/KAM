@@ -57,7 +57,7 @@ resource env 'Microsoft.App/managedEnvironments@2024-03-01' = {
   }
 }
 
-var viabilityUrl = 'http://${name}-viability.internal.${env.properties.defaultDomain}'
+var viabilityUrl = 'https://${viability.properties.configuration.ingress.fqdn}'
 
 resource viability 'Microsoft.App/containerApps@2024-03-01' = {
   name: '${name}-viability'
@@ -79,10 +79,9 @@ resource viability 'Microsoft.App/containerApps@2024-03-01' = {
         }
       ]
       ingress: {
-        external: false
+        external: true
         targetPort: 8090
         transport: 'http'
-        allowInsecure: true
       }
       secrets: [
         {
@@ -154,8 +153,7 @@ resource api 'Microsoft.App/containerApps@2024-03-01' = {
       ingress: {
         external: true
         targetPort: 8080
-        transport: 'auto'
-        allowInsecure: false
+        transport: 'http'
       }
       secrets: [
         { name: 'db-password', value: dbPassword }
