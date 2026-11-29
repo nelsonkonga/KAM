@@ -35,6 +35,12 @@ public final class PostgresSupport {
                         END
                         $$
                         """);
+                statement.execute("""
+                        SELECT pg_terminate_backend(pid)
+                        FROM pg_stat_activity
+                        WHERE pid <> pg_backend_pid()
+                          AND (usename = 'reunion_app' OR datname = %s)
+                        """.formatted(quote(name)));
                 statement.execute("ALTER ROLE reunion_app WITH LOGIN PASSWORD " + quote(password));
                 statement.execute("""
                         SELECT pg_terminate_backend(pid)
