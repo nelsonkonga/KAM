@@ -95,7 +95,7 @@ Variables :
 
 Après l'enregistrement des secrets, fusionner sur `main` ou lancer le workflow à la main. Le journal du job `azure` affiche l'URL `https://kam-api.<domaine>.azurecontainerapps.io`.
 
-L'API est publique en HTTPS. La viabilité n'a pas d'entrée publique : l'API l'appelle sur le réseau interne. Le cookie de session est `SameSite=None` et `Secure`, parce que le navigateur sur Vercel appelle Azure sur un autre site. `GET /api/auth/csrf` renvoie le jeton dans le JSON : la page Vercel ne peut pas lire le cookie posé sur le domaine Azure.
+L'API est publique en HTTPS. L'environnement Azure for Students est en mode Express : il refuse le HTTP interne. La viabilité a donc aussi une adresse HTTPS publique, et n'accepte un calcul que si la requête porte `VIABILITY_KEY`. Le cookie de session est `SameSite=None` et `Secure`, parce que le navigateur sur Vercel appelle Azure sur un autre site. `GET /api/auth/csrf` renvoie le jeton dans le JSON : la page Vercel ne peut pas lire le cookie posé sur le domaine Azure.
 
 ## Azure avec Docker local
 
