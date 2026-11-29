@@ -19,7 +19,7 @@ Projet dans la région `eu-west-3` (Paris). Dans Authentication, l'API automatiq
 3. Les utilisateurs du pooler portent le suffixe du projet : `reunion_app.<ref>` et `postgres.<ref>`.
 4. Les URL JDBC se terminent par `?sslmode=require`. `DB_URL` et `FLYWAY_URL` peuvent être identiques.
 
-Le premier démarrage de l'API applique Flyway, y compris le retrait des droits `anon` et `authenticated` s'ils existent.
+Le premier démarrage de l'API applique Flyway, y compris le retrait des droits `anon` et `authenticated` s'ils existent. Les extensions du bootstrap rendent `public` non vide : Flyway pose alors une base à la version 0, puis exécute les migrations.
 
 ## Vercel
 
