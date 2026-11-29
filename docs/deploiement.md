@@ -37,7 +37,7 @@ Vite la grave au moment du build. Un changement d'URL demande un nouveau déploi
 
 ## Azure sans compilation locale
 
-GitHub Actions construit les deux images dans Azure Container Registry, puis met à jour les Container Apps. La machine locale n'a besoin ni de Docker ni de Maven. Les valeurs vivent dans les réglages du dépôt : les secrets deviennent des variables d'environnement masquées pendant le workflow, les variables restent lisibles. Rien de tout cela n'est commité.
+GitHub Actions construit les deux images sur son runner, les pousse dans Azure Container Registry, puis met à jour les Container Apps. Le registre d'un abonnement Azure for Students refuse la compilation interne (`az acr build`). La machine locale n'a besoin ni de Docker ni de Maven. Les valeurs vivent dans les réglages du dépôt : les secrets deviennent des variables d'environnement masquées pendant le workflow, les variables restent lisibles. Rien de tout cela n'est commité.
 
 Le workflow `.github/workflows/ci.yml`, job `azure`, part sur `main` quand `backend/`, `viability/`, `deploy/` ou le workflow change, et aussi à la main (Actions, workflow `ci`, Run workflow). Il attend que les tests passent.
 

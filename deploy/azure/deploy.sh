@@ -2,8 +2,8 @@
 # Construit les images Docker, les pousse dans Azure Container Registry,
 # puis lance l'API et la viabilité dans Container Apps. La base reste Supabase.
 #
-# KAM_IMAGE_BUILD=docker (défaut) compile avec le Docker de la machine.
-# KAM_IMAGE_BUILD=acr compile dans le registre Azure. GitHub Actions utilise ce mode.
+# KAM_IMAGE_BUILD=docker (défaut) compile avec Docker, puis pousse les images.
+# KAM_IMAGE_BUILD=acr compile dans le registre. Azure for Students refuse ce mode.
 # KAM_SKIP_ENV_FILE=1 lit les variables déjà présentes, sans deploy/.env.cloud.
 set -eu
 cd "$(dirname "$0")"
@@ -74,11 +74,42 @@ puller_id=$(az deployment group show \
   --output tsv)
 
 if [ "$build_mode" = docker ]; then
-  az acr login --name "$AZURE_ACR_NAME"
+  principal=$(az account show --query user.name --output tsv)
+  acr_id=$(az acr show --name "$AZURE_ACR_NAME" --resource-group "$AZURE_RESOURCE_GROUP" --query id --output tsv)
+  role_err=$(mktemp)
+  if az role assignment create \
+    --assignee "$principal" \
+    --role AcrPush \
+    --scope "$acr_id" \
+    --output none 2>"$role_err"; then
+    echo "Droit d'envoi ajouté sur le registre. Attente de la propagation." >&2
+    sleep 20
+  elif grep -qi 'already exists' "$role_err"; then
+    :
+  else
+    cat "$role_err" >&2
+    rm -f "$role_err"
+    exit 1
+  fi
+  rm -f "$role_err"
+  echo "Construction des images." >&2
   docker build -t "$login_server/kam-api:$tag" -f "$root/backend/Dockerfile" "$root/backend"
   docker build -t "$login_server/kam-viability:$tag" -f "$root/viability/Dockerfile" "$root/viability"
-  docker push "$login_server/kam-api:$tag"
-  docker push "$login_server/kam-viability:$tag"
+  attempt=1
+  while [ "$attempt" -le 5 ]; do
+    if az acr login --name "$AZURE_ACR_NAME" \
+      && docker push "$login_server/kam-api:$tag" \
+      && docker push "$login_server/kam-viability:$tag"; then
+      break
+    fi
+    if [ "$attempt" -eq 5 ]; then
+      echo "L'envoi des images vers le registre a échoué." >&2
+      exit 1
+    fi
+    echo "Nouvel essai d'envoi dans 30 secondes." >&2
+    sleep 30
+    attempt=$((attempt + 1))
+  done
 else
   echo "Construction de kam-api dans Azure Container Registry." >&2
   az acr build --registry "$AZURE_ACR_NAME" --image "kam-api:$tag" --file "$root/backend/Dockerfile" "$root/backend"
