@@ -33,15 +33,73 @@ VITE_API_URL=https://<nom-de-l-api>.azurecontainerapps.io
 
 Vite la grave au moment du build. Un changement d'URL demande un nouveau déploiement Vercel. En local, laisser la variable vide : le proxy de Vite envoie `/api` vers `127.0.0.1:8080`.
 
-`APP_BASE_URL` et `CORS_ORIGINS`, côté API, valent l'origine Vercel exacte, par exemple `https://kam.vercel.app`.
+`APP_BASE_URL` et `CORS_ORIGINS`, côté API, valent l'origine Vercel exacte : `https://kam-frontend-ten.vercel.app`.
 
-## Azure et Docker
+## Azure sans compilation locale
 
-`deploy/azure/deploy.sh` exige Docker et le CLI `az`, déjà connecté (`az login`). Il lit `deploy/.env.cloud`, créé depuis `deploy/.env.cloud.example`.
+GitHub Actions construit les deux images dans Azure Container Registry, puis met à jour les Container Apps. La machine locale n'a besoin ni de Docker ni de Maven. Les valeurs vivent dans les réglages du dépôt : les secrets deviennent des variables d'environnement masquées pendant le workflow, les variables restent lisibles. Rien de tout cela n'est commité.
 
-Le script crée un registre de conteneurs et une identité qui a le droit de tirer les images, construit `kam-api` et `kam-viability`, les pousse, puis crée deux Container Apps. L'API est publique en HTTPS. La viabilité n'a pas d'entrée publique : l'API l'appelle sur le réseau interne.
+Le workflow `.github/workflows/ci.yml`, job `azure`, part sur `main` quand `backend/`, `viability/`, `deploy/` ou le workflow change, et aussi à la main (Actions, workflow `ci`, Run workflow). Il attend que les tests passent.
 
-La commande affiche l'URL à coller dans `VITE_API_URL`. Le cookie de session est `SameSite=None` et `Secure`, parce que le navigateur sur Vercel appelle Azure sur un autre site. `GET /api/auth/csrf` renvoie le jeton dans le JSON : la page Vercel ne peut pas lire le cookie posé sur le domaine Azure.
+Une fois, sur l'ordinateur déjà connecté avec `az login` :
+
+```sh
+az account set --subscription "Azure for Students"
+SUBSCRIPTION_ID=$(az account show --query id -o tsv)
+az group create --name kam --location francecentral
+az provider register --namespace Microsoft.App --wait
+az provider register --namespace Microsoft.ContainerRegistry --wait
+az provider register --namespace Microsoft.OperationalInsights --wait
+az provider register --namespace Microsoft.ManagedIdentity --wait
+az acr check-name --name kamnelson2026acr
+az ad sp create-for-rbac \
+  --name kam-github \
+  --role owner \
+  --scopes "/subscriptions/${SUBSCRIPTION_ID}/resourceGroups/kam" \
+  --years 2 \
+  --json-auth
+```
+
+`nameAvailable` doit valoir `true`. Si le CLI refuse `--json-auth`, relancer la dernière commande avec `--sdk-auth`. Le JSON affiché est le secret `AZURE_CREDENTIALS`. Le coller tel quel, puis fermer ce terminal : il contient un mot de passe. Le rôle Owner est limité au groupe `kam`. Le modèle Bicep doit pouvoir donner à l'identité des conteneurs le droit de lire le registre, ce que Contributor ne permet pas.
+
+Dans GitHub : dépôt KAM, Settings, Environments, New environment, nom `production`, sans règle de protection. Puis Settings, Secrets and variables, Actions. Les secrets et les variables se posent au niveau du dépôt, pas seulement dans l'environnement.
+
+Secrets :
+
+- `AZURE_CREDENTIALS` : le JSON entier.
+- `DB_PASSWORD` : mot de passe choisi pour `reunion_app` dans `deploy/supabase/bootstrap.sql`.
+- `DB_MIGRATION_PASSWORD` : mot de passe Postgres de Supabase (Settings, Database).
+- `VIABILITY_KEY` : `openssl rand -hex 32`.
+- `VAPID_PUBLIC_KEY` et `VAPID_PRIVATE_KEY` : `npx --yes web-push generate-vapid-keys --json`.
+- `EMAIL_WEBHOOK_SECRET` : `openssl rand -hex 32`.
+- `SMTP_PASSWORD` : mot de passe SMTP. Sans mot de passe, ne pas créer ce secret.
+
+Variables :
+
+- `AZURE_RESOURCE_GROUP` = `kam`
+- `AZURE_LOCATION` = `francecentral`
+- `AZURE_ACR_NAME` = le nom accepté par `az acr check-name`
+- `APP_BASE_URL` = `https://kam-frontend-ten.vercel.app`
+- `CORS_ORIGINS` = la même origine, sans slash final
+- `DB_URL` et `FLYWAY_URL` = l'URL JDBC du pooler session, port 5432, finissant par `?sslmode=require`
+- `DB_USER` = `reunion_app.<ref>`
+- `DB_MIGRATION_USER` = `postgres.<ref>`
+- `DB_POOL_SIZE` = `4`
+- `VAPID_SUBJECT` = `mailto:kam@localhost`, ou un mailto réel
+- `SMTP_HOST` = l'hôte SMTP. Sans fournisseur, `localhost` laisse l'API démarrer ; l'envoi échoue jusqu'au remplacement.
+- `SMTP_PORT` = `587`
+- `SMTP_USER` = l'utilisateur SMTP, ou vide
+- `EMAIL_FROM` = l'adresse d'expéditeur
+
+`<ref>` est Reference ID, dans Supabase, Project Settings, General. L'éditeur SQL du projet doit avoir exécuté `deploy/supabase/bootstrap.sql` avec le même mot de passe que `DB_PASSWORD`, avant le premier démarrage.
+
+Après l'enregistrement des secrets, fusionner sur `main` ou lancer le workflow à la main. Le journal du job `azure` affiche l'URL `https://kam-api.<domaine>.azurecontainerapps.io`.
+
+L'API est publique en HTTPS. La viabilité n'a pas d'entrée publique : l'API l'appelle sur le réseau interne. Le cookie de session est `SameSite=None` et `Secure`, parce que le navigateur sur Vercel appelle Azure sur un autre site. `GET /api/auth/csrf` renvoie le jeton dans le JSON : la page Vercel ne peut pas lire le cookie posé sur le domaine Azure.
+
+## Azure avec Docker local
+
+Secours, si GitHub Actions n'est pas utilisé. `deploy/azure/deploy.sh` exige Docker et le CLI `az`, déjà connecté (`az login`). Il lit `deploy/.env.cloud`, créé depuis `deploy/.env.cloud.example`, et compile sur la machine. La commande affiche la même URL d'API.
 
 Pour essayer les mêmes images contre Supabase sans Azure :
 
@@ -61,7 +119,7 @@ Aucun serveur n'est loué et aucun domaine n'est inventé. Azure Container Apps 
 
 ## Secrets
 
-`deploy/.env.example` est le modèle. Le vrai fichier est `deploy/.env`, droits `600`, jamais commité.
+Pour Azure, les secrets sont ceux du dépôt GitHub, pas un fichier. Les changer, puis relancer le workflow `ci`. Pour la pile locale, `deploy/.env.example` est le modèle. Le vrai fichier est `deploy/.env`, droits `600`, jamais commité.
 
 Rotation :
 
@@ -83,6 +141,6 @@ Recommandation de copie, non branchée : restic vers un bucket S3 du même hébe
 
 ## Livraison
 
-`./deploy.sh` construit la pile locale (Caddy, API, viabilité, PostgreSQL), attend `/api/health`, et relance l'étiquette précédente si la santé échoue. Le cloud se lance avec `azure/deploy.sh`. L'intégration continue ne déploie pas.
+`./deploy.sh` construit la pile locale (Caddy, API, viabilité, PostgreSQL), attend `/api/health`, et relance l'étiquette précédente si la santé échoue. Sur `main`, le job `azure` du workflow `ci` publie l'API et la viabilité. `azure/deploy.sh` reste le secours avec Docker sur la machine.
 
-Clés VAPID : les produire hors du dépôt, par exemple avec l'outil du fournisseur Web Push, et les coller dans le `.env` du serveur.
+Clés VAPID : les produire hors du dépôt, par exemple avec `npx --yes web-push generate-vapid-keys --json`, puis les coller dans les secrets GitHub. Pour la pile locale, les coller dans `deploy/.env`.

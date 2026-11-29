@@ -45,11 +45,11 @@ Voir `docs/deploiement.md`.
 
 - Pile locale, avec PostgreSQL et Caddy : `deploy/deploy.sh`, secrets dans `deploy/.env` à partir de `deploy/.env.example`.
 - Images de l'API et de la viabilité contre Supabase : `deploy/docker-compose.cloud.yml`.
-- Azure Container Apps : `deploy/azure/deploy.sh`.
+- Azure Container Apps, depuis GitHub : `docs/deploiement.md`. Secours avec Docker local : `deploy/azure/deploy.sh`.
 
 ## Vercel, Supabase, Azure
 
-L'interface se déploie depuis le dossier `frontend` sur Vercel (`VITE_API_URL`). La base est Supabase, préparée avec `deploy/supabase/bootstrap.sql`. L'API et la viabilité sont les images Docker poussées sur Azure. Le détail, et ce qui n'a pas été exécuté, est dans `docs/deploiement.md`.
+L'interface se déploie depuis le dossier `frontend` sur Vercel (`VITE_API_URL`). La base est Supabase, préparée avec `deploy/supabase/bootstrap.sql`. GitHub Actions construit l'API et la viabilité dans Azure Container Registry, puis les lance dans Container Apps. Le mode d'emploi est dans `docs/deploiement.md`.
 
 ## Décisions
 
