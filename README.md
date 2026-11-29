@@ -49,7 +49,7 @@ Voir `docs/deploiement.md`.
 
 ## Vercel, Supabase, Azure
 
-L'interface se déploie depuis le dossier `frontend` sur Vercel (`VITE_API_URL`). La base est Supabase, préparée avec `deploy/supabase/bootstrap.sql`. GitHub Actions construit l'API et la viabilité, les pousse dans Azure Container Registry, puis les lance dans Container Apps. Le mode d'emploi est dans `docs/deploiement.md`.
+L'interface se déploie depuis le dossier `frontend` sur Vercel. Les appels `/api` passent par le même site, puis Vercel les transmet à Azure. La base est Supabase, préparée avec `deploy/supabase/bootstrap.sql`. GitHub Actions construit l'API et la viabilité, les pousse dans Azure Container Registry, puis les lance dans Container Apps. Le mode d'emploi est dans `docs/deploiement.md`.
 
 ## Décisions
 

@@ -25,13 +25,7 @@ Le premier démarrage de l'API applique Flyway, y compris le retrait des droits 
 
 Le répertoire racine du projet Vercel est `frontend`. Le fichier `frontend/vercel.json` sert l'interface sur toutes les routes.
 
-Variable de build, sans slash final :
-
-```
-VITE_API_URL=https://<nom-de-l-api>.azurecontainerapps.io
-```
-
-Vite la grave au moment du build. Un changement d'URL demande un nouveau déploiement Vercel. En local, laisser la variable vide : le proxy de Vite envoie `/api` vers `127.0.0.1:8080`.
+Ne pas poser `VITE_API_URL`. Le navigateur appelle `/api` sur le même site que l'interface. Vercel transmet ces requêtes vers l'API Azure (`frontend/vercel.json`). En local, le proxy de Vite envoie `/api` vers `127.0.0.1:8080`. Si la variable existe encore dans Vercel, la supprimer, puis relancer un déploiement.
 
 `APP_BASE_URL` et `CORS_ORIGINS`, côté API, valent l'origine Vercel exacte : `https://kam-frontend-ten.vercel.app`.
 
@@ -95,7 +89,7 @@ Variables :
 
 Après l'enregistrement des secrets, fusionner sur `main` ou lancer le workflow à la main. Le journal du job `azure` affiche l'URL `https://kam-api.<domaine>.azurecontainerapps.io`.
 
-L'API est publique en HTTPS. L'environnement Azure for Students est en mode Express : il refuse le HTTP interne. La viabilité a donc aussi une adresse HTTPS publique, et n'accepte un calcul que si la requête porte `VIABILITY_KEY`. Le cookie de session est `SameSite=None` et `Secure`, parce que le navigateur sur Vercel appelle Azure sur un autre site. `GET /api/auth/csrf` renvoie le jeton dans le JSON : la page Vercel ne peut pas lire le cookie posé sur le domaine Azure.
+L'API est publique en HTTPS. L'environnement Azure for Students est en mode Express : il refuse le HTTP interne. La viabilité a donc aussi une adresse HTTPS publique, et n'accepte un calcul que si la requête porte `VIABILITY_KEY`. Le navigateur n'appelle pas Azure directement : Vercel relaie `/api`, donc les cookies de session et de CSRF restent sur le domaine du site. `GET /api/auth/csrf` renvoie le jeton dans le JSON, identique au cookie.
 
 ## Azure avec Docker local
 

@@ -418,7 +418,9 @@ class ClassScenarioTest {
             if (!csrf.isBlank()) {
                 return;
             }
-            call("GET", "/api/auth/csrf", null, "", "", true);
+            Reply reply = call("GET", "/api/auth/csrf", null, "", "", true);
+            JsonNode body = json.readTree(reply.body());
+            assertEquals(csrf, body.path("token").asString());
         }
 
         private Reply call(String method, String path, String body, String csrfToken, String sessionToken, boolean store) throws Exception {

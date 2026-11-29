@@ -7,10 +7,8 @@ export class ApiError extends Error {
   }
 }
 
-const apiBase = String(import.meta.env.VITE_API_URL || '').replace(/\/$/, '')
-
 function url(path) {
-  return apiBase + path
+  return path
 }
 
 let csrfToken = ''

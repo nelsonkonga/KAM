@@ -180,4 +180,4 @@ while [ "$attempt" -le 3 ]; do
   attempt=$((attempt + 1))
 done
 printf '%s\n' "$api_url"
-echo "Mettez cette URL dans VITE_API_URL sur Vercel, puis relancez le déploiement du frontend." >&2
+echo "L'interface appelle /api sur Vercel, qui transmet vers cette URL." >&2
