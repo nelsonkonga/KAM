@@ -1,28 +1,38 @@
 #!/bin/sh
 # Construit les images Docker, les pousse dans Azure Container Registry,
 # puis lance l'API et la viabilité dans Container Apps. La base reste Supabase.
+#
+# KAM_IMAGE_BUILD=docker (défaut) compile avec le Docker de la machine.
+# KAM_IMAGE_BUILD=acr compile dans le registre Azure. GitHub Actions utilise ce mode.
+# KAM_SKIP_ENV_FILE=1 lit les variables déjà présentes, sans deploy/.env.cloud.
 set -eu
 cd "$(dirname "$0")"
 root=$(cd ../.. && pwd)
 env_file="$root/deploy/.env.cloud"
+build_mode=${KAM_IMAGE_BUILD:-docker}
 
 if ! command -v az >/dev/null 2>&1; then
   echo "Le CLI Azure (az) est absent." >&2
   exit 1
 fi
-if ! command -v docker >/dev/null 2>&1; then
-  echo "Docker est absent." >&2
+if [ "$build_mode" != docker ] && [ "$build_mode" != acr ]; then
+  echo "KAM_IMAGE_BUILD vaut docker ou acr." >&2
   exit 1
 fi
-if [ ! -f "$env_file" ]; then
-  echo "Créez deploy/.env.cloud à partir de deploy/.env.cloud.example" >&2
+if [ "$build_mode" = docker ] && ! command -v docker >/dev/null 2>&1; then
+  echo "Docker est absent. Le chemin sans Docker local est GitHub Actions, décrit dans docs/deploiement.md." >&2
   exit 1
 fi
-
-set -a
-# shellcheck disable=SC1090
-. "$env_file"
-set +a
+if [ "${KAM_SKIP_ENV_FILE:-}" != 1 ]; then
+  if [ ! -f "$env_file" ]; then
+    echo "Créez deploy/.env.cloud à partir de deploy/.env.cloud.example" >&2
+    exit 1
+  fi
+  set -a
+  # shellcheck disable=SC1090
+  . "$env_file"
+  set +a
+fi
 
 : "${AZURE_RESOURCE_GROUP:?}"
 : "${AZURE_LOCATION:?}"
@@ -63,20 +73,31 @@ puller_id=$(az deployment group show \
   --query properties.outputs.pullerId.value \
   --output tsv)
 
-az acr login --name "$AZURE_ACR_NAME"
-docker build -t "$login_server/kam-api:$tag" -f "$root/backend/Dockerfile" "$root/backend"
-docker build -t "$login_server/kam-viability:$tag" -f "$root/viability/Dockerfile" "$root/viability"
-docker push "$login_server/kam-api:$tag"
-docker push "$login_server/kam-viability:$tag"
+if [ "$build_mode" = docker ]; then
+  az acr login --name "$AZURE_ACR_NAME"
+  docker build -t "$login_server/kam-api:$tag" -f "$root/backend/Dockerfile" "$root/backend"
+  docker build -t "$login_server/kam-viability:$tag" -f "$root/viability/Dockerfile" "$root/viability"
+  docker push "$login_server/kam-api:$tag"
+  docker push "$login_server/kam-viability:$tag"
+else
+  echo "Construction de kam-api dans Azure Container Registry." >&2
+  az acr build --registry "$AZURE_ACR_NAME" --image "kam-api:$tag" --file "$root/backend/Dockerfile" "$root/backend"
+  echo "Construction de kam-viability dans Azure Container Registry." >&2
+  az acr build --registry "$AZURE_ACR_NAME" --image "kam-viability:$tag" --file "$root/viability/Dockerfile" "$root/viability"
+fi
 
 params=$(mktemp)
+chmod 600 "$params"
 trap 'rm -f "$params"' EXIT
 LOGIN_SERVER="$login_server" PULLER_ID="$puller_id" IMAGE_TAG="$tag" PARAMS_PATH="$params" \
   python3 - <<'PY'
 import json, os
 path = os.environ["PARAMS_PATH"]
 def env(name, default=""):
-    return os.environ.get(name, default)
+    value = os.environ.get(name)
+    if value is None or value == "":
+        return default
+    return value
 values = {
     "location": env("AZURE_LOCATION"),
     "name": "kam",
@@ -107,11 +128,25 @@ with open(path, "w", encoding="utf-8") as handle:
     json.dump({key: {"value": value} for key, value in values.items()}, handle)
 PY
 
-az deployment group create \
-  --resource-group "$AZURE_RESOURCE_GROUP" \
-  --name kam-apps \
-  --template-file apps.bicep \
-  --parameters @"$params" \
-  --query properties.outputs.apiUrl.value \
-  --output tsv
-echo "Mettez cette URL dans VITE_API_URL sur Vercel, puis relancez le déploiement du frontend."
+attempt=1
+api_url=""
+while [ "$attempt" -le 3 ]; do
+  if api_url=$(az deployment group create \
+    --resource-group "$AZURE_RESOURCE_GROUP" \
+    --name kam-apps \
+    --template-file apps.bicep \
+    --parameters @"$params" \
+    --query properties.outputs.apiUrl.value \
+    --output tsv); then
+    break
+  fi
+  if [ "$attempt" -eq 3 ]; then
+    echo "Le déploiement des conteneurs a échoué." >&2
+    exit 1
+  fi
+  echo "Le déploiement des conteneurs a échoué. Nouvel essai dans 30 secondes." >&2
+  sleep 30
+  attempt=$((attempt + 1))
+done
+printf '%s\n' "$api_url"
+echo "Mettez cette URL dans VITE_API_URL sur Vercel, puis relancez le déploiement du frontend." >&2

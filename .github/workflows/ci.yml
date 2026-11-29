@@ -3,6 +3,7 @@ name: ci
 on:
   push:
   pull_request:
+  workflow_dispatch:
 
 jobs:
   backend:
@@ -86,3 +87,72 @@ jobs:
           exit-code: "1"
           severity: CRITICAL
           ignore-unfixed: true
+
+  azure:
+    needs: [backend, viability, frontend, images]
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    concurrency:
+      group: kam-azure
+      cancel-in-progress: false
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: fichiers à publier
+        id: filter
+        run: |
+          set -eu
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          before="${{ github.event.before }}"
+          if [ "$before" = "0000000000000000000000000000000000000000" ]; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git diff --name-only "$before" "$GITHUB_SHA" > /tmp/kam-changed.txt
+          if grep -Eq '^(backend/|viability/|deploy/|\.github/workflows/ci\.yml)' /tmp/kam-changed.txt; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "deploy=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: CLI Azure
+        if: steps.filter.outputs.deploy == 'true'
+        run: command -v az >/dev/null || curl -sL https://aka.ms/InstallAzureCLIDeb | sudo bash
+      - name: connexion Azure
+        if: steps.filter.outputs.deploy == 'true'
+        uses: azure/login@v2
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+      - name: images et Container Apps
+        if: steps.filter.outputs.deploy == 'true'
+        env:
+          KAM_SKIP_ENV_FILE: "1"
+          KAM_IMAGE_BUILD: acr
+          AZURE_RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+          AZURE_LOCATION: ${{ vars.AZURE_LOCATION }}
+          AZURE_ACR_NAME: ${{ vars.AZURE_ACR_NAME }}
+          APP_BASE_URL: ${{ vars.APP_BASE_URL }}
+          CORS_ORIGINS: ${{ vars.CORS_ORIGINS }}
+          DB_URL: ${{ vars.DB_URL }}
+          FLYWAY_URL: ${{ vars.FLYWAY_URL }}
+          DB_USER: ${{ vars.DB_USER }}
+          DB_MIGRATION_USER: ${{ vars.DB_MIGRATION_USER }}
+          DB_POOL_SIZE: ${{ vars.DB_POOL_SIZE }}
+          VAPID_SUBJECT: ${{ vars.VAPID_SUBJECT }}
+          SMTP_HOST: ${{ vars.SMTP_HOST }}
+          SMTP_PORT: ${{ vars.SMTP_PORT }}
+          SMTP_USER: ${{ vars.SMTP_USER }}
+          EMAIL_FROM: ${{ vars.EMAIL_FROM }}
+          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+          DB_MIGRATION_PASSWORD: ${{ secrets.DB_MIGRATION_PASSWORD }}
+          VIABILITY_KEY: ${{ secrets.VIABILITY_KEY }}
+          VAPID_PUBLIC_KEY: ${{ secrets.VAPID_PUBLIC_KEY }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+          EMAIL_WEBHOOK_SECRET: ${{ secrets.EMAIL_WEBHOOK_SECRET }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+        run: sh deploy/azure/deploy.sh

@@ -28,6 +28,7 @@ param emailWebhookSecret string
 param smtpHost string
 param smtpPort string = '587'
 param smtpUser string = ''
+@secure()
 param smtpPassword string = ''
 param emailFrom string = 'noreply@localhost'
 
