@@ -157,3 +157,8 @@ jobs:
           EMAIL_WEBHOOK_SECRET: ${{ secrets.EMAIL_WEBHOOK_SECRET }}
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
         run: sh deploy/azure/deploy.sh
+      - name: journal API
+        if: always() && steps.filter.outputs.deploy == 'true'
+        env:
+          AZURE_RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+        run: az containerapp logs show --name kam-api --resource-group "$AZURE_RESOURCE_GROUP" --type console --tail 80 || true
