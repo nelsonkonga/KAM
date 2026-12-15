@@ -112,9 +112,13 @@ public class AuthService {
                     .param("name", name)
                     .param("owner", studentId)
                     .update();
-            jdbc.sql("INSERT INTO admin_grants (class_id, student_id, nominated_by) VALUES (:classId, :studentId, NULL)")
+            jdbc.sql("""
+                            INSERT INTO admin_grants (class_id, student_id, nominated_by, nominated_at)
+                            VALUES (:classId, :studentId, NULL, :now)
+                            """)
                     .param("classId", classId)
                     .param("studentId", studentId)
+                    .param("now", Timestamp.from(clock.now()))
                     .update();
             registry.append(RegistryEvent.ADMIN_GRANTED, studentId, classId, List.of(studentId),
                     Map.of("studentId", studentId, "nominatedBy", ""));
