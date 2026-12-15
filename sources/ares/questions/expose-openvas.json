@@ -1,0 +1,350 @@
+{
+ "titre": "Exposé OpenVAS",
+ "categorie": "expose",
+ "annee": 2026,
+ "questions": [
+  {
+   "id": "openvas-01",
+   "theme": "securite",
+   "type": "qcm",
+   "enonce": "Que signifie l’acronyme OpenVAS ?",
+   "choix": [
+    "Open Virtual Access Server",
+    "Open Vulnerability Assessment System",
+    "Open Virus Analysis Software",
+    "Open Vulnerability Attack Simulator"
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "OpenVAS signifie Open Vulnerability Assessment System.",
+   "detail": "question 1"
+  },
+  {
+   "id": "openvas-02",
+   "theme": "securite",
+   "type": "qcm",
+   "enonce": "Quels sont les trois principes fondamentaux de la sécurité réseau, connus sous le nom de triade CIA ?",
+   "choix": [
+    "Confidentialité, Intégrité, Disponibilité",
+    "Contrôle, Identification, Authentification",
+    "Confidentialité, Identification, Accessibilité",
+    "Chiffrement, Intégrité, Authenticité"
+   ],
+   "reponses": [
+    0
+   ],
+   "explication": "La triade CIA regroupe la confidentialité, l'intégrité et la disponibilité.",
+   "detail": "question 2"
+  },
+  {
+   "id": "openvas-03",
+   "theme": "securite",
+   "type": "qcm",
+   "enonce": "Quel standard attribue à une vulnérabilité une note de sévérité de 0,0 à 10,0 ?",
+   "choix": [
+    "CVE",
+    "CPE",
+    "CVSS",
+    "NVT"
+   ],
+   "reponses": [
+    2
+   ],
+   "explication": "Le CVSS attribue une note de 0,0 à 10,0. Le CVE identifie les failles, le CPE les produits, et les NVT sont les tests.",
+   "detail": "question 3"
+  },
+  {
+   "id": "openvas-04",
+   "theme": "securite",
+   "type": "qcm",
+   "enonce": "Sous quel type de licence OpenVAS est-il distribué ?",
+   "choix": [
+    "Licence propriétaire, réservée aux clients de Tenable",
+    "Licence commerciale par abonnement annuel",
+    "Licence shareware limitée à 30 jours d’essai",
+    "Licence libre GPL (open source)"
+   ],
+   "reponses": [
+    3
+   ],
+   "explication": "OpenVAS est distribué sous licence libre GPL.",
+   "detail": "question 4"
+  },
+  {
+   "id": "openvas-05",
+   "theme": "securite",
+   "type": "qcm",
+   "enonce": "De quel logiciel OpenVAS est-il issu (par fork) après la fermeture de son code source en 2005 ?",
+   "choix": [
+    "Nmap",
+    "Nessus",
+    "Metasploit",
+    "Wireshark"
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "En 2005, Tenable ferme le code de Nessus ; OpenVAS naît d'un fork de sa dernière version libre.",
+   "detail": "question 5"
+  },
+  {
+   "id": "openvas-06",
+   "theme": "securite",
+   "type": "qcm",
+   "enonce": "Une faille a un score CVSS (version 3) de 7,5. Quel est son niveau de sévérité ?",
+   "choix": [
+    "Faible (Low)",
+    "Moyen (Medium)",
+    "Élevé (High)",
+    "Critique (Critical)"
+   ],
+   "reponses": [
+    2
+   ],
+   "explication": "7,5 se situe entre 7,0 et 8,9 : niveau « Élevé ».",
+   "detail": "question 6"
+  },
+  {
+   "id": "openvas-07",
+   "theme": "securite",
+   "type": "qcm",
+   "enonce": "Dans l’architecture de GVM, quel est le rôle du composant gvmd ?",
+   "choix": [
+    "Gestionnaire central : il orchestre les tâches, gère les utilisateurs et stocke les rapports",
+    "Moteur de scan qui exécute les NVT contre les cibles",
+    "Interface web par laquelle l’utilisateur pilote l’outil",
+    "Base de données temporaire des données du scan en cours"
+   ],
+   "reponses": [
+    0
+   ],
+   "explication": "gvmd est le gestionnaire central. Le moteur de scan est ospd-openvas, l'interface web GSA, et Redis stocke les données du scan en cours.",
+   "detail": "question 7"
+  },
+  {
+   "id": "openvas-08",
+   "theme": "securite",
+   "type": "qcm",
+   "enonce": "Quel protocole est utilisé entre le gestionnaire gvmd et le scanner ospd-openvas ?",
+   "choix": [
+    "GMP (Greenbone Management Protocol)",
+    "SMTP",
+    "Rsync",
+    "OSP (Open Scanner Protocol)"
+   ],
+   "reponses": [
+    3
+   ],
+   "explication": "OSP relie le gestionnaire au scanner ; GMP relie l'interface web au gestionnaire.",
+   "detail": "question 8"
+  },
+  {
+   "id": "openvas-09",
+   "theme": "securite",
+   "type": "qcm",
+   "enonce": "Quel est l’usage du profil de scan Full and fast ?",
+   "choix": [
+    "Détecter uniquement les hôtes actifs, sans chercher de vulnérabilités",
+    "Exécuter une batterie complète de tests conçue pour être « sûre », avec un bon compromis entre couverture et durée",
+    "Lister seulement les ports ouverts",
+    "Réaliser une analyse exhaustive, plus lente mais plus complète que tous les autres profils"
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "Full and fast exécute une batterie complète de tests conçue pour ne pas faire planter les services.",
+   "detail": "question 9",
+   "ordreFixe": true
+  },
+  {
+   "id": "openvas-10",
+   "theme": "securite",
+   "type": "qcm",
+   "enonce": "Quelle est la différence entre une note (Note) et une correction (Override) dans OpenVAS ?",
+   "choix": [
+    "La note supprime définitivement un résultat, l’override ajoute seulement un commentaire",
+    "Les deux modifient la gravité d’un résultat, mais la note est réservée à l’administrateur",
+    "La note ajoute un commentaire sans changer la gravité, tandis que l’override peut modifier la gravité (par exemple marquer un faux positif)",
+    "La note s’applique aux hôtes, l’override uniquement aux ports"
+   ],
+   "reponses": [
+    2
+   ],
+   "explication": "La note ajoute un commentaire sans modifier la gravité ; l'override modifie la gravité (faux positif, abaissement ou relèvement).",
+   "detail": "question 10",
+   "ordreFixe": true
+  },
+  {
+   "id": "openvas-11",
+   "theme": "securite",
+   "type": "qcm",
+   "enonce": "Dans la fenêtre New Task, quelle est la valeur par défaut du paramètre Min QoD, et quel est son effet ?",
+   "choix": [
+    "50 % : les résultats dont la certitude de détection est inférieure à ce seuil sont affichés en gris",
+    "70 % : un résultat dont la certitude de détection est inférieure à ce seuil n’est pas retenu, ce qui limite les faux positifs",
+    "30 % : seules les détections par simple lecture de bannière sont conservées",
+    "99 % : seuls les résultats confirmés par un test d’exploitation sont affichés"
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "Min QoD vaut 70 % par défaut ; en dessous, le résultat n'est pas retenu.",
+   "detail": "question 11"
+  },
+  {
+   "id": "openvas-12",
+   "theme": "securite",
+   "type": "qcm",
+   "enonce": "Dans la simulation 1 (Apache 2.4.52 obsolète sur la machine analyseur), quelle affirmation est exacte ?",
+   "choix": [
+    "Les deux scans ont détecté le logiciel obsolète, mais le scan non authentifié a été plus rapide",
+    "Le scan non authentifié a relevé plus de résultats que le scan authentifié",
+    "Le scan authentifié a duré 7 minutes contre 26 minutes pour le scan non authentifié",
+    "Le scan authentifié a relevé 299 résultats dont 30 critiques et 83 élevés, alors que le scan non authentifié n’en a relevé aucun critique ni élevé"
+   ],
+   "reponses": [
+    3
+   ],
+   "explication": "Non authentifié : 13 résultats, aucun critique ni élevé, Apache non détecté. Authentifié : 299 résultats, 30 critiques, 83 élevés.",
+   "detail": "question 12",
+   "ordreFixe": true
+  },
+  {
+   "id": "openvas-13",
+   "theme": "securite",
+   "type": "qcm",
+   "enonce": "Dans la simulation 3, trois machines du réseau ont chacune un compte SSH différent. Comment réaliser un scan authentifié de toutes ces machines ?",
+   "choix": [
+    "Créer des cibles distinctes, chacune avec son propre identifiant, car une cible n’accepte qu’un seul identifiant par type",
+    "Associer les trois identifiants SSH à une seule cible, qui les essaiera tour à tour",
+    "Utiliser le compte admin d’OpenVAS comme identifiant SSH sur les trois machines",
+    "Se contenter du scan non authentifié, car l’authentification est impossible sur un réseau"
+   ],
+   "reponses": [
+    0
+   ],
+   "explication": "Une cible n'accepte qu'un seul identifiant par type (SSH, SMB, ESXi, SNMP) : il faut des cibles distinctes.",
+   "detail": "question 13"
+  },
+  {
+   "id": "openvas-14",
+   "theme": "securite",
+   "type": "qcm",
+   "enonce": "Un éditeur a décidé de ne pas corriger une vulnérabilité parce que son produit est en fin de vie. Quel type de solution OpenVAS indique-t-il, et que faut-il faire ?",
+   "choix": [
+    "Workaround : désactiver temporairement une fonctionnalité",
+    "Mitigation : bloquer le port concerné et ne rien changer d’autre",
+    "WillNotFix : la seule solution durable est de migrer vers un produit ou une version supportée",
+    "VendorFix : appliquer simplement la mise à jour de l’éditeur"
+   ],
+   "reponses": [
+    2
+   ],
+   "explication": "WillNotFix : l'éditeur ne corrigera pas, souvent car le produit est en fin de vie. Seule solution durable : migrer.",
+   "detail": "question 14"
+  },
+  {
+   "id": "openvas-15",
+   "theme": "securite",
+   "type": "qcm",
+   "enonce": "Selon l’étude comparative citée dans le rapport entre OpenVAS et Nessus, quelle part des CVE n’apparaît que dans OpenVAS ?",
+   "choix": [
+    "11,72 %",
+    "32,75 %",
+    "44,02 %",
+    "55,98 %"
+   ],
+   "reponses": [
+    0
+   ],
+   "explication": "55,98 % des CVE sont communs, 32,75 % propres à Nessus, 11,72 % propres à OpenVAS.",
+   "detail": "question 15"
+  },
+  {
+   "id": "openvas-16",
+   "theme": "securite",
+   "type": "qcm",
+   "enonce": "Sur une installation Linux ou Kali, à quelle adresse accède-t-on à l’interface web GSA ?",
+   "choix": [
+    "https://127.0.0.1:443",
+    "http://127.0.0.1:8080",
+    "https://127.0.0.1:9392",
+    "ssh://127.0.0.1:22"
+   ],
+   "reponses": [
+    2
+   ],
+   "explication": "GSA est accessible en HTTPS sur le port 9392.",
+   "detail": "question 16"
+  },
+  {
+   "id": "openvas-17",
+   "theme": "securite",
+   "type": "qcm",
+   "enonce": "Parmi les éléments suivants, lequel un scan non authentifié ne peut généralement pas détecter ?",
+   "choix": [
+    "Un paquet logiciel obsolète installé qui n’écoute sur aucun port",
+    "Un port ouvert sur la machine cible",
+    "Un pare-feu mal configuré",
+    "Une version de service affichée dans une bannière"
+   ],
+   "reponses": [
+    0
+   ],
+   "explication": "Un scan non authentifié ne voit que ce qui est exposé sur le réseau.",
+   "detail": "question 17"
+  },
+  {
+   "id": "openvas-18",
+   "theme": "securite",
+   "type": "qcm",
+   "enonce": "Pourquoi choisit-on le test de disponibilité Consider Alive dans la simulation 3 ?",
+   "choix": [
+    "Pour accélérer le scan authentifié en sautant l’étape SSH",
+    "Parce que le protocole ARP ne fonctionne pas sur un réseau Wi-Fi",
+    "Pour forcer OpenVAS à utiliser le profil Host Discovery",
+    "Parce que le pare-feu de certains appareils bloque le ping par défaut"
+   ],
+   "reponses": [
+    3
+   ],
+   "explication": "Le pare-feu de certains appareils bloque le ping par défaut.",
+   "detail": "question 18"
+  },
+  {
+   "id": "openvas-19",
+   "theme": "securite",
+   "type": "qcm",
+   "enonce": "Dans l’organisation actuelle de Greenbone, que désigne précisément le nom « OpenVAS » ?",
+   "choix": [
+    "La suite complète, y compris l’interface web et les flux de données",
+    "Uniquement le moteur de scan, la suite complète s’appelant GVM",
+    "Le gestionnaire central, à la place de gvmd",
+    "La société éditrice, à la place de Greenbone Networks"
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "« OpenVAS » ne désigne plus que le moteur de scan ; GVM regroupe gestionnaire, interface web et flux.",
+   "detail": "question 19"
+  },
+  {
+   "id": "openvas-20",
+   "theme": "securite",
+   "type": "qcm",
+   "enonce": "Sur l’installation du rapport (190 429 NVT), quelle classe de gravité est la plus nombreuse ?",
+   "choix": [
+    "High (élevée), avec 73 383 NVT",
+    "Medium (moyenne), avec 72 249 NVT",
+    "Critical (critique), avec 35 315 NVT",
+    "Log (information), avec 5 263 NVT"
+   ],
+   "reponses": [
+    0
+   ],
+   "explication": "High compte 73 383 NVT (38,5 %), devant Medium (72 249).",
+   "detail": "question 20"
+  }
+ ]
+}

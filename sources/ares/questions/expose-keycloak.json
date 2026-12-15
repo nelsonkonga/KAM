@@ -1,0 +1,349 @@
+{
+ "titre": "Exposé Keycloak",
+ "categorie": "expose",
+ "annee": 2026,
+ "questions": [
+  {
+   "id": "keycloak-01",
+   "theme": "identite",
+   "type": "qcm",
+   "enonce": "Quel est le rôle principal de Keycloak ?",
+   "choix": [
+    "Un outil de gestion de bases de données",
+    "Une solution de gestion des identités et des accès (IAM)",
+    "Un système d’exploitation",
+    "Un serveur de messagerie"
+   ],
+   "reponses": [
+    1
+   ],
+   "detail": "question 1",
+   "corrige": "ares"
+  },
+  {
+   "id": "keycloak-02",
+   "theme": "identite",
+   "type": "qcm",
+   "enonce": "Keycloak est principalement développé et soutenu par :",
+   "choix": [
+    "Google",
+    "Microsoft",
+    "Red Hat",
+    "Oracle"
+   ],
+   "reponses": [
+    2
+   ],
+   "detail": "question 2",
+   "corrige": "ares"
+  },
+  {
+   "id": "keycloak-03",
+   "theme": "identite",
+   "type": "qcm",
+   "enonce": "Que représente un « realm » dans Keycloak ?",
+   "choix": [
+    "Un espace isolé qui regroupe des utilisateurs, clients et rôles",
+    "Un type de jeton d’accès",
+    "Un langage de programmation",
+    "Un serveur de base de données"
+   ],
+   "reponses": [
+    0
+   ],
+   "detail": "question 3",
+   "corrige": "ares"
+  },
+  {
+   "id": "keycloak-04",
+   "theme": "identite",
+   "type": "qcm",
+   "enonce": "À quoi sert un client dans Keycloak ?",
+   "choix": [
+    "À représenter une application ou un service qui utilise Keycloak",
+    "À stocker les mots de passe des administrateurs du système",
+    "À remplacer un realm",
+    "À créer un protocole réseau"
+   ],
+   "reponses": [
+    0
+   ],
+   "detail": "question 4",
+   "corrige": "ares"
+  },
+  {
+   "id": "keycloak-05",
+   "theme": "identite",
+   "type": "qcm",
+   "enonce": "Quel est le rôle d’un utilisateur dans Keycloak ?",
+   "choix": [
+    "Représenter une identité pouvant s’authentifier",
+    "Définir le protocole HTTP",
+    "Créer automatiquement des applications",
+    "Remplacer le serveur d’authentification"
+   ],
+   "reponses": [
+    0
+   ],
+   "detail": "question 5",
+   "corrige": "ares"
+  },
+  {
+   "id": "keycloak-06",
+   "theme": "identite",
+   "type": "qcm",
+   "enonce": "Dans Keycloak, à quoi servent les rôles ?",
+   "choix": [
+    "À définir les permissions ou niveaux d’accès attribués aux utilisateurs",
+    "À chiffrer les connexions réseau",
+    "À remplacer les clients",
+    "À stocker les journaux système"
+   ],
+   "reponses": [
+    0
+   ],
+   "detail": "question 6",
+   "corrige": "ares"
+  },
+  {
+   "id": "keycloak-07",
+   "theme": "identite",
+   "type": "qcm",
+   "enonce": "Quelle différence générale existe entre authentification et autorisation ?",
+   "choix": [
+    "L’authentification vérifie l’identité ; l’autorisation détermine les accès permis",
+    "L’authentification attribue les rôles ; l’autorisation crée les utilisateurs",
+    "Les deux notions désignent exactement la même opération",
+    "L’autorisation vérifie uniquement les mots de passe"
+   ],
+   "reponses": [
+    0
+   ],
+   "detail": "question 7",
+   "corrige": "ares",
+   "ordreFixe": true
+  },
+  {
+   "id": "keycloak-08",
+   "theme": "identite",
+   "type": "qcm",
+   "enonce": "Quel est l’objectif du Single Sign-On (SSO) ?",
+   "choix": [
+    "Permettre à un utilisateur de se connecter une fois pour accéder à plusieurs applications",
+    "Obliger l’utilisateur à créer un compte pour chaque application",
+    "Supprimer les mécanismes d’authentification",
+    "Remplacer tous les mots de passe par des certificats"
+   ],
+   "reponses": [
+    0
+   ],
+   "detail": "question 8",
+   "corrige": "ares",
+   "ordreFixe": true
+  },
+  {
+   "id": "keycloak-09",
+   "theme": "identite",
+   "type": "qcm",
+   "enonce": "Quel protocole est utilisé par Keycloak pour l’authentification basée sur OpenID Connect ?",
+   "choix": [
+    "FTP",
+    "OIDC",
+    "SMTP",
+    "DHCP"
+   ],
+   "reponses": [
+    1
+   ],
+   "detail": "question 9",
+   "corrige": "ares"
+  },
+  {
+   "id": "keycloak-10",
+   "theme": "identite",
+   "type": "qcm",
+   "enonce": "OpenID Connect (OIDC) est construit au-dessus de quel protocole ?",
+   "choix": [
+    "OAuth 2.0",
+    "FTP",
+    "SSH",
+    "DNS"
+   ],
+   "reponses": [
+    0
+   ],
+   "detail": "question 10",
+   "corrige": "ares"
+  },
+  {
+   "id": "keycloak-11",
+   "theme": "identite",
+   "type": "qcm",
+   "enonce": "Quel protocole d’authentification et de fédération peut également être utilisé avec Keycloak ?",
+   "choix": [
+    "SAML 2.0",
+    "Telnet",
+    "POP3",
+    "SNMP"
+   ],
+   "reponses": [
+    0
+   ],
+   "detail": "question 11",
+   "corrige": "ares"
+  },
+  {
+   "id": "keycloak-12",
+   "theme": "identite",
+   "type": "qcm",
+   "enonce": "À quoi sert principalement un jeton d’accès (access token) ?",
+   "choix": [
+    "À transmettre des informations permettant d’accéder à une ressource protégée",
+    "À créer un nouveau realm",
+    "À sauvegarder les fichiers de configuration",
+    "À remplacer la base de données"
+   ],
+   "reponses": [
+    0
+   ],
+   "detail": "question 12",
+   "corrige": "ares"
+  },
+  {
+   "id": "keycloak-13",
+   "theme": "identite",
+   "type": "qcm",
+   "enonce": "Quel type de jeton contient généralement des informations sur l’identité de l’utilisateur dans OpenID Connect ?",
+   "choix": [
+    "ID token",
+    "Refresh token",
+    "Access token uniquement",
+    "Jeton de session FTP"
+   ],
+   "reponses": [
+    0
+   ],
+   "detail": "question 13",
+   "corrige": "ares"
+  },
+  {
+   "id": "keycloak-14",
+   "theme": "identite",
+   "type": "qcm",
+   "enonce": "À quoi sert un refresh token ?",
+   "choix": [
+    "À obtenir de nouveaux jetons sans demander systématiquement une nouvelle authentification",
+    "À supprimer un utilisateur",
+    "À modifier le nom d’un realm",
+    "À créer un rôle administrateur"
+   ],
+   "reponses": [
+    0
+   ],
+   "detail": "question 14",
+   "corrige": "ares"
+  },
+  {
+   "id": "keycloak-15",
+   "theme": "identite",
+   "type": "qcm",
+   "enonce": "Quel est l’intérêt de la fédération d’identités dans Keycloak ?",
+   "choix": [
+    "Permettre de s’appuyer sur des fournisseurs d’identité externes",
+    "Remplacer les clients par des bases de données",
+    "Empêcher toute connexion externe",
+    "Supprimer les rôles des utilisateurs"
+   ],
+   "reponses": [
+    0
+   ],
+   "detail": "question 15",
+   "corrige": "ares"
+  },
+  {
+   "id": "keycloak-16",
+   "theme": "identite",
+   "type": "qcm",
+   "enonce": "Quel est le rôle de la console d’administration Keycloak ?",
+   "choix": [
+    "Configurer et administrer les realms, utilisateurs, clients et rôles",
+    "Écrire automatiquement le code source des applications",
+    "Remplacer les navigateurs web",
+    "Analyser uniquement les performances matérielles"
+   ],
+   "reponses": [
+    0
+   ],
+   "detail": "question 16",
+   "corrige": "ares"
+  },
+  {
+   "id": "keycloak-17",
+   "theme": "identite",
+   "type": "qcm",
+   "enonce": "Pourquoi les groupes sont-ils utiles dans Keycloak ?",
+   "choix": [
+    "Pour organiser les utilisateurs et faciliter l’attribution de rôles ou d’attributs",
+    "Pour remplacer les protocoles OIDC et SAML",
+    "Pour stocker les jetons d’accès de façon permanente",
+    "Pour créer des serveurs physiques"
+   ],
+   "reponses": [
+    0
+   ],
+   "detail": "question 17",
+   "corrige": "ares"
+  },
+  {
+   "id": "keycloak-18",
+   "theme": "identite",
+   "type": "qcm",
+   "enonce": "Quel principe de sécurité consiste à accorder uniquement les droits nécessaires ?",
+   "choix": [
+    "Le principe du moindre privilège",
+    "Le partage universel des droits",
+    "Le privilège maximal",
+    "La réplication des sessions"
+   ],
+   "reponses": [
+    0
+   ],
+   "detail": "question 18",
+   "corrige": "ares"
+  },
+  {
+   "id": "keycloak-19",
+   "theme": "identite",
+   "type": "qcm",
+   "enonce": "Quel est l’objectif des politiques de mot de passe dans Keycloak ?",
+   "choix": [
+    "Renforcer la sécurité des mots de passe en imposant des règles",
+    "Créer automatiquement des clients",
+    "Définir les adresses IP des utilisateurs",
+    "Remplacer les mécanismes de connexion"
+   ],
+   "reponses": [
+    0
+   ],
+   "detail": "question 19",
+   "corrige": "ares"
+  },
+  {
+   "id": "keycloak-20",
+   "theme": "identite",
+   "type": "qcm",
+   "enonce": "Pourquoi la gestion des sessions est-elle importante dans Keycloak ?",
+   "choix": [
+    "Pour contrôler la durée et l’état des connexions des utilisateurs",
+    "Pour convertir les rôles en clients",
+    "Pour remplacer les jetons par des mots de passe",
+    "Pour créer des protocoles de communication"
+   ],
+   "reponses": [
+    0
+   ],
+   "detail": "question 20",
+   "corrige": "ares"
+  }
+ ]
+}

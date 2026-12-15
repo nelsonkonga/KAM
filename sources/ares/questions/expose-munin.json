@@ -1,0 +1,329 @@
+{
+ "titre": "Exposé Munin",
+ "categorie": "expose",
+ "annee": 2026,
+ "questions": [
+  {
+   "id": "munin-01",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Munin est un outil de supervision :",
+   "choix": [
+    "Propriétaire et payant",
+    "Open source",
+    "Uniquement disponible sous Windows",
+    "Fermé et non modifiable"
+   ],
+   "reponses": [
+    1
+   ],
+   "detail": "question 1"
+  },
+  {
+   "id": "munin-02",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Quelle est la particularité du nom « Munin » ?",
+   "choix": [
+    "C’est un acronyme technique",
+    "C’est le nom d’un dieu grec",
+    "C’est le nom d’un corbeau d’Odin dans la mythologie nordique",
+    "C’est le nom de son créateur"
+   ],
+   "reponses": [
+    2
+   ],
+   "detail": "question 2"
+  },
+  {
+   "id": "munin-03",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Le nom « Munin » signifie en vieux norrois :",
+   "choix": [
+    "Pensée",
+    "Mémoire",
+    "Rapidité",
+    "Lumière"
+   ],
+   "reponses": [
+    1
+   ],
+   "detail": "question 3"
+  },
+  {
+   "id": "munin-04",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "En quelle année le projet Munin a-t-il été créé sous le nom LRRD ?",
+   "choix": [
+    "1998",
+    "2002",
+    "2012",
+    "2020"
+   ],
+   "reponses": [
+    1
+   ],
+   "detail": "question 4"
+  },
+  {
+   "id": "munin-05",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Munin repose sur une architecture de type :",
+   "choix": [
+    "Pair à pair",
+    "Maître / nœud",
+    "Client / serveur web uniquement",
+    "Cloud uniquement"
+   ],
+   "reponses": [
+    1
+   ],
+   "detail": "question 5"
+  },
+  {
+   "id": "munin-06",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Quel port TCP utilise par défaut munin-node ?",
+   "choix": [
+    "80",
+    "443",
+    "4949",
+    "8080"
+   ],
+   "reponses": [
+    2
+   ],
+   "detail": "question 6"
+  },
+  {
+   "id": "munin-07",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "À quelle fréquence Munin collecte-t-il les données par défaut ?",
+   "choix": [
+    "Toutes les secondes",
+    "Toutes les 5 minutes",
+    "Toutes les heures",
+    "Une fois par jour"
+   ],
+   "reponses": [
+    1
+   ],
+   "detail": "question 7"
+  },
+  {
+   "id": "munin-08",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Quel outil Munin utilise-t-il pour stocker les données historiques ?",
+   "choix": [
+    "MySQL",
+    "PostgreSQL",
+    "RRDtool",
+    "MongoDB"
+   ],
+   "reponses": [
+    2
+   ],
+   "detail": "question 8"
+  },
+  {
+   "id": "munin-09",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Une base RRD :",
+   "choix": [
+    "Grossit indéfiniment avec le temps",
+    "A une taille fixe et remplace les anciennes valeurs par les nouvelles",
+    "Ne peut stocker qu’une seule valeur",
+    "Est un simple fichier texte"
+   ],
+   "reponses": [
+    1
+   ],
+   "detail": "question 9"
+  },
+  {
+   "id": "munin-10",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Combien de graphiques différents Munin propose-t-il pour chaque mesure ?",
+   "choix": [
+    "Un seul",
+    "Deux",
+    "Quatre",
+    "Dix"
+   ],
+   "reponses": [
+    2
+   ],
+   "detail": "question 10"
+  },
+  {
+   "id": "munin-11",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Parmi ces propositions, quel type de mesure existe dans Munin ?",
+   "choix": [
+    "GAUGE",
+    "COUNTER",
+    "DERIVE",
+    "Toutes ces réponses"
+   ],
+   "reponses": [
+    3
+   ],
+   "detail": "question 11",
+   "ordreFixe": true
+  },
+  {
+   "id": "munin-12",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Quels sont les deux appels fondamentaux d’un plugin Munin ?",
+   "choix": [
+    "config et fetch",
+    "start et stop",
+    "open et close",
+    "read et write"
+   ],
+   "reponses": [
+    0
+   ],
+   "detail": "question 12"
+  },
+  {
+   "id": "munin-13",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Dans quel répertoire se trouvent les liens symboliques des plugins actifs ?",
+   "choix": [
+    "/usr/share/munin/plugins/",
+    "/etc/munin/plugins/",
+    "/var/lib/munin/",
+    "/var/log/munin/"
+   ],
+   "reponses": [
+    1
+   ],
+   "detail": "question 13"
+  },
+  {
+   "id": "munin-14",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Comment se nomme le programme qui compare les valeurs aux seuils d’alerte ?",
+   "choix": [
+    "munin-graph",
+    "munin-html",
+    "munin-limits",
+    "munin-update"
+   ],
+   "reponses": [
+    2
+   ],
+   "detail": "question 14"
+  },
+  {
+   "id": "munin-15",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Quels sont les deux niveaux d’alerte dans Munin ?",
+   "choix": [
+    "Low et High",
+    "Warning et Critical",
+    "Info et Error",
+    "OK et KO"
+   ],
+   "reponses": [
+    1
+   ],
+   "detail": "question 15"
+  },
+  {
+   "id": "munin-16",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Quel serveur web est le plus simple à intégrer avec Munin sous Ubuntu selon le rapport ?",
+   "choix": [
+    "Nginx",
+    "Apache2",
+    "IIS",
+    "Lighttpd"
+   ],
+   "reponses": [
+    1
+   ],
+   "detail": "question 16"
+  },
+  {
+   "id": "munin-17",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Par défaut, les échanges entre le maître et les nœuds sont :",
+   "choix": [
+    "Chiffrés avec TLS",
+    "En texte brut, non authentifiés et non chiffrés",
+    "Protégés par mot de passe",
+    "Inaccessibles sans VPN"
+   ],
+   "reponses": [
+    1
+   ],
+   "detail": "question 17"
+  },
+  {
+   "id": "munin-18",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Quel mécanisme permet de sécuriser les échanges entre le maître et les nœuds ?",
+   "choix": [
+    "Un mot de passe partagé",
+    "Le chiffrement TLS/SSL",
+    "Une clé USB",
+    "Un fichier texte"
+   ],
+   "reponses": [
+    1
+   ],
+   "detail": "question 18"
+  },
+  {
+   "id": "munin-19",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Quelles sont les limites de Munin ?",
+   "choix": [
+    "Pas de supervision en temps réel (cycle de 5 minutes)",
+    "Passage à l’échelle limité",
+    "Moteur d’alerte rudimentaire",
+    "Toutes ces réponses"
+   ],
+   "reponses": [
+    3
+   ],
+   "detail": "question 19",
+   "ordreFixe": true
+  },
+  {
+   "id": "munin-20",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Dans quel cas Munin est-il le plus adapté ?",
+   "choix": [
+    "Infrastructures critiques nécessitant du temps réel à la seconde",
+    "Petites et moyennes infrastructures et analyse de tendances",
+    "Environnements cloud avec des conteneurs éphémères",
+    "Infrastructures de milliers de nœuds"
+   ],
+   "reponses": [
+    1
+   ],
+   "detail": "question 20"
+  }
+ ]
+}

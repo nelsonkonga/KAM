@@ -190,5 +190,5 @@ Raison : même schéma que les codes provisoires déjà ajoutés pour les actes 
 ## 2026-12-15 — Contenu Administration réseau
 
 Question : pack complet sans Drive.
-Décision : squelette `packs/admin-reseau.kam.json` sans items. Matière de test `packs/exemple-types.kam.json`. Pas d'énoncé inventé pour le cours.
-Raison : « ne rien inventer ». Le connecteur Drive n'est pas disponible.
+Décision (mise à jour le même jour) : `sources/ares/` = JSON AReS ; `node tools/build-admin-reseau.mjs` → 474 items. Corrigés `notes` sauf `prudence` → `discute`. Aucun `officiel`. Fiches = puces d’explications d’exposé. Sujet 2022 : scans seulement, hors pack. Pack de test `exemple-types` inchangé.
+Raison : Drive branché ; vérité = QCM Drive + annales ; AReS comme départ recoupé (Grafana identique).

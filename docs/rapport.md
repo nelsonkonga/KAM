@@ -16,7 +16,7 @@ Date des essais : 15 décembre 2026. Java 21.0.13, Spring Boot 4.2.0, PostgreSQL
 
 ## Drive / AReS
 
-Le serveur MCP `google-drive` n'est pas ajouté au compte de cet agent. Dossiers AReS, RESEAU_4GI_2026 et anciens sujets absents. Pack Administration réseau : squelette 0 item. Pas d'inventaire réel, pas de comparaison AReS.
+MCP Google Drive branché. `AReS.zip` lu, JSON copiés dans `sources/ares/`. `RESEAU_4GI_2026` listé (15 exposés). Anciens sujets 2019/2022/2024/2025 listés. QCM Grafana PDF recoupé mot à mot avec `expose-grafana.json`. Pack : 474 items, 15 fiches, 0 glossaire. `npm run pack:validate` sur le pack généré. Sujet 2022 non transcrit. CC 2025 incomplet de 2 QCM.
 
 ## Défauts connus (module)
 

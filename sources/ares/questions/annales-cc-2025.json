@@ -1,0 +1,589 @@
+{
+ "titre": "CC 2025",
+ "categorie": "annale",
+ "annee": 2025,
+ "questions": [
+  {
+   "id": "cc2025-01",
+   "theme": "snmp",
+   "type": "qcm",
+   "enonce": "Quel est le rôle des MIB dans SNMP ?",
+   "choix": [
+    "Chiffrer les échanges entre le manager et l'agent",
+    "Structurer et organiser les objets SNMP en une hiérarchie accessible",
+    "Transporter les messages sur UDP",
+    "Remplacer les traps"
+   ],
+   "reponses": [
+    1
+   ]
+  },
+  {
+   "id": "cc2025-02",
+   "theme": "snmp",
+   "type": "qcm",
+   "enonce": "Comment SNMPv3 protège-t-il la confidentialité des messages ?",
+   "choix": [
+    "Par une communauté plus longue",
+    "Par le passage à TCP",
+    "Par le chiffrement des messages avec DES ou AES",
+    "Par la compression des PDU"
+   ],
+   "reponses": [
+    2
+   ]
+  },
+  {
+   "id": "cc2025-03",
+   "theme": "snmp",
+   "type": "qcm",
+   "enonce": "À quoi sert la commande snmpwalk ?",
+   "choix": [
+    "Modifier la valeur d'un objet",
+    "Parcourir une hiérarchie d'OID et récupérer les données correspondantes",
+    "Envoyer une trap au manager",
+    "Redémarrer l'agent"
+   ],
+   "reponses": [
+    1
+   ]
+  },
+  {
+   "id": "cc2025-04",
+   "theme": "snmp",
+   "type": "qcm",
+   "enonce": "Comment SNMPv3 améliore-t-il la sécurité par rapport aux versions précédentes ?",
+   "choix": [
+    "En utilisant TCP au lieu d'UDP",
+    "En introduisant des niveaux de sécurité fondés sur l'authentification, l'intégrité et la confidentialité",
+    "En supprimant les traps",
+    "En rendant les communautés obligatoires"
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "Trois niveaux : noAuthNoPriv, authNoPriv, authPriv."
+  },
+  {
+   "id": "cc2025-05",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "À quoi servent les plugins dans un outil de supervision comme Nagios ?",
+   "choix": [
+    "Ajouter des capacités de surveillance personnalisées",
+    "Remplacer le serveur web",
+    "Chiffrer les alertes",
+    "Stocker les graphiques"
+   ],
+   "reponses": [
+    0
+   ]
+  },
+  {
+   "id": "cc2025-06",
+   "theme": "snmp",
+   "type": "qcm",
+   "enonce": "Où les agents SNMP sont-ils installés ?",
+   "choix": [
+    "Sur les équipements surveillés",
+    "Uniquement sur la station de management",
+    "Sur le serveur DNS",
+    "Dans le navigateur de l'administrateur"
+   ],
+   "reponses": [
+    0
+   ]
+  },
+  {
+   "id": "cc2025-07",
+   "theme": "snmp",
+   "type": "qcm",
+   "enonce": "Qu'est-ce qu'un message Inform ?",
+   "choix": [
+    "Une requête du manager pour lire une valeur",
+    "Une notification envoyée par l'agent au manager, avec confirmation de réception",
+    "Une trap envoyée sans accusé de réception",
+    "Une commande de redémarrage de l'agent"
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "Apparu avec SNMPv2 : contrairement à la trap, l'Inform est confirmé."
+  },
+  {
+   "id": "cc2025-08",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Par quels moyens un outil de supervision prévient-il l'administrateur d'un incident ?",
+   "choix": [
+    "E-mail, SMS et notifications instantanées",
+    "Uniquement par la console du serveur",
+    "Par l'impression d'un rapport",
+    "En modifiant la MIB de l'agent"
+   ],
+   "reponses": [
+    0
+   ]
+  },
+  {
+   "id": "cc2025-09",
+   "theme": "snmp",
+   "type": "qcm",
+   "enonce": "Que signifie la trap générique coldStart ?",
+   "choix": [
+    "L'agent a redémarré sans changer sa configuration",
+    "L'agent a redémarré après une réinitialisation complète",
+    "Une interface est passée à l'état inactif",
+    "Une requête a échoué l'authentification"
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "warmStart : redémarrage sans changement de configuration ; linkDown : interface inactive ; authenticationFailure : mauvaise communauté."
+  },
+  {
+   "id": "cc2025-10",
+   "theme": "snmp",
+   "type": "qcm",
+   "enonce": "Quel protocole de transport SNMP utilise-t-il, et pourquoi ?",
+   "choix": [
+    "TCP, car il garantit la livraison",
+    "UDP, car il est léger et efficace pour les opérations réseau",
+    "ICMP, car il est toujours autorisé",
+    "HTTP, car il traverse les pare-feu"
+   ],
+   "reponses": [
+    1
+   ]
+  },
+  {
+   "id": "cc2025-11",
+   "theme": "securite",
+   "type": "qcm",
+   "enonce": "Quel est le rôle des modules auxiliaires de Metasploit ?",
+   "choix": [
+    "Exécuter un payload sur la cible",
+    "Fournir des outils de reconnaissance, de scan et d'exploitation sans déployer de payload",
+    "Chiffrer les communications avec la cible",
+    "Encoder les payloads pour éviter la détection"
+   ],
+   "reponses": [
+    1
+   ]
+  },
+  {
+   "id": "cc2025-12",
+   "theme": "snmp",
+   "type": "qcm",
+   "enonce": "Comment le manager obtient-il une information précise sur un agent ?",
+   "choix": [
+    "En interprétant la valeur d'un OID spécifique dans la MIB de l'agent",
+    "En envoyant un ping",
+    "En attendant une trap",
+    "En lisant les journaux système de l'agent"
+   ],
+   "reponses": [
+    0
+   ]
+  },
+  {
+   "id": "cc2025-13",
+   "theme": "snmp",
+   "type": "qcm",
+   "enonce": "Que renvoie l'agent en réponse à un GetNextRequest ?",
+   "choix": [
+    "La valeur de l'OID immédiatement suivant dans la MIB",
+    "La valeur de l'OID demandé",
+    "Toute la MIB",
+    "Une trap"
+   ],
+   "reponses": [
+    0
+   ],
+   "explication": "C'est ce qui permet de parcourir une table ligne par ligne (snmpwalk)."
+  },
+  {
+   "id": "cc2025-14",
+   "theme": "snmp",
+   "type": "qcm",
+   "enonce": "Quel est le rôle d'un proxy SNMP ?",
+   "choix": [
+    "Agir comme intermédiaire entre un manager et un agent pour traduire les requêtes",
+    "Chiffrer les traps",
+    "Remplacer le manager",
+    "Stocker la MIB"
+   ],
+   "reponses": [
+    0
+   ],
+   "explication": "Il permet par exemple à un manager SNMPv3 d'interroger un agent SNMPv1."
+  },
+  {
+   "id": "cc2025-15",
+   "theme": "securite",
+   "type": "qcm",
+   "enonce": "À quoi sert un scan nmap de type ACK (-sA) ?",
+   "choix": [
+    "Ouvrir des connexions TCP complètes",
+    "Analyser l'architecture du réseau, notamment les règles du pare-feu, avec des paquets ACK",
+    "Détecter le système d'exploitation",
+    "Scanner les ports UDP"
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "-sA ne dit pas si un port est ouvert : il distingue les ports filtrés des non filtrés."
+  },
+  {
+   "id": "cc2025-16",
+   "theme": "securite",
+   "type": "qcm",
+   "enonce": "Quelle option nmap lance un scan SYN (semi-ouvert, discret) ?",
+   "choix": [
+    "-sT",
+    "-sU",
+    "-sS",
+    "-sV"
+   ],
+   "reponses": [
+    2
+   ],
+   "explication": "-sT : connexion complète ; -sU : UDP ; -sV : versions des services."
+  },
+  {
+   "id": "cc2025-17",
+   "theme": "identite",
+   "type": "qcm",
+   "enonce": "Quel est le rôle de Kerberos dans Active Directory ?",
+   "choix": [
+    "Résoudre les noms",
+    "Assurer l'authentification des utilisateurs et des services par des tickets",
+    "Répliquer l'annuaire",
+    "Appliquer les GPO"
+   ],
+   "reponses": [
+    1
+   ]
+  },
+  {
+   "id": "cc2025-18",
+   "theme": "securite",
+   "type": "qcm",
+   "enonce": "Quelle commande Metasploit affiche la liste des exploits disponibles ?",
+   "choix": [
+    "list exploits",
+    "show exploits",
+    "search --all",
+    "exploits -l"
+   ],
+   "reponses": [
+    1
+   ]
+  },
+  {
+   "id": "cc2025-19",
+   "theme": "identite",
+   "type": "qcm",
+   "enonce": "Qu'est-ce qu'une relation d'approbation dans Active Directory ?",
+   "choix": [
+    "Un mécanisme de réplication",
+    "Une relation entre domaines permettant le partage des ressources",
+    "Une stratégie de groupe",
+    "Un type de site"
+   ],
+   "reponses": [
+    1
+   ]
+  },
+  {
+   "id": "cc2025-20",
+   "theme": "identite",
+   "type": "qcm",
+   "enonce": "Quel rôle FSMO distribue les identifiants relatifs (RID) aux contrôleurs de domaine ?",
+   "choix": [
+    "Émulateur PDC",
+    "RID Master",
+    "Maître d'infrastructure",
+    "Maître de schéma"
+   ],
+   "reponses": [
+    1
+   ]
+  },
+  {
+   "id": "cc2025-21",
+   "theme": "identite",
+   "type": "qcm",
+   "enonce": "À quoi sert l'outil repadmin ?",
+   "choix": [
+    "Vérifier la résolution DNS",
+    "Répliquer manuellement les modifications entre les contrôleurs de domaine",
+    "Créer des utilisateurs",
+    "Forcer l'application des GPO"
+   ],
+   "reponses": [
+    1
+   ]
+  },
+  {
+   "id": "cc2025-22",
+   "theme": "identite",
+   "type": "qcm",
+   "enonce": "Quelle est la différence entre les Sites et les unités d'organisation (OU) dans AD ?",
+   "choix": [
+    "Il n'y en a aucune",
+    "Les Sites reflètent la topologie physique du réseau, tandis que les OU organisent logiquement les objets",
+    "Les OU reflètent la topologie physique, les Sites l'organisation logique",
+    "Les Sites contiennent les GPO, les OU les contrôleurs"
+   ],
+   "reponses": [
+    1
+   ]
+  },
+  {
+   "id": "cc2025-23",
+   "theme": "identite",
+   "type": "qcm",
+   "enonce": "Quel outil permet la maintenance de la base Active Directory (rôles FSMO, nettoyage des métadonnées) ?",
+   "choix": [
+    "dsquery",
+    "gpupdate",
+    "ntdsutil",
+    "nslookup"
+   ],
+   "reponses": [
+    2
+   ]
+  },
+  {
+   "id": "cc2025-24",
+   "theme": "identite",
+   "type": "qcm",
+   "enonce": "Qu'est-ce que LDAP dans le contexte d'Active Directory ?",
+   "choix": [
+    "Un protocole de réplication",
+    "Un protocole permettant d'interroger et de modifier les objets stockés dans AD",
+    "Un format de ticket",
+    "Un outil de sauvegarde"
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "Port 389, et 636 pour LDAPS."
+  },
+  {
+   "id": "cc2025-25",
+   "theme": "identite",
+   "type": "qcm",
+   "enonce": "Comment empêcher les membres d'un groupe d'utiliser une application ?",
+   "choix": [
+    "En supprimant leur compte",
+    "En configurant une stratégie de groupe qui limite l'accès à l'application pour les membres du groupe",
+    "En changeant leur mot de passe",
+    "En les déplaçant dans un autre site"
+   ],
+   "reponses": [
+    1
+   ]
+  },
+  {
+   "id": "cc2025-26",
+   "theme": "ids",
+   "type": "qcm",
+   "enonce": "Que détecte une règle Snort contenant flow:to_server,established ?",
+   "choix": [
+    "Tous les paquets, dans les deux sens",
+    "Uniquement les paquets envoyés vers un serveur après l'établissement de la connexion",
+    "Uniquement les paquets SYN",
+    "Les réponses du serveur"
+   ],
+   "reponses": [
+    1
+   ]
+  },
+  {
+   "id": "cc2025-27",
+   "theme": "ids",
+   "type": "qcm",
+   "enonce": "À quoi sert la variable HOME_NET dans la configuration de Snort ?",
+   "choix": [
+    "Spécifier les adresses IP des hôtes protégés par Snort",
+    "Indiquer le répertoire des règles",
+    "Définir le port d'écoute",
+    "Désigner le serveur de journalisation"
+   ],
+   "reponses": [
+    0
+   ]
+  },
+  {
+   "id": "cc2025-28",
+   "theme": "ids",
+   "type": "qcm",
+   "enonce": "Que fait l'option depth dans une règle Snort ?",
+   "choix": [
+    "Limiter la recherche à une certaine profondeur dans la charge utile d'un paquet",
+    "Fixer l'endroit où la recherche commence",
+    "Imposer un écart entre deux motifs",
+    "Rendre la recherche insensible à la casse"
+   ],
+   "reponses": [
+    0
+   ],
+   "explication": "offset fixe le début, depth la profondeur ; distance et within placent un motif par rapport au précédent."
+  },
+  {
+   "id": "cc2025-29",
+   "theme": "ids",
+   "type": "qcm",
+   "enonce": "Quel préprocesseur Snort détecte les balayages de ports ?",
+   "choix": [
+    "frag3",
+    "stream5",
+    "sfPortscan",
+    "http_inspect"
+   ],
+   "reponses": [
+    2
+   ]
+  },
+  {
+   "id": "cc2025-32",
+   "theme": "ids",
+   "type": "qcm",
+   "enonce": "Quelle commande teste la configuration de Snort sans lancer l'analyse ?",
+   "choix": [
+    "snort -v",
+    "snort -c <fichier de configuration> -T",
+    "snort -A console",
+    "snort -r <fichier>"
+   ],
+   "reponses": [
+    1
+   ]
+  },
+  {
+   "id": "cc2025-33",
+   "theme": "ids",
+   "type": "qcm",
+   "enonce": "Quel est le rôle du préprocesseur frag3 ?",
+   "choix": [
+    "Détecter les balayages",
+    "Réassembler les fragments IP pour une analyse complète des paquets",
+    "Normaliser HTTP",
+    "Journaliser les alertes"
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "Un attaquant peut découper son attaque en fragments pour échapper aux signatures."
+  },
+  {
+   "id": "cc2025-34",
+   "theme": "ids",
+   "type": "qcm",
+   "enonce": "Quel est l'effet d'une directive qui exclut des adresses IP dans la configuration de Snort ?",
+   "choix": [
+    "Elle bloque ces adresses",
+    "Elle exclut de l'analyse le trafic provenant des adresses IP indiquées",
+    "Elle les ajoute à HOME_NET",
+    "Elle chiffre leur trafic"
+   ],
+   "reponses": [
+    1
+   ]
+  },
+  {
+   "id": "cc2025-35",
+   "theme": "ids",
+   "type": "qcm",
+   "enonce": "Que spécifie l'option distance dans une règle Snort ?",
+   "choix": [
+    "La distance en octets entre la fin d'un motif et le début de la recherche du suivant",
+    "La taille maximale du paquet",
+    "Le nombre de sauts réseau",
+    "La profondeur maximale de recherche"
+   ],
+   "reponses": [
+    0
+   ]
+  },
+  {
+   "id": "cc2025-36",
+   "theme": "ids",
+   "type": "qcm",
+   "enonce": "Quel est le rôle du préprocesseur http_inspect ?",
+   "choix": [
+    "Bloquer les sites web",
+    "Normaliser le trafic HTTP pour détecter les anomalies ou les attaques déguisées",
+    "Chiffrer le HTTP",
+    "Compter les requêtes"
+   ],
+   "reponses": [
+    1
+   ]
+  },
+  {
+   "id": "cc2025-37",
+   "theme": "ids",
+   "type": "qcm",
+   "enonce": "Comment Snort classe-t-il les alertes par type et par priorité ?",
+   "choix": [
+    "Par le numéro de port",
+    "En associant les règles à des classifications définies dans le fichier classification.config",
+    "Par l'adresse source",
+    "Il ne les classe pas"
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "L'option classtype d'une règle renvoie à une ligne de classification.config."
+  },
+  {
+   "id": "cc2025-38",
+   "theme": "reseau",
+   "type": "qcm",
+   "enonce": "Dans un environnement virtualisé, quel est le rôle d'un groupe de ports sur un commutateur virtuel (vSwitch) ?",
+   "choix": [
+    "Remplacer la carte réseau physique",
+    "Stocker les machines virtuelles",
+    "Agir comme une couche intermédiaire pour regrouper les connexions et appliquer les politiques réseau",
+    "Chiffrer le trafic entre les VM"
+   ],
+   "reponses": [
+    2
+   ]
+  },
+  {
+   "id": "cc2025-39",
+   "theme": "reseau",
+   "type": "qcm",
+   "enonce": "Quel est l'intérêt de SLAAC en IPv6 ?",
+   "choix": [
+    "Configurer les adresses IPv6 sans dépendre d'un serveur centralisé",
+    "Traduire les adresses IPv4",
+    "Chiffrer les adresses",
+    "Attribuer des adresses fixes par DHCPv6"
+   ],
+   "reponses": [
+    0
+   ]
+  },
+  {
+   "id": "cc2025-40",
+   "theme": "reseau",
+   "type": "qcm",
+   "enonce": "Quel est le rôle de l'attribut AS_PATH en BGP ?",
+   "choix": [
+    "Indiquer le prochain routeur",
+    "Déterminer la séquence des systèmes autonomes traversés par une route et prévenir les boucles",
+    "Mesurer la bande passante",
+    "Authentifier les voisins"
+   ],
+   "reponses": [
+    1
+   ]
+  }
+ ],
+ "remarque": "Seul le corrigé de ce CC est disponible : les énoncés et les mauvaises propositions ont été reconstitués à partir des bonnes réponses."
+}

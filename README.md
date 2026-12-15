@@ -4,7 +4,7 @@ Réunions d'une classe. Une réunion annoncée est la source de vérité : préa
 
 Le module **Réviser** ajoute l'entraînement et les examens blancs par matière. Inspiré d'AReS, de Dominique BRIA, avec son accord. Identité visuelle : KAM, pas AReS.
 
-Importer une matière : compte administrateur, fichier `.kam.json` ou `.kam.zip`. Format : `docs/format-pack.md`. Exemple : `packs/exemple-types.kam.json`. Validation : `cd frontend && npm run pack:validate -- ../packs/exemple-types.kam.json`.
+Importer une matière : compte administrateur, fichier `.kam.json` ou `.kam.zip`. Format : `docs/format-pack.md`. Administration réseau : `packs/admin-reseau.kam.json` (régénérer avec `node tools/build-admin-reseau.mjs`). Test : `packs/exemple-types.kam.json`. Validation : `cd frontend && npm run pack:validate -- ../packs/admin-reseau.kam.json`.
 
 ## Lancer sans Docker
 

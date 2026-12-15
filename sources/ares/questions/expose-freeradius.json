@@ -1,0 +1,351 @@
+{
+ "titre": "Exposé FreeRADIUS",
+ "categorie": "expose",
+ "annee": 2026,
+ "questions": [
+  {
+   "id": "freeradius-01",
+   "theme": "identite",
+   "type": "qcm",
+   "enonce": "Quel est le rôle principal de FreeRADIUS dans un réseau ?",
+   "choix": [
+    "Créer le réseau Wi-Fi et réparer les équipements.",
+    "Centraliser la vérification des connexions et la décision d’accès des utilisateurs.",
+    "Remplacer tous les équipements réseau.",
+    "Fournir directement l’accès à Internet."
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "FreeRADIUS centralise la vérification des demandes de connexion et les décisions d’accès.",
+   "detail": "question 1",
+   "ordreFixe": true
+  },
+  {
+   "id": "freeradius-02",
+   "theme": "identite",
+   "type": "qcm",
+   "enonce": "Que signifie AAA ?",
+   "choix": [
+    "Authentification, autorisation et comptabilisation.",
+    "Adresse, accès et administration.",
+    "Application, agent et adresse.",
+    "Autorisation, analyse et archivage."
+   ],
+   "reponses": [
+    0
+   ],
+   "explication": "AAA signifie authentification, autorisation et comptabilisation.",
+   "detail": "question 2"
+  },
+  {
+   "id": "freeradius-03",
+   "theme": "identite",
+   "type": "qcm",
+   "enonce": "Que cherche-t-on à vérifier lors de l’authentification ?",
+   "choix": [
+    "La quantité de données consommées.",
+    "Les droits accordés à l’utilisateur.",
+    "L’identité de la personne qui demande l’accès.",
+    "La marque de son équipement."
+   ],
+   "reponses": [
+    2
+   ],
+   "explication": "L’authentification sert à vérifier l’identité de la personne qui demande l’accès.",
+   "detail": "question 3"
+  },
+  {
+   "id": "freeradius-04",
+   "theme": "identite",
+   "type": "qcm",
+   "enonce": "À quelle question répond principalement l’autorisation ?",
+   "choix": [
+    "Quelle est l’identité de l’utilisateur ?",
+    "Combien de données l’utilisateur a-t-il consommées ?",
+    "Quel équipement est le plus rapide ?",
+    "À quelles ressources ou actions l’utilisateur a-t-il droit ?"
+   ],
+   "reponses": [
+    3
+   ],
+   "explication": "L’autorisation détermine les ressources et les actions permises à l’utilisateur.",
+   "detail": "question 4"
+  },
+  {
+   "id": "freeradius-05",
+   "theme": "identite",
+   "type": "qcm",
+   "enonce": "À quoi sert la comptabilisation ?",
+   "choix": [
+    "À vérifier l’identité avant la connexion.",
+    "À garder des informations sur la session et l’utilisation du réseau.",
+    "À attribuer un mot de passe à chaque équipement.",
+    "À remplacer le serveur RADIUS."
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "La comptabilisation garde des informations sur les sessions et l’utilisation du réseau.",
+   "detail": "question 5"
+  },
+  {
+   "id": "freeradius-06",
+   "theme": "identite",
+   "type": "qcm",
+   "enonce": "Dans une connexion RADIUS, qu’est-ce que le NAS ?",
+   "choix": [
+    "Le mot de passe de l’utilisateur.",
+    "La base de données qui contient tous les comptes.",
+    "L’équipement d’accès qui relaie la demande entre l’utilisateur et le serveur.",
+    "Un type de réponse indiquant que l’accès est refusé."
+   ],
+   "reponses": [
+    2
+   ],
+   "explication": "Le NAS est l’équipement d’accès qui relaie la demande de l’utilisateur vers le serveur.",
+   "detail": "question 6",
+   "ordreFixe": true
+  },
+  {
+   "id": "freeradius-07",
+   "theme": "identite",
+   "type": "qcm",
+   "enonce": "Que fait principalement le serveur FreeRADIUS lorsqu’il reçoit une demande ?",
+   "choix": [
+    "Il examine les informations reçues et renvoie une décision au NAS.",
+    "Il remplace l’équipement d’accès.",
+    "Il choisit lui-même le site Web que l’utilisateur doit visiter.",
+    "Il enregistre uniquement les pannes électriques."
+   ],
+   "reponses": [
+    0
+   ],
+   "explication": "FreeRADIUS examine les informations reçues, puis renvoie sa décision au NAS.",
+   "detail": "question 7"
+  },
+  {
+   "id": "freeradius-08",
+   "theme": "identite",
+   "type": "qcm",
+   "enonce": "Quel est le déroulement général d’une demande d’accès ?",
+   "choix": [
+    "Le serveur demande d’abord à l’utilisateur de configurer le routeur.",
+    "La base de données ouvre directement la connexion sans équipement d’accès.",
+    "L’utilisateur contacte le serveur RADIUS sans passer par aucun équipement.",
+    "L’utilisateur passe par un équipement d’accès, qui transmet la demande au serveur et reçoit sa réponse."
+   ],
+   "reponses": [
+    3
+   ],
+   "explication": "La demande passe par l’équipement d’accès, qui l’envoie au serveur et reçoit ensuite sa réponse.",
+   "detail": "question 8"
+  },
+  {
+   "id": "freeradius-09",
+   "theme": "identite",
+   "type": "qcm",
+   "enonce": "Que signifie une réponse Access-Accept ?",
+   "choix": [
+    "Le serveur est arrêté.",
+    "L’accès est accepté, et l’équipement d’accès peut appliquer la réponse.",
+    "La session est terminée.",
+    "Le serveur demande toujours un nouveau mot de passe."
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "Access-Accept signifie que le serveur accepte la demande d’accès.",
+   "detail": "question 9"
+  },
+  {
+   "id": "freeradius-10",
+   "theme": "identite",
+   "type": "qcm",
+   "enonce": "Que signifie une réponse Access-Reject ?",
+   "choix": [
+    "La connexion est automatiquement prolongée.",
+    "L’utilisateur est invité à consulter ses statistiques.",
+    "L’accès est refusé.",
+    "Le NAS est devenu le serveur."
+   ],
+   "reponses": [
+    2
+   ],
+   "explication": "Access-Reject signifie que la demande d’accès est refusée.",
+   "detail": "question 10"
+  },
+  {
+   "id": "freeradius-11",
+   "theme": "identite",
+   "type": "qcm",
+   "enonce": "Pourquoi le serveur peut-il demander des informations supplémentaires avant de répondre ?",
+   "choix": [
+    "Parce qu’il lui manque un élément pour terminer la vérification.",
+    "Parce que la comptabilisation est toujours désactivée.",
+    "Parce que l’équipement d’accès ne peut pas envoyer de demande.",
+    "Parce qu’il veut remplacer la base de données."
+   ],
+   "reponses": [
+    0
+   ],
+   "explication": "Le serveur peut demander une information supplémentaire lorsqu’il ne peut pas encore terminer sa vérification.",
+   "detail": "question 11"
+  },
+  {
+   "id": "freeradius-12",
+   "theme": "identite",
+   "type": "qcm",
+   "enonce": "Quelles informations la comptabilisation peut-elle aider à suivre ?",
+   "choix": [
+    "Le contenu de chaque message privé de l’utilisateur.",
+    "La marque de tous les appareils du réseau.",
+    "Les pages Web exactes consultées par chaque utilisateur.",
+    "Le début et la fin d’une session, sa durée et les volumes échangés."
+   ],
+   "reponses": [
+    3
+   ],
+   "explication": "La comptabilisation peut suivre le début et la fin d’une session, sa durée et les volumes échangés.",
+   "detail": "question 12",
+   "ordreFixe": true
+  },
+  {
+   "id": "freeradius-13",
+   "theme": "identite",
+   "type": "qcm",
+   "enonce": "La comptabilisation RADIUS donne-t-elle automatiquement la liste détaillée des sites visités ?",
+   "choix": [
+    "Oui, chaque site est enregistré dans la réponse d’authentification.",
+    "Oui, mais seulement si l’utilisateur est administrateur.",
+    "Non, elle donne surtout des informations résumées sur la session.",
+    "Non, car RADIUS ne peut jamais suivre une session."
+   ],
+   "reponses": [
+    2
+   ],
+   "explication": "La comptabilisation fournit surtout un résumé de session, pas la liste détaillée des sites visités.",
+   "detail": "question 13"
+  },
+  {
+   "id": "freeradius-14",
+   "theme": "identite",
+   "type": "qcm",
+   "enonce": "Quel est l’avantage principal de centraliser les comptes ?",
+   "choix": [
+    "Chaque équipement utilise un mot de passe différent pour la même personne.",
+    "Une modification de compte peut être faite en un seul endroit et appliquée de façon cohérente.",
+    "Il n’est plus nécessaire de vérifier l’identité des utilisateurs.",
+    "Les utilisateurs n’ont plus besoin d’équipement d’accès."
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "Avec des comptes centralisés, une modification peut être faite en un seul endroit et appliquée de façon cohérente.",
+   "detail": "question 14"
+  },
+  {
+   "id": "freeradius-15",
+   "theme": "identite",
+   "type": "qcm",
+   "enonce": "À quoi sert une base de données ou un annuaire utilisé par FreeRADIUS ?",
+   "choix": [
+    "À stocker des informations sur les utilisateurs que FreeRADIUS peut consulter.",
+    "À décider seul de toutes les règles d’accès, sans serveur.",
+    "À remplacer le NAS dans le réseau.",
+    "À mesurer la vitesse de chaque câble."
+   ],
+   "reponses": [
+    0
+   ],
+   "explication": "Une base de données ou un annuaire stocke les informations que FreeRADIUS peut consulter.",
+   "detail": "question 15"
+  },
+  {
+   "id": "freeradius-16",
+   "theme": "identite",
+   "type": "qcm",
+   "enonce": "À quoi sert le secret partagé entre le NAS et le serveur ?",
+   "choix": [
+    "À donner le même mot de passe à tous les utilisateurs.",
+    "À créer un réseau Wi-Fi.",
+    "À aider à authentifier les échanges entre le NAS et le serveur et à protéger certains attributs ; il doit rester confidentiel.",
+    "À mesurer la durée d’une session."
+   ],
+   "reponses": [
+    2
+   ],
+   "explication": "Le secret partagé contribue à authentifier les échanges entre le NAS et le serveur et à protéger certains attributs.",
+   "detail": "question 16",
+   "ordreFixe": true
+  },
+  {
+   "id": "freeradius-17",
+   "theme": "identite",
+   "type": "qcm",
+   "enonce": "Faut-il toujours utiliser les trois fonctions AAA ensemble ?",
+   "choix": [
+    "Oui, elles doivent toujours être activées simultanément.",
+    "Non, une organisation peut utiliser l’authentification et l’autorisation sans activer la comptabilisation.",
+    "Non, mais seule la comptabilisation peut être utilisée.",
+    "Oui, sinon FreeRADIUS ne peut pas répondre."
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "Les trois fonctions AAA ne sont pas toujours obligatoires ensemble ; la comptabilisation peut être omise selon les besoins.",
+   "detail": "question 17"
+  },
+  {
+   "id": "freeradius-18",
+   "theme": "identite",
+   "type": "qcm",
+   "enonce": "Qui applique concrètement la décision d’accès renvoyée par le serveur ?",
+   "choix": [
+    "L’utilisateur lui-même.",
+    "La base de données uniquement.",
+    "Le serveur RADIUS, en modifiant directement l’appareil de l’utilisateur.",
+    "L’équipement d’accès, par exemple le point d’accès ou le commutateur."
+   ],
+   "reponses": [
+    3
+   ],
+   "explication": "C’est l’équipement d’accès, comme le point d’accès Wi-Fi ou le commutateur, qui applique la décision.",
+   "detail": "question 18"
+  },
+  {
+   "id": "freeradius-19",
+   "theme": "identite",
+   "type": "qcm",
+   "enonce": "Le serveur RADIUS peut-il demander au NAS des renseignements supplémentaires après avoir reçu sa demande ?",
+   "choix": [
+    "Non, il doit décider à partir des informations contenues dans la demande reçue.",
+    "Oui, il peut interroger le NAS autant de fois qu’il le souhaite.",
+    "Oui, mais seulement après la fin de la session.",
+    "Non, parce que le NAS ne communique jamais avec le serveur."
+   ],
+   "reponses": [
+    0
+   ],
+   "explication": "Le serveur prend sa décision à partir des informations reçues et ne peut pas demander de précisions supplémentaires au NAS.",
+   "detail": "question 19"
+  },
+  {
+   "id": "freeradius-20",
+   "theme": "identite",
+   "type": "qcm",
+   "enonce": "Lequel de ces équipements peut jouer le rôle de NAS ?",
+   "choix": [
+    "Un annuaire d’utilisateurs uniquement.",
+    "Un logiciel de traitement de texte.",
+    "Un écran d’ordinateur.",
+    "Un point d’accès Wi-Fi, un commutateur ou un concentrateur VPN."
+   ],
+   "reponses": [
+    3
+   ],
+   "explication": "Un point d’accès Wi-Fi, un commutateur ou un concentrateur VPN peut jouer le rôle de NAS.",
+   "detail": "question 20"
+  }
+ ]
+}

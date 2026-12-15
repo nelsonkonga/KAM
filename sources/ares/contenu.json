@@ -1,0 +1,89 @@
+{
+ "version": 1,
+ "themes": [
+  {
+   "id": "snmp",
+   "titre": "SNMP et MIB",
+   "icone": "lan",
+   "poids": 23,
+   "description": "Manager, agent, MIB, OID, traps, versions de SNMP."
+  },
+  {
+   "id": "ids",
+   "titre": "Snort, Suricata, IDS et IPS",
+   "icone": "radar",
+   "poids": 23,
+   "description": "Détection d'intrusion, règles, préprocesseurs, modes."
+  },
+  {
+   "id": "principes",
+   "titre": "Principes, ISO, CMIP et ASN.1",
+   "icone": "account_tree",
+   "poids": 20,
+   "description": "FCAPS, modèles OSI, CMIS, ASN.1, BER, disponibilité."
+  },
+  {
+   "id": "reseau",
+   "titre": "Réseau général",
+   "icone": "router",
+   "poids": 18,
+   "description": "TCP/IP, ARP, DNS, VLAN, IPv6, BGP, Wireshark."
+  },
+  {
+   "id": "identite",
+   "titre": "Identité et accès",
+   "icone": "badge",
+   "poids": 17,
+   "description": "Active Directory, Kerberos, LDAP, RADIUS, Keycloak, Auth0."
+  },
+  {
+   "id": "supervision",
+   "titre": "Supervision et NOC",
+   "icone": "monitoring",
+   "poids": 16,
+   "description": "Nagios, Munin, Netdata, PRTG, Grafana, Graylog, tickets."
+  },
+  {
+   "id": "securite",
+   "titre": "Pare-feu, scans et vulnérabilités",
+   "icone": "shield",
+   "poids": 9,
+   "description": "pfSense, nmap, Metasploit, OpenVAS."
+  },
+  {
+   "id": "moderne",
+   "titre": "Automatisation et télémétrie",
+   "icone": "hub",
+   "poids": 4,
+   "description": "NETCONF, YANG, gNMI, SDN, NFV, observabilité."
+  }
+ ],
+ "examens": [
+  {
+   "id": "sn",
+   "titre": "SN",
+   "description": "Comme le SN 2025 : 20 QCM",
+   "questions": 20,
+   "minutes": 30
+  },
+  {
+   "id": "cc",
+   "titre": "CC",
+   "description": "Comme le CC 2025 : 40 QCM",
+   "questions": 40,
+   "minutes": 60
+  },
+  {
+   "id": "court",
+   "titre": "Court",
+   "description": "10 QCM pour une pause",
+   "questions": 10,
+   "minutes": 15
+  }
+ ],
+ "bareme": {
+  "bonne": 0.5,
+  "mauvaise": -1.0,
+  "absente": 0.0
+ }
+}
