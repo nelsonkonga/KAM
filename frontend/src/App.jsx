@@ -12,6 +12,8 @@ import { Announce, MeetingDetail } from './pages/meetings.jsx'
 import { Expired, Registry, RegistryEntry } from './pages/registry.jsx'
 import { Offline, Onboarding, Settings } from './pages/settings.jsx'
 import { VoteDetail, Votes } from './pages/votes.jsx'
+import { More } from './pages/more.jsx'
+import { Revise } from './revise/Revise.jsx'
 import { Button, Empty, Notice, Skeleton } from './ui.jsx'
 
 export function App() {
@@ -72,9 +74,9 @@ export function App() {
 
   const zone = klass?.timezone || 'UTC'
   const { parts } = routeParts()
-  const page = renderPage({ parts, user, zone, expired, setUser, setUnread })
+  const page = renderPage({ parts, user, zone, expired, setUser, setUnread, klass })
 
-  if (offline) {
+  if (offline && parts[0] !== 'revise') {
     return (
       <main id="content" className="sheet">
         <Offline />
@@ -99,14 +101,11 @@ export function App() {
 
   const links = [
     ['/home', t('nav.home')],
+    ['/revise', t('nav.revise')],
     ['/agenda', t('nav.agenda')],
-    ['/groups', t('nav.groups')],
-    ['/votes', t('nav.votes')],
     ['/inbox', t('nav.inbox')],
-    ['/registry', t('nav.registry')],
+    ['/more', t('nav.more')],
   ]
-  if (user.admin) links.push(['/admin', t('nav.admin')])
-  links.push(['/settings', t('nav.settings')])
 
   return (
     <div className="shell">
@@ -137,7 +136,7 @@ export function App() {
   )
 }
 
-function renderPage({ parts, user, zone, expired, setUser, setUnread }) {
+function renderPage({ parts, user, zone, expired, setUser, setUnread, klass }) {
   const [head, id] = parts
   if (!user) {
     if (head === 'register') return <Register />
@@ -146,8 +145,10 @@ function renderPage({ parts, user, zone, expired, setUser, setUnread }) {
     if (head === 'verify') return <TokenForm purpose="verify" />
     return <Login onUser={setUser} />
   }
-  if (expired && head !== 'registry') return null
+  if (expired && head !== 'registry' && head !== 'revise') return null
   if (!head || head === 'home') return <Home user={user} zone={zone} />
+  if (head === 'revise') return <Revise user={user} archived={klass?.status === 'archived'} />
+  if (head === 'more') return <More user={user} />
   if (head === 'start') return <Onboarding />
   if (head === 'agenda') return <Agenda zone={zone} />
   if (head === 'announce') return <Announce user={user} zone={zone} />

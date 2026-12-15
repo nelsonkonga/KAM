@@ -2,6 +2,10 @@
 
 Réunions d'une classe. Une réunion annoncée est la source de vérité : préavis, créneaux, présences, votes, registre chaîné.
 
+Le module **Réviser** ajoute l'entraînement et les examens blancs par matière. Inspiré d'AReS, de Dominique BRIA, avec son accord. Identité visuelle : KAM, pas AReS.
+
+Importer une matière : compte administrateur, fichier `.kam.json` ou `.kam.zip`. Format : `docs/format-pack.md`. Exemple : `packs/exemple-types.kam.json`. Validation : `cd frontend && npm run pack:validate -- ../packs/exemple-types.kam.json`.
+
 ## Lancer sans Docker
 
 Il faut Java 21, Maven, PostgreSQL 16 et Node 22.
