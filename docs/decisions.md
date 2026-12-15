@@ -163,6 +163,12 @@ Raison : le navigateur et l'API ne partagent plus l'origine. Le cookie est `Same
 Décision : `POST /api/test/clock` n'existe que si le profil Spring `test` est actif. Le profil `prod` ne charge pas ce contrôleur.
 Raison : section 17, le mode de test ne doit jamais exister en production.
 
+## 2026-12-15 — Verrou d’émargement
+
+Question : `attendance_guard` comparait `clock_timestamp()` à `correction_deadline`.
+Décision : comparer `recorded_at` (écrit par `AppClock`) à l’échéance.
+Raison : sinon un test (horloge au 8 décembre) est bloqué le 15 décembre. La règle métier est l’instant d’enregistrement, pas l’horloge du serveur SQL.
+
 ## 2026-12-15 — joined_at des groupes et nominated_at des admins
 
 Question : `group_members.joined_at` et `admin_grants.nominated_at` par défaut `now()` SQL, fins via `AppClock`.
