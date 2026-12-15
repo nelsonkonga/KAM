@@ -1,0 +1,46 @@
+{
+  "format": "kam-pack",
+  "schemaVersion": 1,
+  "matiere": {
+    "id": "admin-reseau",
+    "titre": "Administration réseau",
+    "langue": "fr",
+    "niveau": "4GI",
+    "description": "Pack vide en attendant les dossiers sources (Drive).",
+    "credits": [
+      "Questions réunies à l'origine dans AReS (Dominique BRIA)"
+    ]
+  },
+  "themes": [],
+  "sources": [],
+  "formats_examen": [
+    {
+      "id": "sn",
+      "titre": "SN",
+      "questions": 20,
+      "minutes": 30,
+      "types": [
+        "qcm"
+      ],
+      "tirage": "poids"
+    },
+    {
+      "id": "cc",
+      "titre": "CC",
+      "questions": 40,
+      "minutes": 60,
+      "types": [
+        "qcm"
+      ],
+      "tirage": "poids"
+    }
+  ],
+  "bareme": {
+    "bonne": 0.5,
+    "mauvaise": -1,
+    "absente": 0
+  },
+  "fiches": [],
+  "glossaire": [],
+  "items": []
+}

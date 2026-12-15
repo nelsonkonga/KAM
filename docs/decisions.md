@@ -162,3 +162,33 @@ Raison : le navigateur et l'API ne partagent plus l'origine. Le cookie est `Same
 
 Décision : `POST /api/test/clock` n'existe que si le profil Spring `test` est actif. Le profil `prod` ne charge pas ce contrôleur.
 Raison : section 17, le mode de test ne doit jamais exister en production.
+
+## 2026-12-15 — Classe archivée et Réviser
+
+Question : que peut-on faire dans Réviser si la classe est archivée.
+Décision **provisoire** : lecture des packs publiés et de la progression personnelle. Import, publication, sync en écriture, signalements : refusés (`ARCHIVED`). `ACCESS_EXPIRED` bloque tout.
+Raison : le cahier des charges demande la lecture seule des données personnelles.
+
+## 2026-12-15 — Navigation mobile
+
+Question : où placer Réviser sans surcharger la barre du haut.
+Décision : cinq onglets bas Accueil, Réviser, Agenda, Boîte, Plus. Plus ouvre Groupes, Votes, Registre, Réglages, Administration.
+Raison : `--tap` et la barre haute déjà occupée.
+
+## 2026-12-15 — FSRS et PWA
+
+Question : `ts-fsrs` et `vite-plugin-pwa`.
+Décision **provisoire** : SM-2 maison (quelques dizaines de lignes) au palier A, sans nouvelle dépendance. Service worker maison : pas de cache `/api`, précache de `/` pour les routes Réviser hors ligne. `ts-fsrs` (MIT) pourra être ajouté au palier B après mesure de taille.
+Raison : dépendance minimale. Workbox n'est pas nécessaire pour ce périmètre.
+
+## 2026-12-15 — Événements de registre Réviser
+
+Question : journaliser import, publication, gestionnaires.
+Décision **provisoire** : six codes ajoutés à `registry_event_allowed` : `subject_imported`, `subject_published`, `subject_restored`, `subject_deleted`, `subject_manager_granted`, `subject_manager_revoked`. Les rappels de révision et les `review_events` ne passent pas par le registre.
+Raison : même schéma que les codes provisoires déjà ajoutés pour les actes métier muets. Les rappels ne sont pas une présomption de connaissance.
+
+## 2026-12-15 — Contenu Administration réseau
+
+Question : pack complet sans Drive.
+Décision : squelette `packs/admin-reseau.kam.json` sans items. Matière de test `packs/exemple-types.kam.json`. Pas d'énoncé inventé pour le cours.
+Raison : « ne rien inventer ». Le connecteur Drive n'est pas disponible.
