@@ -16,7 +16,7 @@ Date des essais : 15 décembre 2026. Java 21.0.13, Spring Boot 4.2.0, PostgreSQL
 
 ## Drive / AReS
 
-MCP Google Drive branché. `AReS.zip` lu, JSON copiés dans `sources/ares/`. `RESEAU_4GI_2026` listé (15 exposés). Anciens sujets 2019/2022/2024/2025 listés. QCM Grafana PDF recoupé mot à mot avec `expose-grafana.json`. Pack : 474 items, 15 fiches, 0 glossaire. `npm run pack:validate` sur le pack généré. Sujet 2022 non transcrit. CC 2025 incomplet de 2 QCM.
+MCP Google Drive. Pack **497** items (`pack:validate` ok) : 474 AReS + 23 SN 2022 transcrits des scans. CC 2025 : 38 items, corrigé **officiel** recoupé sur les scans de correction (Q30–Q31 absentes). Grafana : QCM PDF = AReS, fiche depuis `Presentation_grafana.pdf`. Auth0 / FreeRADIUS / gNMIc / Suricata : QCM Drive recoupés. Glossaire Grafana (3 termes).
 
 ## Défauts connus (module)
 

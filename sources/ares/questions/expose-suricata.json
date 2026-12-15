@@ -17,7 +17,9 @@
    "reponses": [
     1
    ],
-   "detail": "question 1"
+   "detail": "question 1",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "suricata-02",
@@ -33,7 +35,9 @@
    "reponses": [
     2
    ],
-   "detail": "question 2"
+   "detail": "question 2",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "suricata-03",
@@ -50,7 +54,9 @@
     0
    ],
    "detail": "question 3",
-   "ordreFixe": true
+   "ordreFixe": true,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "suricata-04",
@@ -66,7 +72,9 @@
    "reponses": [
     3
    ],
-   "detail": "question 4"
+   "detail": "question 4",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "suricata-05",
@@ -82,7 +90,9 @@
    "reponses": [
     1
    ],
-   "detail": "question 5"
+   "detail": "question 5",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "suricata-06",
@@ -98,7 +108,9 @@
    "reponses": [
     2
    ],
-   "detail": "question 6"
+   "detail": "question 6",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "suricata-07",
@@ -114,7 +126,9 @@
    "reponses": [
     0
    ],
-   "detail": "question 7"
+   "detail": "question 7",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "suricata-08",
@@ -130,7 +144,9 @@
    "reponses": [
     3
    ],
-   "detail": "question 8"
+   "detail": "question 8",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "suricata-09",
@@ -146,7 +162,9 @@
    "reponses": [
     1
    ],
-   "detail": "question 9"
+   "detail": "question 9",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "suricata-10",
@@ -162,7 +180,9 @@
    "reponses": [
     2
    ],
-   "detail": "question 10"
+   "detail": "question 10",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "suricata-11",
@@ -178,7 +198,9 @@
    "reponses": [
     0
    ],
-   "detail": "question 11"
+   "detail": "question 11",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "suricata-12",
@@ -194,7 +216,9 @@
    "reponses": [
     3
    ],
-   "detail": "question 12"
+   "detail": "question 12",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "suricata-13",
@@ -211,7 +235,9 @@
     2
    ],
    "detail": "question 13",
-   "ordreFixe": true
+   "ordreFixe": true,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "suricata-14",
@@ -228,7 +254,9 @@
     1
    ],
    "detail": "question 14",
-   "ordreFixe": true
+   "ordreFixe": true,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "suricata-15",
@@ -244,7 +272,9 @@
    "reponses": [
     0
    ],
-   "detail": "question 15"
+   "detail": "question 15",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "suricata-16",
@@ -260,7 +290,9 @@
    "reponses": [
     3
    ],
-   "detail": "question 16"
+   "detail": "question 16",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "suricata-17",
@@ -276,7 +308,9 @@
    "reponses": [
     1
    ],
-   "detail": "question 17"
+   "detail": "question 17",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "suricata-18",
@@ -292,7 +326,9 @@
    "reponses": [
     2
    ],
-   "detail": "question 18"
+   "detail": "question 18",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "suricata-19",
@@ -308,7 +344,9 @@
    "reponses": [
     0
    ],
-   "detail": "question 19"
+   "detail": "question 19",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "suricata-20",
@@ -324,7 +362,9 @@
    "reponses": [
     3
    ],
-   "detail": "question 20"
+   "detail": "question 20",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   }
  ]
 }

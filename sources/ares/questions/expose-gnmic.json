@@ -18,7 +18,9 @@
     1
    ],
    "explication": "gNMI est un service gRPC qui offre quatre procédures : Capabilities, Get, Set et Subscribe.",
-   "detail": "question 1"
+   "detail": "question 1",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "gnmic-02",
@@ -35,7 +37,9 @@
     2
    ],
    "explication": "gNMI a été défini par OpenConfig, groupe d’opérateurs de réseaux mené notamment par Google.",
-   "detail": "question 2"
+   "detail": "question 2",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "gnmic-03",
@@ -52,7 +56,9 @@
     0
    ],
    "explication": "gNMI combine le transport gRPC sur HTTP/2 (protégé par TLS), Protocol Buffers et YANG.",
-   "detail": "question 3"
+   "detail": "question 3",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "gnmic-04",
@@ -69,7 +75,9 @@
     3
    ],
    "explication": "Les échanges SNMP se font en UDP, sur le port 161 pour les requêtes et 162 pour les traps.",
-   "detail": "question 4"
+   "detail": "question 4",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "gnmic-05",
@@ -86,7 +94,9 @@
     1
    ],
    "explication": "Les messages sont encodés avec Protocol Buffers, format binaire issu de Google et décrit par des fichiers .proto.",
-   "detail": "question 5"
+   "detail": "question 5",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "gnmic-06",
@@ -103,7 +113,9 @@
     0
    ],
    "explication": "YANG (RFC 7950) est un langage de modélisation : il décrit quelles données existent, leur type, lesquelles sont modifiables et comment elles s’organisent.",
-   "detail": "question 6"
+   "detail": "question 6",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "gnmic-07",
@@ -120,7 +132,9 @@
     2
    ],
    "explication": "Capabilities, Get et Set sont des appels unaires ; Subscribe est un flux bidirectionnel (mot-clé stream des deux côtés).",
-   "detail": "question 7"
+   "detail": "question 7",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "gnmic-08",
@@ -137,7 +151,9 @@
     3
    ],
    "explication": "n’envoie une valeur que lorsqu’elle change : c’est le mode adapté aux états, comme celui d’un lien ou d’une session BGP.",
-   "detail": "question 8"
+   "detail": "question 8",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "gnmic-09",
@@ -154,7 +170,9 @@
     1
    ],
    "explication": "Après les valeurs initiales, la cible envoie sync_response : l’image de l’équipement est complète, les messages suivants sont de vraies mises à jour.",
-   "detail": "question 9"
+   "detail": "question 9",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "gnmic-10",
@@ -171,7 +189,9 @@
     0
    ],
    "explication": "La spécification impose l’ordre suppressions, remplacements, mises à jour, appliqués comme une transaction unique.",
-   "detail": "question 10"
+   "detail": "question 10",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "gnmic-11",
@@ -188,7 +208,9 @@
     2
    ],
    "explication": "Une mise à jour ne modifie que les valeurs indiquées ; un remplacement donne au sous-arbre exactement le contenu envoyé, le reste est supprimé ou remis par défaut.",
-   "detail": "question 11"
+   "detail": "question 11",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "gnmic-12",
@@ -205,7 +227,9 @@
     3
    ],
    "explication": "--skip-verify garde TLS sans vérifier le certificat (usage de laboratoire) ; c’est --insecure qui supprime TLS.",
-   "detail": "question 12"
+   "detail": "question 12",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "gnmic-13",
@@ -222,7 +246,9 @@
     1
    ],
    "explication": "Les options de la ligne de commande l’emportent sur les variables d’environnement, qui l’emportent sur le fichier.",
-   "detail": "question 13"
+   "detail": "question 13",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "gnmic-14",
@@ -239,7 +265,9 @@
     0
    ],
    "explication": "Par exemple GNMIC_USERNAME, GNMIC_PASSWORD ou GNMIC_SKIP_VERIFY.",
-   "detail": "question 14"
+   "detail": "question 14",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "gnmic-15",
@@ -256,7 +284,9 @@
     2
    ],
    "explication": "gNMIc demande JSON par défaut, que SR Linux refuse (erreur Unimplemented) ; il faut ajouter -e json_ietf.",
-   "detail": "question 15"
+   "detail": "question 15",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "gnmic-16",
@@ -273,7 +303,9 @@
     3
    ],
    "explication": "En JSON_IETF les compteurs 64 bits sont transmis comme des chaînes, alors que Prometheus n’accepte que des nombres.",
-   "detail": "question 16"
+   "detail": "question 16",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "gnmic-17",
@@ -290,7 +322,9 @@
     1
    ],
    "explication": "Le compteur repart de zéro vers 4,3 milliards d’octets ; à environ 1,25 milliard d’octets par seconde, il déborde en moins de 4 s.",
-   "detail": "question 17"
+   "detail": "question 17",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "gnmic-18",
@@ -307,7 +341,9 @@
     0
    ],
    "explication": "Né chez Nokia vers 2019-2020, gNMIc a été donné à OpenConfig en 2022, qui l’héberge aujourd’hui.",
-   "detail": "question 18"
+   "detail": "question 18",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "gnmic-19",
@@ -324,7 +360,9 @@
     2
    ],
    "explication": "En dial-out, l’équipement ouvre la connexion (un tunnel gRPC pour gNMIc), utile derrière un pare-feu ou une translation d’adresses.",
-   "detail": "question 19"
+   "detail": "question 19",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "gnmic-20",
@@ -341,7 +379,9 @@
     3
    ],
    "explication": "ONCE correspond à une extraction ponctuelle ; POLL attend les relances du client et STREAM envoie en continu.",
-   "detail": "question 20"
+   "detail": "question 20",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   }
  ]
 }

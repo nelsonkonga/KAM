@@ -19,7 +19,9 @@
    ],
    "explication": "FreeRADIUS centralise la vérification des demandes de connexion et les décisions d’accès.",
    "detail": "question 1",
-   "ordreFixe": true
+   "ordreFixe": true,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "freeradius-02",
@@ -36,7 +38,9 @@
     0
    ],
    "explication": "AAA signifie authentification, autorisation et comptabilisation.",
-   "detail": "question 2"
+   "detail": "question 2",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "freeradius-03",
@@ -53,7 +57,9 @@
     2
    ],
    "explication": "L’authentification sert à vérifier l’identité de la personne qui demande l’accès.",
-   "detail": "question 3"
+   "detail": "question 3",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "freeradius-04",
@@ -70,7 +76,9 @@
     3
    ],
    "explication": "L’autorisation détermine les ressources et les actions permises à l’utilisateur.",
-   "detail": "question 4"
+   "detail": "question 4",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "freeradius-05",
@@ -87,7 +95,9 @@
     1
    ],
    "explication": "La comptabilisation garde des informations sur les sessions et l’utilisation du réseau.",
-   "detail": "question 5"
+   "detail": "question 5",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "freeradius-06",
@@ -105,7 +115,9 @@
    ],
    "explication": "Le NAS est l’équipement d’accès qui relaie la demande de l’utilisateur vers le serveur.",
    "detail": "question 6",
-   "ordreFixe": true
+   "ordreFixe": true,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "freeradius-07",
@@ -122,7 +134,9 @@
     0
    ],
    "explication": "FreeRADIUS examine les informations reçues, puis renvoie sa décision au NAS.",
-   "detail": "question 7"
+   "detail": "question 7",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "freeradius-08",
@@ -139,7 +153,9 @@
     3
    ],
    "explication": "La demande passe par l’équipement d’accès, qui l’envoie au serveur et reçoit ensuite sa réponse.",
-   "detail": "question 8"
+   "detail": "question 8",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "freeradius-09",
@@ -156,7 +172,9 @@
     1
    ],
    "explication": "Access-Accept signifie que le serveur accepte la demande d’accès.",
-   "detail": "question 9"
+   "detail": "question 9",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "freeradius-10",
@@ -173,7 +191,9 @@
     2
    ],
    "explication": "Access-Reject signifie que la demande d’accès est refusée.",
-   "detail": "question 10"
+   "detail": "question 10",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "freeradius-11",
@@ -190,7 +210,9 @@
     0
    ],
    "explication": "Le serveur peut demander une information supplémentaire lorsqu’il ne peut pas encore terminer sa vérification.",
-   "detail": "question 11"
+   "detail": "question 11",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "freeradius-12",
@@ -208,7 +230,9 @@
    ],
    "explication": "La comptabilisation peut suivre le début et la fin d’une session, sa durée et les volumes échangés.",
    "detail": "question 12",
-   "ordreFixe": true
+   "ordreFixe": true,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "freeradius-13",
@@ -225,7 +249,9 @@
     2
    ],
    "explication": "La comptabilisation fournit surtout un résumé de session, pas la liste détaillée des sites visités.",
-   "detail": "question 13"
+   "detail": "question 13",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "freeradius-14",
@@ -242,7 +268,9 @@
     1
    ],
    "explication": "Avec des comptes centralisés, une modification peut être faite en un seul endroit et appliquée de façon cohérente.",
-   "detail": "question 14"
+   "detail": "question 14",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "freeradius-15",
@@ -259,7 +287,9 @@
     0
    ],
    "explication": "Une base de données ou un annuaire stocke les informations que FreeRADIUS peut consulter.",
-   "detail": "question 15"
+   "detail": "question 15",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "freeradius-16",
@@ -277,7 +307,9 @@
    ],
    "explication": "Le secret partagé contribue à authentifier les échanges entre le NAS et le serveur et à protéger certains attributs.",
    "detail": "question 16",
-   "ordreFixe": true
+   "ordreFixe": true,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "freeradius-17",
@@ -294,7 +326,9 @@
     1
    ],
    "explication": "Les trois fonctions AAA ne sont pas toujours obligatoires ensemble ; la comptabilisation peut être omise selon les besoins.",
-   "detail": "question 17"
+   "detail": "question 17",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "freeradius-18",
@@ -311,7 +345,9 @@
     3
    ],
    "explication": "C’est l’équipement d’accès, comme le point d’accès Wi-Fi ou le commutateur, qui applique la décision.",
-   "detail": "question 18"
+   "detail": "question 18",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "freeradius-19",
@@ -328,7 +364,9 @@
     0
    ],
    "explication": "Le serveur prend sa décision à partir des informations reçues et ne peut pas demander de précisions supplémentaires au NAS.",
-   "detail": "question 19"
+   "detail": "question 19",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "freeradius-20",
@@ -345,7 +383,9 @@
     3
    ],
    "explication": "Un point d’accès Wi-Fi, un commutateur ou un concentrateur VPN peut jouer le rôle de NAS.",
-   "detail": "question 20"
+   "detail": "question 20",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   }
  ]
 }

@@ -18,7 +18,9 @@
     1
    ],
    "explication": "Auth0 est une plateforme cloud de gestion des identités et des accès, souvent qualifiée d’IDaaS (Identity as a Service), car elle fournit des services d’identité par Internet.",
-   "detail": "question 1"
+   "detail": "question 1",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "auth0-02",
@@ -35,7 +37,9 @@
     2
    ],
    "explication": "Le document identifie trois piliers : l’authentification (« Qui êtes-vous ? »), l’autorisation (« Que pouvez-vous faire ? ») et la gestion du cycle de vie des comptes.",
-   "detail": "question 2"
+   "detail": "question 2",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "auth0-03",
@@ -52,7 +56,9 @@
     1
    ],
    "explication": "L’authentification vérifie l’identité déclarée de l’utilisateur. Elle repose sur des facteurs : connaissance, possession ou caractéristique biométrique.",
-   "detail": "question 3"
+   "detail": "question 3",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "auth0-04",
@@ -69,7 +75,9 @@
     1
    ],
    "explication": "L’autorisation détermine les droits d’accès après l’authentification. Elle peut s’appuyer sur RBAC, ABAC ou ReBAC.",
-   "detail": "question 4"
+   "detail": "question 4",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "auth0-05",
@@ -86,7 +94,9 @@
     1
    ],
    "explication": "Le MFA combine des facteurs de natures différentes. Un mot de passe plus un code SMS combine un facteur de connaissance et un facteur de possession. Deux mots de passe ne constituent pas du MFA.",
-   "detail": "question 5"
+   "detail": "question 5",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "auth0-06",
@@ -103,7 +113,9 @@
     0
    ],
    "explication": "OAuth 2.0 est un protocole d’autorisation. Il permet à une application d’accéder à des ressources au nom d’un utilisateur sans connaître son mot de passe.",
-   "detail": "question 6"
+   "detail": "question 6",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "auth0-07",
@@ -120,7 +132,9 @@
     0
    ],
    "explication": "OIDC ajoute une couche d’identité au-dessus d’OAuth 2.0. Il introduit notamment l’ID token, qui contient l’identité de l’utilisateur.",
-   "detail": "question 7"
+   "detail": "question 7",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "auth0-08",
@@ -137,7 +151,9 @@
     1
    ],
    "explication": "Un JWT est composé d’un en-tête, d’une charge utile et d’une signature. La signature permet de vérifier que le contenu n’a pas été modifié.",
-   "detail": "question 8"
+   "detail": "question 8",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "auth0-09",
@@ -154,7 +170,9 @@
     0
    ],
    "explication": "traduit un nom de domaine en informations nécessaires à la connexion. Si le domaine du tenant ne peut pas être résolu, le navigateur ne peut pas joindre Auth0.",
-   "detail": "question 9"
+   "detail": "question 9",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "auth0-10",
@@ -171,7 +189,9 @@
     0
    ],
    "explication": "HTTPS protège les échanges web en utilisant TLS. Le chiffrement protège les données en transit et la validation du certificat aide le client à vérifier l’identité du serveur.",
-   "detail": "question 10"
+   "detail": "question 10",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "auth0-11",
@@ -188,7 +208,9 @@
     1
    ],
    "explication": "Les endpoints Auth0 sont généralement joints en HTTPS sur le port TCP 443. Les règles de filtrage doivent être fondées sur les flux réellement requis.",
-   "detail": "question 11"
+   "detail": "question 11",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "auth0-12",
@@ -205,7 +227,9 @@
     0
    ],
    "explication": "Le tenant est l’espace logique dans lequel une organisation configure ses applications, connexions, paramètres d’authentification et réglages d’identité.",
-   "detail": "question 12"
+   "detail": "question 12",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "auth0-13",
@@ -222,7 +246,9 @@
     0
    ],
    "explication": "Le modèle RBAC (Role-Based Access Control) attache les droits à des rôles. Un utilisateur reçoit un rôle et hérite des permissions associées.",
-   "detail": "question 13"
+   "detail": "question 13",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "auth0-14",
@@ -239,7 +265,9 @@
     0
    ],
    "explication": "L’IAM désigne la gestion des identités et des accès pour les utilisateurs d’un système d’information. Le CIAM est une spécialisation orientée vers les utilisateurs externes : clients, prospects, partenaires ou abonnés.",
-   "detail": "question 14"
+   "detail": "question 14",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "auth0-15",
@@ -256,7 +284,9 @@
     0
    ],
    "explication": "Dans le flux OAuth 2.0 / OIDC, l’application reçoit un code d’autorisation temporaire, puis l’échange contre des jetons via un appel HTTPS sécurisé, souvent vers l’endpoint /oauth/token.",
-   "detail": "question 15"
+   "detail": "question 15",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "auth0-16",
@@ -273,7 +303,9 @@
     0
    ],
    "explication": "Auth0 étant un service SaaS, une indisponibilité du lien Internet ou du service luimême peut empêcher l’authentification. Contrairement à un annuaire LDAP local, il n’existe pas de mode dégradé hors ligne par défaut.",
-   "detail": "question 16"
+   "detail": "question 16",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "auth0-17",
@@ -291,7 +323,9 @@
    ],
    "explication": "L’un des avantages d’Auth0 est l’exploitation déléguée à l’éditeur : l’équipe réseau n’a pas de serveur d’authentification à dimensionner ni de correctif de sécurité à déployer.",
    "detail": "question 17",
-   "ordreFixe": true
+   "ordreFixe": true,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "auth0-18",
@@ -308,7 +342,9 @@
     0
    ],
    "explication": "Auth0 vérifie si les mots de passe des utilisateurs figurent dans des bases de données de fuites connues. Le cas échéant, l’utilisateur est invité à changer son mot de passe ou une MFA peut être imposée.",
-   "detail": "question 18"
+   "detail": "question 18",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "auth0-19",
@@ -325,7 +361,9 @@
     0
    ],
    "explication": "déclenche une vérification supplémentaire uniquement lorsque la connexion paraît suspecte, par exemple depuis un nouvel appareil ou une localisation inhabituelle.",
-   "detail": "question 19"
+   "detail": "question 19",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "auth0-20",
@@ -342,7 +380,9 @@
     0
    ],
    "explication": "La migration hors d’Auth0 peut être lourde, car les flux, règles, Actions et mécanismes d’extension sont propres à la plateforme. L’architecture propriétaire et les mécanismes d’extension rendent la migration techniquement complexe.",
-   "detail": "question 20"
+   "detail": "question 20",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   }
  ]
 }

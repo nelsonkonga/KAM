@@ -18,7 +18,9 @@
     1
    ],
    "explication": "Explication : Grafana ne réalise ni la collecte ni le stockage des métriques ; il agit comme une couche unifiée de visualisation et d’alerte (single pane of glass) interrogant des sources externes.",
-   "detail": "question 1"
+   "detail": "question 1",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "grafana-02",
@@ -35,7 +37,9 @@
     2
    ],
    "explication": "Explication : Torkel Ödegaard a créé Grafana en 2014 pour visualiser les métriques d’une architecture microservices et les corréler avec des indicateurs métier.",
-   "detail": "question 2"
+   "detail": "question 2",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "grafana-03",
@@ -52,7 +56,9 @@
     1
    ],
    "explication": "Explication : Cette architecture réduit considérablement la taille de l’index et les coûts de stockage par rapport à une indexation plein texte intégrale.",
-   "detail": "question 3"
+   "detail": "question 3",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "grafana-04",
@@ -69,7 +75,9 @@
     2
    ],
    "explication": "Explication : Grafana Alloy est le collecteur unifié qui remplace les agents historiques séparés (comme Promtail, en fin de vie depuis mars 2026) pour collecter métriques, logs, traces et profils.",
-   "detail": "question 4"
+   "detail": "question 4",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "grafana-05",
@@ -86,7 +94,9 @@
     0
    ],
    "explication": "Explication : Le plugin est le composant logiciel qui sait dialoguer avec un type de backend, tandis que la data source est une instance configurée (URL, identifiants, authentification).",
-   "detail": "question 5"
+   "detail": "question 5",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "grafana-06",
@@ -103,7 +113,9 @@
     2
    ],
    "explication": "Explication : Par défaut, Node Exporter écoute sur le port 9100 (alors que Grafana utilise le port 3000, Prometheus le port 9090 et Windows Exporter le port 9182).",
-   "detail": "question 6"
+   "detail": "question 6",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "grafana-07",
@@ -121,7 +133,9 @@
    ],
    "explication": "Explication : Les Query variables interrogent directement la source de données (ex. liste des labels instance ou job) pour rendre les tableaux de bord dynamiques sans coder les valeurs en dur.",
    "detail": "question 7",
-   "ordreFixe": true
+   "ordreFixe": true,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "grafana-08",
@@ -138,7 +152,9 @@
     1
    ],
    "explication": "Explication : La pending period évite les déclenchements intempestifs (faux positifs) liés à des pics brefs et isolés.",
-   "detail": "question 8"
+   "detail": "question 8",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "grafana-09",
@@ -155,7 +171,9 @@
     1
    ],
    "explication": "Explication : La métrique interne up générée par Prometheus vaut 1 lorsque le scraping réussit et 0 lorsque la cible est inaccessible.",
-   "detail": "question 9"
+   "detail": "question 9",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "grafana-10",
@@ -172,7 +190,9 @@
     1
    ],
    "explication": "Explication : Au sein d’une organisation Grafana OSS, Viewer consulte, Editor crée/modifie les tableaux de bord, et Admin gère les utilisateurs, data sources et paramètres.",
-   "detail": "question 10"
+   "detail": "question 10",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "grafana-11",
@@ -190,7 +210,9 @@
    ],
    "explication": "Explication : Les éditions Enterprise et Cloud ajoutent le RBAC afin de restreindre l’accès à des dossiers précis ou à des data sources spécifiques.",
    "detail": "question 11",
-   "ordreFixe": true
+   "ordreFixe": true,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "grafana-12",
@@ -207,7 +229,9 @@
     0
    ],
    "explication": "Explication : Les plugins étendent Grafana via de nouveaux backends (Data source), de nouveaux types de graphiques (Panel) ou des solutions packagées clé en main (App).",
-   "detail": "question 12"
+   "detail": "question 12",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "grafana-13",
@@ -224,7 +248,9 @@
     2
    ],
    "explication": "Explication : Bien que le plancher technique minimal soit de 512 Mo et 1 cœur, le palier Small recommandé pour un usage réel débute à 2 cœurs et 2 à 4 Go de RAM.",
-   "detail": "question 13"
+   "detail": "question 13",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "grafana-14",
@@ -241,7 +267,9 @@
     0
    ],
    "explication": "Explication : Lors du premier démarrage après installation, les identifiants par défaut sont admin / admin, suivis d’une demande obligatoire de changement de mot de passe.",
-   "detail": "question 14"
+   "detail": "question 14",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "grafana-15",
@@ -258,7 +286,9 @@
     1
    ],
    "explication": "Explication : Les conteneurs Docker étant éphémères, le montage d’un volume persistant sur /var/lib/grafana garantit la sauvegarde des tableaux de bord, utilisateurs et paramètres.",
-   "detail": "question 15"
+   "detail": "question 15",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "grafana-16",
@@ -275,7 +305,9 @@
     2
    ],
    "explication": "Explication : Windows Exporter expose les métriques système Windows sur le port 9182 avec le préfixe normalisé windows_.",
-   "detail": "question 16"
+   "detail": "question 16",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "grafana-17",
@@ -292,7 +324,9 @@
     0
    ],
    "explication": "Explication : On calcule le pourcentage moyen de temps passé en inactivité (idle) sur 5 minutes, puis on le soustrait à 100 % pour obtenir la charge CPU utilisée.",
-   "detail": "question 17"
+   "detail": "question 17",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "grafana-18",
@@ -309,7 +343,9 @@
     1
    ],
    "explication": "Explication : Pour superviser les interfaces réseau et les processus réels du serveur physique ou virtuel, Node Exporter doit accéder aux espaces de noms de l’hôte.",
-   "detail": "question 18"
+   "detail": "question 18",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "grafana-19",
@@ -326,7 +362,9 @@
     1
    ],
    "explication": "Explication : Grafana intègre trois data sources spéciales : TestData (données simulées), Mixed (plusieurs sources dans un même panel) et Dashboard (réutilisation des résultats d’un autre panel).",
-   "detail": "question 19"
+   "detail": "question 19",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   },
   {
    "id": "grafana-20",
@@ -343,7 +381,9 @@
     0
    ],
    "explication": "Explication : Les métriques et journaux peuvent révéler des adresses IP, des noms d’hôtes ou des failles critiques ; l’hébergement local évite de les exposer à l’extérieur et assure le fonctionnement en réseau isolé.",
-   "detail": "question 20"
+   "detail": "question 20",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
   }
  ]
 }
