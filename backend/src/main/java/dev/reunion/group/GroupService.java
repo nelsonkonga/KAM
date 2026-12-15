@@ -80,14 +80,16 @@ public class GroupService {
                 .param("duration", duration)
                 .query(Long.class)
                 .single();
+        Instant joined = clock.now();
         for (Long memberId : members) {
             jdbc.sql("""
-                            INSERT INTO group_members (group_id, student_id, role)
-                            VALUES (:groupId, :studentId, :role)
+                            INSERT INTO group_members (group_id, student_id, role, joined_at)
+                            VALUES (:groupId, :studentId, :role, :joined)
                             """)
                     .param("groupId", groupId)
                     .param("studentId", memberId)
                     .param("role", memberId == actor.id() ? "chief" : "member")
+                    .param("joined", Timestamp.from(joined))
                     .update();
         }
         registry.append(RegistryEvent.GROUP_PROPOSED, actor.id(), actor.classId(), members,
@@ -466,10 +468,10 @@ public class GroupService {
             detachFuture(request.fromGroupId, actor.id(), "group_change", now);
         }
         jdbc.sql("""
-                        INSERT INTO group_members (group_id, student_id, role)
-                        VALUES (:g, :s, 'member')
+                        INSERT INTO group_members (group_id, student_id, role, joined_at)
+                        VALUES (:g, :s, 'member', :now)
                         """)
-                .param("g", request.toGroupId).param("s", actor.id()).update();
+                .param("g", request.toGroupId).param("s", actor.id()).param("now", Timestamp.from(now)).update();
         for (var conflict : overlaps) {
             long meetingId = ((Number) conflict.get("meetingId")).longValue();
             jdbc.sql("""

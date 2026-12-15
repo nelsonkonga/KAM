@@ -163,6 +163,12 @@ Raison : le navigateur et l'API ne partagent plus l'origine. Le cookie est `Same
 Décision : `POST /api/test/clock` n'existe que si le profil Spring `test` est actif. Le profil `prod` ne charge pas ce contrôleur.
 Raison : section 17, le mode de test ne doit jamais exister en production.
 
+## 2026-12-15 — joined_at des groupes
+
+Question : `group_members.joined_at` par défaut `now()` SQL, `left_at` via `AppClock`.
+Décision : les INSERT d’adhésion écrivent `joined_at` avec `AppClock`.
+Raison : sinon un test (et tout décalage horloge/base) viole `left_at >= joined_at`.
+
 ## 2026-12-15 — Classe archivée et Réviser
 
 Question : que peut-on faire dans Réviser si la classe est archivée.

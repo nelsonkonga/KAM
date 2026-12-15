@@ -9,7 +9,7 @@ Date des essais : 15 décembre 2026. Java 21.0.13, Spring Boot 4.2.0, PostgreSQL
 - Backend : `REUNION_TEST_JDBC_PASSWORD` défini, `mvn test`.
   - `ReviseScenarioTest` : succès (import admin, refus étudiant, publication, sync idempotente, HTML refusé, zip slip refusé).
   - `SchemaRulesTest`, `NotificationPlanTest` : succès avec Flyway jusqu'à V10.
-  - `ClassScenarioTest` : échec à la confirmation de changement de groupe. PostgreSQL `now()` vaut le 15 décembre 2026 ; l'horloge de test est le 7 décembre. `left_at >= joined_at` est alors violé. Ce n'est pas une règle de réunion changée par Réviser ; le même scénario dépendait déjà de `now()` de la base plus ancien que l'horloge de test. Non corrigé ici (hors périmètre réunions).
+  - `ClassScenarioTest` : `joined_at` des membres de groupe est maintenant l’horloge applicative (plus `DEFAULT now()` PostgreSQL), pour que `left_at >= joined_at` tienne quand le test avance l’horloge.
 - Viabilité : `python3 -m pytest -q` — 5 tests passés.
 - Lighthouse, Playwright smoke hors-ligne, push réel, téléphones : non exécutés.
 - Docker / Trivy / Azure / Vercel : non exécutés.
