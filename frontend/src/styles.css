@@ -430,6 +430,11 @@ textarea { min-height: 7rem; resize: vertical; }
   border-radius: 0.3rem;
 }
 
+.katex-display {
+  overflow-x: auto;
+  max-width: 100%;
+}
+
 .rise { animation: rise var(--motion) var(--ease); }
 
 @keyframes rise {

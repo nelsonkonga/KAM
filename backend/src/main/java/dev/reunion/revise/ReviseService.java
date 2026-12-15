@@ -55,7 +55,7 @@ public class ReviseService {
     public List<Map<String, Object>> list(StudentPrincipal actor) {
         readable(actor);
         return jdbc.sql("""
-                        SELECT s.id, s.slug, s.title, s.status, s.updated_at,
+                        SELECT s.id, s.slug, s.title, s.status, s.updated_at, s.class_daily_goal,
                                v.version_number, v.fingerprint
                         FROM subjects s
                         LEFT JOIN subject_versions v ON v.id = s.published_version_id
@@ -71,6 +71,7 @@ public class ReviseService {
                         "updatedAt", rs.getTimestamp("updated_at").toInstant().toString(),
                         "version", rs.getObject("version_number"),
                         "fingerprint", rs.getString("fingerprint"),
+                        "classDailyGoal", rs.getInt("class_daily_goal"),
                         "manager", canManage(actor, rs.getLong("id"))))
                 .list();
     }
@@ -80,7 +81,14 @@ public class ReviseService {
         var row = subject(actor.classId(), subjectId);
         if (row.publishedVersionId == null) throw new ApiException(ErrorCode.NOT_FOUND);
         JsonNode pack = packOf(row.publishedVersionId);
-        return Map.of("id", row.id, "slug", row.slug, "title", row.title, "status", row.status, "pack", json.convertValue(pack, Map.class), "versionId", row.publishedVersionId);
+        return Map.of(
+                "id", row.id,
+                "slug", row.slug,
+                "title", row.title,
+                "status", row.status,
+                "classDailyGoal", row.classDailyGoal,
+                "pack", json.convertValue(pack, Map.class),
+                "versionId", row.publishedVersionId);
     }
 
     @Transactional
@@ -311,11 +319,12 @@ public class ReviseService {
         }
         Instant clientAt = Instant.parse(String.valueOf(event.getOrDefault("client_at", clock.now().toString())));
         String result = String.valueOf(event.getOrDefault("result", "skipped"));
-        jdbc.sql("""
+        Long inserted = jdbc.sql("""
                         INSERT INTO review_events (
                           student_id, subject_id, item_id, client_event_id, client_at, result, confidence, duration_ms, mode, payload)
                         VALUES (:st, :su, :item, :cid, :at, :res, :conf, :dur, :mode, CAST(:payload AS jsonb))
                         ON CONFLICT (student_id, client_event_id) DO NOTHING
+                        RETURNING id
                         """)
                 .param("st", actor.id())
                 .param("su", subjectId)
@@ -327,6 +336,55 @@ public class ReviseService {
                 .param("dur", event.get("duration_ms") instanceof Number n ? n.intValue() : null)
                 .param("mode", String.valueOf(event.getOrDefault("mode", "practice")))
                 .param("payload", json.writeValueAsString(event.getOrDefault("payload", Map.of())))
+                .query(Long.class)
+                .optional()
+                .orElse(null);
+        if (inserted != null && !"skipped".equals(result)) {
+            updateCard(actor.id(), subjectId, String.valueOf(event.get("item_id")), result, clientAt);
+        }
+    }
+
+    private void updateCard(long studentId, long subjectId, String itemId, String result, Instant at) {
+        Fsrs.Card previous = jdbc.sql("""
+                        SELECT difficulty, stability, reps, lapses, due_at, updated_at
+                        FROM card_state WHERE student_id = :st AND subject_id = :su AND item_id = :item
+                        """)
+                .param("st", studentId).param("su", subjectId).param("item", itemId)
+                .query((rs, n) -> new Fsrs.Card(
+                        rs.getDouble("difficulty"),
+                        rs.getDouble("stability"),
+                        rs.getInt("reps"),
+                        rs.getInt("lapses"),
+                        rs.getTimestamp("due_at") == null ? null : rs.getTimestamp("due_at").toInstant(),
+                        rs.getTimestamp("updated_at") == null ? null : rs.getTimestamp("updated_at").toInstant()))
+                .optional()
+                .orElse(null);
+        double retention = jdbc.sql("SELECT retention FROM revise_settings WHERE student_id = :st AND subject_id = :su")
+                .param("st", studentId).param("su", subjectId)
+                .query(Double.class).optional().orElse(0.9);
+        Fsrs.Card next = Fsrs.review(previous, Fsrs.gradeOf(result), at, retention);
+        jdbc.sql("""
+                        INSERT INTO card_state (student_id, subject_id, item_id, due_at, stability, difficulty, reps, lapses, last_result, updated_at)
+                        VALUES (:st, :su, :item, :due, :s, :d, :r, :l, :res, :now)
+                        ON CONFLICT (student_id, subject_id, item_id) DO UPDATE SET
+                          due_at = EXCLUDED.due_at,
+                          stability = EXCLUDED.stability,
+                          difficulty = EXCLUDED.difficulty,
+                          reps = EXCLUDED.reps,
+                          lapses = EXCLUDED.lapses,
+                          last_result = EXCLUDED.last_result,
+                          updated_at = EXCLUDED.updated_at
+                        """)
+                .param("st", studentId)
+                .param("su", subjectId)
+                .param("item", itemId)
+                .param("due", Timestamp.from(next.due()))
+                .param("s", next.stability())
+                .param("d", next.difficulty())
+                .param("r", next.reps())
+                .param("l", next.lapses())
+                .param("res", result)
+                .param("now", Timestamp.from(at))
                 .update();
     }
 
@@ -386,7 +444,11 @@ public class ReviseService {
                         "scoreBlank", rs.getBigDecimal("score_blank"),
                         "dailyGoal", rs.getInt("daily_goal"),
                         "remind", rs.getBoolean("remind"),
-                        "timezone", rs.getString("timezone")))
+                        "remindHour", rs.getInt("remind_hour"),
+                        "timezone", rs.getString("timezone"),
+                        "retention", rs.getBigDecimal("retention"),
+                        "newPerDay", rs.getInt("new_per_day"),
+                        "reviewLimit", rs.getInt("review_limit")))
                 .optional()
                 .orElse(Map.of());
     }
@@ -396,8 +458,8 @@ public class ReviseService {
         writable(actor);
         subject(actor.classId(), subjectId);
         jdbc.sql("""
-                        INSERT INTO revise_settings (student_id, subject_id, exam_at, exam_label, score_correct, score_wrong, score_blank, daily_goal, remind, timezone)
-                        VALUES (:st, :su, CAST(:exam AS date), :label, :sc, :sw, :sb, :goal, :rem, :tz)
+                        INSERT INTO revise_settings (student_id, subject_id, exam_at, exam_label, score_correct, score_wrong, score_blank, daily_goal, remind, remind_hour, timezone)
+                        VALUES (:st, :su, CAST(:exam AS date), :label, :sc, :sw, :sb, :goal, :rem, :hour, :tz)
                         ON CONFLICT (student_id, subject_id) DO UPDATE SET
                           exam_at = EXCLUDED.exam_at,
                           exam_label = EXCLUDED.exam_label,
@@ -406,6 +468,7 @@ public class ReviseService {
                           score_blank = EXCLUDED.score_blank,
                           daily_goal = EXCLUDED.daily_goal,
                           remind = EXCLUDED.remind,
+                          remind_hour = EXCLUDED.remind_hour,
                           timezone = EXCLUDED.timezone,
                           updated_at = now()
                         """)
@@ -418,8 +481,16 @@ public class ReviseService {
                 .param("sb", body.getOrDefault("scoreBlank", 0))
                 .param("goal", body.getOrDefault("dailyGoal", 20))
                 .param("rem", Boolean.TRUE.equals(body.get("remind")))
+                .param("hour", body.get("remindHour") instanceof Number n ? n.intValue() : 19)
                 .param("tz", String.valueOf(body.getOrDefault("timezone", "Europe/Paris")))
                 .update();
+        if (body.get("classDailyGoal") instanceof Number goal && canManage(actor, subjectId)) {
+            jdbc.sql("UPDATE subjects SET class_daily_goal = :g, updated_at = :now WHERE id = :id")
+                    .param("g", goal.intValue())
+                    .param("now", Timestamp.from(clock.now()))
+                    .param("id", subjectId)
+                    .update();
+        }
         return settings(actor, subjectId);
     }
 
@@ -470,6 +541,89 @@ public class ReviseService {
                         "createdAt", rs.getTimestamp("created_at").toInstant().toString(),
                         "resolvedAt", rs.getTimestamp("resolved_at") == null ? "" : rs.getTimestamp("resolved_at").toInstant().toString()))
                 .list();
+    }
+
+    @Transactional
+    public Map<String, String> resolveReport(StudentPrincipal actor, long reportId) {
+        writable(actor);
+        Long subjectId = jdbc.sql("SELECT subject_id FROM content_reports WHERE id = :id")
+                .param("id", reportId).query(Long.class).optional()
+                .orElseThrow(() -> new ApiException(ErrorCode.NOT_FOUND));
+        requireManager(actor, subjectId);
+        jdbc.sql("UPDATE content_reports SET resolved_at = :now, resolved_by = :by WHERE id = :id")
+                .param("now", Timestamp.from(clock.now())).param("by", actor.id()).param("id", reportId).update();
+        return Map.of("status", "ok");
+    }
+
+    public Map<String, Object> stats(StudentPrincipal actor, long subjectId) {
+        readable(actor);
+        requireManager(actor, subjectId);
+        var row = subject(actor.classId(), subjectId);
+        int students = jdbc.sql("SELECT COUNT(*) FROM students WHERE class_id = :c AND departed_at IS NULL")
+                .param("c", actor.classId()).query(Integer.class).single();
+        Instant start = clock.now().minus(Duration.ofDays(7));
+        int reviews = jdbc.sql("""
+                        SELECT COUNT(*) FROM review_events WHERE subject_id = :s AND client_at >= :start
+                        """)
+                .param("s", subjectId).param("start", Timestamp.from(start)).query(Integer.class).single();
+        int incorrect = jdbc.sql("""
+                        SELECT COUNT(*) FROM review_events
+                        WHERE subject_id = :s AND client_at >= :start AND result IN ('incorrect', 'again')
+                        """)
+                .param("s", subjectId).param("start", Timestamp.from(start)).query(Integer.class).single();
+        int openReports = jdbc.sql("SELECT COUNT(*) FROM content_reports WHERE subject_id = :s AND resolved_at IS NULL")
+                .param("s", subjectId).query(Integer.class).single();
+        Instant dayStart = clock.now().truncatedTo(java.time.temporal.ChronoUnit.DAYS);
+        int metGoal = jdbc.sql("""
+                        SELECT COUNT(*) FROM (
+                          SELECT student_id FROM review_events
+                          WHERE subject_id = :s AND client_at >= :start
+                          GROUP BY student_id
+                          HAVING COUNT(*) >= :goal
+                        ) t
+                        """)
+                .param("s", subjectId)
+                .param("start", Timestamp.from(dayStart))
+                .param("goal", row.classDailyGoal)
+                .query(Integer.class).single();
+        return map(
+                "students", students,
+                "reviews7d", reviews,
+                "errors7d", incorrect,
+                "openReports", openReports,
+                "classDailyGoal", row.classDailyGoal,
+                "metGoalToday", metGoal);
+    }
+
+    public Map<String, Object> progress(StudentPrincipal actor, long subjectId) {
+        readable(actor);
+        subject(actor.classId(), subjectId);
+        var row = subject(actor.classId(), subjectId);
+        Instant dayStart = clock.now().truncatedTo(java.time.temporal.ChronoUnit.DAYS);
+        int mine = jdbc.sql("""
+                        SELECT COUNT(*) FROM review_events
+                        WHERE student_id = :st AND subject_id = :su AND client_at >= :start
+                        """)
+                .param("st", actor.id()).param("su", subjectId).param("start", Timestamp.from(dayStart))
+                .query(Integer.class).single();
+        int due = jdbc.sql("""
+                        SELECT COUNT(*) FROM card_state
+                        WHERE student_id = :st AND subject_id = :su AND (due_at IS NULL OR due_at <= :now)
+                        """)
+                .param("st", actor.id()).param("su", subjectId).param("now", Timestamp.from(clock.now()))
+                .query(Integer.class).single();
+        int met = jdbc.sql("""
+                        SELECT COUNT(*) FROM (
+                          SELECT student_id FROM review_events
+                          WHERE subject_id = :s AND client_at >= :start
+                          GROUP BY student_id HAVING COUNT(*) >= :goal
+                        ) t
+                        """)
+                .param("s", subjectId).param("start", Timestamp.from(dayStart)).param("goal", row.classDailyGoal)
+                .query(Integer.class).single();
+        int students = jdbc.sql("SELECT COUNT(*) FROM students WHERE class_id = :c AND departed_at IS NULL")
+                .param("c", actor.classId()).query(Integer.class).single();
+        return map("today", mine, "due", due, "metGoalToday", met, "students", students, "classDailyGoal", row.classDailyGoal);
     }
 
     @Transactional
@@ -543,14 +697,15 @@ public class ReviseService {
     }
 
     private SubjectRow subject(long classId, long id) {
-        return jdbc.sql("SELECT id, slug, title, status, published_version_id FROM subjects WHERE id = :id AND class_id = :c")
+        return jdbc.sql("SELECT id, slug, title, status, published_version_id, class_daily_goal FROM subjects WHERE id = :id AND class_id = :c")
                 .param("id", id).param("c", classId)
                 .query((rs, n) -> new SubjectRow(
                         rs.getLong("id"),
                         rs.getString("slug"),
                         rs.getString("title"),
                         rs.getString("status"),
-                        rs.getObject("published_version_id") == null ? null : rs.getLong("published_version_id")))
+                        rs.getObject("published_version_id") == null ? null : rs.getLong("published_version_id"),
+                        rs.getInt("class_daily_goal")))
                 .optional()
                 .orElseThrow(() -> new ApiException(ErrorCode.NOT_FOUND));
     }
@@ -611,6 +766,6 @@ public class ReviseService {
     public record MediaFile(String mime, byte[] bytes) {
     }
 
-    private record SubjectRow(long id, String slug, String title, String status, Long publishedVersionId) {
+    private record SubjectRow(long id, String slug, String title, String status, Long publishedVersionId, int classDailyGoal) {
     }
 }

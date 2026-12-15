@@ -40,6 +40,9 @@ public final class PackArchive {
             JsonNode pack = json.readTree(new String(raw, StandardCharsets.UTF_8));
             return new Loaded(pack, Map.of());
         }
+        if (PackText.looksLikeText(name)) {
+            return new Loaded(PackText.parse(name, new String(raw, StandardCharsets.UTF_8), json), Map.of());
+        }
         return readZip(raw, json);
     }
 

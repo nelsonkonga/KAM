@@ -55,6 +55,8 @@ class ReviseScenarioTest {
     JsonMapper json;
     @Autowired
     FakeEmailSender emails;
+    @Autowired
+    ReviseReminderService reminders;
 
     @org.springframework.boot.test.web.server.LocalServerPort
     int port;
@@ -130,6 +132,33 @@ class ReviseScenarioTest {
         var zip = zipSlip();
         var slip = ada.postFile("/api/revise/subjects/import", "bad.kam.zip", zip, "application/zip");
         assertEquals(400, slip.status(), slip.body);
+
+        byte[] aiken = Files.readAllBytes(Path.of("..", "packs", "exemple.aiken.txt"));
+        var aikenImport = ada.postFile("/api/revise/subjects/import", "exemple.aiken.txt", aiken, "text/plain");
+        assertEquals(200, aikenImport.status(), aikenImport.body);
+        assertTrue(json.readTree(aikenImport.body).path("report").path("ok").asBoolean());
+
+        var stats = ada.get("/api/revise/subjects/" + subjectId + "/stats");
+        assertEquals(200, stats.status(), stats.body);
+        assertTrue(json.readTree(stats.body).path("students").asInt() >= 2);
+
+        var studentStats = bea.get("/api/revise/subjects/" + subjectId + "/stats");
+        assertEquals(403, studentStats.status(), studentStats.body);
+
+        var settings = bea.put("/api/revise/settings?subjectId=" + subjectId, Map.of(
+                "remind", true,
+                "remindHour", 19,
+                "timezone", "Europe/Paris",
+                "dailyGoal", 20,
+                "examAt", "",
+                "examLabel", "SN"));
+        assertEquals(200, settings.status(), settings.body);
+
+        ada.post("/api/test/clock", Map.of("instant", "2026-12-15T18:05:00Z"));
+        int sent = reminders.enqueueDue();
+        assertTrue(sent >= 1, "rappel attendu");
+        int againRemind = reminders.enqueueDue();
+        assertEquals(0, againRemind);
     }
 
     private static byte[] zipSlip() throws Exception {
@@ -193,6 +222,11 @@ class ReviseScenarioTest {
         Reply post(String path, Map<String, Object> body) throws Exception {
             prepare();
             return call("POST", path, json.writeValueAsString(body).getBytes(StandardCharsets.UTF_8), "application/json", csrf, session, true);
+        }
+
+        Reply put(String path, Map<String, Object> body) throws Exception {
+            prepare();
+            return call("PUT", path, json.writeValueAsString(body).getBytes(StandardCharsets.UTF_8), "application/json", csrf, session, true);
         }
 
         Reply postFile(String path, String filename, byte[] bytes, String mime) throws Exception {

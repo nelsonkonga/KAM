@@ -6,7 +6,7 @@ Un pack décrit une matière : thèmes, sources, formats d'examen, fiches, gloss
 
 1. `.kam.json` — un seul fichier JSON (format de référence).
 2. `.kam.zip` — `pack.json` + dossier `media/` (images). Aller-retour sans perte.
-3. Formats d'écriture simples (paliers B/C) : KAM-MD, Aiken/GIFT, CSV de cartes.
+3. Formats d'écriture simples : KAM-MD (`## id` + cases `- [x]`), Aiken (`ANSWER: B`), GIFT (`{=juste ~faux}`), CSV de cartes (`recto,verso`). Import admin : même validateur ensuite.
 
 Schéma JSON 2020-12 : `/schemas/kam-pack-v1.json`.
 

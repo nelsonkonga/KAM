@@ -178,6 +178,17 @@ public class NotificationService implements MeetingNotifications, ClassAlerts, V
                 "email.alert.member_removed", new Object[]{row[1]});
     }
 
+    public void reviseDue(long classId, long studentId, long subjectId, String day, String title, String body) {
+        Person person = person(studentId);
+        String type = "revise_due:" + subjectId + ":" + day;
+        Instant when = clock.now();
+        insert(classId, null, null, person, type, "application", when, title, body, "sent");
+        insert(classId, null, null, person, type, "email", when, title, body, "pending");
+        if (hasPush(person.id)) {
+            insert(classId, null, null, person, type, "push", when, title, body, "pending");
+        }
+    }
+
     public void tick() {
         transactions.executeWithoutResult(status -> planScans());
         List<Long> ids = transactions.execute(status -> claim());

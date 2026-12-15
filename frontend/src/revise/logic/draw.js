@@ -19,14 +19,17 @@ export function shuffleChoices(item, rng = Math.random) {
   }
 }
 
-export function pickPractice(items, { theme, source, unseenFirst = true, missedIds = new Set(), seenIds = new Set(), count = 10, rng = Math.random } = {}) {
+export function pickPractice(items, { theme, source, unseenFirst = true, missedIds = new Set(), seenIds = new Set(), dueIds = new Set(), count = 10, rng = Math.random } = {}) {
   let pool = items.filter((item) => item.type !== 'flashcard')
   if (theme) pool = pool.filter((item) => item.theme === theme)
   if (source) pool = pool.filter((item) => item.source === source)
-  const missed = pool.filter((item) => missedIds.has(item.id))
-  const unseen = pool.filter((item) => !seenIds.has(item.id) && !missedIds.has(item.id))
-  const rest = pool.filter((item) => seenIds.has(item.id) && !missedIds.has(item.id))
-  const ordered = unseenFirst ? [...shuffle(missed, rng), ...shuffle(unseen, rng), ...shuffle(rest, rng)] : shuffle(pool, rng)
+  const due = pool.filter((item) => dueIds.has(item.id))
+  const missed = pool.filter((item) => missedIds.has(item.id) && !dueIds.has(item.id))
+  const unseen = pool.filter((item) => !seenIds.has(item.id) && !missedIds.has(item.id) && !dueIds.has(item.id))
+  const rest = pool.filter((item) => seenIds.has(item.id) && !missedIds.has(item.id) && !dueIds.has(item.id))
+  const ordered = unseenFirst
+    ? [...shuffle(due, rng), ...shuffle(missed, rng), ...shuffle(unseen, rng), ...shuffle(rest, rng)]
+    : shuffle(pool, rng)
   return ordered.slice(0, count)
 }
 

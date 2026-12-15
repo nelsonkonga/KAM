@@ -193,6 +193,12 @@ Question : `ts-fsrs` et `vite-plugin-pwa`.
 Décision **provisoire** : SM-2 maison (quelques dizaines de lignes) au palier A, sans nouvelle dépendance. Service worker maison : pas de cache `/api`, précache de `/` pour les routes Réviser hors ligne. `ts-fsrs` (MIT) pourra être ajouté au palier B après mesure de taille.
 Raison : dépendance minimale. Workbox n'est pas nécessaire pour ce périmètre.
 
+## 2026-12-15 — FSRS-4.5, rappels, formats texte, KaTeX
+
+Question : terminer les paliers B et C.
+Décision : algorithme FSRS-4.5 recopié (poids publics, pas `ts-fsrs`) en JS et Java, état `card_state` à la sync. Rappels `revise_due` via `ReviseReminderService` (application + e-mail + push, dédoublonnage par jour, heures calmes). Objectif collectif `subjects.class_daily_goal`. Import Aiken/GIFT/KAM-MD/CSV côté client et serveur. KaTeX (`katex`, MIT) pour `$...$` / `$$...$$`. Stats gestionnaire agrégées (pas d'e-mails d'étudiants).
+Raison : même formule des deux côtés ; pas de paquet FSRS TypeScript ; KaTeX est le rendu demandé.
+
 ## 2026-12-15 — Événements de registre Réviser
 
 Question : journaliser import, publication, gestionnaires.

@@ -104,9 +104,9 @@ test('thème conseillé poids × (1-maîtrise)', () => {
   assert.equal(sug.id, 'a')
 })
 
-test('sm2 again vs easy', () => {
+test('fsrs again vs easy', () => {
   const again = reviewCard({}, 'again', 0)
-  const easy = reviewCard({ reps: 2, stability: 2 }, 'easy', 0)
+  const easy = reviewCard({ reps: 2, stability: 2, last: 0 }, 'easy', 86_400_000)
   assert.ok(again.due < easy.due)
   assert.equal(ratingFromAnswer(false), 'again')
   assert.equal(ratingFromAnswer(true, 'high', 1000), 'easy')

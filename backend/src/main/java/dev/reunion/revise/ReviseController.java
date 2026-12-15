@@ -139,4 +139,19 @@ public class ReviseController {
     public Object me() {
         return revise.myData(current.require());
     }
+
+    @PostMapping("/api/revise/reports/{id}/resolve")
+    public Object resolve(@PathVariable long id) {
+        return revise.resolveReport(current.require(), id);
+    }
+
+    @GetMapping("/api/revise/subjects/{id}/stats")
+    public Object stats(@PathVariable long id) {
+        return revise.stats(current.require(), id);
+    }
+
+    @GetMapping("/api/revise/progress")
+    public Object progress(@RequestParam long subjectId) {
+        return revise.progress(current.require(), subjectId);
+    }
 }

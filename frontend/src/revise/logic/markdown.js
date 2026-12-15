@@ -1,10 +1,34 @@
+import katex from 'katex'
+
 const DANGEROUS = /javascript:|data:text\/html|<script/i
 
 export function renderMarkdown(text, { mediaSrc } = {}) {
   if (!text) return ''
-  const escaped = escapeHtml(String(text))
+  const slots = []
+  const protectedText = String(text)
+    .replace(/\$\$([\s\S]+?)\$\$/g, (_, tex) => {
+      slots.push(mathHtml(tex, true))
+      return `\u0000MATH${slots.length - 1}\u0000`
+    })
+    .replace(/\$([^$\n]+)\$/g, (_, tex) => {
+      slots.push(mathHtml(tex, false))
+      return `\u0000MATH${slots.length - 1}\u0000`
+    })
+  const escaped = escapeHtml(protectedText)
   const blocks = escaped.replace(/\r\n/g, '\n').split('\n\n')
-  return blocks.map((block) => formatBlock(block, mediaSrc)).join('')
+  return restore(blocks.map((block) => formatBlock(block, mediaSrc)).join(''), slots)
+}
+
+function mathHtml(tex, display) {
+  try {
+    return katex.renderToString(tex, { displayMode: display, throwOnError: false, output: 'html' })
+  } catch {
+    return `<code class="tex">${escapeHtml(tex)}</code>`
+  }
+}
+
+function restore(html, slots) {
+  return html.replace(/\u0000MATH(\d+)\u0000/g, (_, index) => slots[Number(index)] || '')
 }
 
 function formatBlock(block, mediaSrc) {

@@ -18,5 +18,5 @@ Code Flutter non lu : Drive indisponible, dépôt GitHub d'AReS (admin réseau) 
 
 - Ne pas inventer le contenu Administration réseau.
 - Palier A : pack, import, entraîner, examen, erreurs, sync, hors-ligne Réviser.
-- FSRS : repli SM-2 maison, pas de `ts-fsrs` au palier A.
+- FSRS-4.5 maison (poids publics), pas de paquet `ts-fsrs`.
 - Service worker maison, pas `vite-plugin-pwa`.

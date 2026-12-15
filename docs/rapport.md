@@ -4,7 +4,7 @@ Date des essais : 15 décembre 2026. Java 21.0.13, Spring Boot 4.2.0, PostgreSQL
 
 ## Ce qui a été exécuté
 
-- Frontend : `npm ci && npm test && npm run build` — 411 clés fr/en, 11 tests `node --test` de la logique Réviser, build Vite (index JS 351 ko gzip ~104 ko).
+- Frontend : `npm ci && npm test && npm run build` — 428 clés fr/en, 15 tests `node --test`, build Vite (JS 624 ko gzip ~186 ko, dont KaTeX).
 - `npm run pack:validate` sur `packs/exemple-types.kam.json` et `packs/admin-reseau.kam.json`.
 - Backend : `REUNION_TEST_JDBC_PASSWORD` défini, `mvn test`.
   - `ReviseScenarioTest` : succès (import admin, refus étudiant, publication, sync idempotente, HTML refusé, zip slip refusé).
@@ -18,7 +18,15 @@ Date des essais : 15 décembre 2026. Java 21.0.13, Spring Boot 4.2.0, PostgreSQL
 
 MCP Google Drive. Pack **497** items (`pack:validate` ok) : 474 AReS + 23 SN 2022 transcrits des scans. CC 2025 : 38 items, corrigé **officiel** recoupé sur les scans de correction (Q30–Q31 absentes). Grafana : QCM PDF = AReS, fiche depuis `Presentation_grafana.pdf`. Auth0 / FreeRADIUS / gNMIc / Suricata : QCM Drive recoupés. Glossaire Grafana (3 termes).
 
+## Paliers B et C (15 décembre 2026, soir)
+
+- FSRS-4.5 (JS + Java), sync → `card_state`, file due, rappels `ReviseReminderService`.
+- Signalements : liste gestionnaire + résolution.
+- Import Aiken (`packs/exemple.aiken.txt`), GIFT, KAM-MD, CSV.
+- Stats `/api/revise/subjects/{id}/stats`, objectif collectif, KaTeX.
+- Lighthouse : non exécuté ici (Chrome/Lighthouse absent de l'environnement) ; à relancer sur le preview Vercel.
+
 ## Défauts connus (module)
 
-- Palier B/C incomplets : FSRS de référence, rappels push, formats Aiken, stats gestionnaires, objectif collectif, KaTeX, audit Lighthouse.
 - Photos Réviser : réutilisation de `study-*.webp` déjà créditée ; pas de nouvelles images Pexels (page Pexels déjà 403 dans `docs/images.md`).
+- Audit Lighthouse non chiffré dans cette machine.
