@@ -24,6 +24,7 @@ export function setLanguage(next) {
   lang = next
   localStorage.setItem('kam-lang', next)
   document.documentElement.lang = next
+  document.title = t('app.title')
   listeners.forEach((fn) => fn())
 }
 
@@ -51,6 +52,8 @@ export function eventText(value) {
   const text = t(key)
   return text === key ? String(value) : text
 }
+
+if (typeof document !== 'undefined') document.title = t('app.title')
 
 export function useI18n() {
   const [, setTick] = useState(0)

@@ -479,6 +479,7 @@ public class ReviseService {
                         "dailyGoal", rs.getInt("daily_goal"),
                         "remind", rs.getBoolean("remind"),
                         "remindHour", rs.getInt("remind_hour"),
+                        "remindMinute", rs.getInt("remind_minute"),
                         "timezone", rs.getString("timezone"),
                         "retention", rs.getBigDecimal("retention"),
                         "newPerDay", rs.getInt("new_per_day"),
@@ -492,8 +493,8 @@ public class ReviseService {
         writable(actor);
         subject(actor.classId(), subjectId);
         jdbc.sql("""
-                        INSERT INTO revise_settings (student_id, subject_id, exam_at, exam_label, score_correct, score_wrong, score_blank, daily_goal, remind, remind_hour, timezone)
-                        VALUES (:st, :su, CAST(:exam AS date), :label, :sc, :sw, :sb, :goal, :rem, :hour, :tz)
+                        INSERT INTO revise_settings (student_id, subject_id, exam_at, exam_label, score_correct, score_wrong, score_blank, daily_goal, remind, remind_hour, remind_minute, timezone)
+                        VALUES (:st, :su, CAST(:exam AS date), :label, :sc, :sw, :sb, :goal, :rem, :hour, :min, :tz)
                         ON CONFLICT (student_id, subject_id) DO UPDATE SET
                           exam_at = EXCLUDED.exam_at,
                           exam_label = EXCLUDED.exam_label,
@@ -503,6 +504,7 @@ public class ReviseService {
                           daily_goal = EXCLUDED.daily_goal,
                           remind = EXCLUDED.remind,
                           remind_hour = EXCLUDED.remind_hour,
+                          remind_minute = EXCLUDED.remind_minute,
                           timezone = EXCLUDED.timezone,
                           updated_at = now()
                         """)
@@ -516,6 +518,7 @@ public class ReviseService {
                 .param("goal", body.getOrDefault("dailyGoal", 20))
                 .param("rem", Boolean.TRUE.equals(body.get("remind")))
                 .param("hour", body.get("remindHour") instanceof Number n ? n.intValue() : 19)
+                .param("min", body.get("remindMinute") instanceof Number n ? Math.min(59, Math.max(0, n.intValue())) : 0)
                 .param("tz", String.valueOf(body.getOrDefault("timezone", "Europe/Paris")))
                 .update();
         if (body.get("classDailyGoal") instanceof Number goal && canManage(actor, subjectId)) {

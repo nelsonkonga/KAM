@@ -1,5 +1,6 @@
 export const fr = {
   "app.name": "KAM",
+  "app.title": "KAM : Votre espace de promotion",
   "app.tagline": "La classe, les réunions et les révisions, au même endroit.",
 
   "nav.skip": "Aller au contenu",
@@ -402,7 +403,8 @@ export const fr = {
   "common.cancel": "Annuler",
   "common.back": "Retour",
   "common.you": "Vous",
-  "common.range": "{start} – {end}",
+  "common.range": "{start} à {end}",
+  "common.empty": "aucun",
   "common.close": "Fermer",
   "common.actions": "Actions",
 
@@ -580,6 +582,7 @@ export const fr = {
   "revise.settings.dailyGoal": "Objectif quotidien personnel",
   "revise.settings.remind": "Rappel quotidien (application, e-mail, push)",
   "revise.settings.remindHour": "Heure du rappel (0-23)",
+  "revise.settings.remindAt": "Heure du rappel",
   "revise.settings.classGoal": "Objectif quotidien de la classe",
   "revise.import.help": "Déposez un fichier .kam.json, .kam.zip, Aiken, GIFT, KAM-MD ou CSV de cartes. Le serveur reste l'autorité.",
   "revise.stats.title": "Statistiques gestionnaire",

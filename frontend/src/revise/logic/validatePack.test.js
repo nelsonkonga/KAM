@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { validatePack } from './validatePack.js'
 import { gradeItem, examScore, abstentionCost, normalizeText } from './grade.js'
-import { drawByWeight, pickPractice, masteryByTheme, suggestedTheme, seededRng } from './draw.js'
+import { drawByWeight, pickPractice, masteryByTheme, suggestedTheme, seededRng, missedResult } from './draw.js'
 import { reviewCard, ratingFromAnswer } from './fsrs.js'
 
 const pack = {
@@ -92,6 +92,12 @@ test('entraînement priorise ratées puis neuves', () => {
   const picked = pickPractice(items, { missedIds: new Set(['m']), seenIds: new Set(['s']), count: 3, rng: () => 0 })
   assert.equal(picked[0].id, 'm')
   assert.equal(picked[1].id, 'n')
+})
+
+test('carnet d erreurs reconnait again et incorrect', () => {
+  assert.equal(missedResult('again'), true)
+  assert.equal(missedResult('incorrect'), true)
+  assert.equal(missedResult('good'), false)
 })
 
 test('maîtrise compte les questions non vues', () => {

@@ -1,5 +1,6 @@
 export const en = {
   "app.name": "KAM",
+  "app.title": "KAM: Your class workspace",
   "app.tagline": "Class, meetings and revision, in one place.",
 
   "nav.skip": "Skip to content",
@@ -402,7 +403,8 @@ export const en = {
   "common.cancel": "Cancel",
   "common.back": "Back",
   "common.you": "You",
-  "common.range": "{start} – {end}",
+  "common.range": "{start} to {end}",
+  "common.empty": "none",
   "common.close": "Close",
   "common.actions": "Actions",
 
@@ -580,6 +582,7 @@ export const en = {
   "revise.settings.dailyGoal": "Personal daily goal",
   "revise.settings.remind": "Daily reminder (in-app, email, push)",
   "revise.settings.remindHour": "Reminder hour (0-23)",
+  "revise.settings.remindAt": "Reminder time",
   "revise.settings.classGoal": "Class daily goal",
   "revise.import.help": "Drop a .kam.json, .kam.zip, Aiken, GIFT, KAM-MD or flashcard CSV file. The server remains authoritative.",
   "revise.stats.title": "Manager statistics",

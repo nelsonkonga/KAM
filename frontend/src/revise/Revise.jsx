@@ -5,7 +5,7 @@ import { useI18n } from '../i18n.js'
 import { navigate, routeParts } from '../nav.js'
 import { Button, Empty, Field, Notice, Photo, Skeleton } from '../ui.jsx'
 import { textToPack } from './logic/convert.js'
-import { drawByWeight, masteryByTheme, officialOrder, pickPractice, shuffleChoices, suggestedTheme, themeProgress } from './logic/draw.js'
+import { drawByWeight, masteryByTheme, missedResult, officialOrder, pickPractice, shuffleChoices, suggestedTheme, themeProgress } from './logic/draw.js'
 import { EXPOSE_PHOTOS } from '../photos.js'
 import { paperMinutes, papersByYear, presentPack } from './packView.js'
 import { ratingFromAnswer } from './logic/fsrs.js'
@@ -251,7 +251,7 @@ function Practice({ pack, t, archived }) {
   useEffect(() => { localEvents(pack.id).then(setEvents) }, [pack.id])
 
   function start() {
-    const missed = new Set(events.filter((e) => e.result === 'incorrect' || e.result === 'again').map((e) => e.item_id))
+    const missed = new Set(events.filter((e) => missedResult(e.result)).map((e) => e.item_id))
     const seen = new Set(events.map((e) => e.item_id))
     const due = new Set(events.filter(function (row) { return Number(row.due || 0) <= Date.now() }).map((row) => row.item_id))
     const picked = pickPractice(pack.pack.items, {
@@ -308,11 +308,17 @@ function Practice({ pack, t, archived }) {
   }
 
   const item = queue[index]
+  const answered = done.length
+  const themeItems = (pack.pack.items || []).filter((row) => row.theme === item.theme)
+  const themeRow = themeProgress(themeItems, events)[item.theme] || { ratio: 0, seen: 0, total: themeItems.length }
   return (
     <Question
+      key={item.id}
       item={item}
       pack={pack}
       progress={`${index + 1} / ${queue.length}`}
+      sessionPct={Math.round((answered / queue.length) * 100)}
+      themePct={Math.round((themeRow.ratio || 0) * 100)}
       reveal
       disabled={archived}
       onAnswer={async (answer, meta) => {
@@ -327,7 +333,8 @@ function Practice({ pack, t, archived }) {
           confidence: meta.confidence,
           duration_ms: meta.durationMs,
         }
-        await enqueueEvent(row)
+        const stored = await enqueueEvent(row)
+        setEvents((current) => [...current, stored])
         flushSync(pack.id)
         setDone((d) => [...d, result])
         return result
@@ -514,7 +521,9 @@ function Exam({ pack, t, archived, user }) {
 function Errors({ pack, t }) {
   const [events, setEvents] = useState([])
   useEffect(() => { localEvents(pack.id).then(setEvents) }, [pack.id])
-  const missed = [...new Set(events.filter((e) => e.result === 'incorrect').map((e) => e.item_id))]
+  const last = new Map()
+  for (const event of events) last.set(event.item_id, event)
+  const missed = [...last.values()].filter((e) => missedResult(e.result)).map((e) => e.item_id)
   const items = (pack.pack.items || []).filter((item) => missed.includes(item.id))
   if (!items.length) {
     return (
@@ -584,19 +593,19 @@ function Library({ pack, t }) {
       <h2>{t('revise.fiches')}</h2>
       {fiches.map((fiche) => (
         <article key={fiche.id} className="record fiche-card" id={fiche.id}>
-          <h3>{fiche.titre}{focus === fiche.id ? ` — ${t('revise.fiches.open')}` : ''}</h3>
+          <h3>{fiche.titre}{focus === fiche.id ? ` (${t('revise.fiches.open')})` : ''}</h3>
           <div dangerouslySetInnerHTML={{ __html: renderMarkdown(fiche.contenu) }} />
         </article>
       ))}
       <h2>{t('revise.glossary')}</h2>
-      <ul className="plain">{gloss.map((g) => <li key={g.terme}><strong>{g.terme}</strong> — {g.definition}</li>)}</ul>
+      <ul className="plain">{gloss.map((g) => <li key={g.terme}><strong>{g.terme}</strong>{' : '}{g.definition}</li>)}</ul>
       <p><a href="/revise/about" onClick={(e) => { e.preventDefault(); navigate('/revise/about') }}>{t('revise.about.link')}</a></p>
     </div>
   )
 }
 
 function ReviseSettings({ pack, t, archived, user }) {
-  const [form, setForm] = useState({ examAt: '', examLabel: '', scoreCorrect: 0.5, scoreWrong: -1, scoreBlank: 0, dailyGoal: 20, remind: false, remindHour: 19, classDailyGoal: pack.classDailyGoal || 20 })
+  const [form, setForm] = useState({ examAt: '', examLabel: '', scoreCorrect: 0.5, scoreWrong: -1, scoreBlank: 0, dailyGoal: 20, remind: false, remindHour: 19, remindMinute: 0, classDailyGoal: pack.classDailyGoal || 20 })
   const [message, setMessage] = useState('')
   useEffect(() => {
     api(`/api/revise/settings?subjectId=${pack.id}`).then((row) => setForm((f) => ({ ...f, ...row, classDailyGoal: pack.classDailyGoal || f.classDailyGoal }))).catch(() => {})
@@ -623,8 +632,16 @@ function ReviseSettings({ pack, t, archived, user }) {
         <input type="checkbox" checked={!!form.remind} onChange={(e) => setForm({ ...form, remind: e.target.checked })} />
         {t('revise.settings.remind')}
       </label>
-      <Field id="remindHour" label={t('revise.settings.remindHour')}>
-        <input id="remindHour" type="number" min="0" max="23" value={form.remindHour ?? 19} onChange={(e) => setForm({ ...form, remindHour: Number(e.target.value) })} />
+      <Field id="remindAt" label={t('revise.settings.remindAt')}>
+        <input
+          id="remindAt"
+          type="time"
+          value={`${String(form.remindHour ?? 19).padStart(2, '0')}:${String(form.remindMinute ?? 0).padStart(2, '0')}`}
+          onChange={(e) => {
+            const [hour, minute] = (e.target.value || '19:00').split(':')
+            setForm({ ...form, remindHour: Number(hour), remindMinute: Number(minute) })
+          }}
+        />
       </Field>
       {user.admin ? (
         <Field id="classDailyGoal" label={t('revise.settings.classGoal')}>
@@ -771,7 +788,7 @@ function About() {
   )
 }
 
-function Question({ item, pack, progress, reveal, onAnswer, onNext, t, disabled }) {
+function Question({ item, pack, progress, sessionPct, themePct, reveal, onAnswer, onNext, t, disabled }) {
   const [choice, setChoice] = useState(item.type === 'qcm' ? [] : '')
   const [result, setResult] = useState(null)
   const [open, setOpen] = useState(false)
@@ -793,8 +810,14 @@ function Question({ item, pack, progress, reveal, onAnswer, onNext, t, disabled 
   }
 
   return (
-    <article className="stack">
+    <article className="stack question-card">
       {progress ? <p className="quiet">{progress}</p> : null}
+      {sessionPct != null ? (
+        <div className="session-meter">
+          <div className="meter hi"><span style={{ width: `${sessionPct}%` }} /></div>
+          {themePct != null ? <small>{t('revise.mastery', { value: String(themePct) })}</small> : null}
+        </div>
+      ) : null}
       <div dangerouslySetInnerHTML={{ __html: renderMarkdown(item.enonce) }} />
       {item.type === 'qcm' ? (
         <ul className="plain">
