@@ -1,0 +1,347 @@
+{
+ "titre": "Exposé redBorder",
+ "categorie": "expose",
+ "annee": 2026,
+ "questions": [
+  {
+   "id": "redborder-01",
+   "theme": "ids",
+   "type": "qcm",
+   "enonce": "redBorder est principalement une plateforme de :",
+   "choix": [
+    "sauvegarde de données",
+    "détection et réponse réseau (NDR) et supervision",
+    "virtualisation de serveurs",
+    "gestion de bases de données"
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "redBorder est une plateforme de détection et réponse réseau (NDR) et de supervision des performances (NPM).",
+   "detail": "question 1"
+  },
+  {
+   "id": "redborder-02",
+   "theme": "ids",
+   "type": "qcm",
+   "enonce": "Que signi e le sigle « NDR » ?",
+   "choix": [
+    "Network Data Recovery",
+    "Network Detection and Response",
+    "New Data Report",
+    "Node Detection Rule"
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "NDR = Network Detection and Response (détection et réponse réseau).",
+   "detail": "question 2"
+  },
+  {
+   "id": "redborder-03",
+   "theme": "ids",
+   "type": "qcm",
+   "enonce": "Historiquement, redBorder est issu de quel moteur de détection d'intrusion ?",
+   "choix": [
+    "Suricata",
+    "Snort",
+    "Zeek",
+    "Nagios"
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "redBorder est né dans l'écosystème de Snort (détection d'intrusion).",
+   "detail": "question 3"
+  },
+  {
+   "id": "redborder-04",
+   "theme": "ids",
+   "type": "qcm",
+   "enonce": "Sous quelle licence le code de redBorder (manager, IPS) est-il publié ?",
+   "choix": [
+    "MIT",
+    "Propriétaire fermé",
+    "AGPL-3.0",
+    "Apache 2.0"
+   ],
+   "reponses": [
+    2
+   ],
+   "explication": "Les dépôts principaux (manager, IPS) sont publiés sous AGPL-3.0.",
+   "detail": "question 4"
+  },
+  {
+   "id": "redborder-05",
+   "theme": "ids",
+   "type": "qcm",
+   "enonce": "Le modèle « open core » signi e que :",
+   "choix": [
+    "tout est payant",
+    "tout est gratuit et sans restriction",
+    "un c÷ur libre coexiste avec des fonctions payantes",
+    "le code est fermé mais gratuit"
+   ],
+   "reponses": [
+    2
+   ],
+   "explication": "L'open core associe un c÷ur de logiciel libre à des fonctions commerciales payantes.",
+   "detail": "question 5"
+  },
+  {
+   "id": "redborder-06",
+   "theme": "ids",
+   "type": "qcm",
+   "enonce": "Sur quel système d'exploitation le Manager redBorder a-t-il été installé ?",
+   "choix": [
+    "Ubuntu Server",
+    "Windows Server",
+    "Rocky Linux 9",
+    "Debian"
+   ],
+   "reponses": [
+    2
+   ],
+   "explication": "Le Manager a été installé sur Rocky Linux 9 (version 9.8).",
+   "detail": "question 6"
+  },
+  {
+   "id": "redborder-07",
+   "theme": "ids",
+   "type": "qcm",
+   "enonce": "Quel outil en ligne de commande sert à administrer redBorder ?",
+   "choix": [
+    "redctl",
+    "rbcli",
+    "systemctl",
+    "nmcli"
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "est l'outil en ligne de commande d'administration de redBorder.",
+   "detail": "question 7"
+  },
+  {
+   "id": "redborder-08",
+   "theme": "ids",
+   "type": "qcm",
+   "enonce": "Quel outil automatise la con guration des machines dans redBorder ?",
+   "choix": [
+    "Ansible",
+    "Chef",
+    "Puppet",
+    "Terraform"
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "redBorder utilise Chef pour automatiser la con guration des n÷uds.",
+   "detail": "question 8"
+  },
+  {
+   "id": "redborder-09",
+   "theme": "ids",
+   "type": "qcm",
+   "enonce": "Quel composant transporte les événements entre les briques de redBorder ?",
+   "choix": [
+    "Apache Druid",
+    "Apache Kafka",
+    "Chef",
+    "nginx"
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "Kafka est le bus de messages qui transporte les événements.",
+   "detail": "question 9"
+  },
+  {
+   "id": "redborder-10",
+   "theme": "ids",
+   "type": "qcm",
+   "enonce": "À quoi sert Apache Druid dans redBorder ?",
+   "choix": [
+    "au stockage analytique et aux requêtes des tableaux de bord",
+    "à l'envoi de courriels",
+    "à la capture des paquets",
+    "à l'authenti cation des utilisateurs"
+   ],
+   "reponses": [
+    0
+   ],
+   "explication": "Druid est le magasin analytique qui alimente les tableaux de bord.",
+   "detail": "question 10"
+  },
+  {
+   "id": "redborder-11",
+   "theme": "ids",
+   "type": "qcm",
+   "enonce": "Le sigle CEP signi e :",
+   "choix": [
+    "Central Event Processor",
+    "Complex Event Processing",
+    "Correlation Engine Platform",
+    "Cyber Event Protection"
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "CEP = Complex Event Processing (traitement d'événements complexes).",
+   "detail": "question 11"
+  },
+  {
+   "id": "redborder-12",
+   "theme": "ids",
+   "type": "qcm",
+   "enonce": "Le moteur CEP de redBorder repose sur la bibliothèque :",
+   "choix": [
+    "TensorFlow",
+    "Siddhi",
+    "Snort",
+    "Hadoop"
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "Le CEP de redBorder s'appuie sur la bibliothèque Siddhi (WSO2).",
+   "detail": "question 12"
+  },
+  {
+   "id": "redborder-13",
+   "theme": "ids",
+   "type": "qcm",
+   "enonce": "Une règle de corrélation sert à :",
+   "choix": [
+    "chiffrer les communications",
+    "déclencher une alerte quand un motif apparaît dans un ux d'événements",
+    "sauvegarder les journaux",
+    "attribuer des adresses IP"
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "Une règle de corrélation transforme un ux d'événements en alerte lorsqu'un motif est reconnu.",
+   "detail": "question 13"
+  },
+  {
+   "id": "redborder-14",
+   "theme": "ids",
+   "type": "qcm",
+   "enonce": "Quel protocole permet d'interroger à distance l'état d'un équipement réseau ?",
+   "choix": [
+    "HTTP",
+    "SMTP",
+    "SNMP",
+    "FTP"
+   ],
+   "reponses": [
+    2
+   ],
+   "explication": "permet d'interroger à distance l'état d'un équipement réseau.",
+   "detail": "question 14"
+  },
+  {
+   "id": "redborder-15",
+   "theme": "ids",
+   "type": "qcm",
+   "enonce": "Que signi e le sigle « SNMP » ?",
+   "choix": [
+    "Secure Network Mail Protocol",
+    "Simple Network Management Protocol",
+    "System Network Monitoring Platform",
+    "Standard Node Messaging Protocol"
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "SNMP = Simple Network Management Protocol.",
+   "detail": "question 15"
+  },
+  {
+   "id": "redborder-16",
+   "theme": "ids",
+   "type": "qcm",
+   "enonce": "L'OID ssCpuIdle renvoie :",
+   "choix": [
+    "le taux d'utilisation du processeur",
+    "le taux d'inactivité du processeur",
+    "la mémoire libre",
+    "l'espace disque"
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "ssCpuIdle donne le taux d'inactivité ; le collecteur calcule cpu = 100 - idle.",
+   "detail": "question 16"
+  },
+  {
+   "id": "redborder-17",
+   "theme": "ids",
+   "type": "qcm",
+   "enonce": "Que signi e le sigle « IPS » ?",
+   "choix": [
+    "Internet Protocol Service",
+    "Intrusion Prevention System",
+    "Information Processing System",
+    "Internal Packet Scanner"
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "IPS = Intrusion Prevention System (système de prévention d'intrusion).",
+   "detail": "question 17"
+  },
+  {
+   "id": "redborder-18",
+   "theme": "ids",
+   "type": "qcm",
+   "enonce": "Pour qu'une sonde redBorder puisse bloquer du trafic, elle doit être :",
+   "choix": [
+    "en écoute passive",
+    "placée en coupure (inline) avec le module IPS",
+    "installée sur le Manager",
+    "con gurée en SNMP"
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "Seule une sonde en coupure, avec le module IPS, peut rejeter le trafic.",
+   "detail": "question 18"
+  },
+  {
+   "id": "redborder-19",
+   "theme": "ids",
+   "type": "qcm",
+   "enonce": "redBorder peut-il arrêter un processus qui surcharge un serveur surveillé ?",
+   "choix": [
+    "oui, automatiquement",
+    "oui, via SNMP",
+    "non, son action se limite au niveau réseau",
+    "oui, via Druid"
+   ],
+   "reponses": [
+    2
+   ],
+   "explication": "redBorder agit au niveau réseau ; il n'intervient pas sur le système des machines surveillées.",
+   "detail": "question 19"
+  },
+  {
+   "id": "redborder-20",
+   "theme": "ids",
+   "type": "qcm",
+   "enonce": "Quelle est la différence entre un « capteur » SNMP et une « sonde » réseau ?",
+   "choix": [
+    "aucune, ce sont des synonymes",
+    "le capteur capture le trafic, la sonde l'interroge",
+    "le capteur est interrogé (lecture), la sonde capture le trafic",
+    "le capteur bloque, la sonde détecte"
+   ],
+   "reponses": [
+    2
+   ],
+   "explication": "Un capteur est interrogé (lecture SNMP) ; une sonde capture le trafic et peut, en coupure, bloquer.",
+   "detail": "question 20"
+  }
+ ]
+}

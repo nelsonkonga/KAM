@@ -62,10 +62,14 @@ public class AdminService {
             throw new ApiException(ErrorCode.FORME);
         }
         jdbc.sql("""
-                        INSERT INTO admin_grants (class_id, student_id, nominated_by)
-                        VALUES (:classId, :student, :by)
+                        INSERT INTO admin_grants (class_id, student_id, nominated_by, nominated_at)
+                        VALUES (:classId, :student, :by, :now)
                         """)
-                .param("classId", actor.classId()).param("student", studentId).param("by", actor.id()).update();
+                .param("classId", actor.classId())
+                .param("student", studentId)
+                .param("by", actor.id())
+                .param("now", Timestamp.from(clock.now()))
+                .update();
         registry.append(RegistryEvent.ADMIN_GRANTED, actor.id(), actor.classId(), List.of(actor.id(), studentId),
                 Map.of("studentId", studentId, "nominatedBy", actor.id()));
     }

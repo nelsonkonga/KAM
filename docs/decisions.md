@@ -162,3 +162,51 @@ Raison : le navigateur et l'API ne partagent plus l'origine. Le cookie est `Same
 
 Décision : `POST /api/test/clock` n'existe que si le profil Spring `test` est actif. Le profil `prod` ne charge pas ce contrôleur.
 Raison : section 17, le mode de test ne doit jamais exister en production.
+
+## 2026-12-15 — Verrou d’émargement
+
+Question : `attendance_guard` comparait `clock_timestamp()` à `correction_deadline`.
+Décision : comparer `recorded_at` (écrit par `AppClock`) à l’échéance.
+Raison : sinon un test (horloge au 8 décembre) est bloqué le 15 décembre. La règle métier est l’instant d’enregistrement, pas l’horloge du serveur SQL.
+
+## 2026-12-15 — joined_at des groupes et nominated_at des admins
+
+Question : `group_members.joined_at` et `admin_grants.nominated_at` par défaut `now()` SQL, fins via `AppClock`.
+Décision : les INSERT d’adhésion et de nomination écrivent ces instants avec `AppClock`.
+Raison : sinon un test (et tout décalage horloge/base) viole `left_at >= joined_at` et `revoked_at >= nominated_at`.
+
+## 2026-12-15 — Classe archivée et Réviser
+
+Question : que peut-on faire dans Réviser si la classe est archivée.
+Décision **provisoire** : lecture des packs publiés et de la progression personnelle. Import, publication, sync en écriture, signalements : refusés (`ARCHIVED`). `ACCESS_EXPIRED` bloque tout.
+Raison : le cahier des charges demande la lecture seule des données personnelles.
+
+## 2026-12-15 — Navigation mobile
+
+Question : où placer Réviser sans surcharger la barre du haut.
+Décision : cinq onglets bas Accueil, Réviser, Agenda, Boîte, Plus. Plus ouvre Groupes, Votes, Registre, Réglages, Administration.
+Raison : `--tap` et la barre haute déjà occupée.
+
+## 2026-12-15 — FSRS et PWA
+
+Question : `ts-fsrs` et `vite-plugin-pwa`.
+Décision **provisoire** : SM-2 maison (quelques dizaines de lignes) au palier A, sans nouvelle dépendance. Service worker maison : pas de cache `/api`, précache de `/` pour les routes Réviser hors ligne. `ts-fsrs` (MIT) pourra être ajouté au palier B après mesure de taille.
+Raison : dépendance minimale. Workbox n'est pas nécessaire pour ce périmètre.
+
+## 2026-12-15 — FSRS-4.5, rappels, formats texte, KaTeX
+
+Question : terminer les paliers B et C.
+Décision : algorithme FSRS-4.5 recopié (poids publics, pas `ts-fsrs`) en JS et Java, état `card_state` à la sync. Rappels `revise_due` via `ReviseReminderService` (application + e-mail + push, dédoublonnage par jour, heures calmes). Objectif collectif `subjects.class_daily_goal`. Import Aiken/GIFT/KAM-MD/CSV côté client et serveur. KaTeX (`katex`, MIT) pour `$...$` / `$$...$$`. Stats gestionnaire agrégées (pas d'e-mails d'étudiants).
+Raison : même formule des deux côtés ; pas de paquet FSRS TypeScript ; KaTeX est le rendu demandé.
+
+## 2026-12-15 — Événements de registre Réviser
+
+Question : journaliser import, publication, gestionnaires.
+Décision **provisoire** : six codes ajoutés à `registry_event_allowed` : `subject_imported`, `subject_published`, `subject_restored`, `subject_deleted`, `subject_manager_granted`, `subject_manager_revoked`. Les rappels de révision et les `review_events` ne passent pas par le registre.
+Raison : même schéma que les codes provisoires déjà ajoutés pour les actes métier muets. Les rappels ne sont pas une présomption de connaissance.
+
+## 2026-12-15 — Contenu Administration réseau
+
+Question : pack complet sans Drive.
+Décision (mise à jour le même jour) : `sources/ares/` = JSON AReS ; `node tools/build-admin-reseau.mjs` → 474 items. Corrigés `notes` sauf `prudence` → `discute`. Aucun `officiel`. Fiches = puces d’explications d’exposé. Sujet 2022 : scans seulement, hors pack. Pack de test `exemple-types` inchangé.
+Raison : Drive branché ; vérité = QCM Drive + annales ; AReS comme départ recoupé (Grafana identique).

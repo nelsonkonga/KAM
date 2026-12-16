@@ -1,0 +1,314 @@
+{
+ "titre": "Exposé Graylog",
+ "categorie": "expose",
+ "annee": 2026,
+ "questions": [
+  {
+   "id": "graylog-01",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Sous quelle licence Graylog Open est-il publié depuis la version 4.0 ?",
+   "choix": [
+    "GPLv3",
+    "SSPL",
+    "MIT",
+    "Apache 2.0"
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "Avant la version 4.0, Graylog était sous licence GPLv3.",
+   "detail": "question 1"
+  },
+  {
+   "id": "graylog-02",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Quelle édition de Graylog est gratuite et s’installe sur ses propres serveurs ?",
+   "choix": [
+    "Graylog Enterprise",
+    "Graylog Cloud",
+    "Graylog Security",
+    "Graylog Open"
+   ],
+   "reponses": [
+    3
+   ],
+   "explication": "est l’édition gratuite et auto-hébergée ; les autres éditions sont commerciales.",
+   "detail": "question 2"
+  },
+  {
+   "id": "graylog-03",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Qu’est-ce qui caractérise Graylog Cloud ?",
+   "choix": [
+    "C’est une version gratuite sous licence GPLv3",
+    "Graylog est hébergé et maintenu par l’éditeur",
+    "C’est un module réservé aux règles Sigma",
+    "C’est un outil de sauvegarde de MongoDB"
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "Il n’y a aucun serveur Graylog à installer ni à gérer soi-même.",
+   "detail": "question 3"
+  },
+  {
+   "id": "graylog-04",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Une alerte se déclenche après plus de cinq « Failed password » en cinq minutes depuis la même IP. De quel cas d’usage s’agit-il ?",
+   "choix": [
+    "Supervision",
+    "Dépannage",
+    "Sécurité",
+    "Conformité"
+   ],
+   "reponses": [
+    2
+   ],
+   "explication": "Ce motif révèle une tentative de force brute, ce qui relève de la sécurité.",
+   "detail": "question 4"
+  },
+  {
+   "id": "graylog-05",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Parmi les trois composants de l'architecture de Graylog, lequel stocke et indexe les messages de logs ?",
+   "choix": [
+    "MongoDB",
+    "OpenSearch / Data Node",
+    "Graylog Server",
+    "Le journal disque (disk journal)"
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "OpenSearch (ou Data Node, ou Elasticsearch) stocke les messages, les indexe et exécute les recherches en texte intégral. MongoDB ne contient que la configuration.",
+   "detail": "question 5"
+  },
+  {
+   "id": "graylog-06",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Quel est le rôle de MongoDB dans l'architecture de Graylog ?",
+   "choix": [
+    "Stocker l'ensemble des messages de logs",
+    "Recevoir les messages envoyés par les équipements",
+    "Conserver la configuration et les métadonnées (comptes, rôles, inputs, streams, pipelines, tableaux de bord, alertes)",
+    "Exécuter les recherches en texte intégral"
+   ],
+   "reponses": [
+    2
+   ],
+   "explication": "MongoDB est le « cahier de règles » de Graylog : il ne contient pas les logs. S'il tombe, Graylog ne peut plus lire sa configuration.",
+   "detail": "question 6"
+  },
+  {
+   "id": "graylog-07",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Sur quel port Graylog Server écoute-t-il par défaut pour l'interface web et l'API REST ?",
+   "choix": [
+    "514",
+    "9000",
+    "9200",
+    "27017"
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "Le port 9000 (TCP) sert l'interface web et l'API REST. 9200 correspond à OpenSearch et 27017 à MongoDB.",
+   "detail": "question 7"
+  },
+  {
+   "id": "graylog-08",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Que change le Data Node, fourni par Graylog à partir de la série 7, par rapport à une installation de la série 5.x ?",
+   "choix": [
+    "Il remplace MongoDB pour le stockage de la configuration",
+    "Il remplace l'installation manuelle d'Elasticsearch ou d'OpenSearch et gère automatiquement certificats et cluster",
+    "Il supprime le besoin d'un serveur Graylog",
+    "Il ajoute un input SNMP natif"
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "Le Data Node embarque OpenSearch et gère automatiquement les certificats, l'appartenance au cluster et les mises à jour. MongoDB reste un composant séparé.",
+   "detail": "question 8"
+  },
+  {
+   "id": "graylog-09",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Quels ports ne doivent jamais être accessibles depuis le réseau des utilisateurs ni depuis Internet ?",
+   "choix": [
+    "9000 et 514",
+    "12201 et 5044",
+    "9200, 9300 et 27017",
+    "Aucun, tous les ports doivent être ouverts"
+   ],
+   "reponses": [
+    2
+   ],
+   "explication": "Les ports d'OpenSearch (9200, 9300) et de MongoDB (27017) sont internes et réservés à Graylog. Seuls le port 9000 (administrateurs) et les ports des inputs (sources de logs) sont ouverts.",
+   "detail": "question 9",
+   "ordreFixe": true
+  },
+  {
+   "id": "graylog-10",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Qu'est-ce qu'un input dans Graylog ?",
+   "choix": [
+    "Un tableau de bord qui affiche le nombre de messages reçus",
+    "Le point d'entrée de Graylog, qui écoute sur un port réseau pour recevoir les messages des sources",
+    "Une règle qui transforme un message brut en champs structurés",
+    "Une notification envoyée à l'administrateur en cas d'anomalie"
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "Un input est le point d’entrée de Graylog : c’est le processus qui écoute sur un port réseau pour recevoir les messages émis par les sources (routeurs, serveurs, pare-feu, applications).",
+   "detail": "question 10"
+  },
+  {
+   "id": "graylog-11",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Quels sont les trois principaux types d'inputs présentés dans l'exposé ?",
+   "choix": [
+    "Syslog, SNMP, FTP",
+    "GELF, HTTP, SMTP",
+    "Syslog, GELF, Beats",
+    "Beats, SSH, Syslog"
+   ],
+   "reponses": [
+    2
+   ],
+   "explication": "Les trois principaux types d’inputs sont Syslog (port 514 ou 1514), GELF (port 12201) et Beats (port 5044). SNMP n’a pas d’input natif dans Graylog.",
+   "detail": "question 11"
+  },
+  {
+   "id": "graylog-12",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "À quoi servent les extracteurs et les pipelines ?",
+   "choix": [
+    "À stocker les messages dans OpenSearch",
+    "À envoyer des alertes par e-mail ou par webhook",
+    "À ouvrir les ports nécessaires sur le serveur",
+    "À transformer un message brut en champs structurés exploitables pour la recherche"
+   ],
+   "reponses": [
+    3
+   ],
+   "explication": "Ils transforment un message brut en champs clé-valeur (par exemple interface = Gi0/2 et status = down), ce qui rend les recherches ultérieures précises.",
+   "detail": "question 12"
+  },
+  {
+   "id": "graylog-13",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Qu'est-ce qu'un stream dans Graylog, et dans quel stream arrive un message qui ne correspond à aucune règle ?",
+   "choix": [
+    "Un stream classe et oriente les messages en temps réel selon des critères de filtrage ; sans règle, le message va dans le Default Stream",
+    "Un stream est un port d'écoute du serveur ; sans règle, le message est supprimé",
+    "Un stream est un tableau de bord ; sans règle, le message va dans le stream « Sécurité »",
+    "Un stream transforme le texte brut en champs ; sans règle, le message va dans MongoDB"
+   ],
+   "reponses": [
+    0
+   ],
+   "explication": "Un stream classe et oriente les messages en temps réel selon des critères de filtrage ; un message qui n’est routé vers aucun stream va dans le Default Stream.",
+   "detail": "question 13"
+  },
+  {
+   "id": "graylog-14",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Quels sont les trois outils qui permettent d'exploiter les logs une fois stockés ?",
+   "choix": [
+    "Inputs, extracteurs, streams",
+    "Recherche textuelle, tableaux de bord, alertes",
+    "Pipelines, index sets, rôles",
+    "Syslog, GELF, Beats"
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "Une fois les messages stockés, on les exploite grâce à la recherche textuelle, aux tableaux de bord (dashboards) et aux alertes.",
+   "detail": "question 14"
+  },
+  {
+   "id": "graylog-15",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Quel est le setup recommandé pour Graylog en production ?",
+   "choix": [
+    "Graylog Server et Data Node installés sur le même serveur",
+    "Graylog Server sur un serveur et le Data Node sur un autre serveur",
+    "Graylog Server uniquement, sans Data Node",
+    "MongoDB sur le même port que Graylog"
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "Séparer Graylog Server et Data Node améliore l’isolation, la montée en charge et la maintenance en production.",
+   "detail": "question 15"
+  },
+  {
+   "id": "graylog-16",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Quel service de gestion de logs est généralement présent sur Debian/Ubuntu ?",
+   "choix": [
+    "Apache",
+    "rsyslog",
+    "MySQL",
+    "Nginx"
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "est le démon syslog utilisé pour collecter, écrire et transférer les messages de journalisation.",
+   "detail": "question 16"
+  },
+  {
+   "id": "graylog-17",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Que désigne la configuration kernel.warning dans rsyslog ?",
+   "choix": [
+    "Facilité kernel et sévérité warning",
+    "Facilité warning et sévérité kernel",
+    "Le nom du serveur et le port",
+    "Un type d’authentification"
+   ],
+   "reponses": [
+    0
+   ],
+   "explication": "kernel est la facility (source : noyau) et warning est la severity (niveau : avertissement).",
+   "detail": "question 17"
+  },
+  {
+   "id": "graylog-18",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Comment faire écouter Graylog sur un port pour recevoir des logs ?",
+   "choix": [
+    "En modifiant le fichier /etc/hostname",
+    "En créant un Input dans Graylog",
+    "En installant MongoDB",
+    "En redémarrant uniquement le Data Node"
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "Un Input définit le protocole, l’adresse d’écoute et le port sur lesquels Graylog accepte les logs.",
+   "detail": "question 18"
+  }
+ ]
+}

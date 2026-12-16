@@ -1,0 +1,389 @@
+{
+ "titre": "Exposé Grafana",
+ "categorie": "expose",
+ "annee": 2026,
+ "questions": [
+  {
+   "id": "grafana-01",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Quel est le rôle principal de Grafana dans une chaîne complète de supervision réseau ?",
+   "choix": [
+    "Collecter les métriques brutes sur les équipements et les stocker sur le disque de l’hôte.",
+    "Visualiser et alerter à partir de données issues de sources variées et centralisées.",
+    "Remplacer entièrement les agents de collecte tels que Node Exporter ou SNMP Exporter.",
+    "Indexer et analyser exclusivement les fichiers de journaux (logs) textuels."
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "Explication : Grafana ne réalise ni la collecte ni le stockage des métriques ; il agit comme une couche unifiée de visualisation et d’alerte (single pane of glass) interrogant des sources externes.",
+   "detail": "question 1",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+  },
+  {
+   "id": "grafana-02",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Par qui et en quelle année Grafana a-t-il été créé à l’origine ?",
+   "choix": [
+    "Linus Torvalds en 2008.",
+    "Julien Vehent en 2017.",
+    "Torkel Ödegaard en 2014.",
+    "Fabrice Bellard en 2011."
+   ],
+   "reponses": [
+    2
+   ],
+   "explication": "Explication : Torkel Ödegaard a créé Grafana en 2014 pour visualiser les métriques d’une architecture microservices et les corréler avec des indicateurs métier.",
+   "detail": "question 2",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+  },
+  {
+   "id": "grafana-03",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Quelle est la particularité d’indexation du composant Loki au sein de l’écosystème LGTM ?",
+   "choix": [
+    "Il indexe l’intégralité du contenu textuel de chaque ligne de log pour des recherches rapides.",
+    "Il indexe uniquement les labels (paires clé-valeur) et parcourt le contenu des logs à la volée.",
+    "Il stocke uniquement des métriques numériques de type séries temporelles sans gérer les journaux.",
+    "Il impose de déclarer au moins 100 labels distincts par flux de logs pour fonctionner."
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "Explication : Cette architecture réduit considérablement la taille de l’index et les coûts de stockage par rapport à une indexation plein texte intégrale.",
+   "detail": "question 3",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+  },
+  {
+   "id": "grafana-04",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Quel collecteur unifié remplace progressivement les anciens agents séparés (Promtail, exporters) dans l’écosystème Grafana ?",
+   "choix": [
+    "Grafana Agent Legacy",
+    "Fluent Bit Pro",
+    "Grafana Alloy",
+    "Prometheus Daemon v3"
+   ],
+   "reponses": [
+    2
+   ],
+   "explication": "Explication : Grafana Alloy est le collecteur unifié qui remplace les agents historiques séparés (comme Promtail, en fin de vie depuis mars 2026) pour collecter métriques, logs, traces et profils.",
+   "detail": "question 4",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+  },
+  {
+   "id": "grafana-05",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Quelle distinction fondamentale la documentation officielle de Grafana fait-elle entre un plugin et une data source ?",
+   "choix": [
+    "On installe un plugin, mais on configure une data source.",
+    "Une data source est payante dans l’édition Enterprise, alors que le plugin est toujours gratuit.",
+    "Un plugin ne peut interroger que Prometheus, alors qu’une data source interroge uniquement Loki.",
+    "Il n’y a aucune différence technique, ce sont deux termes synonymes."
+   ],
+   "reponses": [
+    0
+   ],
+   "explication": "Explication : Le plugin est le composant logiciel qui sait dialoguer avec un type de backend, tandis que la data source est une instance configurée (URL, identifiants, authentification).",
+   "detail": "question 5",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+  },
+  {
+   "id": "grafana-06",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Quel est le port réseau standard par défaut utilisé par Node Exporter pour exposer les métriques système d’un hôte Linux ?",
+   "choix": [
+    "9090",
+    "3000",
+    "9100",
+    "9182"
+   ],
+   "reponses": [
+    2
+   ],
+   "explication": "Explication : Par défaut, Node Exporter écoute sur le port 9100 (alors que Grafana utilise le port 3000, Prometheus le port 9090 et Windows Exporter le port 9182).",
+   "detail": "question 6",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+  },
+  {
+   "id": "grafana-07",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "À quoi sert une variable de type « Query variable » dans Grafana ?",
+   "choix": [
+    "À figer définitivement une adresse IP ou un nom de serveur dans les fichiers YAML.",
+    "À extraire dynamiquement les valeurs d’un menu déroulant à partir d’une source de données.",
+    "À imposer une résolution temporelle fixe de 24 heures sur tous les graphiques.",
+    "À chiffrer les mots de passe des utilisateurs LDAP connectés à Grafana."
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "Explication : Les Query variables interrogent directement la source de données (ex. liste des labels instance ou job) pour rendre les tableaux de bord dynamiques sans coder les valeurs en dur.",
+   "detail": "question 7",
+   "ordreFixe": true,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+  },
+  {
+   "id": "grafana-08",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Dans le système d’alerte unifié de Grafana, que représente la « pending period » ?",
+   "choix": [
+    "Le délai d’attente avant que l’administrateur ne puisse acquitter manuellement une alarme.",
+    "La durée pendant laquelle la condition doit rester vraie de façon continue avant de passer à l’état Firing.",
+    "Le temps de rétention des historiques d’alertes dans la base de données SQLite.",
+    "La fréquence à laquelle le serveur SMTP réessaie d’envoyer un e-mail en cas d’échec."
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "Explication : La pending period évite les déclenchements intempestifs (faux positifs) liés à des pics brefs et isolés.",
+   "detail": "question 8",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+  },
+  {
+   "id": "grafana-09",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "En supervision réseau, que permet de détecter la requête PromQL up{job=\"mon-service\"} lorsqu’elle renvoie la valeur 0 ?",
+   "choix": [
+    "Que le disque dur de la machine est saturé à plus de 100 %.",
+    "Que Prometheus ne parvient pas à joindre ou à scraper la cible associée (cible injoignable).",
+    "Que le processeur est en mode veille (idle) depuis plus d’une heure.",
+    "Que le nombre d’utilisateurs connectés à Grafana a dépassé le seuil autorisé."
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "Explication : La métrique interne up générée par Prometheus vaut 1 lorsque le scraping réussit et 0 lorsque la cible est inaccessible.",
+   "detail": "question 9",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+  },
+  {
+   "id": "grafana-10",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Quels sont les trois rôles principaux disponibles par défaut au niveau d’une organisation dans Grafana OSS ?",
+   "choix": [
+    "Guest, Operator, Root",
+    "Viewer, Editor, Admin",
+    "Reader, Writer, Superuser",
+    "User, Manager, Director"
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "Explication : Au sein d’une organisation Grafana OSS, Viewer consulte, Editor crée/modifie les tableaux de bord, et Admin gère les utilisateurs, data sources et paramètres.",
+   "detail": "question 10",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+  },
+  {
+   "id": "grafana-11",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Quelle fonctionnalité majeure liée aux permissions est introduite dans les éditions Grafana Enterprise et Cloud ?",
+   "choix": [
+    "Le chiffrement RSA automatique de tous les mots de passe de la base SQLite.",
+    "L’interdiction absolue pour tout utilisateur de modifier un dashboard existant.",
+    "Le RBAC (Role-Based Access Control) pour des permissions fines sur des ressources individuelles.",
+    "La suppression du rôle Admin au profit d’un compte unique root."
+   ],
+   "reponses": [
+    2
+   ],
+   "explication": "Explication : Les éditions Enterprise et Cloud ajoutent le RBAC afin de restreindre l’accès à des dossiers précis ou à des data sources spécifiques.",
+   "detail": "question 11",
+   "ordreFixe": true,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+  },
+  {
+   "id": "grafana-12",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Quelles sont les trois grandes catégories de plugins reconnues par Grafana ?",
+   "choix": [
+    "Data source plugins, Panel plugins, App plugins",
+    "SQL plugins, NoSQL plugins, Cloud plugins",
+    "System plugins, User plugins, Network plugins",
+    "Frontend plugins, Backend plugins, API plugins"
+   ],
+   "reponses": [
+    0
+   ],
+   "explication": "Explication : Les plugins étendent Grafana via de nouveaux backends (Data source), de nouveaux types de graphiques (Panel) ou des solutions packagées clé en main (App).",
+   "detail": "question 12",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+  },
+  {
+   "id": "grafana-13",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Pour un déploiement Grafana de palier « Small » (< 25 utilisateurs concurrents, < 100 règles d’alerte), quelles sont les ressources matérielles recommandées ?",
+   "choix": [
+    "16 cœurs CPU et 64 Go de mémoire vive.",
+    "0,5 cœur CPU et 512 Mo de mémoire vive uniquement.",
+    "Minimum 2 cœurs CPU et 2 à 4 Go de mémoire vive.",
+    "8 cœurs CPU et 16 Go de mémoire vive."
+   ],
+   "reponses": [
+    2
+   ],
+   "explication": "Explication : Bien que le plancher technique minimal soit de 512 Mo et 1 cœur, le palier Small recommandé pour un usage réel débute à 2 cœurs et 2 à 4 Go de RAM.",
+   "detail": "question 13",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+  },
+  {
+   "id": "grafana-14",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Quels sont les identifiants de connexion initiaux par défaut après une première installation fraîche de Grafana via systemd ?",
+   "choix": [
+    "admin / admin",
+    "root / root",
+    "grafana / grafana123",
+    "Aucun mot de passe requis (accès libre anonyme)."
+   ],
+   "reponses": [
+    0
+   ],
+   "explication": "Explication : Lors du premier démarrage après installation, les identifiants par défaut sont admin / admin, suivis d’une demande obligatoire de changement de mot de passe.",
+   "detail": "question 14",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+  },
+  {
+   "id": "grafana-15",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Pourquoi est-il indispensable de monter un volume (comme grafana-storage) sur /var/lib/grafana lors d’un déploiement avec Docker ?",
+   "choix": [
+    "Pour permettre à Grafana d’accéder au port 3000 de l’hôte Linux.",
+    "Pour conserver la base SQLite de Grafana et les configurations, qui sinon disparaîtraient à l’arrêt du conteneur.",
+    "Pour accélérer le téléchargement de l’image Docker grafana/grafana-enterprise.",
+    "Pour activer obligatoirement le support de l’édition Enterprise avec licence payante."
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "Explication : Les conteneurs Docker étant éphémères, le montage d’un volume persistant sur /var/lib/grafana garantit la sauvegarde des tableaux de bord, utilisateurs et paramètres.",
+   "detail": "question 15",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+  },
+  {
+   "id": "grafana-16",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Quel préfixe portent les métriques générées par Windows Exporter sur un poste Windows ?",
+   "choix": [
+    "win_",
+    "microsoft_",
+    "windows_",
+    "nt_"
+   ],
+   "reponses": [
+    2
+   ],
+   "explication": "Explication : Windows Exporter expose les métriques système Windows sur le port 9182 avec le préfixe normalisé windows_.",
+   "detail": "question 16",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+  },
+  {
+   "id": "grafana-17",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Quelle expression PromQL permet de calculer le pourcentage d’utilisation du CPU à partir du temps d’inactivité (mode=\"idle\") sur 5 minutes ?",
+   "choix": [
+    "100 - (avg(rate(node_cpu_seconds_total{mode=\"idle\"}[5m])) * 100)",
+    "sum(node_memory_MemTotal_bytes) / 1024",
+    "rate(node_network_receive_bytes_total[1h])",
+    "up{job=\"node_exporter\"} == 1"
+   ],
+   "reponses": [
+    0
+   ],
+   "explication": "Explication : On calcule le pourcentage moyen de temps passé en inactivité (idle) sur 5 minutes, puis on le soustrait à 100 % pour obtenir la charge CPU utilisée.",
+   "detail": "question 17",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+  },
+  {
+   "id": "grafana-18",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Pourquoi Node Exporter doit-il impérativement partager le réseau et les processus de l’hôte lorsqu’il est exécuté via Docker Compose ?",
+   "choix": [
+    "Pour réduire la consommation de mémoire RAM du conteneur Prometheus.",
+    "Sinon il mesurerait les métriques isolées du conteneur lui-même et non celles de la machine hôte.",
+    "Parce que Node Exporter ne sait pas communiquer via TCP/IP standard.",
+    "Pour contourner obligatoirement le pare-feu Windows Defender."
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "Explication : Pour superviser les interfaces réseau et les processus réels du serveur physique ou virtuel, Node Exporter doit accéder aux espaces de noms de l’hôte.",
+   "detail": "question 18",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+  },
+  {
+   "id": "grafana-19",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Laquelle des propositions suivantes désigne une data source « spéciale » intégrée à Grafana pour les tests ou la combinaison de flux ?",
+   "choix": [
+    "SupervisionSQL",
+    "TestData (ou Mixed, ou Dashboard)",
+    "SuperNode",
+    "OmniLog"
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "Explication : Grafana intègre trois data sources spéciales : TestData (données simulées), Mixed (plusieurs sources dans un même panel) et Dashboard (réutilisation des résultats d’un autre panel).",
+   "detail": "question 19",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+  },
+  {
+   "id": "grafana-20",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Pourquoi privilégie-t-on souvent une installation locale de Grafana (sur VM ou conteneur) plutôt que Grafana Cloud dans des environnements sensibles ou industriels ?",
+   "choix": [
+    "Pour des raisons de souveraineté des données, de confidentialité et pour ne pas exposer la topologie interne.",
+    "Parce que Grafana Cloud ne supporte absolument pas Prometheus comme source de données.",
+    "Parce que l’installation locale est le seul moyen technique d’afficher des graphiques en couleur.",
+    "Parce que les navigateurs web récents bloquent l’accès aux interfaces hébergées sur le cloud."
+   ],
+   "reponses": [
+    0
+   ],
+   "explication": "Explication : Les métriques et journaux peuvent révéler des adresses IP, des noms d’hôtes ou des failles critiques ; l’hébergement local évite de les exposer à l’extérieur et assure le fonctionnement en réseau isolé.",
+   "detail": "question 20",
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+  }
+ ]
+}

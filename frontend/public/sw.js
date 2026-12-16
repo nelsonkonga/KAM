@@ -1,8 +1,11 @@
-const CACHE = 'kam-shell-v1'
-const PRECACHE = ['/offline.html', '/offline.css', '/manifest.webmanifest', '/icons/icon-192.png']
+const CACHE = 'kam-shell-v2'
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(PRECACHE)).then(() => self.skipWaiting()))
+  event.waitUntil(
+    caches.open(CACHE)
+      .then((cache) => cache.addAll(['/', '/offline.html', '/offline.css', '/manifest.webmanifest', '/icons/icon-192.png']))
+      .then(() => self.skipWaiting()),
+  )
 })
 
 self.addEventListener('activate', (event) => {
@@ -15,22 +18,30 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url)
-  if (event.request.method !== 'GET' || url.origin !== self.location.origin || url.pathname.startsWith('/api')) {
-    return
-  }
+  if (event.request.method !== 'GET' || url.origin !== self.location.origin) return
+  if (url.pathname.startsWith('/api')) return
   if (event.request.mode === 'navigate') {
-    event.respondWith(fetch(event.request).catch(() => caches.match('/offline.html')))
+    event.respondWith(
+      fetch(event.request)
+        .then((response) => {
+          const copy = response.clone()
+          caches.open(CACHE).then((cache) => cache.put('/', copy))
+          return response
+        })
+        .catch(async () => (await caches.match('/')) || caches.match('/offline.html')),
+    )
     return
   }
   event.respondWith(
-    fetch(event.request)
-      .then((response) => {
+    caches.match(event.request).then((cached) => {
+      const network = fetch(event.request).then((response) => {
         if (response.ok) {
           const copy = response.clone()
           caches.open(CACHE).then((cache) => cache.put(event.request, copy))
         }
         return response
       })
-      .catch(() => caches.match(event.request)),
+      return cached || network.catch(() => caches.match('/offline.html'))
+    }),
   )
 })

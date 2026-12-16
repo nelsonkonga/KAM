@@ -1,42 +1,32 @@
 # Rapport
 
-Date des essais : 28 novembre 2026. Java 21.0.13, Spring Boot 4.2.0, PostgreSQL 16.15, Python 3.12.3 pour les essais du service, Node 22.23.4.
+Date des essais : 15 décembre 2026. Java 21.0.13, Spring Boot 4.2.0, PostgreSQL 16.16 (paquet Ubuntu de cette machine), Node 22.24.0. Maven 3.8.7 installé ici pour relancer les tests.
 
 ## Ce qui a été exécuté
 
-- Schéma : chevauchement refusé, créneaux adjacents acceptés, contrainte d'exclusion, chaîne du registre, rôle applicatif sans écriture sur le registre, propriétaire non révocable.
-- Calcul du temps et du plan de notifications, en tests unitaires.
-- Scénario d'API sur une base locale : inscription, langue, groupes, annonce à D, refus DELAI, COURS, CONFLIT sans le titre secret, urgence et quota, déplacement refusé qui garde l'ancienne réunion, participants, huit annonces concurrentes sur la même session, retentatives d'e-mail, vote interdit, égalité, visibilité, changement de groupe, administrateurs, archivage, réouverture, CSRF, limite de connexion, horloge de test absente du profil `prod`.
-- `GET /api/groups/{id}/emergency` : le chef voit le quota, l'adjoint reçoit 403.
-- `GET /api/group-changes` : les deux parties voient la demande.
-- Viabilité, cinq cas à la main dans `viability/test_app.py`, dont la chaîne 4, 0, 4 et le taux 0,8. Le tableau de bord Java répond `CALCULATION_UNAVAILABLE` tant qu'aucun calcul n'a réussi. Le service Python n'était pas branché à ce test.
-- Interface : 338 clés françaises et anglaises identiques, build Vite réussi. Les écrans prévus sont dans `frontend/src/pages`.
-- Navigateur headless, le 28 novembre 2026 : connexion en français, inscription, mot de passe oublié, connexion en anglais et en mode sombre, largeur 375. Le focus arrive sur le champ e-mail. L'image vient du dépôt. Les écrans après connexion n'ont pas été parcourus dans le navigateur : le jeton de vérification n'est pas écrit dans les journaux.
+- Frontend : `npm ci && npm test && npm run build` — 428 clés fr/en, 15 tests `node --test`, build Vite (JS 624 ko gzip ~186 ko, dont KaTeX).
+- `npm run pack:validate` sur `packs/exemple-types.kam.json` et `packs/admin-reseau.kam.json`.
+- Backend : `REUNION_TEST_JDBC_PASSWORD` défini, `mvn test`.
+  - `ReviseScenarioTest` : succès (import admin, refus étudiant, publication, sync idempotente, HTML refusé, zip slip refusé).
+  - `SchemaRulesTest`, `NotificationPlanTest` : succès avec Flyway jusqu'à V10.
+  - `ClassScenarioTest` : `joined_at` / `nominated_at` via `AppClock` ; `attendance_guard` compare `recorded_at` (plus `clock_timestamp()`), Flyway V11.
+- Viabilité : `python3 -m pytest -q` — 5 tests passés.
+- Lighthouse, Playwright smoke hors-ligne, push réel, téléphones : non exécutés.
+- Docker / Trivy / Azure / Vercel : non exécutés.
 
-## Ce qui n'a pas été exécuté
+## Drive / AReS
 
-- Vingt annonces vraiment parallèles, depuis des sessions distinctes, sur un serveur déployé. L'essai à huit passe par une seule session HTTP, que le serveur traite en série.
-- Téléphones réels, installation PWA, push reçu.
-- axe, lecteur d'écran, Lighthouse. Le build existe. Les scores ne sont pas mesurés.
-- Les deux langues et les deux modes sur les écrans après connexion. Les écrans publics, eux, ont été ouverts.
-- 200 utilisateurs. Seuil proposé, non mesuré : p95 lecture sous 500 ms, p95 annonce sous 1,5 s.
-- Construction des images, redémarrage des conteneurs, restauration sur une machine vierge. Docker n'est pas installé ici. La sauvegarde n'est donc pas déclarée prouvée.
-- Vercel, Supabase et Azure. Les fichiers de déploiement sont écrits. Aucun compte n'a été utilisé, aucune image n'a été poussée.
-- SMTP réel, webhook réel, push réel.
+MCP Google Drive. Pack **497** items (`pack:validate` ok) : 474 AReS + 23 SN 2022 transcrits des scans. CC 2025 : 38 items, corrigé **officiel** recoupé sur les scans de correction (Q30–Q31 absentes). Grafana : QCM PDF = AReS, fiche depuis `Presentation_grafana.pdf`. Auth0 / FreeRADIUS / gNMIc / Suricata : QCM Drive recoupés. Glossaire Grafana (3 termes).
 
-## Intégration continue
+## Paliers B et C (15 décembre 2026, soir)
 
-Le premier passage du 28 novembre 2026 a fait échouer deux contrôles. L'analyse de l'image d'API a trouvé quatre alertes critiques dans l'archive : `async-http-client` 2.10.4 et `bcprov-jdk18on` 1.79. Le client asynchrone n'est plus embarqué, Bouncy Castle est en 1.87, web-push est en 5.1.2, jose4j en 0.9.7. Un scan local de l'archive avec Trivy 0.76.2, sévérité critique et correctifs manquants ignorés, ne signale plus rien. L'image elle-même n'a pas été reconstruite ici : Docker est absent. GitGuardian a signalé le mot de passe `postgres` écrit dans le workflow de test. Ce mot de passe n'est plus dans l'historique de la branche. Le workflow utilise l'authentification `trust` de PostgreSQL et tire un mot de passe éphémère au moment du test. Le passage GitHub qui suit ce remplacement n'a pas encore été relu.
+- FSRS-4.5 (JS + Java), sync → `card_state`, file due, rappels `ReviseReminderService`.
+- Signalements : liste gestionnaire + résolution.
+- Import Aiken (`packs/exemple.aiken.txt`), GIFT, KAM-MD, CSV.
+- Stats `/api/revise/subjects/{id}/stats`, objectif collectif, KaTeX.
+- Lighthouse : non exécuté ici (Chrome/Lighthouse absent de l'environnement) ; à relancer sur le preview Vercel.
 
-## Défauts connus
+## Défauts connus (module)
 
-- L'inscription est ouverte : le premier compte crée la classe, les suivants la rejoignent. Pas de code d'invitation, la spécification n'en donne pas.
-- La session d'API est en mémoire. Un redémarrage déconnecte.
-- Le déclencheur de présence utilise l'horloge de la base, pas l'horloge de test.
-- Quatre codes de registre sont provisoires : `member_added`, `member_role_changed`, `group_change_requested`, `vote_cast`.
-- Égalité d'un vote : clos, `tied = true`, aucune option retenue, succession non appliquée.
-- Palette appliquée : Encre. Buvard et Terre ne le sont pas.
-
-## Réglages par défaut
-
-D = 96 blocs (24 h). R = 60 minutes. Quota d'urgences = 1 par groupe et par semaine. Seuil de saturation = 0,8. Conservation après archivage = 12 mois. Fuseau = Europe/Paris. Mot de passe : 12 caractères minimum.
+- Photos Réviser : réutilisation de `study-*.webp` déjà créditée ; pas de nouvelles images Pexels (page Pexels déjà 403 dans `docs/images.md`).
+- Audit Lighthouse non chiffré dans cette machine.

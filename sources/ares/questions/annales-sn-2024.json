@@ -1,0 +1,145 @@
+{
+ "titre": "SN 2024",
+ "categorie": "annale",
+ "annee": 2024,
+ "questions": [
+  {
+   "id": "sn2024-c1",
+   "theme": "principes",
+   "type": "ouverte",
+   "enonce": "Quelles sont les actions essentielles dont un administrateur réseau a besoin pour agir ou suivre son réseau ? En quoi consiste chaque action ?",
+   "reponse": "Cours 2026 : actions préventives (avant l'incident : capacité, mises à jour, redondance), correctives (diagnostic et réparation) et de suivi (statistiques, tableaux de bord, tendances).\nAncien cours : actions en temps réel (surveiller et agir tout de suite), différées (planifier, optimiser, facturer), prévisionnelles (vision à moyen et long terme, plan d'extension).",
+   "detail": "question de cours 1"
+  },
+  {
+   "id": "sn2024-c2",
+   "theme": "principes",
+   "type": "ouverte",
+   "enonce": "Décrivez l'architecture classique d'administration.",
+   "reponse": "Une station d'administration (manager, NMS) dialogue avec des agents placés sur les équipements. Chaque agent expose ses objets dans une MIB. Le manager envoie des requêtes (lecture, écriture), l'agent répond et peut envoyer de lui-même des notifications (traps). Les échanges suivent un protocole d'administration : CMIP ou SNMP.",
+   "detail": "question de cours 2"
+  },
+  {
+   "id": "sn2024-c3",
+   "theme": "principes",
+   "type": "ouverte",
+   "enonce": "Qu'est-ce que le consortium ASN.1 ?",
+   "reponse": "Une organisation internationale à but non lucratif qui promeut l'usage d'ASN.1, en lien avec l'ITU-T. ASN.1 décrit des structures de données de façon indépendante des machines.",
+   "detail": "question de cours 3"
+  },
+  {
+   "id": "sn2024-c4",
+   "theme": "principes",
+   "type": "ouverte",
+   "enonce": "Quelles sont les différentes hiérarchies ASN.1 (arbre d'enregistrement des objets) ?",
+   "reponse": "L'arbre des OID a trois racines : itu-t (0), iso (1) et joint-iso-itu-t (2). Sous iso : org (3), dod (6), internet (1), soit 1.3.6.1. Sous internet : directory (1), mgmt (2, qui contient mib-2 : 1.3.6.1.2.1), experimental (3) et private (4, avec enterprises : 1.3.6.1.4.1).",
+   "detail": "question de cours 4",
+   "prudence": "La question peut aussi viser les types ASN.1 (simples, construits, étiquetés). Cite l'arbre des OID et mentionne les types."
+  },
+  {
+   "id": "sn2024-c5",
+   "theme": "principes",
+   "type": "ouverte",
+   "enonce": "Quelles sont les opérations qu'on peut effectuer sur les objets ?",
+   "reponse": "Avec CMIS : M-GET (lire), M-SET (modifier), M-ACTION (exécuter), M-CREATE (créer), M-DELETE (supprimer), M-EVENT-REPORT (notifier). Sur plusieurs objets : scoping et filtering.\nAvec SNMP : Get, GetNext, GetBulk, Set, Trap et Inform.",
+   "detail": "question de cours 5"
+  },
+  {
+   "id": "sn2024-c6",
+   "theme": "reseau",
+   "type": "ouverte",
+   "enonce": "Quelles sont les couches du modèle TCP/IP et leur rôle ?",
+   "reponse": "Accès réseau : transmettre les trames sur le support (Ethernet, Wi-Fi, ARP).\nInternet : adresser et router les paquets (IP, ICMP).\nTransport : relier les applications de bout en bout (TCP fiable, UDP léger).\nApplication : services pour l'utilisateur (HTTP, DNS, SMTP, SNMP…).",
+   "detail": "question de cours 6"
+  },
+  {
+   "id": "sn2024-c7",
+   "theme": "principes",
+   "type": "ouverte",
+   "enonce": "Citez quatre fonctions du système de management.",
+   "reponse": "Les fonctions FCAPS : gestion des fautes, de la configuration, de la comptabilisation (accounting), des performances et de la sécurité.",
+   "detail": "question de cours 7"
+  },
+  {
+   "id": "sn2024-c8",
+   "theme": "snmp",
+   "type": "ouverte",
+   "enonce": "Quelles sont les informations exactes contenues dans une interruption (trap) SNMP, et où sont-elles documentées ?",
+   "reponse": "PDU de trap SNMPv1 : enterprise (OID du type d'agent), agent-addr (adresse de l'agent), generic-trap (coldStart, warmStart, linkDown, linkUp, authenticationFailure, egpNeighborLoss, enterpriseSpecific), specific-trap (code du constructeur), time-stamp (sysUpTime) et variable-bindings (données). Les traps sont décrites dans les MIB (TRAP-TYPE, puis NOTIFICATION-TYPE en SNMPv2).",
+   "detail": "question de cours 8"
+  },
+  {
+   "id": "sn2024-c9",
+   "theme": "snmp",
+   "type": "ouverte",
+   "enonce": "Donnez l'architecture générale de SNMP et expliquez-la.",
+   "reponse": "Un manager (NMS) interroge des agents sur le port UDP 161 (Get, GetNext, GetBulk, Set). Les agents répondent et envoient leurs traps au manager sur le port UDP 162. Chaque agent expose une MIB décrite selon la SMI ; chaque objet a un OID. La sécurité dépend de la version : communautés en clair (v1, v2c), utilisateurs, authentification et chiffrement (v3).",
+   "detail": "question de cours 9"
+  },
+  {
+   "id": "sn2024-c10",
+   "theme": "snmp",
+   "type": "ouverte",
+   "enonce": "Quels sont les agents de SNMP et quel est le rôle de chacun ?",
+   "reponse": "L'agent, installé sur l'équipement, gère sa MIB et répond au manager. L'agent proxy traduit pour un équipement qui ne parle pas SNMP ou une autre version. Un agent maître peut déléguer une partie de sa MIB à des sous-agents (AgentX). Le manager, lui, interroge les agents et reçoit les traps.",
+   "detail": "question de cours 10"
+  },
+  {
+   "id": "sn2024-x1",
+   "theme": "ids",
+   "type": "ouverte",
+   "enonce": "Voici une règle Snort :\nalert tcp $EXTERNAL_NET any -> $SMTP_SERVERS 25 (msg:\"SMTP Microsoft Outlook VEVENT non-TZID overflow attempt\"; flow:to_server,established; content:\"DTSTART|3B|\"; nocase; content:!\"value\"; within:5; nocase; content:!\"TZID\"; within:4; nocase; reference:cve,2007-0033; classtype:attempted-user; sid:10012; rev:1;)\nSur quels critères Snort détecte-t-il ce message ?",
+   "reponse": "Flux : TCP venant de l'extérieur vers le port 25 des serveurs de messagerie, connexion établie, dans le sens client vers serveur.\nDonnées : le texte « DTSTART; » (|3B| est le point-virgule), sans tenir compte des majuscules, qui n'est pas suivi de « value » dans les 5 octets ni de « TZID » dans les 4 octets. C'est un rendez-vous Outlook mal formé (faille CVE-2007-0033).",
+   "detail": "exercice 1, question 1"
+  },
+  {
+   "id": "sn2024-x2",
+   "theme": "ids",
+   "type": "ouverte",
+   "enonce": "Faites évoluer cette règle pour détecter les messages contenant les mots consécutifs « terroriste », « nazi », « pédophile ».",
+   "reponse": "alert tcp $EXTERNAL_NET any -> $SMTP_SERVERS 25 (msg:\"Mots surveilles\"; flow:to_server,established; content:\"terroriste\"; nocase; content:\"nazi\"; nocase; distance:1; within:4; content:\"p|C3 A9|dophile\"; nocase; distance:1; within:10; sid:1000011; rev:1;)\ndistance:1 saute l'espace ; within impose que le mot suive aussitôt. Avec seulement distance:0, les mots doivent être dans l'ordre mais peuvent être éloignés. |C3 A9| est le « é » en UTF-8.",
+   "detail": "exercice 1, question 2"
+  },
+  {
+   "id": "sn2024-x3",
+   "theme": "ids",
+   "type": "ouverte",
+   "enonce": "Donnez des avantages et des inconvénients de cette approche pour sélectionner les messages à analyser.",
+   "reponse": "Avantages : simple, en temps réel, sans toucher au serveur de messagerie, règles faciles à partager.\nInconvénients : faux positifs (un article de presse), contournement facile (fautes, pièce jointe, encodage base64), aveugle si le courrier est chiffré (TLS), coût en performance, question de vie privée.",
+   "detail": "exercice 1, question 3"
+  },
+  {
+   "id": "sn2024-x4",
+   "theme": "reseau",
+   "type": "ouverte",
+   "enonce": "Un LAN de deux stations et une passerelle. Station 1 (192.168.1.1) exécute ping 192.168.1.2. Quels messages sont échangés, et quelles adresses IP et MAC de destination porte le paquet ping ?",
+   "reponse": "1. ARP « qui a 192.168.1.2 ? » envoyé à tout le LAN.\n2. Réponse ARP : 192.168.1.2 est à 00:00:00:00:00:02.\n3. Ping : IP destination 192.168.1.2, MAC destination 00:00:00:00:00:02.",
+   "detail": "exercice 2, question 1"
+  },
+  {
+   "id": "sn2024-x5",
+   "theme": "reseau",
+   "type": "ouverte",
+   "enonce": "Station 1 exécute ping 128.178.33.38, une machine hors du LAN. Quels messages, et quelles adresses de destination ?",
+   "reponse": "ARP pour l'adresse de la passerelle, puis sa réponse. Le ping part avec l'IP destination 128.178.33.38 (destination finale) et la MAC destination de la passerelle (prochain saut).",
+   "detail": "exercice 2, question 2"
+  },
+  {
+   "id": "sn2024-x6",
+   "theme": "reseau",
+   "type": "ouverte",
+   "enonce": "Station 1 exécute ping www.site1.dz (serveur DNS : 128.178.33.38, hors du LAN). Quels messages, et quelles adresses dans le paquet DNS et dans le paquet ping ?",
+   "reponse": "ARP pour la passerelle, puis requête DNS « qui est www.site1.dz ? » et réponse DNS.\nPaquet DNS : IP destination 128.178.33.38, MAC de la passerelle.\nPaquet ping : IP de www.site1.dz, MAC de la passerelle.",
+   "detail": "exercice 2, question 3"
+  },
+  {
+   "id": "sn2024-x7",
+   "theme": "reseau",
+   "type": "ouverte",
+   "enonce": "Comment la station 2 peut-elle se faire passer pour la passerelle auprès de la station 1 ? Que contient alors le ping vers 128.178.33.38 ?",
+   "reponse": "La station 2 envoie à la station 1 des réponses ARP non sollicitées : « l'IP de la passerelle est à la MAC de la station 2 ». La station 1 les accepte et met son cache à jour. Le ping garde l'IP destination 128.178.33.38, mais porte la MAC de la station 2, qui reçoit le trafic, peut le relayer, et peut répondre aux requêtes DNS pour envoyer la victime vers www.site2.dz.\nParades : entrées ARP statiques, inspection ARP dynamique sur le switch, détection arpspoof, HTTPS et DNSSEC.",
+   "detail": "exercice 2, questions 4 et 5"
+  }
+ ],
+ "remarque": "Épreuve sans QCM : questions de cours et exercices. Corrigé rédigé par AReS ; la figure de l'énoncé manque."
+}

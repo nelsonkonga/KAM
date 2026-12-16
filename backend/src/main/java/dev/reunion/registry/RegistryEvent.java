@@ -41,7 +41,13 @@ public enum RegistryEvent {
     MEMBER_ADDED("member_added"),
     MEMBER_ROLE_CHANGED("member_role_changed"),
     GROUP_CHANGE_REQUESTED("group_change_requested"),
-    VOTE_CAST("vote_cast");
+    VOTE_CAST("vote_cast"),
+    SUBJECT_IMPORTED("subject_imported"),
+    SUBJECT_PUBLISHED("subject_published"),
+    SUBJECT_RESTORED("subject_restored"),
+    SUBJECT_DELETED("subject_deleted"),
+    SUBJECT_MANAGER_GRANTED("subject_manager_granted"),
+    SUBJECT_MANAGER_REVOKED("subject_manager_revoked");
 
     private final String code;
 

@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kam.local/schemas/kam-pack-v1.json",
+  "title": "KAM pack v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "schemaVersion", "matiere", "themes", "sources", "formats_examen", "bareme", "fiches", "glossaire", "items"],
+  "properties": {
+    "format": { "const": "kam-pack" },
+    "schemaVersion": { "const": 1 },
+    "matiere": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "titre", "langue"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+        "titre": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "langue": { "type": "string", "enum": ["fr", "en"] },
+        "niveau": { "type": "string" },
+        "description": { "type": "string" },
+        "credits": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "themes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "titre", "poids"],
+        "properties": {
+          "id": { "type": "string" },
+          "titre": { "type": "string" },
+          "parent": { "type": ["string", "null"] },
+          "poids": { "type": "number", "minimum": 0 },
+          "icone": { "type": "string" },
+          "description": { "type": "string" }
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "categorie", "titre"],
+        "properties": {
+          "id": { "type": "string" },
+          "categorie": { "type": "string", "enum": ["annale", "cours", "expose", "autre"] },
+          "titre": { "type": "string" },
+          "annee": { "type": "integer" },
+          "duree_minutes": { "type": "integer", "minimum": 1 },
+          "bareme": { "$ref": "#/$defs/bareme" },
+          "remarque": { "type": "string" },
+          "ordre_officiel": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "formats_examen": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "titre", "questions", "minutes", "types", "tirage"],
+        "properties": {
+          "id": { "type": "string" },
+          "titre": { "type": "string" },
+          "questions": { "type": "integer", "minimum": 1, "maximum": 80 },
+          "minutes": { "type": "integer", "minimum": 1 },
+          "types": { "type": "array", "items": { "type": "string" } },
+          "tirage": { "type": "string", "enum": ["poids", "officiel"] }
+        }
+      }
+    },
+    "bareme": { "$ref": "#/$defs/bareme" },
+    "fiches": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "titre", "contenu"],
+        "properties": {
+          "id": { "type": "string" },
+          "titre": { "type": "string" },
+          "theme": { "type": "string" },
+          "contenu": { "type": "string" },
+          "origine": { "type": "object" }
+        }
+      }
+    },
+    "glossaire": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["terme", "definition"],
+        "properties": {
+          "terme": { "type": "string" },
+          "definition": { "type": "string" },
+          "fiche": { "type": "string" }
+        }
+      }
+    },
+    "items": { "type": "array", "maxItems": 4000 }
+  },
+  "$defs": {
+    "bareme": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["bonne", "mauvaise", "absente"],
+      "properties": {
+        "bonne": { "type": "number" },
+        "mauvaise": { "type": "number" },
+        "absente": { "type": "number" }
+      }
+    }
+  }
+}

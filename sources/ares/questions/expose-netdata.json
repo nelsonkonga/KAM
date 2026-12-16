@@ -1,0 +1,335 @@
+{
+ "titre": "Exposé Netdata",
+ "categorie": "expose",
+ "annee": 2026,
+ "questions": [
+  {
+   "id": "netdata-01",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Quel est l'intervalle de collecte de métriques par défaut offert par Netdata pour observer les variations système en temps réel ?",
+   "choix": [
+    "10 à 60 secondes",
+    "1 seconde",
+    "5 minutes",
+    "30 secondes"
+   ],
+   "reponses": [
+    1
+   ],
+   "detail": "question 1"
+  },
+  {
+   "id": "netdata-02",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "En quel langage le démon principal de Netdata Agent est-il programmé et optimisé afin de garantir des performances maximales avec une empreinte ressource minimale ?",
+   "choix": [
+    "Go",
+    "Python",
+    "Rust",
+    "C"
+   ],
+   "reponses": [
+    3
+   ],
+   "detail": "question 2"
+  },
+  {
+   "id": "netdata-03",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Qui a fondé le projet Netdata en 2013 à la suite de pannes de transactions dans son entreprise fintech ?",
+   "choix": [
+    "Linus Torvalds",
+    "Costa Tsaousis",
+    "Thomas Djotio Ndié",
+    "Martin Casado"
+   ],
+   "reponses": [
+    1
+   ],
+   "detail": "question 3"
+  },
+  {
+   "id": "netdata-04",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Quelle est l'architecture adoptée par Netdata, où les métriques sont collectées, indexées et évaluées localement à la source sans point unique de défaillance (No SPOF) ?",
+   "choix": [
+    "Centralisée monolithique",
+    "Client-Serveur traditionnel à base SQL",
+    "Edge-Native distribuée",
+    "Peer-to-Peer non hiérarchisée"
+   ],
+   "reponses": [
+    2
+   ],
+   "detail": "question 4"
+  },
+  {
+   "id": "netdata-05",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Dans l'architecture distribuée de Netdata, quel est le rôle attribué à un nœud « Parent » ?",
+   "choix": [
+    "Collecter les métriques et les expédier obligatoirement vers un compte Datadog",
+    "Recevoir, centraliser, agréger et stocker les métriques transmises en streaming par les agents enfants (Child)",
+    "Reconfigurer dynamiquement le pare-feu du cluster",
+    "Compiler le noyau du système d'exploitation à la volée"
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "Centralisation et stockage des métriques des Child",
+   "detail": "question 5"
+  },
+  {
+   "id": "netdata-06",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Quel moteur interne de séries temporelles Netdata utilise-t-il pour stocker les métriques à plusieurs niveaux de résolution ?",
+   "choix": [
+    "SQLite",
+    "InnoDB",
+    "dbengine",
+    "RocksDB"
+   ],
+   "reponses": [
+    2
+   ],
+   "detail": "question 6"
+  },
+  {
+   "id": "netdata-07",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Quel est le numéro de port d'écoute réseau par défaut du tableau de bord Web interactif de Netdata ?",
+   "choix": [
+    "8080",
+    "3000",
+    "9090",
+    "19999"
+   ],
+   "reponses": [
+    3
+   ],
+   "detail": "question 7"
+  },
+  {
+   "id": "netdata-08",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Quel protocole permet d'interroger Netdata en langage naturel et de connecter des assistants IA externes (ex. Claude, Cursor, VS Code) ?",
+   "choix": [
+    "SNMP",
+    "MCP (Model Context Protocol)",
+    "gRPC",
+    "NetFlow"
+   ],
+   "reponses": [
+    1
+   ],
+   "detail": "question 8"
+  },
+  {
+   "id": "netdata-09",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Dans le pipeline interne modulaire en 9 étapes exécuté par l'Agent, quelle étape suit immédiatement l'étape « Collect » ?",
+   "choix": [
+    "Store",
+    "Learn",
+    "Stream",
+    "Check"
+   ],
+   "reponses": [
+    0
+   ],
+   "detail": "question 9"
+  },
+  {
+   "id": "netdata-10",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Quel script universel d'installation est officiellement recommandé par le projet Netdata pour déployer l'agent sous Linux ?",
+   "choix": [
+    "netdata-installer.bin",
+    "setup.py",
+    "kickstart.sh",
+    "install-agent.sh"
+   ],
+   "reponses": [
+    2
+   ],
+   "detail": "question 10"
+  },
+  {
+   "id": "netdata-11",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Dans quel répertoire système sont placés les fichiers de configuration des alertes et alarmes personnalisées ?",
+   "choix": [
+    "/var/log/netdata/alerts/",
+    "/etc/netdata/health.d/",
+    "/opt/netdata/rules/",
+    "/usr/share/netdata/config/"
+   ],
+   "reponses": [
+    1
+   ],
+   "detail": "question 11"
+  },
+  {
+   "id": "netdata-12",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Quelle commande en ligne de commande permet de recharger la configuration des alertes sans devoir redémarrer le démon Netdata ?",
+   "choix": [
+    "sudo systemctl restart netdata",
+    "sudo netdata reload",
+    "sudo netdatacli reload-health",
+    "sudo killall -HUP netdata"
+   ],
+   "reponses": [
+    2
+   ],
+   "detail": "question 12"
+  },
+  {
+   "id": "netdata-13",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Dans la définition d'une alarme Netdata, à quoi sert le paramètre « delay » (exemple : delay: up 30s down 5m) ?",
+   "choix": [
+    "À différer l'arrêt de la machine virtuelle",
+    "À introduire un effet d'hystérésis pour éviter les déclenchements d'alertes intempestifs ou intermittents",
+    "À brider temporairement l'utilisation du processeur",
+    "À synchroniser l'horloge système avec un serveur NTP"
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "Hystérésis contre le battement d'alertes",
+   "detail": "question 13"
+  },
+  {
+   "id": "netdata-14",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Quel type d'identifiant unique est requis pour sécuriser et autoriser le flux de streaming entre un Child et un Parent ?",
+   "choix": [
+    "Un certificat SSL auto-signé",
+    "Une empreinte SHA-256",
+    "Un identifiant UUID (généré via uuidgen)",
+    "Une clé publique RSA 4096 bits"
+   ],
+   "reponses": [
+    2
+   ],
+   "explication": "UUID (uuidgen)",
+   "detail": "question 14"
+  },
+  {
+   "id": "netdata-15",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Quel outil Linux a été employé lors de la simulation pratique pour saturer le CPU et faire passer l'alarme aux états WARNING puis CRITICAL ?",
+   "choix": [
+    "htop",
+    "stress-ng",
+    "ping -f",
+    "dd if=/dev/urandom"
+   ],
+   "reponses": [
+    1
+   ],
+   "detail": "question 15"
+  },
+  {
+   "id": "netdata-16",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Quel rôle précis joue la plateforme SaaS Netdata Cloud vis-à-vis des métriques brutes des infrastructures surveillées ?",
+   "choix": [
+    "Elle stocke l'ensemble des données brutes sur des disques distants propriétaires",
+    "Elle agit comme un courtier d'affichage unifié sans rapatrier ni stocker les échantillons de métriques brutes",
+    "Elle remplace complètement l'installation d'agents sur les serveurs",
+    "Elle convertit les métriques en requêtes SQL relationnelles"
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "Courtier d'affichage sans stockage centralisé",
+   "detail": "question 16"
+  },
+  {
+   "id": "netdata-17",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Sur quel système d'exploitation le périmètre de supervision matérielle, noyau (kernel) et conteneurs est-il le plus complet ?",
+   "choix": [
+    "Windows Server",
+    "macOS",
+    "FreeBSD",
+    "Linux"
+   ],
+   "reponses": [
+    3
+   ],
+   "detail": "question 17"
+  },
+  {
+   "id": "netdata-18",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Comment est encadré l'usage des fonctionnalités d'investigation avancées de Netdata AI (telles qu'Insights) dans Netdata Cloud ?",
+   "choix": [
+    "Par un système de crédits (avec un quota initial de 10 crédits gratuits accordé aux espaces éligibles)",
+    "Par un abonnement matériel forfaitaire mensuel obligatoire",
+    "Sans aucune restriction ni limite de requêtes pour tous les comptes",
+    "Par un calcul basé sur le nombre de sockets CPU surveillés"
+   ],
+   "reponses": [
+    0
+   ],
+   "explication": "Système de crédits (10 crédits offerts)",
+   "detail": "question 18",
+   "ordreFixe": true
+  },
+  {
+   "id": "netdata-19",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "D'après l'analyse comparative de l'état de l'art, quel goulot d'étranglement majeur rencontre Zabbix lors d'une surveillance haute fréquence à la seconde ?",
+   "choix": [
+    "L'absence complète de support SNMP",
+    "L'effondrement de sa base de données relationnelle centrale sous l'avalanche d'écritures (E/S disques)",
+    "Une incompatibilité totale avec les distributions Linux récentes",
+    "L'impossibilité d'émettre des notifications par e-mail"
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "Saturation E/S de la BDD relationnelle",
+   "detail": "question 19"
+  },
+  {
+   "id": "netdata-20",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Quelle caractéristique fait partie des limites et points de vigilance soulignés dans le document d'étude ?",
+   "choix": [
+    "L'agent refuse de collecter les données de mémoire vive",
+    "Si l'agent reste open source, Netdata Cloud et certaines composantes d'IA sont sous licence fermée (propriétaire)",
+    "Netdata ne prend en charge aucun conteneur Docker ou Kubernetes",
+    "L'outil nécessite obligatoirement une connexion Internet permanente pour surveiller un hôte local"
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "Netdata Cloud et composants IA fermés",
+   "detail": "question 20"
+  }
+ ]
+}

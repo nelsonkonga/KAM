@@ -6,9 +6,11 @@
     "dev": "vite --host 127.0.0.1",
     "build": "vite build",
     "preview": "vite preview --host 127.0.0.1",
-    "test": "node scripts/check-i18n.mjs"
+    "test": "node scripts/check-i18n.mjs && node --test src/revise/logic/*.test.js",
+    "pack:validate": "node scripts/pack-validate.mjs"
   },
   "dependencies": {
+    "katex": "^0.16.22",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },
