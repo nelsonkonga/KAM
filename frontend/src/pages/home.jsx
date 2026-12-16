@@ -4,6 +4,7 @@ import { countdown, formatWhen } from '../format.js'
 import { kindText, useI18n } from '../i18n.js'
 import { navigate } from '../nav.js'
 import { isStandalone, promptInstall } from '../install.js'
+import { collapseInbox } from '../inboxView.js'
 import { MEETING_THUMBS } from '../photos.js'
 import { Empty, Notice, Photo, Skeleton } from '../ui.jsx'
 
@@ -37,9 +38,10 @@ export function Home({ user, zone }) {
 
   const allMeetings = (state.data.agenda.meetings || []).filter((meeting) => meeting.status !== 'cancelled')
   const meetings = allMeetings.slice(0, 4)
-  const unread = (state.data.inbox || []).filter((item) => !item.read).slice(0, 4)
+  const inbox = collapseInbox(state.data.inbox || [], t)
+  const unread = inbox.filter((item) => !item.read).slice(0, 4)
   const todayCount = allMeetings.filter((meeting) => sameDay(meeting.startsAt, zone)).length
-  const unreadCount = (state.data.inbox || []).filter((item) => !item.read).length
+  const unreadCount = inbox.filter((item) => !item.read).length
   const first = String(user.fullName || '').split(/\s+/)[0]
 
   return (

@@ -35,9 +35,9 @@ export function Skeleton({ lines = 3 }) {
   )
 }
 
-export function Photo({ name = 'landingHero', caption = true, className = '' }) {
+export function Photo({ name = 'landingHero', photo: given, caption = true, className = '' }) {
   const { t } = useI18n()
-  const photo = PHOTOS[name] || PHOTOS.landingHero
+  const photo = given || PHOTOS[name] || PHOTOS.landingHero
   return (
     <figure className={`photo ${className}`.trim()}>
       <img src={photo.src} alt={t(photo.alt)} width="1400" height="933" />

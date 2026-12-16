@@ -92,14 +92,19 @@ export function App() {
 
   if (!user) {
     const landing = !parts[0] || parts[0] === 'home'
+    const here = parts[0] || ''
     return (
       <div className={landing ? 'landing-shell' : 'sheet public'}>
         <header className="top public-top">
           <a className="word" href="/" onClick={(event) => go(event, '/')}>{t('app.name')}</a>
           <div className="actions">
             <ThemeButton t={t} />
-            <a className="button ghost" href="/login" onClick={(event) => go(event, '/login')}>{t('nav.login')}</a>
-            <a className="button" href="/register" onClick={(event) => go(event, '/register')}>{t('nav.register')}</a>
+            {here !== 'login' ? (
+              <a className="button ghost" href="/login" onClick={(event) => go(event, '/login')}>{t('nav.login')}</a>
+            ) : null}
+            {here !== 'register' ? (
+              <a className="button" href="/register" onClick={(event) => go(event, '/register')}>{t('nav.register')}</a>
+            ) : null}
           </div>
         </header>
         <main id="content" className="public-main">{page}</main>

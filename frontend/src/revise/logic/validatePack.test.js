@@ -94,6 +94,16 @@ test('entraînement priorise ratées puis neuves', () => {
   assert.equal(picked[1].id, 'n')
 })
 
+test('maîtrise compte les questions non vues', () => {
+  const items = [
+    { id: '1', theme: 'grafana' },
+    { id: '2', theme: 'grafana' },
+    { id: '3', theme: 'grafana' },
+  ]
+  const mastery = masteryByTheme(items, [{ item_id: '1', result: 'correct' }])
+  assert.equal(mastery.grafana, 1 / 3)
+})
+
 test('thème conseillé poids × (1-maîtrise)', () => {
   const themes = [{ id: 'a', poids: 10 }, { id: 'b', poids: 90 }]
   const mastery = masteryByTheme(
