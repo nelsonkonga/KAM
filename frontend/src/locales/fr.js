@@ -331,6 +331,8 @@ export const fr = {
 
   "settings.title": "Réglages",
   "settings.language": "Langue",
+  "settings.languageToFr": "Passer en français",
+  "settings.languageToEn": "Passer en anglais",
   "settings.french": "Français",
   "settings.english": "Anglais",
   "settings.theme": "Apparence",

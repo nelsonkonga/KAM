@@ -101,6 +101,7 @@ export function App() {
             <span>{t('app.name')}</span>
           </a>
           <div className="actions">
+            <LanguageButton />
             <ThemeButton t={t} />
             {here !== 'login' ? (
               <a className="button ghost" href="/login" onClick={(event) => go(event, '/login')}>{t('nav.login')}</a>
@@ -135,6 +136,7 @@ export function App() {
           </span>
         </a>
         <div className="actions">
+          <LanguageButton user={user} onUser={setUser} />
           <ThemeButton t={t} />
           <a className="icon-btn" href="/inbox" onClick={(event) => go(event, '/inbox')} aria-label={t('nav.inbox')}>
             <NavIcon name="inbox" />
@@ -231,6 +233,29 @@ function go(event, path) {
   if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return
   event.preventDefault()
   navigate(path)
+}
+
+function LanguageButton({ user, onUser }) {
+  const { t, lang, setLanguage: setLang } = useI18n()
+  const next = lang === 'fr' ? 'en' : 'fr'
+  return (
+    <button
+      type="button"
+      className="icon-btn lang-btn"
+      onClick={async () => {
+        setLang(next)
+        if (!user || !onUser) return
+        try {
+          onUser(await api('/api/me', { method: 'PATCH', body: { language: next } }))
+        } catch {
+          /* local switch still applies */
+        }
+      }}
+      aria-label={next === 'en' ? t('settings.languageToEn') : t('settings.languageToFr')}
+    >
+      <span aria-hidden="true">{lang === 'fr' ? 'FR' : 'EN'}</span>
+    </button>
+  )
 }
 
 function ThemeButton({ t }) {
