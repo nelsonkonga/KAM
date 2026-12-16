@@ -223,7 +223,7 @@ export function Announce({ user, zone }) {
           <p><strong>{title}</strong></p>
           <p>{group ? group.name : ''}</p>
           <p>{t('common.range', { start: formatWhen(slot.startsAt, zone), end: formatWhen(slot.endsAt, zone) })}</p>
-          <p>{kindText(meetingType)} — {location}</p>
+          <p>{kindText(meetingType)} · {location}</p>
           {error && Array.isArray(error.data?.freeSlots) ? (
             <>
               <h2>{t('announce.alternatives')}</h2>

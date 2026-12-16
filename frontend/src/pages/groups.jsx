@@ -75,7 +75,7 @@ export function Groups({ user }) {
             <li key={change.id}>
               <a href={`/changes/${change.id}`} onClick={(event) => open(event, `/changes/${change.id}`)}>
                 <strong>{change.studentName}</strong>
-                <span>{change.fromGroupName || '—'} → {change.toGroupName}</span>
+                <span>{change.fromGroupName || t('common.empty')} → {change.toGroupName}</span>
                 <span>{kindText(change.status)}</span>
               </a>
             </li>

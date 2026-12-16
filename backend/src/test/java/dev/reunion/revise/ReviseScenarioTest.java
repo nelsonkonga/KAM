@@ -152,6 +152,7 @@ class ReviseScenarioTest {
         var settings = bea.put("/api/revise/settings?subjectId=" + subjectId, Map.of(
                 "remind", true,
                 "remindHour", 19,
+                "remindMinute", 5,
                 "timezone", "Europe/Paris",
                 "dailyGoal", 20,
                 "examAt", "",

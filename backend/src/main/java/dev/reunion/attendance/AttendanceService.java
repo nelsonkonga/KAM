@@ -152,7 +152,7 @@ public class AttendanceService {
         builder.append(texts.text("pdf.title", actor.language())).append(": ").append(meeting.title).append('\n');
         builder.append(texts.text("pdf.when", actor.language())).append(": ")
                 .append(texts.when(meeting.startsAt, actor.language(), info.zone()))
-                .append(" – ")
+                .append(" / ")
                 .append(texts.when(meeting.endsAt, actor.language(), info.zone()))
                 .append('\n');
         builder.append(texts.text("pdf.present", actor.language())).append('\n');

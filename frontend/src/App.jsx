@@ -142,7 +142,9 @@ export function App() {
             <NavIcon name="inbox" />
             {unread > 0 ? <span className="count">{badgeCount(unread)}</span> : null}
           </a>
-          <span className="avatar" aria-hidden="true">{initials(user.fullName)}</span>
+          <a className="avatar" href="/settings" onClick={(event) => go(event, '/settings')} aria-label={t('nav.settings')}>
+            {initials(user.fullName)}
+          </a>
           <button
             type="button"
             className="button ghost logout-btn"
@@ -253,7 +255,7 @@ function LanguageButton({ user, onUser }) {
       }}
       aria-label={next === 'en' ? t('settings.languageToEn') : t('settings.languageToFr')}
     >
-      <span aria-hidden="true">{lang === 'fr' ? 'FR' : 'EN'}</span>
+      <span aria-hidden="true">{next.toUpperCase()}</span>
     </button>
   )
 }

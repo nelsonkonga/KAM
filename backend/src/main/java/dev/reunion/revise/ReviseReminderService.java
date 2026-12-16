@@ -29,7 +29,7 @@ public class ReviseReminderService {
     public int enqueueDue() {
         Instant now = clock.now();
         var rows = jdbc.sql("""
-                        SELECT rs.student_id, rs.subject_id, rs.remind_hour, rs.quiet_start, rs.quiet_end,
+                        SELECT rs.student_id, rs.subject_id, rs.remind_hour, rs.remind_minute, rs.quiet_start, rs.quiet_end,
                                rs.timezone, rs.last_reminded_on, rs.daily_goal, s.class_id, s.title,
                                st.preferred_language
                         FROM revise_settings rs
@@ -41,6 +41,7 @@ public class ReviseReminderService {
                         rs.getLong("student_id"),
                         rs.getLong("subject_id"),
                         rs.getInt("remind_hour"),
+                        rs.getInt("remind_minute"),
                         rs.getObject("quiet_start") == null ? null : rs.getInt("quiet_start"),
                         rs.getObject("quiet_end") == null ? null : rs.getInt("quiet_end"),
                         rs.getString("timezone"),
@@ -60,7 +61,7 @@ public class ReviseReminderService {
             }
             ZonedDateTime local = now.atZone(zone);
             if (row.lastReminded != null && row.lastReminded.equals(local.toLocalDate())) continue;
-            if (local.getHour() != row.hour) continue;
+            if (local.getHour() != row.hour || local.getMinute() != row.minute) continue;
             if (quiet(local.getHour(), row.quietStart, row.quietEnd)) continue;
             int due = jdbc.sql("""
                             SELECT COUNT(*) FROM card_state
@@ -98,7 +99,7 @@ public class ReviseReminderService {
     }
 
     private static String title(String language, String subject) {
-        return "en".equals(language) ? "Reviews — " + subject : "Révisions — " + subject;
+        return "en".equals(language) ? "Reviews: " + subject : "Révisions: " + subject;
     }
 
     private static String body(String language, String subject, int n) {
@@ -111,6 +112,7 @@ public class ReviseReminderService {
             long studentId,
             long subjectId,
             int hour,
+            int minute,
             Integer quietStart,
             Integer quietEnd,
             String timezone,

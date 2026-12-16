@@ -28,7 +28,7 @@ function descriptionFor(pack, source) {
   const text = stripMarkdown(fiche?.contenu || '')
   if (text.length > 48) return text.slice(0, 220).replace(/\s+\S*$/, '') + (text.length > 220 ? '…' : '')
   const n = (source.ordre_officiel || []).length
-  return `${exposeTitle(source)} — QCM de l'exposé, ${n} questions.`
+  return `${exposeTitle(source)} : QCM de l'exposé, ${n} questions.`
 }
 
 function fillFiche(fiche, items) {

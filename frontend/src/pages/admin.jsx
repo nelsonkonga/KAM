@@ -192,7 +192,7 @@ export function Admin({ zone }) {
           <li key={item.id} className="row-line">
             <span className="status status-course">{t('agenda.course')}</span>
             <span>{weekdayName(item.dayOfWeek)}</span>
-            <span>{blockClock(item.startBlock)} – {blockClock(item.endBlock)}</span>
+            <span>{blockClock(item.startBlock)} à {blockClock(item.endBlock)}</span>
             <strong>{item.label}</strong>
             <Button type="button" variant="ghost" onClick={() => removeBlock(item.id)}>{t('admin.removeBlock')}</Button>
           </li>

@@ -65,7 +65,7 @@ export function Agenda({ zone }) {
                   <article key={`${course.dayOfWeek}-${course.startBlock}-${course.label}`} className="slot course">
                     <span className="status status-course">{t('agenda.course')}</span>
                     <strong>{course.label}</strong>
-                    <span>{blockClock(course.startBlock)} – {blockClock(course.endBlock)}</span>
+                    <span>{blockClock(course.startBlock)} à {blockClock(course.endBlock)}</span>
                   </article>
                 ))}
                 {meetings.map((meeting) => (

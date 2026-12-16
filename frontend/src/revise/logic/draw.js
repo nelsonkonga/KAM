@@ -19,6 +19,10 @@ export function shuffleChoices(item, rng = Math.random) {
   }
 }
 
+export function missedResult(result) {
+  return result === 'incorrect' || result === 'again'
+}
+
 export function pickPractice(items, { theme, source, unseenFirst = true, missedIds = new Set(), seenIds = new Set(), dueIds = new Set(), count = 10, rng = Math.random } = {}) {
   let pool = items.filter((item) => item.type !== 'flashcard')
   if (theme) pool = pool.filter((item) => item.theme === theme)
