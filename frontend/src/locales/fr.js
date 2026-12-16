@@ -134,6 +134,7 @@ export const fr = {
   "home.continue": "Continuer",
   "home.seeAll": "Voir tout",
   "home.readAll": "Tout lire",
+  "home.openInbox": "Ouvrir la boîte",
   "home.shortcuts": "Raccourcis",
 
   "agenda.title": "Agenda de la semaine",
@@ -247,10 +248,13 @@ export const fr = {
   "votes.deadline": "Échéance {when}",
 
   "inbox.title": "Boîte de réception",
+  "inbox.kicker": "Messages de la promo",
+  "inbox.summary": "{n} non lu(s)",
   "inbox.empty": "La boîte est vide.",
   "inbox.read": "Lu",
   "inbox.unread": "Non lu",
   "inbox.mark": "Marquer comme lu",
+  "inbox.markAll": "Tout marquer comme lu",
 
   "registry.title": "Registre",
   "registry.empty": "Aucune entrée vous concernant.",
@@ -319,12 +323,23 @@ export const fr = {
   "settings.pushDone": "Cet appareil est abonné.",
   "settings.ios": "Sur iPhone : partage, puis « Sur l'écran d'accueil ». Le push n'arrive qu'une fois l'application installée.",
   "settings.android": "Sur Android : menu du navigateur, puis « Installer l'application » ou « Ajouter à l'écran d'accueil ».",
+  "settings.linux": "Sur Ubuntu : Chrome ou Chromium, icône d'installation dans la barre d'adresse, ou menu puis « Installer la page en tant qu'application ». Firefox n'installe pas les PWA.",
   "settings.saved": "Réglage enregistré.",
   "settings.profile": "Nom affiché",
 
   "onboarding.title": "Installer KAM",
-  "onboarding.lead": "L'application se pose sur l'écran d'accueil. Les notifications du téléphone doublent la boîte de réception, elles ne la remplacent pas.",
+  "onboarding.lead": "L'application se pose sur l'écran d'accueil ou dans le menu des applications Linux. Les notifications du téléphone doublent la boîte de réception, elles ne la remplacent pas.",
   "onboarding.continue": "Continuer",
+
+  "install.cta": "Installer l'application",
+  "install.installed": "KAM est déjà installée sur cet appareil.",
+  "install.helpTitle": "Si rien ne s'ouvre, installez-la depuis le navigateur :",
+  "install.chrome": "Chrome ou Chromium : icône + dans la barre d'adresse, ou menu ⋮ puis Installer la page en tant qu'application.",
+  "install.edge": "Edge : menu ⋯ puis Applications, Installer ce site en tant qu'application.",
+  "install.firefox": "Firefox n'installe pas les PWA. Ouvrez KAM dans Chrome ou Chromium.",
+  "install.safari": "Safari : bouton Partager, puis Sur l'écran d'accueil.",
+  "install.other": "Ouvrez KAM dans Chrome ou Chromium, puis Installez la page en tant qu'application.",
+  "install.linuxHint": "Après installation, KAM apparaît dans les applications Ubuntu, comme une fenêtre séparée.",
 
   "state.loading": "Chargement",
   "state.empty": "Rien à montrer.",

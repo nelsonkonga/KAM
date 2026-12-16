@@ -245,6 +245,17 @@ public class NotificationService implements MeetingNotifications, ClassAlerts, V
                 .update();
     }
 
+    @Transactional
+    public int markAllRead(StudentPrincipal actor) {
+        return jdbc.sql("""
+                        UPDATE notification SET read_at = :now
+                        WHERE student_id = :student AND channel = 'application' AND status = 'sent' AND read_at IS NULL
+                        """)
+                .param("now", Timestamp.from(clock.now()))
+                .param("student", actor.id())
+                .update();
+    }
+
     public Map<String, Object> pushConfig() {
         return Map.of(
                 "publicKey", push.publicKey() == null ? "" : push.publicKey(),

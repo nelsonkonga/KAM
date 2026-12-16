@@ -3,6 +3,7 @@ import { api } from '../api.js'
 import { countdown, formatWhen } from '../format.js'
 import { kindText, useI18n } from '../i18n.js'
 import { navigate } from '../nav.js'
+import { isStandalone, promptInstall } from '../install.js'
 import { MEETING_THUMBS } from '../photos.js'
 import { Empty, Notice, Photo, Skeleton } from '../ui.jsx'
 
@@ -105,7 +106,7 @@ export function Home({ user, zone }) {
           <section className="dashboard-panel alerts-panel">
             <div className="section-head">
               <div><p className="eyebrow">{t('home.alertEyebrow')}</p><h2>{t('home.alerts')}</h2></div>
-              <a href="/inbox" onClick={open('/inbox')}>{t('home.readAll')} <span aria-hidden="true">→</span></a>
+              <a href="/inbox" onClick={open('/inbox')}>{t('home.openInbox')} <span aria-hidden="true">→</span></a>
             </div>
             {unread.length === 0 ? <p className="quiet empty-inline">{t('home.noAlerts')}</p> : (
               <ul className="alert-list">
@@ -118,7 +119,11 @@ export function Home({ user, zone }) {
           <section className="dashboard-panel quick-panel">
             <div className="section-head"><div><p className="eyebrow">{t('home.quickEyebrow')}</p><h2>{t('home.shortcuts')}</h2></div></div>
             <div className="shortcut-row">
-              <a href="/start" onClick={open('/start')}><span className="shortcut-icon">↗</span><strong>{t('home.install')}</strong><span>{t('home.installHint')}</span></a>
+              <button type="button" className="shortcut-link" onClick={async () => {
+                if (isStandalone()) { navigate('/start'); return }
+                const result = await promptInstall()
+                if (result !== 'installed') navigate('/start')
+              }}><span className="shortcut-icon">↗</span><strong>{t('home.install')}</strong><span>{t('home.installHint')}</span></button>
               <a href="/revise" onClick={open('/revise')}><span className="shortcut-icon">✳</span><strong>{t('nav.revise')}</strong><span>{t('home.reviseHint')}</span></a>
             </div>
           </section>

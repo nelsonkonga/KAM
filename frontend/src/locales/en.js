@@ -134,6 +134,7 @@ export const en = {
   "home.continue": "Continue",
   "home.seeAll": "See all",
   "home.readAll": "Read all",
+  "home.openInbox": "Open inbox",
   "home.shortcuts": "Shortcuts",
 
   "agenda.title": "Week agenda",
@@ -247,10 +248,13 @@ export const en = {
   "votes.deadline": "Deadline {when}",
 
   "inbox.title": "Inbox",
+  "inbox.kicker": "Class messages",
+  "inbox.summary": "{n} unread",
   "inbox.empty": "The inbox is empty.",
   "inbox.read": "Read",
   "inbox.unread": "Unread",
   "inbox.mark": "Mark as read",
+  "inbox.markAll": "Mark all as read",
 
   "registry.title": "Registry",
   "registry.empty": "No entry concerns you.",
@@ -319,12 +323,23 @@ export const en = {
   "settings.pushDone": "This device is subscribed.",
   "settings.ios": "On iPhone: Share, then Add to Home Screen. Push arrives only after the app is installed.",
   "settings.android": "On Android: the browser menu, then Install app or Add to Home screen.",
+  "settings.linux": "On Ubuntu: Chrome or Chromium, install icon in the address bar, or menu then Install page as app. Firefox does not install PWAs.",
   "settings.saved": "Setting saved.",
   "settings.profile": "Display name",
 
   "onboarding.title": "Install KAM",
-  "onboarding.lead": "The app sits on the home screen. Phone notifications double the inbox. They do not replace it.",
+  "onboarding.lead": "The app sits on the home screen or in the Linux applications menu. Phone notifications double the inbox. They do not replace it.",
   "onboarding.continue": "Continue",
+
+  "install.cta": "Install the app",
+  "install.installed": "KAM is already installed on this device.",
+  "install.helpTitle": "If nothing opens, install it from the browser:",
+  "install.chrome": "Chrome or Chromium: install icon in the address bar, or menu then Install page as app.",
+  "install.edge": "Edge: menu then Apps, Install this site as an app.",
+  "install.firefox": "Firefox does not install PWAs. Open KAM in Chrome or Chromium.",
+  "install.safari": "Safari: Share, then Add to Home Screen.",
+  "install.other": "Open KAM in Chrome or Chromium, then Install page as app.",
+  "install.linuxHint": "After install, KAM appears in Ubuntu applications as its own window.",
 
   "state.loading": "Loading",
   "state.empty": "Nothing to show.",
