@@ -80,10 +80,20 @@ Variables :
 - `DB_MIGRATION_USER` = `postgres.<ref>`
 - `DB_POOL_SIZE` = `4`
 - `VAPID_SUBJECT` = `mailto:kam@localhost`, ou un mailto réel
-- `SMTP_HOST` = l'hôte SMTP. Sans fournisseur, `localhost` laisse l'API démarrer ; l'envoi échoue jusqu'au remplacement.
+- `SMTP_HOST` = l'hôte SMTP. `localhost` laisse l'API démarrer mais **aucun mail ne part** (mot de passe oublié, confirmation).
 - `SMTP_PORT` = `587`
-- `SMTP_USER` = l'utilisateur SMTP, ou vide
-- `EMAIL_FROM` = l'adresse d'expéditeur
+- `SMTP_USER` = l'utilisateur SMTP
+- `EMAIL_FROM` = l'adresse d'expéditeur, la même que le compte SMTP
+
+Gmail n'a pas besoin d'un projet Google Cloud. Compte Google → Validation en 2 étapes → [Mots de passe des applications](https://myaccount.google.com/apppasswords) → mot de passe à 16 caractères. Variables :
+
+- `SMTP_HOST` = `smtp.gmail.com`
+- `SMTP_PORT` = `587`
+- `SMTP_USER` = l'adresse Gmail complète
+- `SMTP_PASSWORD` = le mot de passe d'application (pas le mot de passe du compte)
+- `EMAIL_FROM` = la même adresse Gmail
+
+Plus simple pour une promo : [Brevo](https://www.brevo.com/) (SMTP `smtp-relay.brevo.com`, port 587, identifiant = l'e-mail Brevo, mot de passe = clé SMTP). Relancer le job `azure` du workflow `ci` après avoir enregistré les secrets.
 
 `<ref>` est Reference ID, dans Supabase, Project Settings, General. L'éditeur SQL du projet doit avoir exécuté `deploy/supabase/bootstrap.sql` avec le même mot de passe que `DB_PASSWORD`, avant le premier démarrage.
 

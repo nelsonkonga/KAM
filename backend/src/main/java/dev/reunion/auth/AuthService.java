@@ -297,6 +297,9 @@ public class AuthService {
     }
 
     public void forgotPassword(String email) {
+        if (!channels.emailAvailable()) {
+            throw new ApiException(ErrorCode.MAIL_UNAVAILABLE);
+        }
         String normalized = email == null ? "" : email.trim().toLowerCase(Locale.ROOT);
         var row = jdbc.sql("""
                         SELECT id, preferred_language, email_verified
@@ -312,8 +315,12 @@ public class AuthService {
         String language = (String) row.get()[1];
         String token = TokenHasher.newToken();
         transactions.executeWithoutResult(status -> storeToken(studentId, "password_reset", token, Duration.ofHours(1), null));
-        this.email.send(normalized, texts.text("email.reset.subject", language),
-                texts.text("email.reset.body", language, baseUrl + "/reset?token=" + token));
+        try {
+            this.email.send(normalized, texts.text("email.reset.subject", language),
+                    texts.text("email.reset.body", language, baseUrl + "/reset?token=" + token));
+        } catch (RuntimeException exception) {
+            throw new ApiException(ErrorCode.MAIL_UNAVAILABLE);
+        }
     }
 
     @Transactional

@@ -23,7 +23,8 @@ public enum ErrorCode {
     NOT_RECORDED(409),
     SMS_FORBIDDEN(400),
     SIGNATURE(401),
-    CALCULATION_UNAVAILABLE(503);
+    CALCULATION_UNAVAILABLE(503),
+    MAIL_UNAVAILABLE(503);
 
     private final int status;
 
