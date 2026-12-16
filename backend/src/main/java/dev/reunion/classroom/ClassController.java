@@ -36,6 +36,11 @@ public class ClassController {
         return classes.parameters(current.require());
     }
 
+    @PostMapping("/api/class/invite")
+    public Map<String, Object> rotateInvite() {
+        return classes.rotateInvite(current.require());
+    }
+
     @PatchMapping("/api/class/parameters")
     public Map<String, Object> updateParameters(@RequestBody Map<String, Object> body) {
         var actor = current.require();

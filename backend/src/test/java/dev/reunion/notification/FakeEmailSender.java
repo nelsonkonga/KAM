@@ -32,4 +32,9 @@ public class FakeEmailSender implements EmailSender {
         }
         sent.add(new CapturedEmail(to, subject, body));
     }
+
+    @Override
+    public boolean probe() {
+        return !fail.get();
+    }
 }

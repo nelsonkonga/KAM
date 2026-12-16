@@ -54,6 +54,9 @@ app:
   email:
     from: ${EMAIL_FROM:noreply@localhost}
     webhook-secret: ${EMAIL_WEBHOOK_SECRET:}
+  sms:
+    url: ${SMS_URL:}
+    token: ${SMS_TOKEN:}
   security:
     login-max-failures: 5
     login-window-minutes: 15

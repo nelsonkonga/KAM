@@ -27,7 +27,8 @@ public class AuthController {
         this.jdbc = jdbc;
     }
 
-    public record RegisterRequest(String fullName, String email, String password, String className) {
+    public record RegisterRequest(String fullName, String email, String password, String className,
+                                 String inviteCode, String matricule, String phone, Boolean smsConsent) {
     }
 
     public record LoginRequest(String email, String password) {
@@ -53,10 +54,27 @@ public class AuthController {
         return Map.of("status", "ok", "token", token.getToken());
     }
 
+    @GetMapping("/api/auth/channels")
+    public Map<String, Object> channels() {
+        return auth.bootstrap();
+    }
+
+    @GetMapping("/api/auth/invite/{code}")
+    public Map<String, Object> invite(@org.springframework.web.bind.annotation.PathVariable String code) {
+        return auth.invitePreview(code);
+    }
+
     @PostMapping("/api/auth/register")
-    public Map<String, String> register(@RequestBody RegisterRequest request) {
-        auth.register(request.fullName(), request.email(), request.password(), request.className());
-        return Map.of("status", "ok");
+    public Map<String, Object> register(@RequestBody RegisterRequest request) {
+        return auth.register(
+                request.fullName(),
+                request.email(),
+                request.password(),
+                request.className(),
+                request.inviteCode(),
+                request.matricule(),
+                request.phone(),
+                Boolean.TRUE.equals(request.smsConsent()));
     }
 
     @PostMapping("/api/auth/verify-email")

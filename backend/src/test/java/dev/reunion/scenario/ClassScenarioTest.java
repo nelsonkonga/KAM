@@ -71,10 +71,10 @@ class ClassScenarioTest {
         var cyril = user();
         var dora = user();
 
-        ada.register("Ada", "ada@classe.test", "L3 Informatique");
-        bea.register("Bea", "bea@classe.test", null);
-        cyril.register("Cyril", "cyril@classe.test", null);
-        dora.register("Dora", "dora@classe.test", null);
+        String invite = ada.register("Ada", "ada@classe.test", "L3 Informatique");
+        bea.register("Bea", "bea@classe.test", null, invite);
+        cyril.register("Cyril", "cyril@classe.test", null, invite);
+        dora.register("Dora", "dora@classe.test", null, invite);
         var unverified = ada.post("/api/auth/login", Map.of("email", "ada@classe.test", "password", PASSWORD));
         assertEquals(403, unverified.status(), unverified.body);
         assertEquals("EMAIL_NOT_VERIFIED", code(unverified));
@@ -358,17 +358,32 @@ class ClassScenarioTest {
             this.emails = emails;
         }
 
-        void register(String name, String email, String className) throws Exception {
+        String register(String name, String email, String className) throws Exception {
+            return register(name, email, className, null);
+        }
+
+        String register(String name, String email, String className, String invite) throws Exception {
             prepare();
             var body = new LinkedHashMap<String, Object>();
             body.put("fullName", name);
             body.put("email", email);
             body.put("password", PASSWORD);
+            body.put("matricule", "M-" + email.replace("@", "-"));
+            body.put("phone", phoneFor(email));
             if (className != null) {
                 body.put("className", className);
             }
+            if (invite != null) {
+                body.put("inviteCode", invite);
+            }
             var reply = post("/api/auth/register", body);
             assertEquals(200, reply.status(), reply.body);
+            return json.readTree(reply.body).path("inviteCode").asString();
+        }
+
+        private static String phoneFor(String email) {
+            int n = Math.floorMod(email.hashCode(), 90_000_000) + 10_000_000;
+            return "+2376" + n;
         }
 
         void verify(String email) throws Exception {
