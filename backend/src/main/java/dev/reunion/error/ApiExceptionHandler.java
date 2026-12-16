@@ -3,6 +3,7 @@ package dev.reunion.error;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.ResponseEntity;
+import org.springframework.mail.MailException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -26,6 +27,13 @@ public class ApiExceptionHandler {
                 .distinct()
                 .toList();
         return ResponseEntity.badRequest().body(Map.of("code", "VALIDATION", "fields", fields));
+    }
+
+    @ExceptionHandler(MailException.class)
+    public ResponseEntity<Map<String, Object>> mail(MailException exception) {
+        log.warn("mail unavailable", exception);
+        return ResponseEntity.status(ErrorCode.MAIL_UNAVAILABLE.status())
+                .body(Map.of("code", "MAIL_UNAVAILABLE"));
     }
 
     @ExceptionHandler(Exception.class)

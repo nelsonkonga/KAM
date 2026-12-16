@@ -123,6 +123,7 @@ export const fr = {
   "error.SMS_FORBIDDEN": "Le SMS n'est pas un canal d'envoi.",
   "error.SIGNATURE": "La signature du message n'est pas valable.",
   "error.CALCULATION_UNAVAILABLE": "Le calcul de viabilité n'est pas disponible.",
+  "error.MAIL_UNAVAILABLE": "L'envoi d'e-mail ne passe pas pour le moment. Le serveur SMTP n'est pas joignable.",
   "error.ERREUR": "Une erreur est survenue.",
   "error.NETWORK": "Le serveur ne répond pas. Vérifiez la connexion.",
 

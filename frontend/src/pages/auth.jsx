@@ -180,10 +180,12 @@ export function Forgot() {
   const [email, setEmail] = useState('')
   const [error, setError] = useState(null)
   const [done, setDone] = useState(false)
+  const mailOk = channels?.channels?.email?.available !== false
 
   async function submit(event) {
     event.preventDefault()
     setError(null)
+    setDone(false)
     try {
       await api('/api/auth/forgot-password', { method: 'POST', body: { email, password: '' } })
       setDone(true)
@@ -204,7 +206,7 @@ export function Forgot() {
         </Field>
         <Notice error={error} />
         <Ok text={done ? t('auth.sent') : ''} />
-        <Button type="submit">{t('auth.forgotSubmit')}</Button>
+        <Button type="submit" disabled={!mailOk}>{t('auth.forgotSubmit')}</Button>
       </form>
     </section>
   )

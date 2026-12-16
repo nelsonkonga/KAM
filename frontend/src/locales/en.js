@@ -123,6 +123,7 @@ export const en = {
   "error.SMS_FORBIDDEN": "SMS is not a sending channel.",
   "error.SIGNATURE": "The message signature is not valid.",
   "error.CALCULATION_UNAVAILABLE": "The viability calculation is not available.",
+  "error.MAIL_UNAVAILABLE": "Email is not going out right now. The SMTP server is unreachable.",
   "error.ERREUR": "Something went wrong.",
   "error.NETWORK": "The server is not answering. Check the connection.",
 
