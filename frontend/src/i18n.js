@@ -40,6 +40,12 @@ export function errorText(code) {
   return value === key ? t('error.ERREUR') : value
 }
 
+export function reasonText(reason) {
+  const key = `field.reason.${reason || 'invalid'}`
+  const value = t(key)
+  return value === key ? t('field.reason.invalid') : value
+}
+
 export function kindText(value) {
   if (value === null || value === undefined || value === '') return ''
   const key = `kind.${value}`

@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react'
+import { cloneElement, isValidElement, useEffect, useState } from 'react'
 import { api } from './api.js'
 import { formatWhen } from './format.js'
-import { errorText, useI18n } from './i18n.js'
+import { fieldErrorsFromApi, fieldKey } from './forms.js'
+import { errorText, reasonText, useI18n } from './i18n.js'
 import { installKind, installState, promptInstall, watchInstall } from './install.js'
 import { navigate } from './nav.js'
 import { PHOTOS } from './photos.js'
@@ -15,12 +16,23 @@ export function Button({ variant, children, ...props }) {
   )
 }
 
-export function Field({ id, label, hint, children }) {
+export function Field({ id, label, hint, error, children }) {
+  const hintId = hint ? `${id}-hint` : ''
+  const errorId = error ? `${id}-error` : ''
+  const described = [hintId, errorId].filter(Boolean).join(' ')
+  const control = isValidElement(children)
+    ? cloneElement(children, {
+      id: children.props.id || id,
+      'aria-invalid': error ? true : children.props['aria-invalid'],
+      'aria-describedby': [children.props['aria-describedby'], described].filter(Boolean).join(' ') || undefined,
+    })
+    : children
   return (
-    <div className="field">
+    <div className={`field${error ? ' has-error' : ''}`}>
       <label htmlFor={id}>{label}</label>
-      {children}
-      {hint ? <p className="hint" id={`${id}-hint`}>{hint}</p> : null}
+      {control}
+      {hint ? <p className="hint" id={hintId}>{hint}</p> : null}
+      {error ? <p className="field-error" id={errorId} role="alert">{error}</p> : null}
     </div>
   )
 }
@@ -98,13 +110,28 @@ function Glyph({ kind }) {
   )
 }
 
-export function Notice({ error, zone }) {
+export function Notice({ error, zone, fieldErrors }) {
   const { t } = useI18n()
-  if (!error) return null
-  const conflicts = Array.isArray(error.data?.conflicts) ? error.data.conflicts : []
+  if (!error && (!fieldErrors || !Object.keys(fieldErrors).length)) return null
+  const conflicts = Array.isArray(error?.data?.conflicts) ? error.data.conflicts : []
+  const fields = fieldErrors && Object.keys(fieldErrors).some((name) => fieldErrors[name]) ? fieldErrors : fieldErrorsFromApi(error)
+  const names = Object.keys(fields).filter((name) => fields[name])
+  const detail = error?.data?.detail
   return (
-    <div className="notice" role="alert">
-      <p>{errorText(error.code)}</p>
+    <div className="notice" role="alert" id="form-errors" tabIndex={-1}>
+      <p>{error ? errorText(error.code) : t('error.VALIDATION')}</p>
+      {names.length > 0 ? (
+        <ul className="error-list">
+          {names.map((name) => (
+            <li key={name}>
+              <a href={`#${name}`}>{t(fieldKey(name))}</a>
+              {': '}
+              {reasonText(fields[name])}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      {detail && names.length === 0 ? <p>{String(detail)}</p> : null}
       {conflicts.length > 0 ? (
         <ul className="plain">
           {conflicts.map((item, index) => (

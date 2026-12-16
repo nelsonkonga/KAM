@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { api } from '../api.js'
+import { firstField } from '../forms.js'
 import { formatWhen } from '../format.js'
-import { kindText, useI18n } from '../i18n.js'
+import { kindText, reasonText, useI18n } from '../i18n.js'
 import { navigate } from '../nav.js'
 import { Button, Empty, Field, Notice, Ok, Skeleton } from '../ui.jsx'
 
@@ -15,6 +16,7 @@ export function Votes({ user, zone }) {
   const [question, setQuestion] = useState('')
   const [options, setOptions] = useState('')
   const [hours, setHours] = useState(24)
+  const [fields, setFields] = useState({})
 
   useEffect(() => {
     let live = true
@@ -32,6 +34,17 @@ export function Votes({ user, zone }) {
     event.preventDefault()
     setError(null)
     const lines = options.split('\n').map((line) => line.trim()).filter(Boolean)
+    const local = {}
+    if (level === 'group' && !groupId) local.vgroup = 'required'
+    if (!String(question).trim()) local.question = 'required'
+    if (lines.length < 2) local.options = 'tooShort'
+    if (Object.keys(local).length) {
+      setFields(local)
+      setError({ code: 'VALIDATION', data: { fields: Object.keys(local), reasons: local } })
+      document.getElementById(firstField(local))?.focus()
+      return
+    }
+    setFields({})
     try {
       const created = await api('/api/votes', {
         method: 'POST',
@@ -55,7 +68,7 @@ export function Votes({ user, zone }) {
   return (
     <section className="rise">
       <h1>{t('votes.title')}</h1>
-      <Notice error={error} zone={zone} />
+      <Notice error={error} zone={zone} fieldErrors={fields} />
       {votes && votes.length === 0 ? <Empty text={t('votes.empty')} /> : (
         <ul className="cards">
           {(votes || []).map((vote) => (
@@ -85,18 +98,18 @@ export function Votes({ user, zone }) {
           ) : null}
         </fieldset>
         {level === 'group' ? (
-          <Field id="vgroup" label={t('votes.group')}>
+          <Field id="vgroup" label={t('votes.group')} error={fields.vgroup ? reasonText(fields.vgroup) : ''}>
             <select id="vgroup" value={groupId} onChange={(event) => setGroupId(event.target.value)} required>
               <option value="" />
               {groups.map((group) => <option key={group.id} value={group.id}>{group.name}</option>)}
             </select>
           </Field>
         ) : null}
-        <Field id="question" label={t('votes.question')}>
-          <input id="question" value={question} onChange={(event) => setQuestion(event.target.value)} required />
+        <Field id="question" label={t('votes.question')} error={fields.question ? reasonText(fields.question) : ''}>
+          <input id="question" value={question} onChange={(event) => { setQuestion(event.target.value); setFields((row) => ({ ...row, question: undefined })) }} required />
         </Field>
-        <Field id="options" label={t('votes.options')} hint={t('votes.optionHint')}>
-          <textarea id="options" value={options} onChange={(event) => setOptions(event.target.value)} required />
+        <Field id="options" label={t('votes.options')} hint={t('votes.optionHint')} error={fields.options ? reasonText(fields.options) : ''}>
+          <textarea id="options" value={options} onChange={(event) => { setOptions(event.target.value); setFields((row) => ({ ...row, options: undefined })) }} required />
         </Field>
         <Field id="hours" label={t('votes.duration')}>
           <input id="hours" type="number" value={hours} onChange={(event) => setHours(event.target.value)} required />

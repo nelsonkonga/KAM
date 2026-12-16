@@ -23,7 +23,12 @@ function readCookie(name) {
 
 async function ensureCsrf() {
   if (csrfToken) return
-  const response = await fetch(url('/api/auth/csrf'), { credentials: 'include' })
+  let response
+  try {
+    response = await fetch(url('/api/auth/csrf'), { credentials: 'include' })
+  } catch {
+    throw new ApiError('NETWORK', 0, null)
+  }
   const text = await response.text()
   let data = null
   if (text) {
@@ -33,8 +38,9 @@ async function ensureCsrf() {
       data = null
     }
   }
+  if (!response.ok) throw new ApiError('NETWORK', response.status, data)
   csrfToken = (data && data.token) || readCookie('XSRF-TOKEN')
-  if (!csrfToken) throw new ApiError('CSRF', response.status, data)
+  if (!csrfToken) throw new ApiError('NETWORK', response.status, data)
 }
 
 export async function api(path, options = {}) {
@@ -66,7 +72,11 @@ export async function api(path, options = {}) {
       data = { raw: text }
     }
   }
-  if (!response.ok) throw new ApiError(data && data.code, response.status, data)
+  if (!response.ok) {
+    const code = data && data.code
+    if (!code && response.status >= 500) throw new ApiError('NETWORK', response.status, data)
+    throw new ApiError(code, response.status, data)
+  }
   return data
 }
 
