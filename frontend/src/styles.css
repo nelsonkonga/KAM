@@ -4,8 +4,8 @@
   --paper-3: #eef1f8;
   --ink: #172033;
   --ink-soft: #68748b;
-  --accent: #5146e5;
-  --accent-strong: #4035d0;
+  --accent: #5143fb;
+  --accent-strong: #3d32e8;
   --accent-ink: #ffffff;
   --accent-soft: #eeedff;
   --teal: #0f9b8e;
@@ -123,8 +123,16 @@ small { font-size: 0.84em; }
   color: var(--ink); text-decoration: none; line-height: 1.1;
   font-family: var(--display); font-size: 1.45rem; font-weight: 850; letter-spacing: -0.06em;
 }
-.word span { color: var(--accent); }
-.word small { margin-bottom: 0.25rem; color: var(--ink-soft); font-family: var(--sans); font-size: 0.73rem; font-weight: 600; letter-spacing: 0; }
+.word.lockup { flex-direction: row; align-items: center; gap: 0.65rem; }
+.word-stack { display: flex; flex-direction: column; }
+.word span { color: var(--ink); }
+.word.lockup > span:last-child { color: var(--ink); font-weight: 850; letter-spacing: -0.05em; }
+.word small { margin-bottom: 0.1rem; color: var(--ink-soft); font-family: var(--sans); font-size: 0.73rem; font-weight: 600; letter-spacing: 0; }
+.brand-mark { position: relative; display: inline-grid; width: 2.25rem; height: 2.25rem; flex: 0 0 auto; }
+.brand-mark img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.brand-mark .brand-mark-dark { display: none; }
+[data-theme="dark"] .brand-mark .brand-mark-light { display: none; }
+[data-theme="dark"] .brand-mark .brand-mark-dark { display: block; }
 .top .actions { align-items: center; flex-wrap: nowrap; gap: 0.65rem; }
 .top .button { min-height: 2.55rem; padding: 0.55rem 1rem; font-size: 0.9rem; }
 
@@ -136,7 +144,7 @@ small { font-size: 0.84em; }
   background: var(--paper-2); border-right: 1px solid var(--line);
 }
 .nav-brand { display: flex; align-items: center; gap: 0.8rem; padding: 0.35rem 0.65rem 1.35rem; border-bottom: 1px solid var(--line); margin-bottom: 0.65rem; }
-.nav-brand-mark { width: 2.65rem; height: 2.65rem; display: grid; place-items: center; flex: 0 0 auto; border-radius: 0.85rem; background: linear-gradient(145deg, var(--accent), #8078ff); color: #fff; font-family: var(--display); font-size: 1.35rem; font-weight: 850; box-shadow: 0 7px 16px color-mix(in srgb, var(--accent) 26%, transparent); }
+.nav-brand .brand-mark { width: 2.65rem; height: 2.65rem; }
 .nav-brand > span:last-child { display: grid; gap: 0.15rem; min-width: 0; }
 .nav-brand strong { font-family: var(--display); font-size: 1.02rem; letter-spacing: -0.03em; }
 .nav-brand small { overflow: hidden; color: var(--ink-soft); font-size: 0.72rem; text-overflow: ellipsis; white-space: nowrap; }

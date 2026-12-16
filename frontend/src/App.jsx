@@ -16,7 +16,7 @@ import { More } from './pages/more.jsx'
 import { Landing } from './pages/landing.jsx'
 import { Revise } from './revise/Revise.jsx'
 import { resolvedTheme, toggleTheme } from './theme.js'
-import { Empty, Notice, Skeleton, badgeCount, initials } from './ui.jsx'
+import { BrandMark, Empty, Notice, Skeleton, badgeCount, initials } from './ui.jsx'
 
 export function App() {
   const { t } = useI18n()
@@ -96,7 +96,10 @@ export function App() {
     return (
       <div className={landing ? 'landing-shell' : 'sheet public'}>
         <header className="top public-top">
-          <a className="word" href="/" onClick={(event) => go(event, '/')}>{t('app.name')}</a>
+          <a className="word lockup" href="/" onClick={(event) => go(event, '/')}>
+            <BrandMark size={36} />
+            <span>{t('app.name')}</span>
+          </a>
           <div className="actions">
             <ThemeButton t={t} />
             {here !== 'login' ? (
@@ -124,9 +127,12 @@ export function App() {
     <div className="shell">
       <a className="skip" href="#content">{t('nav.skip')}</a>
       <header className="top">
-        <a className="word" href="/home" onClick={(event) => go(event, '/home')}>
-          <small>{t('home.class', { name: user.className })}</small>
-          <span>{t('app.name')}</span>
+        <a className="word lockup" href="/home" onClick={(event) => go(event, '/home')}>
+          <BrandMark size={36} />
+          <span className="word-stack">
+            <small>{t('home.class', { name: user.className })}</small>
+            <span>{t('app.name')}</span>
+          </span>
         </a>
         <div className="actions">
           <ThemeButton t={t} />
@@ -153,7 +159,7 @@ export function App() {
       </header>
       <nav className="primary-nav" aria-label={t('nav.primary')}>
         <div className="nav-brand">
-          <span className="nav-brand-mark" aria-hidden="true">{"K"}</span>
+          <BrandMark size={42} />
           <span><strong>{t('app.name')}</strong><small>{t('home.class', { name: user.className })}</small></span>
         </div>
         <p className="nav-caption">{t('nav.primary')}</p>

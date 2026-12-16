@@ -35,21 +35,22 @@ export function Skeleton({ lines = 3 }) {
   )
 }
 
-export function Photo({ name = 'landingHero', photo: given, caption = true, className = '' }) {
+export function Photo({ name = 'landingHero', photo: given, className = '' }) {
   const { t } = useI18n()
   const photo = given || PHOTOS[name] || PHOTOS.landingHero
   return (
     <figure className={`photo ${className}`.trim()}>
       <img src={photo.src} alt={t(photo.alt)} width="1400" height="933" />
-      {caption ? (
-        <figcaption>
-          {t('photo.credit', { name: photo.credit })}{' '}
-          <a href={photo.href}>{t('photo.source')}</a>
-        </figcaption>
-      ) : (
-        <figcaption className="sr-only">{t('photo.credit', { name: photo.credit })}</figcaption>
-      )}
     </figure>
+  )
+}
+
+export function BrandMark({ size = 40 }) {
+  return (
+    <span className="brand-mark" aria-hidden="true">
+      <img className="brand-mark-light" src="/icons/icon-192.png" alt="" width={size} height={size} />
+      <img className="brand-mark-dark" src="/icons/icon-dark.png" alt="" width={size} height={size} />
+    </span>
   )
 }
 

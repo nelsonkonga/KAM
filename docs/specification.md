@@ -193,7 +193,7 @@ Notifications de vote : à l'ouverture, chaque votant reçoit une notification (
 
 - Style sobre et épuré : fond clair, une seule couleur d'accent, typographie nette, animations discrètes et fluides.
 - Mode sombre disponible en option, avec le même soin de contraste.
-- Les images (banque Pexels) servent à l'accueil et aux écrans vides, pas à décorer chaque écran.
+- Les images servent à l'accueil et aux écrans vides, pas à décorer chaque écran. Elles sont stockées dans le dépôt.
 - Priorité à la clarté : créneaux occupés, créneaux libres, conflits et absences se distinguent d'un coup d'œil, sans dépendre de la couleur seule.
 - Langues : français et anglais dès la bêta, avec un sélecteur de langue. Tous les textes sont rangés dans des fichiers de langue, ce qui permet d'ajouter d'autres langues sans toucher au code. Chaque étudiant a une langue préférée, et les e-mails, les notifications et le PDF d'export la suivent.
 - Le registre stocke des codes d'événement indépendants de la langue, traduits à l'affichage.
@@ -840,13 +840,12 @@ PARTIE 4 — ÉCRANS
 4.14 États : chargement avec des silhouettes (skeletons), liste vide, erreur réseau, et « données archivées, accès expiré ».
 Les créneaux occupés par d'autres groupes n'affichent que l'heure et le nom du groupe : jamais le titre ni les participants.
 
-PARTIE 5 — IMAGES (PEXELS)
-- Les images viennent de Pexels, choisies une par une pour leur justesse : étudiants au travail en groupe, espaces d'étude, scènes authentiques et variées. Évite les clichés et les stéréotypes.
+PARTIE 5 — IMAGES
+- Les images sont choisies une par une pour leur justesse : étudiants au travail en groupe, espaces d'étude, scènes authentiques et variées. Évite les clichés et les stéréotypes.
 - Elles servent à l'accueil, à l'onboarding et aux écrans vides, pas à décorer chaque écran.
-- Télécharge les images dans le dépôt, convertis-les en WebP, fournis plusieurs tailles. Ne les charge jamais depuis un lien distant.
+- Les fichiers vivent dans le dépôt, en WebP. Ne les charge jamais depuis un lien distant.
 - Chaque image a un texte alternatif en français et en anglais.
-- Tiens à jour /docs/images.md : photographe, lien d'origine, usage.
-- Si tu ne peux pas accéder à Pexels, ne mets pas une image au hasard : laisse un emplacement propre, signale-le et demande.
+- Tiens à jour /docs/images.md : fichier et usage.
 
 PARTIE 6 — ANIMATIONS
 - Fluides et sobres : transitions entre pages, apparition des listes, retours visuels sur les boutons, changement de vue de l'agenda.

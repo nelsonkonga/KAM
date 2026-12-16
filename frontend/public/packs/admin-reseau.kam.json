@@ -8,7 +8,7 @@
     "niveau": "4GI",
     "description": "Pack AReS + Drive RESEAU_4GI_2026 + scans AdminRéseau (dont SN 2022). CC 2025 : corrigé officiel des scans. QCM Grafana/Auth0/FreeRADIUS/Suricata/gNMIc recoupés avec les PDF Drive.",
     "credits": [
-      "Questions réunies à l’origine dans AReS (Dominique BRIA), réutilisation autorisée",
+      "Questions réunies à l’origine dans AReS, réutilisation autorisée",
       "QCM et exposés RESEAU_4GI_2026 (Drive)",
       "Anciens sujets AdminRéseau 2019, 2022, 2024, 2025 (scans PNG)"
     ]

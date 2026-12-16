@@ -10,7 +10,9 @@ function useChannels() {
     let live = true
     api('/api/auth/channels')
       .then((row) => { if (live) setState(row) })
-      .catch(() => { if (live) setState(null) })
+      .catch(() => {
+        if (live) setState({ channels: { email: { available: false }, sms: { available: false, configured: false } } })
+      })
     return () => { live = false }
   }, [])
   return state
@@ -180,12 +182,16 @@ export function Forgot() {
   const [email, setEmail] = useState('')
   const [error, setError] = useState(null)
   const [done, setDone] = useState(false)
-  const mailOk = channels?.channels?.email?.available !== false
+  const mailOk = channels?.channels?.email?.available === true
 
   async function submit(event) {
     event.preventDefault()
     setError(null)
     setDone(false)
+    if (!mailOk) {
+      setError({ code: 'MAIL_UNAVAILABLE' })
+      return
+    }
     try {
       await api('/api/auth/forgot-password', { method: 'POST', body: { email, password: '' } })
       setDone(true)
@@ -196,10 +202,10 @@ export function Forgot() {
 
   return (
     <section className="narrow rise">
-      <Photo name="inboxHero" caption={false} />
+      <Photo name="inboxHero" />
       <h1>{t('auth.forgotTitle')}</h1>
       <ChannelBanner data={channels} />
-      <p>{t('auth.forgotHelp')}</p>
+      {mailOk ? <p>{t('auth.forgotHelp')}</p> : null}
       <form onSubmit={submit}>
         <Field id="email" label={t('auth.email')}>
           <input id="email" type="email" value={email} onChange={(event) => setEmail(event.target.value)} required />
@@ -241,7 +247,7 @@ export function TokenForm({ purpose }) {
 
   return (
     <section className="narrow rise">
-      <Photo name={purpose === 'reset' ? 'inboxHero' : 'landingStudy'} caption={false} />
+      <Photo name={purpose === 'reset' ? 'inboxHero' : 'landingStudy'} />
       <h1>{purpose === 'reset' ? t('auth.resetTitle') : t('auth.verifyTitle')}</h1>
       {purpose !== 'reset' ? <p>{t('auth.verifyHelp')}</p> : null}
       <form onSubmit={submit}>
