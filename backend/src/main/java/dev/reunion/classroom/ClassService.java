@@ -3,6 +3,7 @@ package dev.reunion.classroom;
 import dev.reunion.clock.AppClock;
 import dev.reunion.error.ApiException;
 import dev.reunion.error.ErrorCode;
+import dev.reunion.error.Validation;
 import dev.reunion.registry.Registry;
 import dev.reunion.registry.RegistryEvent;
 import dev.reunion.security.StudentPrincipal;
@@ -130,7 +131,7 @@ public class ClassService {
     public void importTimetable(StudentPrincipal actor, MultipartFile file) {
         gate.requireAdmin(actor);
         if (file == null || file.isEmpty()) {
-            throw new ApiException(ErrorCode.VALIDATION, Map.of("fields", List.of("file")));
+            throw Validation.of("file", "required");
         }
         List<Parsed> parsed;
         try {

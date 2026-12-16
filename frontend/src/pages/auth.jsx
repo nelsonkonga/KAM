@@ -1,8 +1,25 @@
 import { useEffect, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { api } from '../api.js'
-import { useI18n } from '../i18n.js'
+import { digitsPhone, firstField, looksLikeEmail, mergeServerErrors, validateLogin, validateRegister } from '../forms.js'
+import { reasonText, useI18n } from '../i18n.js'
 import { navigate, routeParts } from '../nav.js'
 import { Button, Field, Notice, Ok, Photo } from '../ui.jsx'
+
+function focusField(name) {
+  const summary = document.getElementById('form-errors')
+  if (summary) {
+    summary.focus()
+    summary.scrollIntoView({ block: 'center', behavior: 'smooth' })
+    return
+  }
+  const node = document.getElementById(name)
+  if (node) node.focus()
+}
+
+function err(code) {
+  return code ? reasonText(code) : ''
+}
 
 function useChannels() {
   const [state, setState] = useState(null)
@@ -41,18 +58,34 @@ export function Login({ onUser }) {
   const { t } = useI18n()
   const channels = useChannels()
   const [error, setError] = useState(null)
+  const [fields, setFields] = useState({})
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
 
   async function submit(event) {
     event.preventDefault()
     setError(null)
+    const local = validateLogin({ email, password })
+    if (Object.keys(local).length) {
+      flushSync(() => {
+        setFields(local)
+        setError({ code: 'VALIDATION', data: { fields: Object.keys(local), reasons: local } })
+      })
+      focusField(firstField(local))
+      return
+    }
+    setFields({})
     try {
       const user = await api('/api/auth/login', { method: 'POST', body: { email, password } })
       onUser(user)
       navigate('/home')
     } catch (caught) {
-      setError(caught)
+      const mapped = mergeServerErrors({}, caught)
+      flushSync(() => {
+        setFields(mapped)
+        setError(caught)
+      })
+      focusField(firstField(mapped) || 'email')
     }
   }
 
@@ -61,14 +94,14 @@ export function Login({ onUser }) {
       <Photo name="landingStudy" />
       <h1>{t('auth.loginTitle')}</h1>
       <ChannelBanner data={channels} />
-      <form onSubmit={submit}>
-        <Field id="email" label={t('auth.email')}>
-          <input id="email" type="email" autoComplete="username" value={email} onChange={(event) => setEmail(event.target.value)} required />
+      <form onSubmit={submit} noValidate>
+        <Notice error={error} fieldErrors={fields} />
+        <Field id="email" label={t('auth.email')} error={err(fields.email)}>
+          <input id="email" type="email" autoComplete="username" value={email} onChange={(event) => { setEmail(event.target.value); setFields((row) => ({ ...row, email: undefined })) }} required />
         </Field>
-        <Field id="password" label={t('auth.password')}>
-          <input id="password" type="password" autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} required />
+        <Field id="password" label={t('auth.password')} error={err(fields.password)}>
+          <input id="password" type="password" autoComplete="current-password" value={password} onChange={(event) => { setPassword(event.target.value); setFields((row) => ({ ...row, password: undefined })) }} required />
         </Field>
-        <Notice error={error} />
         <Button type="submit">{t('auth.submitLogin')}</Button>
       </form>
       <p className="links">
@@ -85,6 +118,7 @@ export function Register() {
   const preset = (query.get('invite') || (parts[0] === 'join' ? parts[1] : '') || '').toUpperCase()
   const bootstrap = useChannels()
   const [error, setError] = useState(null)
+  const [fields, setFields] = useState({})
   const [result, setResult] = useState(null)
   const [classLabel, setClassLabel] = useState('')
   const [form, setForm] = useState({
@@ -108,17 +142,36 @@ export function Register() {
   }, [preset])
 
   function set(key) {
-    return (event) => setForm((current) => ({ ...current, [key]: event.target.value }))
+    return (event) => {
+      const value = event.target.type === 'checkbox' ? event.target.checked : event.target.value
+      setForm((current) => ({ ...current, [key]: value }))
+      setFields((current) => ({ ...current, [key]: undefined }))
+    }
   }
 
   async function submit(event) {
     event.preventDefault()
     setError(null)
+    const local = validateRegister(form, { joinOnly: bootstrap?.hasClass || Boolean(form.inviteCode) })
+    if (Object.keys(local).length) {
+      flushSync(() => {
+        setFields(local)
+        setError({ code: 'VALIDATION', data: { fields: Object.keys(local), reasons: local } })
+      })
+      focusField(firstField(local))
+      return
+    }
+    setFields({})
     try {
       const reply = await api('/api/auth/register', { method: 'POST', body: form })
       setResult(reply)
     } catch (caught) {
-      setError(caught)
+      const mapped = mergeServerErrors({}, caught)
+      flushSync(() => {
+        setFields(mapped)
+        setError(caught)
+      })
+      focusField(firstField(mapped))
     }
   }
 
@@ -133,36 +186,49 @@ export function Register() {
       {classLabel ? <p className="hint">{t('auth.joinClass', { name: classLabel })}</p> : (
         <p className="hint">{joinOnly ? t('auth.inviteHint') : t('auth.createHint')}</p>
       )}
-      <form onSubmit={submit}>
-        <Field id="fullName" label={t('auth.fullName')}>
-          <input id="fullName" value={form.fullName} onChange={set('fullName')} required />
+      <form onSubmit={submit} noValidate>
+        <Notice error={error} fieldErrors={fields} />
+        <Field id="fullName" label={t('auth.fullName')} error={err(fields.fullName)}>
+          <input id="fullName" value={form.fullName} onChange={set('fullName')} required autoComplete="name" />
         </Field>
-        <Field id="matricule" label={t('auth.matricule')} hint={t('auth.matriculeHint')}>
+        <Field id="matricule" label={t('auth.matricule')} hint={t('auth.matriculeHint')} error={err(fields.matricule)}>
           <input id="matricule" value={form.matricule} onChange={set('matricule')} required autoComplete="off" />
         </Field>
-        <Field id="phone" label={t('auth.phone')} hint={t('auth.phoneHint')}>
-          <input id="phone" type="tel" value={form.phone} onChange={set('phone')} required autoComplete="tel" />
+        <Field id="phone" label={t('auth.phone')} hint={t('auth.phoneHint')} error={err(fields.phone)}>
+          <input
+            id="phone"
+            type="tel"
+            value={form.phone}
+            onChange={set('phone')}
+            onBlur={() => {
+              const normalized = digitsPhone(form.phone)
+              if (normalized.match(/^\+[1-9][0-9]{7,14}$/) && normalized !== form.phone) {
+                setForm((current) => ({ ...current, phone: normalized }))
+              }
+            }}
+            required
+            autoComplete="tel"
+          />
         </Field>
-        <Field id="email" label={t('auth.email')}>
+        <Field id="email" label={t('auth.email')} error={err(fields.email)}>
           <input id="email" type="email" autoComplete="email" value={form.email} onChange={set('email')} required />
         </Field>
-        <Field id="password" label={t('auth.password')} hint={t('auth.passwordHint')}>
+        <Field id="password" label={t('auth.password')} hint={t('auth.passwordHint')} error={err(fields.password)}>
           <input id="password" type="password" autoComplete="new-password" value={form.password} onChange={set('password')} required />
         </Field>
         {bootstrap == null ? null : joinOnly ? (
-          <Field id="inviteCode" label={t('auth.inviteCode')}>
+          <Field id="inviteCode" label={t('auth.inviteCode')} error={err(fields.inviteCode)}>
             <input id="inviteCode" value={form.inviteCode} onChange={set('inviteCode')} required autoCapitalize="characters" />
           </Field>
         ) : (
-          <Field id="className" label={t('auth.className')} hint={t('auth.classNameHint')}>
+          <Field id="className" label={t('auth.className')} hint={t('auth.classNameHint')} error={err(fields.className)}>
             <input id="className" value={form.className} onChange={set('className')} required />
           </Field>
         )}
-        <label className="check">
-          <input type="checkbox" checked={form.smsConsent} onChange={(event) => setForm((current) => ({ ...current, smsConsent: event.target.checked }))} />
+        <label className="check sms-consent">
+          <input type="checkbox" checked={form.smsConsent} onChange={set('smsConsent')} />
           {t('auth.smsConsent')}
         </label>
-        <Notice error={error} />
         {result ? (
           <div>
             <Ok text={result.emailSent ? t('auth.sent') : t('auth.noEmail')} />
@@ -183,6 +249,7 @@ export function Forgot() {
   const channels = useChannels()
   const [email, setEmail] = useState('')
   const [error, setError] = useState(null)
+  const [fields, setFields] = useState({})
   const [done, setDone] = useState(false)
   const mailOk = channels?.channels?.email?.available === true
 
@@ -190,6 +257,14 @@ export function Forgot() {
     event.preventDefault()
     setError(null)
     setDone(false)
+    if (!String(email).trim() || !looksLikeEmail(email)) {
+      const local = { email: String(email).trim() ? 'email' : 'required' }
+      setFields(local)
+      setError({ code: 'VALIDATION', data: { fields: ['email'], reasons: local } })
+      focusField('email')
+      return
+    }
+    setFields({})
     if (!mailOk) {
       setError({ code: 'MAIL_UNAVAILABLE' })
       return
@@ -199,6 +274,7 @@ export function Forgot() {
       setDone(true)
     } catch (caught) {
       setError(caught)
+      setFields(mergeServerErrors({}, caught))
     }
   }
 
@@ -207,12 +283,12 @@ export function Forgot() {
       <Photo name="inboxHero" />
       <h1>{t('auth.forgotTitle')}</h1>
       <ChannelBanner data={channels} />
-      {mailOk ? <p>{t('auth.forgotHelp')}</p> : null}
-      <form onSubmit={submit}>
-        <Field id="email" label={t('auth.email')}>
-          <input id="email" type="email" value={email} onChange={(event) => setEmail(event.target.value)} required />
+      {mailOk ? <p>{t('auth.forgotHelp')}</p> : <p className="hint">{t('auth.forgotBlocked')}</p>}
+      <form onSubmit={submit} noValidate>
+        <Notice error={error} fieldErrors={fields} />
+        <Field id="email" label={t('auth.email')} error={err(fields.email)}>
+          <input id="email" type="email" value={email} onChange={(event) => { setEmail(event.target.value); setFields({}) }} required />
         </Field>
-        <Notice error={error} />
         <Ok text={done ? t('auth.sent') : ''} />
         <Button type="submit" disabled={!mailOk}>{t('auth.forgotSubmit')}</Button>
       </form>
@@ -226,11 +302,25 @@ export function TokenForm({ purpose }) {
   const [token, setToken] = useState(params.get('token') || '')
   const [password, setPassword] = useState('')
   const [error, setError] = useState(null)
+  const [fields, setFields] = useState({})
   const [done, setDone] = useState('')
 
   async function submit(event) {
     event.preventDefault()
     setError(null)
+    const local = {}
+    if (!String(token).trim()) local.token = 'required'
+    if (purpose === 'reset') {
+      if (!password) local.password = 'required'
+      else if (password.length < 12) local.password = 'password'
+    }
+    if (Object.keys(local).length) {
+      setFields(local)
+      setError({ code: 'VALIDATION', data: { fields: Object.keys(local), reasons: local } })
+      focusField(firstField(local))
+      return
+    }
+    setFields({})
     try {
       if (purpose === 'reset') {
         await api('/api/auth/reset-password', { method: 'POST', body: { token, password } })
@@ -244,6 +334,7 @@ export function TokenForm({ purpose }) {
       }
     } catch (caught) {
       setError(caught)
+      setFields(mergeServerErrors({}, caught))
     }
   }
 
@@ -252,16 +343,16 @@ export function TokenForm({ purpose }) {
       <Photo name={purpose === 'reset' ? 'inboxHero' : 'landingStudy'} />
       <h1>{purpose === 'reset' ? t('auth.resetTitle') : t('auth.verifyTitle')}</h1>
       {purpose !== 'reset' ? <p>{t('auth.verifyHelp')}</p> : null}
-      <form onSubmit={submit}>
-        <Field id="token" label={t('auth.token')}>
-          <input id="token" value={token} onChange={(event) => setToken(event.target.value)} required />
+      <form onSubmit={submit} noValidate>
+        <Notice error={error} fieldErrors={fields} />
+        <Field id="token" label={t('auth.token')} error={err(fields.token)}>
+          <input id="token" value={token} onChange={(event) => { setToken(event.target.value); setFields((row) => ({ ...row, token: undefined })) }} required />
         </Field>
         {purpose === 'reset' ? (
-          <Field id="password" label={t('auth.newPassword')} hint={t('auth.passwordHint')}>
-            <input id="password" type="password" autoComplete="new-password" value={password} onChange={(event) => setPassword(event.target.value)} required />
+          <Field id="password" label={t('auth.newPassword')} hint={t('auth.passwordHint')} error={err(fields.password)}>
+            <input id="password" type="password" autoComplete="new-password" value={password} onChange={(event) => { setPassword(event.target.value); setFields((row) => ({ ...row, password: undefined })) }} required />
           </Field>
         ) : null}
-        <Notice error={error} />
         <Ok text={done} />
         <Button type="submit">{purpose === 'reset' ? t('auth.resetSubmit') : t('auth.verifySubmit')}</Button>
       </form>

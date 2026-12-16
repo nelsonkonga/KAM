@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { api, logout } from '../api.js'
-import { setLanguage, useI18n } from '../i18n.js'
+import { firstField, mergeServerErrors } from '../forms.js'
+import { reasonText, setLanguage, useI18n } from '../i18n.js'
 import { navigate } from '../nav.js'
 import { applyTheme, themeChoice } from '../theme.js'
 import { Button, Field, InstallPanel, Notice, Ok, Photo } from '../ui.jsx'
@@ -8,6 +9,7 @@ import { Button, Field, InstallPanel, Notice, Ok, Photo } from '../ui.jsx'
 export function Settings({ user, onUser }) {
   const { t, lang } = useI18n()
   const [error, setError] = useState(null)
+  const [fields, setFields] = useState({})
   const [message, setMessage] = useState('')
   const [fullName, setFullName] = useState(user.fullName)
   const [current, setCurrent] = useState('')
@@ -19,12 +21,20 @@ export function Settings({ user, onUser }) {
   async function saveProfile(event) {
     event.preventDefault()
     setError(null)
+    if (!String(fullName).trim()) {
+      const local = { name: 'required' }
+      setFields(local)
+      setError({ code: 'VALIDATION', data: { fields: ['fullName'], reasons: { fullName: 'required' } } })
+      return
+    }
+    setFields({})
     try {
       const updated = await api('/api/me', { method: 'PATCH', body: { fullName, language: lang } })
       onUser(updated)
       setMessage(t('settings.saved'))
     } catch (caught) {
       setError(caught)
+      setFields(mergeServerErrors({}, caught))
     }
   }
 
@@ -48,6 +58,17 @@ export function Settings({ user, onUser }) {
   async function savePassword(event) {
     event.preventDefault()
     setError(null)
+    const local = {}
+    if (!current) local.current = 'required'
+    if (!next) local.next = 'required'
+    else if (next.length < 12) local.next = 'password'
+    if (Object.keys(local).length) {
+      setFields(local)
+      setError({ code: 'VALIDATION', data: { fields: Object.keys(local), reasons: local } })
+      document.getElementById(firstField(local))?.focus()
+      return
+    }
+    setFields({})
     try {
       await api('/api/me/password', { method: 'POST', body: { current, next } })
       setCurrent('')
@@ -55,17 +76,29 @@ export function Settings({ user, onUser }) {
       setMessage(t('settings.saved'))
     } catch (caught) {
       setError(caught)
+      setFields(mergeServerErrors({}, caught))
     }
   }
 
   async function saveEmail(event) {
     event.preventDefault()
     setError(null)
+    const local = {}
+    if (!String(email).trim() || !email.includes('@')) local['new-email'] = email.trim() ? 'email' : 'required'
+    if (!password) local['email-password'] = 'required'
+    if (Object.keys(local).length) {
+      setFields(local)
+      setError({ code: 'VALIDATION', data: { fields: Object.keys(local).map((id) => (id === 'new-email' ? 'email' : id === 'email-password' ? 'password' : id)), reasons: { email: local['new-email'], password: local['email-password'] } } })
+      document.getElementById(firstField(local))?.focus()
+      return
+    }
+    setFields({})
     try {
       await api('/api/me/email', { method: 'POST', body: { password, email } })
       setMessage(t('auth.sent'))
     } catch (caught) {
       setError(caught)
+      setFields(mergeServerErrors({}, caught))
     }
   }
 
@@ -120,7 +153,7 @@ export function Settings({ user, onUser }) {
   return (
     <section className="narrow rise">
       <h1>{t('settings.title')}</h1>
-      <Notice error={error} />
+      <Notice error={error} fieldErrors={fields} />
       <Ok text={message} />
       <div className="actions session-bar">
         <Button
@@ -139,8 +172,8 @@ export function Settings({ user, onUser }) {
         </Button>
       </div>
       <form onSubmit={saveProfile}>
-        <Field id="name" label={t('settings.profile')}>
-          <input id="name" value={fullName} onChange={(event) => setFullName(event.target.value)} required />
+        <Field id="name" label={t('settings.profile')} error={fields.name || fields.fullName ? reasonText(fields.name || fields.fullName) : ''}>
+          <input id="name" value={fullName} onChange={(event) => { setFullName(event.target.value); setFields((row) => ({ ...row, name: undefined, fullName: undefined })) }} required />
         </Field>
         <Button type="submit">{t('common.save')}</Button>
       </form>
@@ -157,21 +190,21 @@ export function Settings({ user, onUser }) {
       </fieldset>
       <form onSubmit={savePassword}>
         <h2>{t('settings.password')}</h2>
-        <Field id="current" label={t('settings.current')}>
-          <input id="current" type="password" autoComplete="current-password" value={current} onChange={(event) => setCurrent(event.target.value)} required />
+        <Field id="current" label={t('settings.current')} error={fields.current ? reasonText(fields.current) : ''}>
+          <input id="current" type="password" autoComplete="current-password" value={current} onChange={(event) => { setCurrent(event.target.value); setFields((row) => ({ ...row, current: undefined })) }} required />
         </Field>
-        <Field id="next" label={t('settings.next')} hint={t('auth.passwordHint')}>
-          <input id="next" type="password" autoComplete="new-password" value={next} onChange={(event) => setNext(event.target.value)} required />
+        <Field id="next" label={t('settings.next')} hint={t('auth.passwordHint')} error={fields.next || fields.password ? reasonText(fields.next || fields.password) : ''}>
+          <input id="next" type="password" autoComplete="new-password" value={next} onChange={(event) => { setNext(event.target.value); setFields((row) => ({ ...row, next: undefined, password: undefined })) }} required />
         </Field>
         <Button type="submit">{t('common.save')}</Button>
       </form>
       <form onSubmit={saveEmail}>
         <h2>{t('settings.email')}</h2>
-        <Field id="new-email" label={t('settings.newEmail')}>
-          <input id="new-email" type="email" value={email} onChange={(event) => setEmail(event.target.value)} required />
+        <Field id="new-email" label={t('settings.newEmail')} error={fields['new-email'] || fields.email ? reasonText(fields['new-email'] || fields.email) : ''}>
+          <input id="new-email" type="email" value={email} onChange={(event) => { setEmail(event.target.value); setFields((row) => ({ ...row, 'new-email': undefined, email: undefined })) }} required />
         </Field>
-        <Field id="email-password" label={t('settings.current')}>
-          <input id="email-password" type="password" value={password} onChange={(event) => setPassword(event.target.value)} required />
+        <Field id="email-password" label={t('settings.current')} error={fields['email-password'] || fields.password ? reasonText(fields['email-password'] || fields.password) : ''}>
+          <input id="email-password" type="password" value={password} onChange={(event) => { setPassword(event.target.value); setFields((row) => ({ ...row, 'email-password': undefined })) }} required />
         </Field>
         <Button type="submit">{t('common.save')}</Button>
       </form>

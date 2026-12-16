@@ -16,6 +16,7 @@ import { More } from './pages/more.jsx'
 import { Landing } from './pages/landing.jsx'
 import { Revise } from './revise/Revise.jsx'
 import { resolvedTheme, toggleTheme } from './theme.js'
+import { GuidedTour, tourDone } from './tour.jsx'
 import { BrandMark, Empty, Notice, Skeleton, badgeCount, initials } from './ui.jsx'
 
 export function App() {
@@ -26,6 +27,7 @@ export function App() {
   const [klass, setKlass] = useState(null)
   const [expired, setExpired] = useState(false)
   const [unread, setUnread] = useState(0)
+  const [tour, setTour] = useState(false)
 
   useEffect(() => {
     const onPath = () => setPath(currentPath())
@@ -70,9 +72,8 @@ export function App() {
 
   useEffect(() => {
     if (!user) return
-    const name = window.location.pathname
-    if (!localStorage.getItem('kam-seen') && (name === '/' || name === '/home')) navigate('/start')
-  }, [user, path])
+    if (!tourDone()) setTour(true)
+  }, [user])
 
   const zone = klass?.timezone || 'UTC'
   const { parts } = routeParts()
@@ -95,6 +96,7 @@ export function App() {
     const here = parts[0] || ''
     return (
       <div className={landing ? 'landing-shell' : 'sheet public'}>
+        <a className="skip" href="#content">{t('nav.skip')}</a>
         <header className="top public-top">
           <a className="word lockup" href="/" onClick={(event) => go(event, '/')}>
             <BrandMark size={36} />
@@ -138,11 +140,11 @@ export function App() {
         <div className="actions">
           <LanguageButton user={user} onUser={setUser} />
           <ThemeButton t={t} />
-          <a className="icon-btn" href="/inbox" onClick={(event) => go(event, '/inbox')} aria-label={t('nav.inbox')}>
+          <a className="icon-btn" href="/inbox" onClick={(event) => go(event, '/inbox')} aria-label={t('nav.inbox')} title={t('nav.inbox')}>
             <NavIcon name="inbox" />
             {unread > 0 ? <span className="count">{badgeCount(unread)}</span> : null}
           </a>
-          <a className="avatar" href="/settings" onClick={(event) => go(event, '/settings')} aria-label={t('nav.settings')}>
+          <a className="avatar" href="/settings" data-tour="profile" onClick={(event) => go(event, '/settings')} aria-label={t('nav.settings')} title={t('nav.settings')}>
             {initials(user.fullName)}
           </a>
           <button
@@ -161,14 +163,14 @@ export function App() {
           </button>
         </div>
       </header>
-      <nav className="primary-nav" aria-label={t('nav.primary')}>
+      <nav className="primary-nav" data-tour="nav" aria-label={t('nav.primary')}>
         <div className="nav-brand">
           <BrandMark size={42} />
           <span><strong>{t('app.name')}</strong><small>{t('home.class', { name: user.className })}</small></span>
         </div>
         <p className="nav-caption">{t('nav.primary')}</p>
         {links.map(([href, label, icon]) => (
-          <a key={href} href={href} aria-current={current(href, parts) ? 'page' : undefined} onClick={(event) => go(event, href)}>
+          <a key={href} href={href} data-tour={icon} aria-current={current(href, parts) ? 'page' : undefined} onClick={(event) => go(event, href)}>
             <NavIcon name={icon} />
             <span>{label}</span>
             {href === '/inbox' && unread > 0 ? <span className="count">{badgeCount(unread)}</span> : null}
@@ -179,6 +181,7 @@ export function App() {
         {klass && klass.status === 'archived' ? <p className="banner" role="status"><span className="status status-archived">{t('status.archived')}</span> {t('state.archived')}</p> : null}
         {expired && parts[0] !== 'registry' ? <Expired user={user} /> : page}
       </main>
+      <GuidedTour active={tour} onDone={() => setTour(false)} />
     </div>
   )
 }
@@ -253,7 +256,9 @@ function LanguageButton({ user, onUser }) {
           /* local switch still applies */
         }
       }}
+      data-tour="lang"
       aria-label={next === 'en' ? t('settings.languageToEn') : t('settings.languageToFr')}
+      title={next === 'en' ? t('settings.languageToEn') : t('settings.languageToFr')}
     >
       <span aria-hidden="true">{next.toUpperCase()}</span>
     </button>
@@ -264,7 +269,7 @@ function ThemeButton({ t }) {
   const [, setTick] = useState(0)
   const dark = resolvedTheme() === 'dark'
   return (
-    <button type="button" className="icon-btn" onClick={() => { toggleTheme(); setTick((n) => n + 1) }} aria-label={dark ? t('settings.themeLight') : t('settings.themeDark')}>
+    <button type="button" className="icon-btn" data-tour="theme" onClick={() => { toggleTheme(); setTick((n) => n + 1) }} aria-label={dark ? t('settings.themeLight') : t('settings.themeDark')} title={dark ? t('settings.themeLight') : t('settings.themeDark')}>
       <NavIcon name={dark ? 'sun' : 'moon'} />
     </button>
   )

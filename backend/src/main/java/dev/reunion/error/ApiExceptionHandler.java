@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 
 @RestControllerAdvice
@@ -22,11 +23,14 @@ public class ApiExceptionHandler {
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<Map<String, Object>> invalid(MethodArgumentNotValidException exception) {
-        var fields = exception.getBindingResult().getFieldErrors().stream()
-                .map(error -> error.getField())
-                .distinct()
-                .toList();
-        return ResponseEntity.badRequest().body(Map.of("code", "VALIDATION", "fields", fields));
+        var reasons = new LinkedHashMap<String, String>();
+        for (var error : exception.getBindingResult().getFieldErrors()) {
+            reasons.putIfAbsent(error.getField(), "invalid");
+        }
+        return ResponseEntity.badRequest().body(Map.of(
+                "code", "VALIDATION",
+                "fields", List.copyOf(reasons.keySet()),
+                "reasons", reasons));
     }
 
     @ExceptionHandler(MailException.class)

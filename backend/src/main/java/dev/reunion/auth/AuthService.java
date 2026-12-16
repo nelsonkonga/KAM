@@ -3,6 +3,7 @@ package dev.reunion.auth;
 import dev.reunion.clock.AppClock;
 import dev.reunion.error.ApiException;
 import dev.reunion.error.ErrorCode;
+import dev.reunion.error.Validation;
 import dev.reunion.notification.EmailSender;
 import dev.reunion.registry.Registry;
 import dev.reunion.registry.RegistryEvent;
@@ -25,6 +26,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.sql.Timestamp;
 import java.time.Duration;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -73,14 +75,20 @@ public class AuthService {
 
     public Map<String, Object> register(String fullName, String email, String password, String className,
                                         String inviteCode, String matricule, String phone, boolean smsConsent) {
-        validatePassword(password);
-        if (fullName == null || fullName.isBlank() || fullName.length() > 200) {
-            throw new ApiException(ErrorCode.VALIDATION, Map.of("fields", List.of("fullName")));
-        }
+        var reasons = new LinkedHashMap<String, String>();
+        if (fullName == null || fullName.isBlank()) reasons.put("fullName", "required");
+        else if (fullName.length() > 200) reasons.put("fullName", "tooLong");
         String normalized = email == null ? "" : email.trim().toLowerCase(Locale.ROOT);
-        if (!normalized.contains("@") || normalized.length() > 200) {
-            throw new ApiException(ErrorCode.VALIDATION, Map.of("fields", List.of("email")));
+        if (normalized.isBlank()) reasons.put("email", "required");
+        else if (!normalized.matches("[^\\s@]+@[^\\s@]+\\.[^\\s@]+") || normalized.length() > 200) {
+            reasons.put("email", "email");
         }
+        if (password == null || password.isBlank()) reasons.put("password", "required");
+        else if (password.length() < 12) reasons.put("password", "password");
+        else if (password.length() > 200) reasons.put("password", "tooLong");
+        putIf(reasons, "matricule", matriculeReason(matricule));
+        putIf(reasons, "phone", phoneReason(phone));
+        if (!reasons.isEmpty()) throw Validation.of(reasons);
         String number = normalizePhone(phone);
         String idNumber = normalizeMatricule(matricule);
         String hash = passwords.encode(password);
@@ -89,7 +97,7 @@ public class AuthService {
             created = transactions.execute(status -> insertAccount(
                     fullName.trim(), normalized, hash, className, inviteCode, idNumber, number, smsConsent));
         } catch (DataIntegrityViolationException exception) {
-            throw new ApiException(ErrorCode.VALIDATION, Map.of("fields", List.of(conflictField(exception))));
+            throw Validation.of(conflictField(exception), "taken");
         }
         boolean emailSent = false;
         if (channels.emailAvailable()) {
@@ -139,7 +147,7 @@ public class AuthService {
         Long existingClass = jdbc.sql("SELECT id FROM classrooms LIMIT 1").query(Long.class).optional().orElse(null);
         if (existingClass == null) {
             if (className == null || className.isBlank()) {
-                throw new ApiException(ErrorCode.VALIDATION, Map.of("fields", List.of("className")));
+                throw Validation.of("className", "required");
             }
             long studentId = jdbc.sql("SELECT nextval('students_id_seq')").query(Long.class).single();
             long classId = jdbc.sql("SELECT nextval('classrooms_id_seq')").query(Long.class).single();
@@ -211,21 +219,43 @@ public class AuthService {
         return code.trim().toUpperCase(Locale.ROOT).replaceAll("[^A-Z0-9]", "");
     }
 
+    private static String matriculeReason(String value) {
+        String trimmed = value == null ? "" : value.trim();
+        if (trimmed.isBlank()) return "required";
+        if (trimmed.length() < 2) return "tooShort";
+        if (trimmed.length() > 32) return "tooLong";
+        return null;
+    }
+
+    private static String phoneReason(String value) {
+        String digits = digitsPhone(value);
+        if (value == null || value.isBlank()) return "required";
+        if (!digits.matches("\\+[1-9][0-9]{7,14}")) return "phone";
+        return null;
+    }
+
+    private static void putIf(Map<String, String> reasons, String field, String reason) {
+        if (reason != null) reasons.put(field, reason);
+    }
+
+    private static String digitsPhone(String value) {
+        String digits = value == null ? "" : value.replaceAll("[^0-9+]", "");
+        if (digits.startsWith("00")) digits = "+" + digits.substring(2);
+        if (!digits.startsWith("+")) digits = "+" + digits.replace("+", "");
+        return digits;
+    }
+
     private static String normalizeMatricule(String value) {
         String trimmed = value == null ? "" : value.trim();
-        if (trimmed.length() < 2 || trimmed.length() > 32) {
-            throw new ApiException(ErrorCode.VALIDATION, Map.of("fields", List.of("matricule")));
-        }
+        String reason = matriculeReason(trimmed);
+        if (reason != null) throw Validation.of("matricule", reason);
         return trimmed;
     }
 
     private static String normalizePhone(String value) {
-        String digits = value == null ? "" : value.replaceAll("[^0-9+]", "");
-        if (digits.startsWith("00")) digits = "+" + digits.substring(2);
-        if (!digits.startsWith("+")) digits = "+" + digits.replace("+", "");
-        if (!digits.matches("\\+[1-9][0-9]{7,14}")) {
-            throw new ApiException(ErrorCode.VALIDATION, Map.of("fields", List.of("phone")));
-        }
+        String digits = digitsPhone(value);
+        String reason = phoneReason(value);
+        if (reason != null) throw Validation.of("phone", reason);
         return digits;
     }
 
@@ -357,8 +387,8 @@ public class AuthService {
             throw new ApiException(ErrorCode.AUTH_INVALID);
         }
         String normalized = nextEmail == null ? "" : nextEmail.trim().toLowerCase(Locale.ROOT);
-        if (!normalized.contains("@")) {
-            throw new ApiException(ErrorCode.VALIDATION, Map.of("fields", List.of("email")));
+        if (!normalized.matches("[^\\s@]+@[^\\s@]+\\.[^\\s@]+") || normalized.length() > 200) {
+            throw Validation.of("email", "email");
         }
         String token = TokenHasher.newToken();
         transactions.executeWithoutResult(status ->
@@ -396,10 +426,13 @@ public class AuthService {
     @Transactional
     public void updateProfile(StudentPrincipal actor, String fullName, String language) {
         if (language != null && !language.equals("fr") && !language.equals("en")) {
-            throw new ApiException(ErrorCode.VALIDATION, Map.of("fields", List.of("language")));
+            throw Validation.of("language", "invalid");
         }
-        if (fullName != null && (fullName.isBlank() || fullName.length() > 200)) {
-            throw new ApiException(ErrorCode.VALIDATION, Map.of("fields", List.of("fullName")));
+        if (fullName != null && fullName.isBlank()) {
+            throw Validation.of("fullName", "required");
+        }
+        if (fullName != null && fullName.length() > 200) {
+            throw Validation.of("fullName", "tooLong");
         }
         if (fullName != null) {
             jdbc.sql("UPDATE students SET full_name = :name WHERE id = :id")
@@ -451,8 +484,8 @@ public class AuthService {
     }
 
     private static void validatePassword(String password) {
-        if (password == null || password.length() < 12 || password.length() > 200) {
-            throw new ApiException(ErrorCode.VALIDATION, Map.of("fields", List.of("password")));
-        }
+        if (password == null || password.isBlank()) throw Validation.of("password", "required");
+        if (password.length() < 12) throw Validation.of("password", "password");
+        if (password.length() > 200) throw Validation.of("password", "tooLong");
     }
 }
