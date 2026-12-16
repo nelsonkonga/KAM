@@ -126,7 +126,7 @@ See `docs/deploiement.md` (French).
 ## What is not done
 
 - Lighthouse was not run in the agent environment (no Chrome). The production JS bundle is about 186 kB gzip with KaTeX fonts.
-- Photos in Revise reuse existing `study-*.webp` credits (`docs/images.md`); Pexels listing was 403.
+- Photograph credits: `docs/images.md` (seven distinct Pexels files, African campus and meeting context).
 - Meeting specification and several `docs/*.md` files remain in French; this README is English.
 
 What actually ran on a given machine is recorded in `docs/rapport.md`. Photograph credits: `docs/images.md`.

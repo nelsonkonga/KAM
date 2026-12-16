@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { api, clearCsrf } from './api.js'
+import { api } from './api.js'
 import { setLanguage, useI18n } from './i18n.js'
 import { currentPath, navigate, routeParts } from './nav.js'
 import { Forgot, Login, Register, TokenForm } from './pages/auth.jsx'
@@ -13,8 +13,10 @@ import { Expired, Registry, RegistryEntry } from './pages/registry.jsx'
 import { Offline, Onboarding, Settings } from './pages/settings.jsx'
 import { VoteDetail, Votes } from './pages/votes.jsx'
 import { More } from './pages/more.jsx'
+import { Landing } from './pages/landing.jsx'
 import { Revise } from './revise/Revise.jsx'
-import { Button, Empty, Notice, Skeleton } from './ui.jsx'
+import { resolvedTheme, toggleTheme } from './theme.js'
+import { Empty, Notice, Skeleton, initials } from './ui.jsx'
 
 export function App() {
   const { t } = useI18n()
@@ -89,10 +91,16 @@ export function App() {
   }
 
   if (!user) {
+    const landing = !parts[0] || parts[0] === 'home'
     return (
-      <div className="sheet public">
+      <div className={landing ? 'landing-shell' : 'sheet public'}>
         <header className="top">
-          <a className="word" href="/login" onClick={(event) => go(event, '/login')}>{t('app.name')}</a>
+          <a className="word" href="/" onClick={(event) => go(event, '/')}>{t('app.name')}</a>
+          <div className="actions">
+            <ThemeButton t={t} />
+            <a className="button ghost" href="/login" onClick={(event) => go(event, '/login')}>{t('nav.login')}</a>
+            <a className="button" href="/register" onClick={(event) => go(event, '/register')}>{t('nav.register')}</a>
+          </div>
         </header>
         <main id="content">{page}</main>
       </div>
@@ -100,11 +108,11 @@ export function App() {
   }
 
   const links = [
-    ['/home', t('nav.home')],
-    ['/revise', t('nav.revise')],
-    ['/agenda', t('nav.agenda')],
-    ['/inbox', t('nav.inbox')],
-    ['/more', t('nav.more')],
+    ['/home', t('nav.home'), 'home'],
+    ['/revise', t('nav.revise'), 'revise'],
+    ['/agenda', t('nav.agenda'), 'agenda'],
+    ['/inbox', t('nav.inbox'), 'inbox'],
+    ['/more', t('nav.more'), 'more'],
   ]
 
   return (
@@ -112,18 +120,23 @@ export function App() {
       <a className="skip" href="#content">{t('nav.skip')}</a>
       <header className="top">
         <a className="word" href="/home" onClick={(event) => go(event, '/home')}>
+          <small>{t('home.class', { name: user.className })}</small>
           <span>{t('app.name')}</span>
-          <small>{t('app.tagline')}</small>
         </a>
         <div className="actions">
-          <a className="button" href="/announce" onClick={(event) => go(event, '/announce')}>{t('nav.announce')}</a>
-          <Button type="button" variant="ghost" onClick={async () => { await api('/api/auth/logout', { method: 'POST', body: {} }); clearCsrf(); setUser(null); navigate('/login') }}>{t('nav.logout')}</Button>
+          <ThemeButton t={t} />
+          <a className="icon-btn" href="/inbox" onClick={(event) => go(event, '/inbox')} aria-label={t('nav.inbox')}>
+            <NavIcon name="inbox" />
+            {unread > 0 ? <span className="count">{unread}</span> : null}
+          </a>
+          <span className="avatar" aria-hidden="true">{initials(user.fullName)}</span>
         </div>
       </header>
       <nav aria-label={t('nav.primary')}>
-        {links.map(([href, label]) => (
+        {links.map(([href, label, icon]) => (
           <a key={href} href={href} aria-current={current(href, parts) ? 'page' : undefined} onClick={(event) => go(event, href)}>
-            {label}
+            <NavIcon name={icon} />
+            <span>{label}</span>
             {href === '/inbox' && unread > 0 ? <span className="count">{unread}</span> : null}
           </a>
         ))}
@@ -143,7 +156,8 @@ function renderPage({ parts, user, zone, expired, setUser, setUnread, klass }) {
     if (head === 'forgot') return <Forgot />
     if (head === 'reset') return <TokenForm purpose="reset" />
     if (head === 'verify') return <TokenForm purpose="verify" />
-    return <Login onUser={setUser} />
+    if (head === 'login') return <Login onUser={setUser} />
+    return <Landing />
   }
   if (expired && head !== 'registry' && head !== 'revise') return null
   if (!head || head === 'home') return <Home user={user} zone={zone} />
@@ -185,4 +199,31 @@ function go(event, path) {
   if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return
   event.preventDefault()
   navigate(path)
+}
+
+function ThemeButton({ t }) {
+  const [, setTick] = useState(0)
+  const dark = resolvedTheme() === 'dark'
+  return (
+    <button type="button" className="icon-btn" onClick={() => { toggleTheme(); setTick((n) => n + 1) }} aria-label={dark ? t('settings.themeLight') : t('settings.themeDark')}>
+      <NavIcon name={dark ? 'sun' : 'moon'} />
+    </button>
+  )
+}
+
+function NavIcon({ name }) {
+  const d = {
+    home: 'M4 11l8-7 8 7v9H4z',
+    revise: 'M6 4h9l5 5v11H6z M15 4v5h5',
+    agenda: 'M5 6h14v14H5z M5 10h14 M9 3v4 M15 3v4',
+    inbox: 'M4 6h16v12H4z M4 6l8 7 8-7',
+    more: 'M6 12h.01M12 12h.01M18 12h.01',
+    moon: 'M16 4a8 8 0 11-8 12 7 7 0 008-12z',
+    sun: 'M12 4v2 M12 18v2 M4 12h2 M18 12h2 M12 8a4 4 0 100 8 4 4 0 000-8z',
+  }[name]
+  return (
+    <svg className="glyph" viewBox="0 0 24 24" aria-hidden="true">
+      <path d={d} fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
+    </svg>
+  )
 }

@@ -1,14 +1,15 @@
 # Images
 
-Une seule photographie est dans le dépôt. Elle sert à l'accueil, à l'installation et aux listes vides, en plusieurs tailles WebP. Aucune image n'est chargée depuis un serveur distant.
+Seven distinct Pexels photographs. Each file is used for a different surface. None is loaded from a remote host at runtime.
 
-| Fichier | Usage | Photographe | Origine |
+| File | Use | Photographer | Origin |
 | --- | --- | --- | --- |
-| `frontend/public/photos/study-640.webp` | accueil, installation | REINKRIJGSMAN | [Pexels 1438072](https://www.pexels.com/photo/1438072/) |
-| `frontend/public/photos/study-960.webp` | même photographie | REINKRIJGSMAN | même lien |
-| `frontend/public/photos/study-1280.webp` | même photographie | REINKRIJGSMAN | même lien |
-| `frontend/public/photos/study-square.webp` | listes vides | REINKRIJGSMAN | même lien |
+| `frontend/public/photos/landing-hero.webp` | landing hero | Keira Burton | [Pexels 6146978](https://www.pexels.com/photo/6146978/) |
+| `frontend/public/photos/landing-study.webp` | landing + login + onboarding | Andrea Piacquadio | [Pexels 3769021](https://www.pexels.com/photo/3769021/) |
+| `frontend/public/photos/landing-meet.webp` | landing meetings + register | Monstera Production | [Pexels 9430879](https://www.pexels.com/photo/9430879/) |
+| `frontend/public/photos/home-revise.webp` | home revision banner | Ninthgrid (Lagos) | [Pexels 30677717](https://www.pexels.com/photo/30677717/) |
+| `frontend/public/photos/revise-exam.webp` | Réviser exam hero | Kampus Production | [Pexels 5940710](https://www.pexels.com/photo/5940710/) |
+| `frontend/public/photos/meeting-group.webp` | meeting list thumbnail | fauxels | [Pexels 3184339](https://www.pexels.com/photo/3184339/) |
+| `frontend/public/photos/meeting-call.webp` | meeting list thumbnail | Christina Morillo | [Pexels 1181361](https://www.pexels.com/photo/1181361/) |
 
-Le crédit est celui du champ XMP `dc:rights` du fichier téléchargé le 28 novembre 2026. La page Pexels a répondu 403, donc le nom n'a pas été recopié depuis la page. Deux autres fichiers téléchargés (photos 1370295 et 256520) n'avaient aucun crédit embarqué : ils ne sont pas utilisés.
-
-Les icônes de l'application (`frontend/public/icons/`) sont dessinées ici, pas des photographies.
+Credits are the photographer names published on each Pexels page. App icons in `frontend/public/icons/` are drawn here, not photographs.

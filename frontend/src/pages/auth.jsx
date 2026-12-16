@@ -24,7 +24,7 @@ export function Login({ onUser }) {
 
   return (
     <section className="narrow rise">
-      <Photo />
+      <Photo name="landingStudy" />
       <h1>{t('auth.loginTitle')}</h1>
       <form onSubmit={submit}>
         <Field id="email" label={t('auth.email')}>
@@ -67,6 +67,7 @@ export function Register() {
 
   return (
     <section className="narrow rise">
+      <Photo name="landingMeet" />
       <h1>{t('auth.registerTitle')}</h1>
       <p className="hint">{t('auth.classHint')}</p>
       <form onSubmit={submit}>

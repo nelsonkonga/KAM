@@ -11,6 +11,14 @@ export function applyTheme(choice) {
   document.documentElement.dataset.theme = resolved
 }
 
+export function resolvedTheme() {
+  return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'
+}
+
+export function toggleTheme() {
+  applyTheme(resolvedTheme() === 'dark' ? 'light' : 'dark')
+}
+
 export function watchTheme() {
   const media = window.matchMedia('(prefers-color-scheme: dark)')
   const onChange = () => {
