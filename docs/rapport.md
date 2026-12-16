@@ -28,5 +28,5 @@ MCP Google Drive. Pack **497** items (`pack:validate` ok) : 474 AReS + 23 SN 202
 
 ## Défauts connus (module)
 
-- Photos Réviser : réutilisation de `study-*.webp` déjà créditée ; pas de nouvelles images Pexels (page Pexels déjà 403 dans `docs/images.md`).
+- Photos Réviser : fichiers locaux sous `frontend/public/photos/`.
 - Audit Lighthouse non chiffré dans cette machine.

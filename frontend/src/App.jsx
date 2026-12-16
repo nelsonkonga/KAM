@@ -16,7 +16,7 @@ import { More } from './pages/more.jsx'
 import { Landing } from './pages/landing.jsx'
 import { Revise } from './revise/Revise.jsx'
 import { resolvedTheme, toggleTheme } from './theme.js'
-import { Empty, Notice, Skeleton, badgeCount, initials } from './ui.jsx'
+import { BrandMark, Empty, Notice, Skeleton, badgeCount, initials } from './ui.jsx'
 
 export function App() {
   const { t } = useI18n()
@@ -96,8 +96,12 @@ export function App() {
     return (
       <div className={landing ? 'landing-shell' : 'sheet public'}>
         <header className="top public-top">
-          <a className="word" href="/" onClick={(event) => go(event, '/')}>{t('app.name')}</a>
+          <a className="word lockup" href="/" onClick={(event) => go(event, '/')}>
+            <BrandMark size={36} />
+            <span>{t('app.name')}</span>
+          </a>
           <div className="actions">
+            <LanguageButton />
             <ThemeButton t={t} />
             {here !== 'login' ? (
               <a className="button ghost" href="/login" onClick={(event) => go(event, '/login')}>{t('nav.login')}</a>
@@ -124,11 +128,15 @@ export function App() {
     <div className="shell">
       <a className="skip" href="#content">{t('nav.skip')}</a>
       <header className="top">
-        <a className="word" href="/home" onClick={(event) => go(event, '/home')}>
-          <small>{t('home.class', { name: user.className })}</small>
-          <span>{t('app.name')}</span>
+        <a className="word lockup" href="/home" onClick={(event) => go(event, '/home')}>
+          <BrandMark size={36} />
+          <span className="word-stack">
+            <small>{t('home.class', { name: user.className })}</small>
+            <span>{t('app.name')}</span>
+          </span>
         </a>
         <div className="actions">
+          <LanguageButton user={user} onUser={setUser} />
           <ThemeButton t={t} />
           <a className="icon-btn" href="/inbox" onClick={(event) => go(event, '/inbox')} aria-label={t('nav.inbox')}>
             <NavIcon name="inbox" />
@@ -153,7 +161,7 @@ export function App() {
       </header>
       <nav className="primary-nav" aria-label={t('nav.primary')}>
         <div className="nav-brand">
-          <span className="nav-brand-mark" aria-hidden="true">{"K"}</span>
+          <BrandMark size={42} />
           <span><strong>{t('app.name')}</strong><small>{t('home.class', { name: user.className })}</small></span>
         </div>
         <p className="nav-caption">{t('nav.primary')}</p>
@@ -225,6 +233,29 @@ function go(event, path) {
   if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return
   event.preventDefault()
   navigate(path)
+}
+
+function LanguageButton({ user, onUser }) {
+  const { t, lang, setLanguage: setLang } = useI18n()
+  const next = lang === 'fr' ? 'en' : 'fr'
+  return (
+    <button
+      type="button"
+      className="icon-btn lang-btn"
+      onClick={async () => {
+        setLang(next)
+        if (!user || !onUser) return
+        try {
+          onUser(await api('/api/me', { method: 'PATCH', body: { language: next } }))
+        } catch {
+          /* local switch still applies */
+        }
+      }}
+      aria-label={next === 'en' ? t('settings.languageToEn') : t('settings.languageToFr')}
+    >
+      <span aria-hidden="true">{lang === 'fr' ? 'FR' : 'EN'}</span>
+    </button>
+  )
 }
 
 function ThemeButton({ t }) {

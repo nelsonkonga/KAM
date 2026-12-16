@@ -4,7 +4,7 @@ KAM is a class app for **project-group meetings** and **exam revision**.
 
 An announced meeting is the source of truth: notice period, 15-minute slots, attendance, votes, and an append-only registry. Nobody can claim they were not informed once notifications have been sent.
 
-**Revise** is the study module: import a subject pack, practise, sit mock exams, keep an error notebook, and work offline. The practice UI is inspired by AReS (Dominique BRIA), used with permission. The look, routes, and accounts are KAM’s — no AReS logo, no Flutter.
+**Revise** is the study module: import a subject pack, practise, sit mock exams, keep an error notebook, and work offline.
 
 Live frontend (when deployed): [kam-frontend-ten.vercel.app](https://kam-frontend-ten.vercel.app).
 
@@ -126,7 +126,7 @@ See `docs/deploiement.md` (French).
 ## What is not done
 
 - Lighthouse was not run in the agent environment (no Chrome). The production JS bundle is about 186 kB gzip with KaTeX fonts.
-- Photograph credits: `docs/images.md` (seven distinct Pexels files, African campus and meeting context).
+- Photographs: `docs/images.md` (local WebP files).
 - Meeting specification and several `docs/*.md` files remain in French; this README is English.
 
-What actually ran on a given machine is recorded in `docs/rapport.md`. Photograph credits: `docs/images.md`.
+What actually ran on a given machine is recorded in `docs/rapport.md`. Photographs: `docs/images.md`.
