@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { api } from './api.js'
+import { api, logout } from './api.js'
 import { setLanguage, useI18n } from './i18n.js'
 import { currentPath, navigate, routeParts } from './nav.js'
 import { Forgot, Login, Register, TokenForm } from './pages/auth.jsx'
@@ -130,6 +130,20 @@ export function App() {
             {unread > 0 ? <span className="count">{badgeCount(unread)}</span> : null}
           </a>
           <span className="avatar" aria-hidden="true">{initials(user.fullName)}</span>
+          <button
+            type="button"
+            className="button ghost logout-btn"
+            onClick={async () => {
+              try {
+                await logout()
+              } finally {
+                setUser(null)
+                navigate('/login')
+              }
+            }}
+          >
+            {t('nav.logout')}
+          </button>
         </div>
       </header>
       <nav className="primary-nav" aria-label={t('nav.primary')}>
@@ -167,7 +181,7 @@ function renderPage({ parts, user, zone, expired, setUser, setUnread, klass }) {
   if (expired && head !== 'registry' && head !== 'revise') return null
   if (!head || head === 'home') return <Home user={user} zone={zone} />
   if (head === 'revise') return <Revise user={user} archived={klass?.status === 'archived'} />
-  if (head === 'more') return <More user={user} />
+  if (head === 'more') return <More user={user} onUser={setUser} />
   if (head === 'start') return <Onboarding />
   if (head === 'agenda') return <Agenda zone={zone} />
   if (head === 'announce') return <Announce user={user} zone={zone} />

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { api, clearCsrf } from '../api.js'
+import { api, logout } from '../api.js'
 import { setLanguage, useI18n } from '../i18n.js'
 import { navigate } from '../nav.js'
 import { applyTheme, themeChoice } from '../theme.js'
@@ -122,6 +122,22 @@ export function Settings({ user, onUser }) {
       <h1>{t('settings.title')}</h1>
       <Notice error={error} />
       <Ok text={message} />
+      <div className="actions session-bar">
+        <Button
+          type="button"
+          variant="danger"
+          onClick={async () => {
+            try {
+              await logout()
+            } finally {
+              onUser(null)
+              navigate('/login')
+            }
+          }}
+        >
+          {t('nav.logout')}
+        </Button>
+      </div>
       <form onSubmit={saveProfile}>
         <Field id="name" label={t('settings.profile')}>
           <input id="name" value={fullName} onChange={(event) => setFullName(event.target.value)} required />
@@ -168,9 +184,6 @@ export function Settings({ user, onUser }) {
         <Button type="button" onClick={enablePush}>{t('settings.pushOn')}</Button>
         <Button type="button" variant="ghost" onClick={disablePush}>{t('settings.pushOff')}</Button>
       </div>
-      <p className="links">
-        <button type="button" className="text-button" onClick={async () => { await api('/api/auth/logout', { method: 'POST', body: {} }); clearCsrf(); onUser(null); navigate('/login') }}>{t('nav.logout')}</button>
-      </p>
     </section>
   )
 }

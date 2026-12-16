@@ -35,14 +35,14 @@ export function Revise({ user, archived }) {
 
   useEffect(() => {
     let live = true
-    api('/api/revise/subjects')
+    loadSubjects(user)
       .then((rows) => { if (live) setSubjects(rows) })
       .catch(async () => {
         const local = await activePack()
         if (live) setSubjects(local ? [{ id: local.id, title: local.title, status: 'published' }] : [])
       })
     return () => { live = false }
-  }, [])
+  }, [user])
 
   useEffect(() => {
     if (!subjects || subjects.length === 0) return undefined
@@ -94,6 +94,25 @@ export function Revise({ user, archived }) {
       {!pack && section !== 'import' ? <Empty text={t('revise.empty')} /> : renderSection(section, { pack, user, archived, setError, t, subjects })}
     </section>
   )
+}
+
+async function loadSubjects(user) {
+  let rows = await api('/api/revise/subjects')
+  if (Array.isArray(rows) && rows.length > 0) return rows
+  if (!user?.admin) return rows || []
+  try {
+    const file = await fetch('/packs/admin-reseau.kam.json')
+    if (!file.ok) return rows || []
+    const data = new FormData()
+    data.append('file', new File([await file.blob()], 'admin-reseau.kam.json', { type: 'application/json' }))
+    const reply = await api('/api/revise/subjects/import', { method: 'POST', body: data })
+    if (reply.subjectId) {
+      await api(`/api/revise/subjects/${reply.subjectId}/publish`, { method: 'POST', body: { notes: 'builtin' } })
+    }
+    return api('/api/revise/subjects')
+  } catch {
+    return rows || []
+  }
 }
 
 function renderSection(section, props) {
