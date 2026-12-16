@@ -1,8 +1,9 @@
+import { logout } from '../api.js'
 import { useI18n } from '../i18n.js'
 import { navigate } from '../nav.js'
-import { Photo } from '../ui.jsx'
+import { Button, Photo } from '../ui.jsx'
 
-export function More({ user }) {
+export function More({ user, onUser }) {
   const { t } = useI18n()
   const links = [
     ['/groups', t('nav.groups'), t('more.groupsBody'), 'meetingGroup'],
@@ -33,6 +34,22 @@ export function More({ user }) {
           </li>
         ))}
       </ul>
+      <div className="actions session-bar">
+        <Button
+          type="button"
+          variant="danger"
+          onClick={async () => {
+            try {
+              await logout()
+            } finally {
+              onUser(null)
+              navigate('/login')
+            }
+          }}
+        >
+          {t('nav.logout')}
+        </Button>
+      </div>
     </section>
   )
 }

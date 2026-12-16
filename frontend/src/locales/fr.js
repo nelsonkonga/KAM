@@ -15,7 +15,7 @@ export const fr = {
   "nav.admin": "Administration",
   "nav.settings": "Réglages",
   "nav.announce": "Annoncer",
-  "nav.logout": "Fermer la session",
+  "nav.logout": "Se déconnecter",
   "nav.menu": "Menu",
   "nav.login": "Connexion",
   "nav.register": "Créer un compte",

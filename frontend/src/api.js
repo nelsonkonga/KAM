@@ -73,3 +73,8 @@ export async function api(path, options = {}) {
 export function clearCsrf() {
   csrfToken = ''
 }
+
+export async function logout() {
+  await api('/api/auth/logout', { method: 'POST', body: {} })
+  clearCsrf()
+}

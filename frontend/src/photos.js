@@ -20,7 +20,7 @@ export const PHOTOS = {
     alt: 'photo.landingMeet',
   },
   homeRevise: {
-    src: '/photos/home-revise.webp',
+    src: '/photos/home-campus.webp',
     credit: 'Emily Ranquist',
     href: 'https://www.pexels.com/photo/1454360/',
     alt: 'photo.homeRevise',

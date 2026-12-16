@@ -1,4 +1,4 @@
-const CACHE = 'kam-shell-v3'
+const CACHE = 'kam-shell-v4'
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -20,6 +20,10 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url)
   if (event.request.method !== 'GET' || url.origin !== self.location.origin) return
   if (url.pathname.startsWith('/api')) return
+  if (url.pathname.startsWith('/photos/') || url.pathname.startsWith('/packs/')) {
+    event.respondWith(fetch(event.request).catch(() => caches.match(event.request)))
+    return
+  }
   if (event.request.mode === 'navigate') {
     event.respondWith(
       fetch(event.request)
