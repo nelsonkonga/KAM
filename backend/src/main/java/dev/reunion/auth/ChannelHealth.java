@@ -25,13 +25,14 @@ public class ChannelHealth {
         if (cached != null && cached.at.plusSeconds(20).isAfter(now)) {
             return cached.body;
         }
-        boolean mailOk = email.probe();
+        boolean mailConfigured = email.configured();
+        boolean mailOk = mailConfigured && email.probe();
         boolean smsOk = sms.probe();
         Map<String, Object> body = Map.of(
                 "checkedAt", now.toString(),
                 "email", Map.of(
                         "available", mailOk,
-                        "configured", true),
+                        "configured", mailConfigured),
                 "sms", Map.of(
                         "available", smsOk,
                         "configured", sms.configured()));

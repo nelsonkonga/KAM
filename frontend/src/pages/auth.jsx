@@ -26,7 +26,9 @@ function ChannelBanner({ data }) {
   return (
     <ul className="channel-list" aria-live="polite">
       <li className={email.available ? 'ok' : 'warn'}>
-        {email.available ? t('auth.channel.emailOn') : t('auth.channel.emailOff')}
+        {email.available
+          ? t('auth.channel.emailOn')
+          : (email.configured ? t('auth.channel.emailDown') : t('auth.channel.emailOff'))}
       </li>
       <li className={sms.available ? 'ok' : 'warn'}>
         {sms.available ? t('auth.channel.smsOn') : (sms.configured ? t('auth.channel.smsDown') : t('auth.channel.smsOff'))}
