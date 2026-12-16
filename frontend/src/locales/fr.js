@@ -360,7 +360,7 @@ export const fr = {
   "photo.landingHero": "Trois étudiants assis sur l'herbe d'un campus, cahiers et ordinateur ouverts.",
   "photo.landingStudy": "Étudiante souriante, lunettes, devant un ordinateur portable.",
   "photo.landingMeet": "Quatre étudiants autour d'une table, plans et schémas à la main.",
-  "photo.homeRevise": "Deux jeunes professionnels nigérians regardent un ordinateur portable.",
+  "photo.homeRevise": "Étudiants de dos, sacs à dos, qui marchent vers un bâtiment universitaire.",
   "photo.reviseExam": "Étudiant en bibliothèque, lunettes, concentré devant un ordinateur.",
   "photo.meetingGroup": "Réunion autour d'un ordinateur, un étudiant noir au centre de l'équipe.",
   "photo.meetingCall": "Réunion autour d'une table, plusieurs femmes noires et des ordinateurs.",

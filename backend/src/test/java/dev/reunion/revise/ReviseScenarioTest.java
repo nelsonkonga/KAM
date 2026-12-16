@@ -72,6 +72,10 @@ class ReviseScenarioTest {
         ada.login("ada@classe.test");
         bea.login("bea@classe.test");
 
+        var seeded = bea.get("/api/revise/subjects");
+        assertEquals(200, seeded.status(), seeded.body);
+        assertTrue(seeded.body.contains("admin-reseau") || seeded.body.contains("Administration"), seeded.body);
+
         byte[] pack = Files.readAllBytes(Path.of("..", "packs", "exemple-types.kam.json"));
         var studentImport = bea.postFile("/api/revise/subjects/import", "exemple.kam.json", pack, "application/json");
         assertEquals(403, studentImport.status(), studentImport.body);

@@ -360,7 +360,7 @@ export const en = {
   "photo.landingHero": "Three students sitting on campus grass with notebooks and a laptop.",
   "photo.landingStudy": "Smiling student with glasses in front of a laptop.",
   "photo.landingMeet": "Four students around a table, looking at plans and diagrams.",
-  "photo.homeRevise": "Two young Nigerian professionals looking at a laptop.",
+  "photo.homeRevise": "Students with backpacks walking toward a campus building.",
   "photo.reviseExam": "Student in a library, glasses on, focused at a computer.",
   "photo.meetingGroup": "Team around a laptop, a Black student at the centre of the group.",
   "photo.meetingCall": "Meeting around a table, several Black women and laptops.",

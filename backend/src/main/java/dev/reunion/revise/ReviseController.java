@@ -30,7 +30,9 @@ public class ReviseController {
 
     @GetMapping("/api/revise/subjects")
     public Object list() {
-        return revise.list(current.require());
+        var actor = current.require();
+        revise.ensureBuiltin(actor);
+        return revise.list(actor);
     }
 
     @GetMapping("/api/revise/subjects/{id}")

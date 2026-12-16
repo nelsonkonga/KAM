@@ -247,13 +247,25 @@ public class NotificationService implements MeetingNotifications, ClassAlerts, V
 
     @Transactional
     public int markAllRead(StudentPrincipal actor) {
-        return jdbc.sql("""
-                        UPDATE notification SET read_at = :now
-                        WHERE student_id = :student AND channel = 'application' AND status = 'sent' AND read_at IS NULL
-                        """)
-                .param("now", Timestamp.from(clock.now()))
-                .param("student", actor.id())
-                .update();
+        int total = 0;
+        while (true) {
+            int n = jdbc.sql("""
+                            WITH batch AS (
+                              SELECT id FROM notification
+                              WHERE student_id = :student AND channel = 'application' AND status = 'sent' AND read_at IS NULL
+                              ORDER BY id
+                              LIMIT 400
+                            )
+                            UPDATE notification n SET read_at = :now
+                            FROM batch WHERE n.id = batch.id
+                            """)
+                    .param("now", Timestamp.from(clock.now()))
+                    .param("student", actor.id())
+                    .update();
+            total += n;
+            if (n == 0) break;
+        }
+        return total;
     }
 
     public Map<String, Object> pushConfig() {

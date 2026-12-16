@@ -35,13 +35,30 @@ export function Inbox({ zone, onRead }) {
     setError(null)
     setBusy(true)
     try {
-      await api('/api/inbox/read-all', { method: 'POST', body: {} })
+      try {
+        await api('/api/inbox/read', { method: 'POST', body: { all: true } })
+      } catch {
+        await api('/api/inbox/read-all', { method: 'POST', body: {} })
+      }
       await reload()
       if (onRead) onRead()
-    } catch (caught) {
-      setError(caught)
+    } catch {
+      try {
+        await markLoaded()
+        await reload()
+        if (onRead) onRead()
+      } catch (caught) {
+        setError(caught)
+      }
     } finally {
       setBusy(false)
+    }
+  }
+
+  async function markLoaded() {
+    const batch = (rows || []).filter((item) => !item.read)
+    for (const item of batch) {
+      await api(`/api/inbox/${item.id}/read`, { method: 'POST', body: {} })
     }
   }
 
