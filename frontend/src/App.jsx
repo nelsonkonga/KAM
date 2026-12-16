@@ -94,7 +94,7 @@ export function App() {
     const landing = !parts[0] || parts[0] === 'home'
     return (
       <div className={landing ? 'landing-shell' : 'sheet public'}>
-        <header className="top">
+        <header className="top public-top">
           <a className="word" href="/" onClick={(event) => go(event, '/')}>{t('app.name')}</a>
           <div className="actions">
             <ThemeButton t={t} />
@@ -102,7 +102,7 @@ export function App() {
             <a className="button" href="/register" onClick={(event) => go(event, '/register')}>{t('nav.register')}</a>
           </div>
         </header>
-        <main id="content">{page}</main>
+        <main id="content" className="public-main">{page}</main>
       </div>
     )
   }
@@ -132,7 +132,12 @@ export function App() {
           <span className="avatar" aria-hidden="true">{initials(user.fullName)}</span>
         </div>
       </header>
-      <nav aria-label={t('nav.primary')}>
+      <nav className="primary-nav" aria-label={t('nav.primary')}>
+        <div className="nav-brand">
+          <span className="nav-brand-mark" aria-hidden="true">{"K"}</span>
+          <span><strong>{t('app.name')}</strong><small>{t('home.class', { name: user.className })}</small></span>
+        </div>
+        <p className="nav-caption">{t('nav.primary')}</p>
         {links.map(([href, label, icon]) => (
           <a key={href} href={href} aria-current={current(href, parts) ? 'page' : undefined} onClick={(event) => go(event, href)}>
             <NavIcon name={icon} />
@@ -141,7 +146,7 @@ export function App() {
           </a>
         ))}
       </nav>
-      <main id="content">
+      <main id="content" className="app-main">
         {klass && klass.status === 'archived' ? <p className="banner" role="status"><span className="status status-archived">{t('status.archived')}</span> {t('state.archived')}</p> : null}
         {expired && parts[0] !== 'registry' ? <Expired user={user} /> : page}
       </main>
@@ -191,7 +196,9 @@ function Missing() {
 
 function current(href, parts) {
   const name = href.slice(1)
-  if (name === 'home') return parts.length === 0 || parts[0] === 'home'
+  if (name === 'home') return parts.length === 0 || ['home', 'start'].includes(parts[0])
+  if (name === 'more') return ['more', 'groups', 'votes', 'registry', 'settings', 'admin', 'changes'].includes(parts[0])
+  if (name === 'agenda') return ['agenda', 'announce', 'meetings'].includes(parts[0])
   return parts[0] === name
 }
 

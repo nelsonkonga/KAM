@@ -5,7 +5,7 @@
   "scope": "/",
   "display": "standalone",
   "background_color": "#F4F6FB",
-  "theme_color": "#5B4DFF",
+  "theme_color": "#5146E5",
   "lang": "fr",
   "shortcuts": [
     { "name": "Révision du jour", "short_name": "Réviser", "url": "/revise" },
