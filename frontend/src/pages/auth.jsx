@@ -30,7 +30,7 @@ export function Login({ onUser }) {
         <Field id="email" label={t('auth.email')}>
           <input id="email" type="email" autoComplete="username" value={email} onChange={(event) => setEmail(event.target.value)} required />
         </Field>
-        <Field id="password" label={t('auth.password')} hint={t('auth.passwordHint')}>
+        <Field id="password" label={t('auth.password')}>
           <input id="password" type="password" autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} required />
         </Field>
         <Notice error={error} />
@@ -111,6 +111,7 @@ export function Forgot() {
 
   return (
     <section className="narrow rise">
+      <Photo name="inboxHero" caption={false} />
       <h1>{t('auth.forgotTitle')}</h1>
       <p>{t('auth.forgotHelp')}</p>
       <form onSubmit={submit}>
@@ -154,6 +155,7 @@ export function TokenForm({ purpose }) {
 
   return (
     <section className="narrow rise">
+      <Photo name={purpose === 'reset' ? 'inboxHero' : 'landingStudy'} caption={false} />
       <h1>{purpose === 'reset' ? t('auth.resetTitle') : t('auth.verifyTitle')}</h1>
       {purpose !== 'reset' ? <p>{t('auth.verifyHelp')}</p> : null}
       <form onSubmit={submit}>
