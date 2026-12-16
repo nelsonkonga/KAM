@@ -128,11 +128,8 @@ small { font-size: 0.84em; }
 .word span { color: var(--ink); }
 .word.lockup > span:last-child { color: var(--ink); font-weight: 850; letter-spacing: -0.05em; }
 .word small { margin-bottom: 0.1rem; color: var(--ink-soft); font-family: var(--sans); font-size: 0.73rem; font-weight: 600; letter-spacing: 0; }
-.brand-mark { position: relative; display: inline-grid; width: 2.25rem; height: 2.25rem; flex: 0 0 auto; }
+.brand-mark { position: relative; display: inline-grid; width: 2.25rem; height: 2.25rem; flex: 0 0 auto; overflow: hidden; }
 .brand-mark img { width: 100%; height: 100%; object-fit: contain; display: block; }
-.brand-mark .brand-mark-dark { display: none; }
-[data-theme="dark"] .brand-mark .brand-mark-light { display: none; }
-[data-theme="dark"] .brand-mark .brand-mark-dark { display: block; }
 .top .actions { align-items: center; flex-wrap: nowrap; gap: 0.65rem; }
 .top .button { min-height: 2.55rem; padding: 0.55rem 1rem; font-size: 0.9rem; }
 

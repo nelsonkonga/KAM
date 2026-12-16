@@ -6,4 +6,8 @@ public interface EmailSender {
     default boolean probe() {
         return true;
     }
+
+    default boolean configured() {
+        return true;
+    }
 }

@@ -95,6 +95,8 @@ Gmail n'a pas besoin d'un projet Google Cloud. Compte Google → Validation en 2
 
 Plus simple pour une promo : [Brevo](https://www.brevo.com/) (SMTP `smtp-relay.brevo.com`, port 587, identifiant = l'e-mail Brevo, mot de passe = clé SMTP). Relancer le job `azure` du workflow `ci` après avoir enregistré les secrets.
 
+`SMTP_HOST`, `SMTP_PORT`, `SMTP_USER` et `EMAIL_FROM` sont des **variables** GitHub Actions. `SMTP_PASSWORD` est un **secret**. Les poser seulement dans le portail Azure ne tient pas : le prochain déploiement les écrase avec les valeurs GitHub. Après un changement, Actions → workflow `ci` → Run workflow, pour republier l'API.
+
 `<ref>` est Reference ID, dans Supabase, Project Settings, General. L'éditeur SQL du projet doit avoir exécuté `deploy/supabase/bootstrap.sql` avec le même mot de passe que `DB_PASSWORD`, avant le premier démarrage.
 
 Après l'enregistrement des secrets, fusionner sur `main` ou lancer le workflow à la main. Le journal du job `azure` affiche l'URL `https://kam-api.<domaine>.azurecontainerapps.io`.

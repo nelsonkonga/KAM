@@ -4,11 +4,13 @@ spring:
     baseline-version: "0"
   mail:
     properties:
-      mail.smtp.auth: true
-      mail.smtp.starttls.enable: true
-      mail.smtp.connectiontimeout: 8000
-      mail.smtp.timeout: 8000
-      mail.smtp.writetimeout: 8000
+            mail.smtp.auth: true
+            mail.smtp.starttls.enable: true
+            mail.smtp.starttls.required: true
+            mail.smtp.ssl.protocols: TLSv1.2
+            mail.smtp.connectiontimeout: 8000
+            mail.smtp.timeout: 8000
+            mail.smtp.writetimeout: 8000
 
 server:
   servlet:

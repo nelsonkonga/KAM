@@ -48,8 +48,7 @@ export function Photo({ name = 'landingHero', photo: given, className = '' }) {
 export function BrandMark({ size = 40 }) {
   return (
     <span className="brand-mark" aria-hidden="true">
-      <img className="brand-mark-light" src="/icons/icon-192.png" alt="" width={size} height={size} />
-      <img className="brand-mark-dark" src="/icons/icon-dark.png" alt="" width={size} height={size} />
+      <img src="/icons/icon-192.png" alt="" width={size} height={size} />
     </span>
   )
 }
