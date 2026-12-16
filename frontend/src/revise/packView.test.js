@@ -18,6 +18,7 @@ test('expose titles drop the Exposé prefix and become themes', () => {
   assert.equal(exposeTitle({ titre: 'Exposé Grafana' }), 'Grafana')
   assert.ok(pack.themes.some((theme) => theme.id === 'expose-grafana' && theme.titre === 'Grafana' && theme.description.includes('Grafana')))
   assert.equal(pack.items.find((item) => item.id === 'grafana-01').theme, 'expose-grafana')
+  assert.deepEqual(pack.themes.find((theme) => theme.id === 'expose-grafana').sources, ['expose-grafana'])
   assert.ok(pack.fiches[0].contenu.includes('Grafana affiche'))
   const years = papersByYear(pack)
   assert.equal(years[0].year, 2024)

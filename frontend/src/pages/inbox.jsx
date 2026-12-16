@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { api } from '../api.js'
 import { formatWhen } from '../format.js'
 import { useI18n } from '../i18n.js'
+import { collapseInbox } from '../inboxView.js'
 import { Button, Empty, Notice, Photo, Skeleton } from '../ui.jsx'
 
 export function Inbox({ zone, onRead }) {
@@ -21,9 +22,13 @@ export function Inbox({ zone, onRead }) {
   }, [])
 
   async function mark(id) {
+    await api(`/api/inbox/${id}/read`, { method: 'POST', body: {} })
+  }
+
+  async function markGroup(item) {
     setError(null)
     try {
-      await api(`/api/inbox/${id}/read`, { method: 'POST', body: {} })
+      for (const id of item.ids || [item.id]) await mark(id)
       await reload()
       if (onRead) onRead()
     } catch (caught) {
@@ -63,9 +68,11 @@ export function Inbox({ zone, onRead }) {
   }
 
   if (!rows && !error) return <Skeleton />
-  const unread = (rows || []).filter((item) => !item.read).length
+  const visible = collapseInbox(rows || [], t)
+  const unread = visible.filter((item) => !item.read).length
   return (
     <section className="inbox-page rise">
+      <Photo name="inboxHero" caption={false} className="page-hero-photo" />
       <header className="inbox-head">
         <div>
           <p className="eyebrow">{t('inbox.kicker')}</p>
@@ -78,13 +85,10 @@ export function Inbox({ zone, onRead }) {
       </header>
       <Notice error={error} zone={zone} />
       {rows && rows.length === 0 ? (
-        <div className="inbox-empty">
-          <Photo name="landingMeet" caption={false} />
-          <Empty text={t('inbox.empty')} />
-        </div>
+        <Empty text={t('inbox.empty')} />
       ) : (
         <ul className="inbox-list">
-          {(rows || []).map((item) => (
+          {visible.map((item) => (
             <li key={item.id} className={item.read ? 'read' : 'unread'}>
               <div className="inbox-copy">
                 <strong>{item.title}</strong>
@@ -95,7 +99,7 @@ export function Inbox({ zone, onRead }) {
                 </div>
               </div>
               {item.read ? null : (
-                <Button type="button" variant="ghost" onClick={() => mark(item.id)}>{t('inbox.mark')}</Button>
+                <Button type="button" variant="ghost" onClick={() => markGroup(item)}>{t('inbox.mark')}</Button>
               )}
             </li>
           ))}

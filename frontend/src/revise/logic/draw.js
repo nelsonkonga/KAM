@@ -85,25 +85,34 @@ export function officialOrder(items, source) {
   return order.map((id) => byId[id]).filter(Boolean)
 }
 
-export function masteryByTheme(items, events) {
+export function themeProgress(items, events) {
   const stats = {}
   for (const item of items) {
-    if (!stats[item.theme]) stats[item.theme] = { seen: 0, correct: 0 }
+    if (!stats[item.theme]) stats[item.theme] = { total: 0, seen: 0, correct: 0 }
+    stats[item.theme].total += 1
   }
   const last = new Map()
   for (const event of events || []) {
     last.set(event.item_id, event)
   }
   for (const event of last.values()) {
-    if (!stats[themeOf(items, event.item_id)]) continue
-    const row = stats[themeOf(items, event.item_id)]
+    const theme = themeOf(items, event.item_id)
+    if (!stats[theme]) continue
+    const row = stats[theme]
     row.seen += 1
     if (event.result === 'correct' || event.result === 'good' || event.result === 'easy') row.correct += 1
   }
   const result = {}
   for (const [theme, row] of Object.entries(stats)) {
-    result[theme] = row.seen === 0 ? 0 : row.correct / row.seen
+    result[theme] = { ...row, ratio: row.total === 0 ? 0 : row.correct / row.total }
   }
+  return result
+}
+
+export function masteryByTheme(items, events) {
+  const progress = themeProgress(items, events)
+  const result = {}
+  for (const [theme, row] of Object.entries(progress)) result[theme] = row.ratio
   return result
 }
 

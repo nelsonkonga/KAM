@@ -1,15 +1,19 @@
 # Images
 
-Seven distinct Pexels photographs. Each file is used for a different surface. None is loaded from a remote host at runtime.
+Pexels photographs stored under `frontend/public/photos/`. None is loaded from a remote host at runtime. Exposé cards each have their own file (`expose-*.webp`).
 
 | File | Use | Photographer | Origin |
 | --- | --- | --- | --- |
-| `frontend/public/photos/landing-hero.webp` | landing hero | Keira Burton | [Pexels 6146978](https://www.pexels.com/photo/6146978/) |
-| `frontend/public/photos/landing-study.webp` | landing + login + onboarding | Andrea Piacquadio | [Pexels 3769021](https://www.pexels.com/photo/3769021/) |
-| `frontend/public/photos/landing-meet.webp` | landing meetings + register | Monstera Production | [Pexels 9430879](https://www.pexels.com/photo/9430879/) |
-| `frontend/public/photos/home-campus.webp` | home / onboarding | Emily Ranquist | [Pexels 1454360](https://www.pexels.com/photo/1454360/) |
-| `frontend/public/photos/revise-exam.webp` | Réviser exam hero | Kampus Production | [Pexels 5940710](https://www.pexels.com/photo/5940710/) |
-| `frontend/public/photos/meeting-group.webp` | meeting list thumbnail | fauxels | [Pexels 3184339](https://www.pexels.com/photo/3184339/) |
-| `frontend/public/photos/meeting-call.webp` | meeting list thumbnail | Christina Morillo | [Pexels 1181361](https://www.pexels.com/photo/1181361/) |
+| `landing-hero.webp` | landing hero | Keira Burton | [Pexels 6146978](https://www.pexels.com/photo/6146978/) |
+| `landing-study.webp` | landing + login | Andrea Piacquadio | [Pexels 3769021](https://www.pexels.com/photo/3769021/) |
+| `landing-meet.webp` | landing meetings | Monstera Production | [Pexels 9430879](https://www.pexels.com/photo/9430879/) |
+| `home-campus.webp` | home banner | Emily Ranquist | [Pexels 1454360](https://www.pexels.com/photo/1454360/) |
+| `revise-exam.webp` | Réviser today | Kampus Production | [Pexels 5940710](https://www.pexels.com/photo/5940710/) |
+| `meeting-group.webp` | meeting thumbs | fauxels | [Pexels 3184339](https://www.pexels.com/photo/3184339/) |
+| `meeting-call.webp` | agenda + meetings | Christina Morillo | [Pexels 1181361](https://www.pexels.com/photo/1181361/) |
+| `library-hero.webp` | Bibliothèque | Pixabay | [Pexels 256541](https://www.pexels.com/photo/256541/) |
+| `errors-hero.webp` | Erreurs | Jeswin Thomas | [Pexels 4144923](https://www.pexels.com/photo/4144923/) |
+| `inbox-hero.webp` | Boîte | Christina Morillo | [Pexels 1181533](https://www.pexels.com/photo/1181533/) |
+| `expose-*.webp` | cartes d'exposé | see `photos.js` | one Pexels id per exposé |
 
-Credits are the photographer names published on each Pexels page. App icons in `frontend/public/icons/` are drawn here, not photographs.
+Credits are the photographer names on each Pexels page. App icons in `frontend/public/icons/` are drawn here, not photographs.

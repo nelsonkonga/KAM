@@ -226,11 +226,21 @@ public class NotificationService implements MeetingNotifications, ClassAlerts, V
     }
 
     public int unread(StudentPrincipal actor) {
-        return jdbc.sql("""
-                        SELECT count(*) FROM notification
-                        WHERE student_id = :id AND channel = 'application' AND status = 'sent' AND read_at IS NULL
+        int bounce = jdbc.sql("""
+                        SELECT CASE WHEN EXISTS (
+                          SELECT 1 FROM notification
+                          WHERE student_id = :id AND channel = 'application' AND status = 'sent' AND read_at IS NULL
+                            AND notification_type = 'email_failed'
+                        ) THEN 1 ELSE 0 END
                         """)
                 .param("id", actor.id()).query(Integer.class).single();
+        int other = jdbc.sql("""
+                        SELECT count(*) FROM notification
+                        WHERE student_id = :id AND channel = 'application' AND status = 'sent' AND read_at IS NULL
+                          AND notification_type IS DISTINCT FROM 'email_failed'
+                        """)
+                .param("id", actor.id()).query(Integer.class).single();
+        return bounce + other;
     }
 
     @Transactional
@@ -500,12 +510,13 @@ public class NotificationService implements MeetingNotifications, ClassAlerts, V
     }
 
     private void alertEmailFailed(long organizerId, long meetingId, String email) {
+        if (email == null || !email.contains("@")) return;
         Person organizer = person(organizerId);
         long classId = classOfStudent(organizerId);
-        String address = email == null || email.isBlank() ? "?" : email;
+        String address = email;
         String title = texts.text("email.alert.email_failed.subject", organizer.language);
         String body = texts.text("email.alert.email_failed.body", organizer.language, address);
-        String dedupe = "bounce:" + organizerId + ":" + address + ":application";
+        String dedupe = "bounce:" + organizerId + ":application";
         jdbc.sql("""
                         INSERT INTO notification (
                           meeting_id, vote_id, student_id, notification_type, channel, send_at, sent_at, status, title, body, dedupe_key)

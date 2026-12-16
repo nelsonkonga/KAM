@@ -75,7 +75,11 @@ export function presentPack(pack) {
     }))
   const used = new Set(items.map((item) => item.theme))
   const rest = (pack.themes || []).filter((theme) => used.has(theme.id) && !exposeThemes.some((row) => row.id === theme.id))
-  return { ...filled, themes: [...exposeThemes, ...rest] }
+  const themes = [...exposeThemes, ...rest].map((theme) => ({
+    ...theme,
+    sources: [...new Set(items.filter((item) => item.theme === theme.id).map((item) => item.source).filter(Boolean))],
+  }))
+  return { ...filled, themes }
 }
 
 export function papersByYear(pack) {

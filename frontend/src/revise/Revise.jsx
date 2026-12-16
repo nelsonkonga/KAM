@@ -5,7 +5,8 @@ import { useI18n } from '../i18n.js'
 import { navigate, routeParts } from '../nav.js'
 import { Button, Empty, Field, Notice, Photo, Skeleton } from '../ui.jsx'
 import { textToPack } from './logic/convert.js'
-import { drawByWeight, masteryByTheme, officialOrder, pickPractice, shuffleChoices, suggestedTheme } from './logic/draw.js'
+import { drawByWeight, masteryByTheme, officialOrder, pickPractice, shuffleChoices, suggestedTheme, themeProgress } from './logic/draw.js'
+import { EXPOSE_PHOTOS } from '../photos.js'
 import { paperMinutes, papersByYear, presentPack } from './packView.js'
 import { ratingFromAnswer } from './logic/fsrs.js'
 import { abstentionCost, examScore, gradeItem } from './logic/grade.js'
@@ -140,6 +141,7 @@ function Today({ pack, t }) {
   }, [pack.id])
   const items = pack.pack.items || []
   const mastery = masteryByTheme(items, events)
+  const progressByTheme = themeProgress(items, events)
   const sug = suggestedTheme(pack.pack.themes, mastery)
   const examAt = settings.examAt
   const days = examAt ? Math.ceil((new Date(examAt) - new Date()) / 86400000) : null
@@ -193,14 +195,17 @@ function Today({ pack, t }) {
           </div>
           <ul className="expose-grid">
             {exposes.map((theme) => {
-              const value = mastery[theme.id] || 0
+              const row = progressByTheme[theme.id] || { ratio: 0, seen: 0, total: countFor(theme.id) }
+              const value = row.ratio || 0
+              const shot = EXPOSE_PHOTOS[theme.id]
               return (
                 <li key={theme.id}>
                   <button type="button" className="expose-card" onClick={() => navigate(`/revise/practice?theme=${encodeURIComponent(theme.id)}`)}>
+                    {shot ? <Photo photo={shot} caption={false} className="expose-photo" /> : null}
                     <strong>{theme.titre}</strong>
                     <p>{theme.description}</p>
                     <div className={`meter ${barClass(value)}`}><span style={{ width: `${Math.round(value * 100)}%` }} /></div>
-                    <small>{t('revise.themeCount', { n: String(countFor(theme.id)) })} · {Math.round(value * 100)} %</small>
+                    <small>{t('revise.themeProgress', { seen: String(row.seen || 0), total: String(row.total || 0) })} · {Math.round(value * 100)} %</small>
                   </button>
                 </li>
               )
@@ -214,13 +219,14 @@ function Today({ pack, t }) {
       </div>
       <ul className="theme-bars">
         {visible.map((theme) => {
-          const value = mastery[theme.id] || 0
+          const row = progressByTheme[theme.id] || { ratio: 0, seen: 0, total: countFor(theme.id) }
+          const value = row.ratio || 0
           return (
             <li key={theme.id}>
               <span>{theme.titre}</span>
               <div className={`meter ${barClass(value)}`}><span style={{ width: `${Math.round(value * 100)}%` }} /></div>
               <em>{Math.round(value * 100)} %</em>
-              <small>{t('revise.themeCount', { n: String(countFor(theme.id)) })}</small>
+              <small>{t('revise.themeProgress', { seen: String(row.seen || 0), total: String(row.total || 0) })}</small>
             </li>
           )
         })}
@@ -248,25 +254,37 @@ function Practice({ pack, t, archived }) {
     const missed = new Set(events.filter((e) => e.result === 'incorrect' || e.result === 'again').map((e) => e.item_id))
     const seen = new Set(events.map((e) => e.item_id))
     const due = new Set(events.filter(function (row) { return Number(row.due || 0) <= Date.now() }).map((row) => row.item_id))
-    const picked = pickPractice(pack.pack.items, { theme: theme || undefined, source: source || undefined, missedIds: missed, seenIds: seen, dueIds: due, count: Number(count) || 10 })
+    const picked = pickPractice(pack.pack.items, {
+      theme: theme || undefined,
+      source: theme ? undefined : (source || undefined),
+      missedIds: missed,
+      seenIds: seen,
+      dueIds: due,
+      count: Number(count) || 10,
+    })
     setQueue(picked.map((item) => shuffleChoices(item)))
     setIndex(0)
     setDone([])
   }
 
   if (!queue) {
+    const chosenTheme = (pack.pack.themes || []).find((row) => row.id === theme)
+    const papers = (pack.pack.sources || []).filter((row) => row.categorie !== 'expose')
+    const linked = (chosenTheme?.sources || []).map((id) => (pack.pack.sources || []).find((row) => row.id === id)?.titre || id)
     return (
       <form className="narrow" onSubmit={(event) => { event.preventDefault(); start() }}>
+        <p className="quiet">{t('revise.filter.pickOne')}</p>
         <Field id="theme" label={t('revise.filter.theme')}>
-          <select id="theme" value={theme} onChange={(e) => setTheme(e.target.value)}>
+          <select id="theme" value={theme} onChange={(e) => { setTheme(e.target.value); setSource('') }}>
             <option value="">{t('revise.filter.all')}</option>
             {(pack.pack.themes || []).map((row) => <option key={row.id} value={row.id}>{row.titre}</option>)}
           </select>
         </Field>
+        {theme ? <p className="hint">{t('revise.filter.linkedSources', { names: linked.join(', ') || t('revise.filter.none') })}</p> : null}
         <Field id="source" label={t('revise.filter.source')}>
-          <select id="source" value={source} onChange={(e) => setSource(e.target.value)}>
+          <select id="source" value={source} disabled={!!theme} onChange={(e) => { setSource(e.target.value); setTheme('') }}>
             <option value="">{t('revise.filter.all')}</option>
-            {(pack.pack.sources || []).map((row) => <option key={row.id} value={row.id}>{row.titre}</option>)}
+            {papers.map((row) => <option key={row.id} value={row.id}>{row.titre}</option>)}
           </select>
         </Field>
         <Field id="count" label={t('revise.filter.count')}>
@@ -498,9 +516,18 @@ function Errors({ pack, t }) {
   useEffect(() => { localEvents(pack.id).then(setEvents) }, [pack.id])
   const missed = [...new Set(events.filter((e) => e.result === 'incorrect').map((e) => e.item_id))]
   const items = (pack.pack.items || []).filter((item) => missed.includes(item.id))
-  if (!items.length) return <Empty text={t('revise.errors.none')} />
+  if (!items.length) {
+    return (
+      <div>
+        <Photo name="errorsHero" caption={false} className="page-hero-photo" />
+        <Empty text={t('revise.errors.none')} />
+      </div>
+    )
+  }
   return (
-    <ul className="cards">
+    <div>
+      <Photo name="errorsHero" caption={false} className="page-hero-photo" />
+      <ul className="cards">
       {items.map((item) => (
         <li key={item.id}>
           <strong>{item.id}</strong>
@@ -509,6 +536,7 @@ function Errors({ pack, t }) {
         </li>
       ))}
     </ul>
+    </div>
   )
 }
 
@@ -521,12 +549,29 @@ function Library({ pack, t }) {
   const gloss = (pack.pack.glossaire || []).filter((g) => fold(g.terme + g.definition).includes(q))
   return (
     <div className="library">
+      <Photo name="libraryHero" caption={false} className="page-hero-photo" />
       <Field id="search" label={t('revise.search')}>
         <input id="search" value={query} onChange={(e) => setQuery(e.target.value)} />
       </Field>
+      <h2>{t('revise.exposes')}</h2>
+      <ul className="expose-grid">
+        {themes.filter((theme) => theme.categorie === 'expose').map((theme) => {
+          const shot = EXPOSE_PHOTOS[theme.id]
+          return (
+            <li key={theme.id}>
+              <article className="expose-card static">
+                {shot ? <Photo photo={shot} caption={false} className="expose-photo" /> : null}
+                <strong>{theme.titre}</strong>
+                <p>{theme.description || t('revise.library.noDesc')}</p>
+                <Button type="button" variant="ghost" onClick={() => navigate(`/revise/practice?theme=${encodeURIComponent(theme.id)}`)}>{t('revise.cta.practice')}</Button>
+              </article>
+            </li>
+          )
+        })}
+      </ul>
       <h2>{t('revise.library.themes')}</h2>
       <ul className="expose-grid">
-        {themes.map((theme) => (
+        {themes.filter((theme) => theme.categorie !== 'expose').map((theme) => (
           <li key={theme.id}>
             <article className="expose-card static">
               <strong>{theme.titre}</strong>
