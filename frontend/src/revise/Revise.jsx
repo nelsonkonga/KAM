@@ -3,7 +3,7 @@ import 'katex/dist/katex.min.css'
 import { api } from '../api.js'
 import { useI18n } from '../i18n.js'
 import { navigate, routeParts } from '../nav.js'
-import { Button, Empty, Field, Notice, Skeleton } from '../ui.jsx'
+import { Button, Empty, Field, Notice, Photo, Skeleton } from '../ui.jsx'
 import { textToPack } from './logic/convert.js'
 import { drawByWeight, masteryByTheme, officialOrder, pickPractice, shuffleChoices, suggestedTheme } from './logic/draw.js'
 import { ratingFromAnswer } from './logic/fsrs.js'
@@ -112,6 +112,7 @@ function Today({ pack, t }) {
   const [events, setEvents] = useState([])
   const [settings, setSettings] = useState({})
   const [progress, setProgress] = useState({})
+  const [showAll, setShowAll] = useState(false)
   useEffect(() => {
     localEvents(pack.id).then(setEvents)
     api(`/api/revise/settings?subjectId=${pack.id}`).then(setSettings).catch(() => {})
@@ -122,24 +123,65 @@ function Today({ pack, t }) {
   const sug = suggestedTheme(pack.pack.themes, mastery)
   const examAt = settings.examAt
   const days = examAt ? Math.ceil((new Date(examAt) - new Date()) / 86400000) : null
+  const due = Number(progress.due || 0)
+  const doneToday = Number(progress.today || 0)
+  const mastered = items.filter((item) => {
+    const last = [...events].reverse().find((e) => e.item_id === item.id)
+    return last && (last.result === 'correct' || last.result === 'good' || last.result === 'easy')
+  }).length
+  const classPct = items.length ? Math.round((mastered / items.length) * 100) : 0
+  const themes = pack.pack.themes || []
+  const visible = showAll ? themes : themes.slice(0, 4)
+  const countFor = (id) => items.filter((item) => item.theme === id).length
+  const barClass = (value) => (value >= 0.7 ? 'hi' : value >= 0.5 ? 'mid' : value >= 0.3 ? 'warn' : 'lo')
   return (
-    <div className="stack">
-      <p className="lead">{days == null ? t('revise.countdown.none') : t('revise.countdown.days', { days: String(days), label: settings.examLabel || pack.title })}</p>
-      <p>{t('revise.due', { n: String(progress.due || 0) })}</p>
-      <p>{t('revise.goal.class', { met: String(progress.metGoalToday || 0), total: String(progress.students || 0), goal: String(progress.classDailyGoal || 20) })}</p>
-      <ul className="cards">
-        {(pack.pack.themes || []).map((theme) => (
-          <li key={theme.id}>
-            <strong>{theme.titre}</strong>
-            <p>{t('revise.mastery', { value: String(Math.round((mastery[theme.id] || 0) * 100)) })}</p>
-          </li>
-        ))}
+    <div className="revise-today">
+      <article className="exam-hero">
+        <Photo name="reviseExam" caption={false} className="banner-photo" />
+        <div className="exam-hero-copy">
+          <p className="chip">{t('revise.examBadge')}</p>
+          <h2>{pack.title}</h2>
+          <p>{days == null ? t('revise.countdown.none') : t('revise.countdown.days', { days: String(days), label: settings.examLabel || pack.title })}</p>
+          {days != null ? <p className="jminus">{t('revise.jminus', { n: String(days) })}</p> : null}
+        </div>
+      </article>
+      <article className="panel due-card">
+        <div>
+          <p className="eyebrow">{t('revise.todayTitle')}</p>
+          <p className="due-n">{due}</p>
+          <p className="quiet">{t('revise.due', { n: String(due) })}</p>
+        </div>
+        <Button type="button" onClick={() => navigate('/revise/practice')}>{t('revise.cta.practice')}</Button>
+        <div className="meter"><span style={{ width: `${due ? Math.min(100, Math.round((doneToday / due) * 100)) : 0}%` }} /></div>
+        <p className="quiet">{t('revise.todayProgress', { n: String(doneToday), total: String(due) })}</p>
+      </article>
+      <article className="panel">
+        <div className="section-head">
+          <h2>{t('revise.classGoal')}</h2>
+          <strong>{classPct} %</strong>
+        </div>
+        <p className="quiet">{t('revise.classMastery', { n: String(mastered), total: String(items.length) })}</p>
+        <div className="meter hi"><span style={{ width: `${classPct}%` }} /></div>
+        <p className="quiet">{t('revise.goal.class', { met: String(progress.metGoalToday || 0), total: String(progress.students || 0), goal: String(progress.classDailyGoal || 20) })}</p>
+      </article>
+      <div className="section-head">
+        <h2>{t('revise.byTheme')}</h2>
+        <button type="button" className="text-button" onClick={() => setShowAll((v) => !v)}>{showAll ? t('revise.themesLess') : t('revise.themesMore')}</button>
+      </div>
+      <ul className="theme-bars">
+        {visible.map((theme) => {
+          const value = mastery[theme.id] || 0
+          return (
+            <li key={theme.id}>
+              <span>{theme.titre}</span>
+              <div className={`meter ${barClass(value)}`}><span style={{ width: `${Math.round(value * 100)}%` }} /></div>
+              <em>{Math.round(value * 100)} %</em>
+              <small>{t('revise.themeCount', { n: String(countFor(theme.id)) })}</small>
+            </li>
+          )
+        })}
       </ul>
       {sug ? <p>{t('revise.suggested', { theme: sug.titre })}</p> : null}
-      <div className="actions">
-        <Button type="button" onClick={() => navigate('/revise/practice')}>{t('revise.cta.practice')}</Button>
-        <Button type="button" variant="ghost" onClick={() => navigate('/revise/exam')}>{t('revise.cta.exam')}</Button>
-      </div>
     </div>
   )
 }

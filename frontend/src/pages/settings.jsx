@@ -178,7 +178,7 @@ export function Onboarding() {
   return (
     <section className="narrow rise">
       <h1>{t('onboarding.title')}</h1>
-      <Photo />
+      <Photo name="landingStudy" />
       <p className="lead">{t('onboarding.lead')}</p>
       <h2>{t('settings.push')}</h2>
       <p>{t('settings.ios')}</p>

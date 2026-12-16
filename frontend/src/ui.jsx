@@ -2,6 +2,7 @@ import { api } from './api.js'
 import { formatWhen } from './format.js'
 import { errorText, useI18n } from './i18n.js'
 import { navigate } from './nav.js'
+import { PHOTOS } from './photos.js'
 
 export function Button({ variant, children, ...props }) {
   const name = variant ? `button ${variant}` : 'button'
@@ -32,33 +33,20 @@ export function Skeleton({ lines = 3 }) {
   )
 }
 
-export function Photo({ square = false }) {
+export function Photo({ name = 'landingHero', caption = true, className = '' }) {
   const { t } = useI18n()
-  if (square) {
-    return (
-      <figure className="photo photo-square">
-        <img src="/photos/study-square.webp" alt={t('photo.study')} width="800" height="800" />
-        <figcaption>
-          {t('photo.credit', { name: 'REINKRIJGSMAN' })}{' '}
-          <a href="https://www.pexels.com/photo/1438072/">{t('photo.source')}</a>
-        </figcaption>
-      </figure>
-    )
-  }
+  const photo = PHOTOS[name] || PHOTOS.landingHero
   return (
-    <figure className="photo">
-      <img
-        src="/photos/study-960.webp"
-        srcSet="/photos/study-640.webp 640w, /photos/study-960.webp 960w, /photos/study-1280.webp 1280w"
-        sizes="(max-width: 800px) 100vw, 42rem"
-        alt={t('photo.study')}
-        width="1280"
-        height="720"
-      />
-      <figcaption>
-        {t('photo.credit', { name: 'REINKRIJGSMAN' })}{' '}
-        <a href="https://www.pexels.com/photo/1438072/">{t('photo.source')}</a>
-      </figcaption>
+    <figure className={`photo ${className}`.trim()}>
+      <img src={photo.src} alt={t(photo.alt)} width="1400" height="933" />
+      {caption ? (
+        <figcaption>
+          {t('photo.credit', { name: photo.credit })}{' '}
+          <a href={photo.href}>{t('photo.source')}</a>
+        </figcaption>
+      ) : (
+        <figcaption className="sr-only">{t('photo.credit', { name: photo.credit })}</figcaption>
+      )}
     </figure>
   )
 }
@@ -67,10 +55,19 @@ export function Empty({ text }) {
   const { t } = useI18n()
   return (
     <div className="empty">
-      <Photo square />
       <p>{text || t('state.empty')}</p>
     </div>
   )
+}
+
+export function initials(name) {
+  return String(name || '')
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0])
+    .join('')
+    .toUpperCase()
 }
 
 export function Status({ kind }) {
