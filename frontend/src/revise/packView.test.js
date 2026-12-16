@@ -1,0 +1,25 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { exposeTitle, paperMinutes, presentPack, papersByYear } from './packView.js'
+
+test('expose titles drop the Exposé prefix and become themes', () => {
+  const pack = presentPack({
+    themes: [{ id: 'supervision', titre: 'Supervision', poids: 1, description: 'NOC' }],
+    sources: [
+      { id: 'expose-grafana', categorie: 'expose', titre: 'Exposé Grafana', annee: 2026, ordre_officiel: ['grafana-01'] },
+      { id: 'annales-sn-2024', categorie: 'annale', titre: 'SN 2024', annee: 2024, ordre_officiel: ['a'] },
+    ],
+    items: [
+      { id: 'grafana-01', theme: 'supervision', source: 'expose-grafana', explication: 'Grafana affiche, il ne collecte pas.' },
+      { id: 'a', theme: 'supervision', source: 'annales-sn-2024' },
+    ],
+    fiches: [{ id: 'fiche-expose-grafana', titre: 'Exposé Grafana', contenu: '# Exposé Grafana\n\n', origine: { source: 'expose-grafana' } }],
+  })
+  assert.equal(exposeTitle({ titre: 'Exposé Grafana' }), 'Grafana')
+  assert.ok(pack.themes.some((theme) => theme.id === 'expose-grafana' && theme.titre === 'Grafana' && theme.description.includes('Grafana')))
+  assert.equal(pack.items.find((item) => item.id === 'grafana-01').theme, 'expose-grafana')
+  assert.ok(pack.fiches[0].contenu.includes('Grafana affiche'))
+  const years = papersByYear(pack)
+  assert.equal(years[0].year, 2024)
+  assert.equal(paperMinutes({ id: 'annales-sn-2022' }, []), 180)
+})

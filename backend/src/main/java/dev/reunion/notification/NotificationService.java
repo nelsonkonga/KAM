@@ -471,11 +471,10 @@ public class NotificationService implements MeetingNotifications, ClassAlerts, V
                     .param("error", error).param("id", row.id).update();
             registry.append(RegistryEvent.NOTIFICATION_FAILED, null, classOfStudent(row.studentId), List.of(row.studentId),
                     Map.of("notificationId", row.id, "channel", row.channel));
-            if ("email".equals(row.channel) && row.meetingId != null) {
+            if ("email".equals(row.channel) && row.meetingId != null && !"email_failed".equals(row.type)) {
                 long organizer = jdbc.sql("SELECT organizer_id FROM meeting WHERE id = :id")
                         .param("id", row.meetingId).query(Long.class).single();
-                deliver(classOfStudent(organizer), row.meetingId, null, person(organizer),
-                        "email_failed:" + row.id, clock.now(), "email.alert.email_failed", new Object[]{row.email});
+                alertEmailFailed(organizer, row.meetingId, row.email);
             }
         }
     }
@@ -498,6 +497,31 @@ public class NotificationService implements MeetingNotifications, ClassAlerts, V
         for (String channel : hasPush(person.id) ? List.of("application", "email", "push") : List.of("application", "email")) {
             insert(classId, meetingId, voteId, person, type, channel, when, title, body, "pending");
         }
+    }
+
+    private void alertEmailFailed(long organizerId, long meetingId, String email) {
+        Person organizer = person(organizerId);
+        long classId = classOfStudent(organizerId);
+        String address = email == null || email.isBlank() ? "?" : email;
+        String title = texts.text("email.alert.email_failed.subject", organizer.language);
+        String body = texts.text("email.alert.email_failed.body", organizer.language, address);
+        String dedupe = "bounce:" + organizerId + ":" + address + ":application";
+        jdbc.sql("""
+                        INSERT INTO notification (
+                          meeting_id, vote_id, student_id, notification_type, channel, send_at, sent_at, status, title, body, dedupe_key)
+                        VALUES (:m, null, :s, 'email_failed', 'application', :sendAt, :sentAt, 'sent', :title, :body, :dedupe)
+                        ON CONFLICT (dedupe_key) DO NOTHING
+                        """)
+                .param("m", meetingId)
+                .param("s", organizerId)
+                .param("sendAt", Timestamp.from(clock.now()))
+                .param("sentAt", Timestamp.from(clock.now()))
+                .param("title", title)
+                .param("body", body)
+                .param("dedupe", dedupe)
+                .update();
+        registry.append(RegistryEvent.NOTIFICATION_SENT, null, classId, List.of(organizerId),
+                Map.of("channel", "application", "type", "email_failed"));
     }
 
     private void insert(long classId, Long meetingId, Long voteId, Person person, String type, String channel,
