@@ -3,7 +3,7 @@ import { api, clearCsrf } from '../api.js'
 import { setLanguage, useI18n } from '../i18n.js'
 import { navigate } from '../nav.js'
 import { applyTheme, themeChoice } from '../theme.js'
-import { Button, Field, Notice, Ok, Photo } from '../ui.jsx'
+import { Button, Field, InstallPanel, Notice, Ok, Photo } from '../ui.jsx'
 
 export function Settings({ user, onUser }) {
   const { t, lang } = useI18n()
@@ -162,6 +162,8 @@ export function Settings({ user, onUser }) {
       <h2>{t('settings.push')}</h2>
       <p>{t('settings.ios')}</p>
       <p>{t('settings.android')}</p>
+      <p>{t('settings.linux')}</p>
+      <InstallPanel />
       <div className="actions">
         <Button type="button" onClick={enablePush}>{t('settings.pushOn')}</Button>
         <Button type="button" variant="ghost" onClick={disablePush}>{t('settings.pushOff')}</Button>
@@ -178,11 +180,13 @@ export function Onboarding() {
   return (
     <section className="narrow rise">
       <h1>{t('onboarding.title')}</h1>
-      <Photo name="landingStudy" />
+      <Photo name="homeRevise" caption={false} />
       <p className="lead">{t('onboarding.lead')}</p>
+      <InstallPanel />
       <h2>{t('settings.push')}</h2>
       <p>{t('settings.ios')}</p>
       <p>{t('settings.android')}</p>
+      <p>{t('settings.linux')}</p>
       <Button type="button" onClick={() => { localStorage.setItem('kam-seen', '1'); navigate('/home') }}>{t('onboarding.continue')}</Button>
     </section>
   )

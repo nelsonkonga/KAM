@@ -16,7 +16,7 @@ import { More } from './pages/more.jsx'
 import { Landing } from './pages/landing.jsx'
 import { Revise } from './revise/Revise.jsx'
 import { resolvedTheme, toggleTheme } from './theme.js'
-import { Empty, Notice, Skeleton, initials } from './ui.jsx'
+import { Empty, Notice, Skeleton, badgeCount, initials } from './ui.jsx'
 
 export function App() {
   const { t } = useI18n()
@@ -127,7 +127,7 @@ export function App() {
           <ThemeButton t={t} />
           <a className="icon-btn" href="/inbox" onClick={(event) => go(event, '/inbox')} aria-label={t('nav.inbox')}>
             <NavIcon name="inbox" />
-            {unread > 0 ? <span className="count">{unread}</span> : null}
+            {unread > 0 ? <span className="count">{badgeCount(unread)}</span> : null}
           </a>
           <span className="avatar" aria-hidden="true">{initials(user.fullName)}</span>
         </div>
@@ -142,7 +142,7 @@ export function App() {
           <a key={href} href={href} aria-current={current(href, parts) ? 'page' : undefined} onClick={(event) => go(event, href)}>
             <NavIcon name={icon} />
             <span>{label}</span>
-            {href === '/inbox' && unread > 0 ? <span className="count">{unread}</span> : null}
+            {href === '/inbox' && unread > 0 ? <span className="count">{badgeCount(unread)}</span> : null}
           </a>
         ))}
       </nav>

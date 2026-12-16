@@ -3,7 +3,7 @@ import { api } from '../api.js'
 import { blockClock, formatWhen, shiftDays, weekdayIndex, weekdayName, weekQuery } from '../format.js'
 import { useI18n } from '../i18n.js'
 import { navigate } from '../nav.js'
-import { Button, Notice, Skeleton, Status } from '../ui.jsx'
+import { Button, Notice, Photo, Skeleton, Status } from '../ui.jsx'
 
 export function Agenda({ zone }) {
   const { t } = useI18n()
@@ -29,7 +29,10 @@ export function Agenda({ zone }) {
 
   const days = [1, 2, 3, 4, 5, 6, 7]
   return (
-    <section className="rise">
+    <section className="agenda-page rise">
+      <div className="page-hero compact">
+        <Photo name="meetingCall" caption={false} className="page-hero-photo" />
+      </div>
       <header className="bar">
         <h1>{t('agenda.title')}</h1>
         <div className="actions">

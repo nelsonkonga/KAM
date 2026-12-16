@@ -60,6 +60,11 @@ public class InboxController {
         return Map.of("status", "ok");
     }
 
+    @PostMapping("/api/inbox/read-all")
+    public Map<String, Integer> readAll() {
+        return Map.of("updated", notifications.markAllRead(current.require()));
+    }
+
     @GetMapping("/api/push/config")
     public Map<String, Object> pushConfig() {
         current.require();

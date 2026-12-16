@@ -1,6 +1,8 @@
+import { useEffect, useState } from 'react'
 import { api } from './api.js'
 import { formatWhen } from './format.js'
 import { errorText, useI18n } from './i18n.js'
+import { installKind, installState, promptInstall, watchInstall } from './install.js'
 import { navigate } from './nav.js'
 import { PHOTOS } from './photos.js'
 
@@ -138,6 +140,36 @@ export function LinkButton({ to, children }) {
       {children}
     </a>
   )
+}
+
+export function InstallPanel() {
+  const { t } = useI18n()
+  const [, setTick] = useState(0)
+  const [help, setHelp] = useState(false)
+  useEffect(() => watchInstall(() => setTick((n) => n + 1)), [])
+  const state = installState()
+  const kind = installKind()
+  async function go() {
+    const result = await promptInstall()
+    if (result === 'unavailable' || result === 'dismissed') setHelp(true)
+  }
+  if (state === 'installed') return <p className="ok" role="status">{t('install.installed')}</p>
+  return (
+    <div className="install-panel">
+      <Button type="button" onClick={go}>{t('install.cta')}</Button>
+      {help || state !== 'ready' ? (
+        <div className="install-help">
+          <p>{t('install.helpTitle')}</p>
+          <p>{t(`install.${kind}`)}</p>
+          <p className="hint">{t('install.linuxHint')}</p>
+        </div>
+      ) : null}
+    </div>
+  )
+}
+
+export function badgeCount(n) {
+  return n > 99 ? '99+' : String(n)
 }
 
 export async function loadNames() {

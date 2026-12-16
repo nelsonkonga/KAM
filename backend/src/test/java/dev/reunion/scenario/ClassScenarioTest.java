@@ -189,6 +189,9 @@ class ClassScenarioTest {
         emails.fail(false);
         String inbox = ada.get("/api/inbox").body;
         assertTrue(inbox.contains("E-mail non remis"), inbox);
+        assertStatus(ada.post("/api/inbox/read-all", Map.of()), 200);
+        String after = ada.get("/api/inbox").body;
+        assertFalse(after.contains("\"read\":false"), after);
         ada.post("/api/test/clock", Map.of("instant", OPENING.toString()));
 
         var forbidden = ada.post("/api/votes", Map.of(
