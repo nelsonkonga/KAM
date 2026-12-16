@@ -54,15 +54,28 @@ public class InboxController {
         return Map.of("count", notifications.unread(current.require()));
     }
 
+    public record MarkReadRequest(Boolean all) {
+    }
+
+    @PostMapping("/api/inbox/read")
+    public Map<String, Object> readMany(@RequestBody(required = false) MarkReadRequest body) {
+        if (body == null || !Boolean.TRUE.equals(body.all())) {
+            throw new ApiException(ErrorCode.FORME);
+        }
+        int updated = notifications.markAllRead(current.require());
+        return Map.of("status", "ok", "updated", updated);
+    }
+
+    @PostMapping("/api/inbox/read-all")
+    public Map<String, Object> readAll() {
+        int updated = notifications.markAllRead(current.require());
+        return Map.of("status", "ok", "updated", updated);
+    }
+
     @PostMapping("/api/inbox/{id}/read")
     public Map<String, String> read(@PathVariable long id) {
         notifications.markRead(current.require(), id);
         return Map.of("status", "ok");
-    }
-
-    @PostMapping("/api/inbox/read-all")
-    public Map<String, Integer> readAll() {
-        return Map.of("updated", notifications.markAllRead(current.require()));
     }
 
     @GetMapping("/api/push/config")

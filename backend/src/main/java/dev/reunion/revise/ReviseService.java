@@ -7,6 +7,9 @@ import dev.reunion.error.ErrorCode;
 import dev.reunion.registry.Registry;
 import dev.reunion.registry.RegistryEvent;
 import dev.reunion.security.StudentPrincipal;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -14,6 +17,8 @@ import org.springframework.web.multipart.MultipartFile;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
 
+import java.io.IOException;
+import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
@@ -30,6 +35,7 @@ import java.util.UUID;
 
 @Service
 public class ReviseService {
+    private static final Logger log = LoggerFactory.getLogger(ReviseService.class);
     private final JdbcClient jdbc;
     private final ClassGate gate;
     private final Registry registry;
@@ -50,6 +56,34 @@ public class ReviseService {
         this.clock = clock;
         this.json = json;
         this.limiter = limiter;
+    }
+
+    @Transactional
+    public void ensureBuiltin(StudentPrincipal actor) {
+        readable(actor);
+        Integer existing = jdbc.sql("SELECT count(*) FROM subjects WHERE class_id = :c AND status <> 'archived'")
+                .param("c", actor.classId()).query(Integer.class).single();
+        if (existing != null && existing > 0) return;
+        byte[] raw;
+        try (InputStream in = ReviseService.class.getResourceAsStream("/packs/admin-reseau.kam.json")) {
+            if (in == null) return;
+            raw = in.readAllBytes();
+        } catch (IOException exception) {
+            log.warn("builtin pack unreadable", exception);
+            return;
+        }
+        var loaded = PackArchive.read(raw, "admin-reseau.kam.json", json);
+        var report = PackValidator.validate(loaded.pack(), PackArchive.names(loaded.media()), null);
+        if (!report.ok()) {
+            log.warn("builtin pack rejected {}", report.asMap().get("issues"));
+            return;
+        }
+        long ownerId = gate.load(actor.classId()).ownerId();
+        try {
+            insertPublished(actor.classId(), ownerId, loaded);
+        } catch (DataIntegrityViolationException ignored) {
+            // another request created the subject
+        }
     }
 
     public List<Map<String, Object>> list(StudentPrincipal actor) {
@@ -688,6 +722,36 @@ public class ReviseService {
                     .param("d", dedupe)
                     .update();
         }
+    }
+
+    private void insertPublished(long classId, long authorId, PackArchive.Loaded loaded) {
+        String slug = loaded.pack().path("matiere").path("id").asString("");
+        String title = loaded.pack().path("matiere").path("titre").asString();
+        long subjectId = jdbc.sql("""
+                        INSERT INTO subjects (class_id, slug, title, status)
+                        VALUES (:c, :slug, :title, 'draft') RETURNING id
+                        """)
+                .param("c", classId)
+                .param("slug", slug)
+                .param("title", title)
+                .query(Long.class).single();
+        String fingerprint = sha256(json.writeValueAsString(loaded.pack()));
+        long versionId = jdbc.sql("""
+                        INSERT INTO subject_versions (subject_id, version_number, pack, fingerprint, author_id, notes, published)
+                        VALUES (:s, 1, CAST(:pack AS jsonb), :fp, :a, 'pack intégré', true) RETURNING id
+                        """)
+                .param("s", subjectId)
+                .param("pack", json.writeValueAsString(loaded.pack()))
+                .param("fp", fingerprint)
+                .param("a", authorId)
+                .query(Long.class).single();
+        jdbc.sql("UPDATE subjects SET published_version_id = :v, status = 'published', updated_at = :now WHERE id = :id")
+                .param("v", versionId)
+                .param("now", Timestamp.from(clock.now()))
+                .param("id", subjectId)
+                .update();
+        registry.append(RegistryEvent.SUBJECT_PUBLISHED, authorId, classId, List.of(authorId),
+                Map.of("subjectId", subjectId, "versionId", versionId, "slug", slug, "builtin", true));
     }
 
     private JsonNode packOf(long versionId) {

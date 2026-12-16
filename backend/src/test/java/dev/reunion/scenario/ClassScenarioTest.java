@@ -190,6 +190,7 @@ class ClassScenarioTest {
         String inbox = ada.get("/api/inbox").body;
         assertTrue(inbox.contains("E-mail non remis"), inbox);
         assertStatus(ada.post("/api/inbox/read-all", Map.of()), 200);
+        assertStatus(ada.post("/api/inbox/read", Map.of("all", true)), 200);
         String after = ada.get("/api/inbox").body;
         assertFalse(after.contains("\"read\":false"), after);
         ada.post("/api/test/clock", Map.of("instant", OPENING.toString()));

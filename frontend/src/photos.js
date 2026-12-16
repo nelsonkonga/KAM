@@ -21,8 +21,8 @@ export const PHOTOS = {
   },
   homeRevise: {
     src: '/photos/home-revise.webp',
-    credit: 'Ninthgrid',
-    href: 'https://www.pexels.com/photo/30677717/',
+    credit: 'Emily Ranquist',
+    href: 'https://www.pexels.com/photo/1454360/',
     alt: 'photo.homeRevise',
   },
   reviseExam: {
