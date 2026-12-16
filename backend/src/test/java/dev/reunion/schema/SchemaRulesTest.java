@@ -170,8 +170,8 @@ class SchemaRulesTest {
     void ownerCannotBeRevokedAndNominationCannotCycle() throws Exception {
         try (Connection connection = open("postgres")) {
             update(connection, """
-                    INSERT INTO students (id, class_id, full_name, email, password_hash)
-                    VALUES (2, 1, 'Bea', 'bea@schema.test', 'hash-hash-hash-hash-hash-hash')
+                    INSERT INTO students (id, class_id, full_name, email, password_hash, matricule, phone)
+                    VALUES (2, 1, 'Bea', 'bea@schema.test', 'hash-hash-hash-hash-hash-hash', 'M-BEA', '+237600000002')
                     """);
             update(connection, """
                     INSERT INTO admin_grants (class_id, student_id, nominated_by)
@@ -193,10 +193,10 @@ class SchemaRulesTest {
         connection.setAutoCommit(false);
         try (Statement statement = connection.createStatement()) {
             statement.execute("""
-                    INSERT INTO students (id, class_id, full_name, email, password_hash, email_verified)
-                    VALUES (1, 1, 'Ada', 'ada@schema.test', 'hash-hash-hash-hash-hash-hash', true)
+                    INSERT INTO students (id, class_id, full_name, email, password_hash, email_verified, matricule, phone)
+                    VALUES (1, 1, 'Ada', 'ada@schema.test', 'hash-hash-hash-hash-hash-hash', true, 'M-ADA', '+237600000001')
                     """);
-            statement.execute("INSERT INTO classrooms (id, name, owner_id) VALUES (1, 'L3', 1)");
+            statement.execute("INSERT INTO classrooms (id, name, owner_id, invite_code) VALUES (1, 'L3', 1, 'TESTCODE')");
             statement.execute("INSERT INTO admin_grants (class_id, student_id) VALUES (1, 1)");
             statement.execute("""
                     INSERT INTO project_group (id, class_id, name, chief_id, status, typical_duration_blocks)
