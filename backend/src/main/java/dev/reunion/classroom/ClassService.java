@@ -68,13 +68,37 @@ public class ClassService {
         if (!gate.isAdmin(actor.classId(), actor.id())) {
             throw new ApiException(ErrorCode.DROITS);
         }
+        String invite = jdbc.sql("SELECT invite_code FROM classrooms WHERE id = :id")
+                .param("id", info.id()).query(String.class).single();
         return Map.of(
                 "announcementDelayBlocks", info.delayBlocks(),
                 "finalReminderMinutes", info.reminderMinutes(),
                 "emergencyWeeklyQuota", info.emergencyQuota(),
                 "saturationAlertThreshold", info.saturationThreshold(),
                 "accessRetentionMonths", info.retentionMonths(),
-                "timezone", info.zone().getId());
+                "timezone", info.zone().getId(),
+                "inviteCode", invite);
+    }
+
+    @Transactional
+    public Map<String, Object> rotateInvite(StudentPrincipal actor) {
+        gate.requireAdmin(actor);
+        String code = newInviteCode();
+        jdbc.sql("UPDATE classrooms SET invite_code = :code WHERE id = :id")
+                .param("code", code)
+                .param("id", actor.classId())
+                .update();
+        return Map.of("inviteCode", code);
+    }
+
+    private static String newInviteCode() {
+        String alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+        java.security.SecureRandom random = new java.security.SecureRandom();
+        StringBuilder builder = new StringBuilder(8);
+        for (int i = 0; i < 8; i += 1) {
+            builder.append(alphabet.charAt(random.nextInt(alphabet.length())));
+        }
+        return builder.toString();
     }
 
     public List<Block> timetable(StudentPrincipal actor) {
@@ -85,15 +109,20 @@ public class ClassService {
     public List<Map<String, Object>> students(StudentPrincipal actor) {
         gate.assertReadable(gate.load(actor.classId()));
         return jdbc.sql("""
-                        SELECT id, full_name, email::text AS email, active
+                        SELECT id, full_name, email::text AS email, active, matricule, phone
                         FROM students WHERE class_id = :classId ORDER BY full_name
                         """)
                 .param("classId", actor.classId())
-                .query((rs, n) -> Map.<String, Object>of(
-                        "id", rs.getLong("id"),
-                        "fullName", rs.getString("full_name"),
-                        "email", rs.getString("email"),
-                        "active", rs.getBoolean("active")))
+                .query((rs, n) -> {
+                    java.util.Map<String, Object> row = new java.util.LinkedHashMap<>();
+                    row.put("id", rs.getLong("id"));
+                    row.put("fullName", rs.getString("full_name"));
+                    row.put("email", rs.getString("email"));
+                    row.put("active", rs.getBoolean("active"));
+                    row.put("matricule", rs.getString("matricule"));
+                    row.put("phone", rs.getString("phone"));
+                    return row;
+                })
                 .list();
     }
 

@@ -102,7 +102,7 @@ export function App() {
             {here !== 'login' ? (
               <a className="button ghost" href="/login" onClick={(event) => go(event, '/login')}>{t('nav.login')}</a>
             ) : null}
-            {here !== 'register' ? (
+            {here !== 'register' && here !== 'join' ? (
               <a className="button" href="/register" onClick={(event) => go(event, '/register')}>{t('nav.register')}</a>
             ) : null}
           </div>
@@ -176,7 +176,7 @@ export function App() {
 function renderPage({ parts, user, zone, expired, setUser, setUnread, klass }) {
   const [head, id] = parts
   if (!user) {
-    if (head === 'register') return <Register />
+    if (head === 'register' || head === 'join') return <Register />
     if (head === 'forgot') return <Forgot />
     if (head === 'reset') return <TokenForm purpose="reset" />
     if (head === 'verify') return <TokenForm purpose="verify" />

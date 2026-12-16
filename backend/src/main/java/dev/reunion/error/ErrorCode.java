@@ -12,6 +12,8 @@ public enum ErrorCode {
     COURS(422),
     QUOTA(422),
     CONFLIT(409),
+    INVITE_REQUIRED(400),
+    INVITE_INVALID(404),
     VALIDATION(400),
     NOT_FOUND(404),
     ARCHIVED(423),

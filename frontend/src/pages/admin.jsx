@@ -163,6 +163,25 @@ export function Admin({ zone }) {
         </form>
       ) : null}
 
+      {params?.inviteCode ? (
+        <article className="panel">
+          <h2>{t('admin.invite')}</h2>
+          <p>{t('admin.inviteHelp')}</p>
+          <p><code>{params.inviteCode}</code></p>
+          <p><a href={`/join/${params.inviteCode}`}>{t('admin.inviteLink')}</a></p>
+          <Button type="button" variant="ghost" onClick={async () => {
+            setError(null)
+            try {
+              const row = await api('/api/class/invite', { method: 'POST', body: {} })
+              setParams((current) => ({ ...current, inviteCode: row.inviteCode }))
+              setMessage(t('admin.inviteRotated'))
+            } catch (caught) {
+              setError(caught)
+            }
+          }}>{t('admin.inviteRotate')}</Button>
+        </article>
+      ) : null}
+
       <h2>{t('admin.timetable')}</h2>
       <p className="hint">{t('admin.importHint')}</p>
       <Field id="file" label={t('admin.import')}>
@@ -236,6 +255,8 @@ export function Admin({ zone }) {
         {students.map((student) => (
           <li key={student.id} className="row-line">
             <span>{student.fullName}</span>
+            <span>{student.matricule}</span>
+            <span>{student.phone}</span>
             <span>{student.active ? kindText('active') : kindText('archived')}</span>
             <Button type="button" variant="ghost" onClick={() => run(`/api/students/${student.id}/depart`, { effectiveAt: departAt ? new Date(departAt).toISOString() : null })}>{t('admin.depart')}</Button>
           </li>

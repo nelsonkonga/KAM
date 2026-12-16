@@ -26,4 +26,17 @@ public class SmtpEmailSender implements EmailSender {
         message.setText(body);
         mail.send(message);
     }
+
+    @Override
+    public boolean probe() {
+        if (mail instanceof org.springframework.mail.javamail.JavaMailSenderImpl impl) {
+            try {
+                impl.testConnection();
+                return true;
+            } catch (Exception exception) {
+                return false;
+            }
+        }
+        return true;
+    }
 }

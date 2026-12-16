@@ -41,6 +41,7 @@ public class AuthService {
     private final Texts texts;
     private final LoginRateLimiter limiter;
     private final TransactionTemplate transactions;
+    private final ChannelHealth channels;
     private final String baseUrl;
 
     public AuthService(
@@ -54,6 +55,7 @@ public class AuthService {
             Texts texts,
             LoginRateLimiter limiter,
             TransactionTemplate transactions,
+            ChannelHealth channels,
             @org.springframework.beans.factory.annotation.Value("${app.base-url}") String baseUrl) {
         this.jdbc = jdbc;
         this.passwords = passwords;
@@ -65,10 +67,12 @@ public class AuthService {
         this.texts = texts;
         this.limiter = limiter;
         this.transactions = transactions;
+        this.channels = channels;
         this.baseUrl = baseUrl;
     }
 
-    public void register(String fullName, String email, String password, String className) {
+    public Map<String, Object> register(String fullName, String email, String password, String className,
+                                        String inviteCode, String matricule, String phone, boolean smsConsent) {
         validatePassword(password);
         if (fullName == null || fullName.isBlank() || fullName.length() > 200) {
             throw new ApiException(ErrorCode.VALIDATION, Map.of("fields", List.of("fullName")));
@@ -77,40 +81,76 @@ public class AuthService {
         if (!normalized.contains("@") || normalized.length() > 200) {
             throw new ApiException(ErrorCode.VALIDATION, Map.of("fields", List.of("email")));
         }
+        String number = normalizePhone(phone);
+        String idNumber = normalizeMatricule(matricule);
         String hash = passwords.encode(password);
-        long studentId;
+        Created created;
         try {
-            studentId = transactions.execute(status -> insertAccount(fullName.trim(), normalized, hash, className));
+            created = transactions.execute(status -> insertAccount(
+                    fullName.trim(), normalized, hash, className, inviteCode, idNumber, number, smsConsent));
         } catch (DataIntegrityViolationException exception) {
-            throw new ApiException(ErrorCode.VALIDATION, Map.of("fields", List.of("email")));
+            throw new ApiException(ErrorCode.VALIDATION, Map.of("fields", List.of(conflictField(exception))));
         }
-        String token = TokenHasher.newToken();
-        transactions.executeWithoutResult(status -> storeToken(studentId, "email_verify", token, Duration.ofHours(24), null));
-        var language = "fr";
-        this.email.send(normalized, texts.text("email.verify.subject", language),
-                texts.text("email.verify.body", language, baseUrl + "/verify?token=" + token));
+        boolean emailSent = false;
+        if (channels.emailAvailable()) {
+            String token = TokenHasher.newToken();
+            transactions.executeWithoutResult(status -> storeToken(created.studentId, "email_verify", token, Duration.ofHours(24), null));
+            try {
+                this.email.send(normalized, texts.text("email.verify.subject", "fr"),
+                        texts.text("email.verify.body", "fr", baseUrl + "/verify?token=" + token));
+                emailSent = true;
+            } catch (RuntimeException exception) {
+                jdbc.sql("UPDATE students SET email_verified = true WHERE id = :id")
+                        .param("id", created.studentId).update();
+            }
+        } else {
+            jdbc.sql("UPDATE students SET email_verified = true WHERE id = :id")
+                    .param("id", created.studentId).update();
+        }
+        var result = new java.util.LinkedHashMap<String, Object>();
+        result.put("status", "ok");
+        result.put("emailSent", emailSent);
+        result.put("createdClass", created.createdClass);
+        result.put("className", created.className);
+        if (created.inviteCode != null) result.put("inviteCode", created.inviteCode);
+        return result;
     }
 
-    private long insertAccount(String fullName, String email, String hash, String className) {
+    public Map<String, Object> bootstrap() {
+        boolean hasClass = jdbc.sql("SELECT EXISTS (SELECT 1 FROM classrooms)").query(Boolean.class).single();
+        return Map.of("hasClass", hasClass, "channels", channels.snapshot());
+    }
+
+    public Map<String, Object> invitePreview(String code) {
+        String normalized = normalizeInvite(code);
+        var row = jdbc.sql("SELECT name FROM classrooms WHERE invite_code = :code AND status = 'active'")
+                .param("code", normalized)
+                .query(String.class)
+                .optional();
+        if (row.isEmpty()) {
+            throw new ApiException(ErrorCode.INVITE_INVALID);
+        }
+        return Map.of("className", row.get(), "inviteCode", normalized);
+    }
+
+    private Created insertAccount(String fullName, String email, String hash, String className,
+                                  String inviteCode, String matricule, String phone, boolean smsConsent) {
+        String invite = normalizeInvite(inviteCode);
         Long existingClass = jdbc.sql("SELECT id FROM classrooms LIMIT 1").query(Long.class).optional().orElse(null);
         if (existingClass == null) {
+            if (className == null || className.isBlank()) {
+                throw new ApiException(ErrorCode.VALIDATION, Map.of("fields", List.of("className")));
+            }
             long studentId = jdbc.sql("SELECT nextval('students_id_seq')").query(Long.class).single();
             long classId = jdbc.sql("SELECT nextval('classrooms_id_seq')").query(Long.class).single();
-            String name = (className == null || className.isBlank()) ? "Classe" : className.trim();
-            jdbc.sql("""
-                            INSERT INTO students (id, class_id, full_name, email, password_hash)
-                            VALUES (:id, :classId, :name, :email, :hash)
-                            """)
-                    .param("id", studentId)
-                    .param("classId", classId)
-                    .param("name", fullName)
-                    .param("email", email)
-                    .param("hash", hash)
-                    .update();
-            jdbc.sql("INSERT INTO classrooms (id, name, owner_id) VALUES (:id, :name, :owner)")
+            String name = className.trim();
+            String code = newInviteCode();
+            insertStudent(studentId, classId, fullName, email, hash, matricule, phone, smsConsent);
+            jdbc.sql("INSERT INTO classrooms (id, name, owner_id, invite_code) VALUES (:id, :name, :owner, :code)")
                     .param("id", classId)
                     .param("name", name)
                     .param("owner", studentId)
+                    .param("code", code)
                     .update();
             jdbc.sql("""
                             INSERT INTO admin_grants (class_id, student_id, nominated_by, nominated_at)
@@ -122,20 +162,81 @@ public class AuthService {
                     .update();
             registry.append(RegistryEvent.ADMIN_GRANTED, studentId, classId, List.of(studentId),
                     Map.of("studentId", studentId, "nominatedBy", ""));
-            return studentId;
+            return new Created(studentId, true, name, code);
         }
-        long studentId = jdbc.sql("""
-                        INSERT INTO students (class_id, full_name, email, password_hash)
-                        VALUES (:classId, :name, :email, :hash)
-                        RETURNING id
+        if (invite.isBlank()) {
+            throw new ApiException(ErrorCode.INVITE_REQUIRED);
+        }
+        var found = jdbc.sql("SELECT id, name FROM classrooms WHERE invite_code = :code AND status = 'active'")
+                .param("code", invite)
+                .query((rs, n) -> new Object[]{rs.getLong("id"), rs.getString("name")})
+                .optional()
+                .orElseThrow(() -> new ApiException(ErrorCode.INVITE_INVALID));
+        long classId = (Long) found[0];
+        String name = (String) found[1];
+        long studentId = jdbc.sql("SELECT nextval('students_id_seq')").query(Long.class).single();
+        insertStudent(studentId, classId, fullName, email, hash, matricule, phone, smsConsent);
+        return new Created(studentId, false, name, invite);
+    }
+
+    private void insertStudent(long studentId, long classId, String fullName, String email, String hash,
+                               String matricule, String phone, boolean smsConsent) {
+        jdbc.sql("""
+                        INSERT INTO students (id, class_id, full_name, email, password_hash, matricule, phone, sms_consent)
+                        VALUES (:id, :classId, :name, :email, :hash, :matricule, :phone, :sms)
                         """)
-                .param("classId", existingClass)
+                .param("id", studentId)
+                .param("classId", classId)
                 .param("name", fullName)
                 .param("email", email)
                 .param("hash", hash)
-                .query(Long.class)
-                .single();
-        return studentId;
+                .param("matricule", matricule)
+                .param("phone", phone)
+                .param("sms", smsConsent)
+                .update();
+    }
+
+    private static String newInviteCode() {
+        String alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+        java.security.SecureRandom random = new java.security.SecureRandom();
+        StringBuilder builder = new StringBuilder(8);
+        for (int i = 0; i < 8; i += 1) {
+            builder.append(alphabet.charAt(random.nextInt(alphabet.length())));
+        }
+        return builder.toString();
+    }
+
+    private static String normalizeInvite(String code) {
+        if (code == null) return "";
+        return code.trim().toUpperCase(Locale.ROOT).replaceAll("[^A-Z0-9]", "");
+    }
+
+    private static String normalizeMatricule(String value) {
+        String trimmed = value == null ? "" : value.trim();
+        if (trimmed.length() < 2 || trimmed.length() > 32) {
+            throw new ApiException(ErrorCode.VALIDATION, Map.of("fields", List.of("matricule")));
+        }
+        return trimmed;
+    }
+
+    private static String normalizePhone(String value) {
+        String digits = value == null ? "" : value.replaceAll("[^0-9+]", "");
+        if (digits.startsWith("00")) digits = "+" + digits.substring(2);
+        if (!digits.startsWith("+")) digits = "+" + digits.replace("+", "");
+        if (!digits.matches("\\+[1-9][0-9]{7,14}")) {
+            throw new ApiException(ErrorCode.VALIDATION, Map.of("fields", List.of("phone")));
+        }
+        return digits;
+    }
+
+    private static String conflictField(DataIntegrityViolationException exception) {
+        String message = String.valueOf(exception.getMostSpecificCause().getMessage()).toLowerCase(Locale.ROOT);
+        if (message.contains("phone")) return "phone";
+        if (message.contains("matricule")) return "matricule";
+        return "email";
+    }
+
+    private record Created(long studentId, boolean createdClass, String className, String inviteCode) {
     }
 
     @Transactional
