@@ -1,0 +1,896 @@
+import { useEffect, useState } from 'react'
+import 'katex/dist/katex.min.css'
+import { api } from '../api.js'
+import { useI18n } from '../i18n.js'
+import { navigate, routeParts } from '../nav.js'
+import { Button, Empty, Field, Notice, Photo, Skeleton } from '../ui.jsx'
+import { textToPack } from './logic/convert.js'
+import { drawByWeight, masteryByTheme, missedResult, officialOrder, pickPractice, shuffleChoices, suggestedTheme, themeProgress } from './logic/draw.js'
+import { EXPOSE_PHOTOS } from '../photos.js'
+import { paperMinutes, papersByYear, presentPack } from './packView.js'
+import { ratingFromAnswer } from './logic/fsrs.js'
+import { abstentionCost, examScore, gradeItem } from './logic/grade.js'
+import { renderMarkdown } from './logic/markdown.js'
+import { validatePack } from './logic/validatePack.js'
+import { activePack, cacheUser, enqueueEvent, flushSync, localEvents, savePack } from './store/sync.js'
+
+export function Revise({ user, archived }) {
+  const { t } = useI18n()
+  const { parts } = routeParts()
+  const section = parts[1] || 'today'
+  const [subjects, setSubjects] = useState(null)
+  const [pack, setPack] = useState(null)
+  const [error, setError] = useState(null)
+  const [offline, setOffline] = useState(typeof navigator !== 'undefined' && navigator.onLine === false)
+
+  useEffect(() => {
+    cacheUser(user)
+    const off = () => setOffline(true)
+    const on = () => setOffline(false)
+    window.addEventListener('offline', off)
+    window.addEventListener('online', on)
+    return () => {
+      window.removeEventListener('offline', off)
+      window.removeEventListener('online', on)
+    }
+  }, [user])
+
+  useEffect(() => {
+    let live = true
+    loadSubjects(user)
+      .then((rows) => { if (live) setSubjects(rows) })
+      .catch(async () => {
+        const local = await activePack()
+        if (live) setSubjects(local ? [{ id: local.id, title: local.title, status: 'published' }] : [])
+      })
+    return () => { live = false }
+  }, [user])
+
+  useEffect(() => {
+    if (!subjects || subjects.length === 0) return undefined
+    const chosen = subjects.find((row) => row.status === 'published') || subjects[0]
+    let live = true
+    api(`/api/revise/subjects/${chosen.id}`)
+      .then(async (row) => {
+        if (!live) return
+        const hydrated = { ...row, manager: chosen.manager, classDailyGoal: row.classDailyGoal ?? chosen.classDailyGoal, pack: presentPack(row.pack) }
+        await savePack(hydrated)
+        setPack(hydrated)
+        await flushSync(row.id)
+      })
+      .catch(async () => {
+        const local = await activePack()
+        if (live && local) setPack({ ...local, pack: presentPack(local.pack) })
+      })
+    return () => { live = false }
+  }, [subjects])
+
+  const links = [
+    ['/revise', t('revise.nav.today')],
+    ['/revise/practice', t('revise.nav.practice')],
+    ['/revise/exam', t('revise.nav.exam')],
+    ['/revise/errors', t('revise.nav.errors')],
+    ['/revise/library', t('revise.nav.library')],
+    ['/revise/settings', t('revise.nav.settings')],
+  ]
+  if (user.admin || subjects?.some((row) => row.manager)) links.push(['/revise/import', t('revise.nav.import')])
+
+  if (!subjects) return <Skeleton lines={5} />
+  if (error) return <Notice error={error} />
+
+  return (
+    <section className="revise rise">
+      <header className="bar">
+        <div>
+          <p className="eyebrow">{t('revise.eyebrow')}</p>
+          <h1>{pack?.title || t('revise.title')}</h1>
+        </div>
+        {offline ? <p className="quiet" role="status">{t('revise.offline')}</p> : null}
+      </header>
+      <nav className="revise-nav" aria-label={t('revise.nav.label')}>
+        {links.map(([href, label]) => (
+          <a key={href} href={href} aria-current={(href === '/revise' ? section === 'today' : parts[1] === href.slice('/revise/'.length)) ? 'page' : undefined} onClick={(event) => { event.preventDefault(); navigate(href) }}>{label}</a>
+        ))}
+      </nav>
+      {archived ? <p className="banner" role="status">{t('revise.readonly')}</p> : null}
+      {!pack && section !== 'import' ? <Empty text={t('revise.empty')} /> : renderSection(section, { pack, user, archived, setError, t, subjects })}
+    </section>
+  )
+}
+
+async function loadSubjects(user) {
+  let rows = await api('/api/revise/subjects')
+  if (Array.isArray(rows) && rows.length > 0) return rows
+  if (!user?.admin) return rows || []
+  try {
+    const file = await fetch('/packs/admin-reseau.kam.json')
+    if (!file.ok) return rows || []
+    const data = new FormData()
+    data.append('file', new File([await file.blob()], 'admin-reseau.kam.json', { type: 'application/json' }))
+    const reply = await api('/api/revise/subjects/import', { method: 'POST', body: data })
+    if (reply.subjectId) {
+      await api(`/api/revise/subjects/${reply.subjectId}/publish`, { method: 'POST', body: { notes: 'builtin' } })
+    }
+    return api('/api/revise/subjects')
+  } catch {
+    return rows || []
+  }
+}
+
+function renderSection(section, props) {
+  if (section === 'import') return <ImportPack {...props} />
+  if (!props.pack) return <Empty text={props.t('revise.empty')} />
+  if (section === 'practice') return <Practice {...props} />
+  if (section === 'exam') return <Exam {...props} />
+  if (section === 'errors') return <Errors {...props} />
+  if (section === 'library') return <Library {...props} />
+  if (section === 'settings') return <ReviseSettings {...props} />
+  if (section === 'about') return <About />
+  return <Today {...props} />
+}
+
+function Today({ pack, t }) {
+  const [events, setEvents] = useState([])
+  const [settings, setSettings] = useState({})
+  const [progress, setProgress] = useState({})
+  const [showAll, setShowAll] = useState(false)
+  useEffect(() => {
+    localEvents(pack.id).then(setEvents)
+    api(`/api/revise/settings?subjectId=${pack.id}`).then(setSettings).catch(() => {})
+    api(`/api/revise/progress?subjectId=${pack.id}`).then(setProgress).catch(() => {})
+  }, [pack.id])
+  const items = pack.pack.items || []
+  const mastery = masteryByTheme(items, events)
+  const progressByTheme = themeProgress(items, events)
+  const sug = suggestedTheme(pack.pack.themes, mastery)
+  const examAt = settings.examAt
+  const days = examAt ? Math.ceil((new Date(examAt) - new Date()) / 86400000) : null
+  const due = Number(progress.due || 0)
+  const doneToday = Number(progress.today || 0)
+  const mastered = items.filter((item) => {
+    const last = [...events].reverse().find((e) => e.item_id === item.id)
+    return last && (last.result === 'correct' || last.result === 'good' || last.result === 'easy')
+  }).length
+  const classPct = items.length ? Math.round((mastered / items.length) * 100) : 0
+  const themes = pack.pack.themes || []
+  const exposes = themes.filter((theme) => theme.categorie === 'expose')
+  const other = themes.filter((theme) => theme.categorie !== 'expose')
+  const visible = showAll ? other : other.slice(0, 4)
+  const countFor = (id) => items.filter((item) => item.theme === id).length
+  const barClass = (value) => (value >= 0.7 ? 'hi' : value >= 0.5 ? 'mid' : value >= 0.3 ? 'warn' : 'lo')
+  return (
+    <div className="revise-today">
+      <article className="exam-hero">
+        <Photo name="reviseExam" caption={false} className="banner-photo" />
+        <div className="exam-hero-copy">
+          <p className="chip">{t('revise.examBadge')}</p>
+          <h2>{pack.title}</h2>
+          <p>{days == null ? t('revise.countdown.none') : t('revise.countdown.days', { days: String(days), label: settings.examLabel || pack.title })}</p>
+          {days != null ? <p className="jminus">{t('revise.jminus', { n: String(days) })}</p> : null}
+        </div>
+      </article>
+      <article className="panel due-card">
+        <div>
+          <p className="eyebrow">{t('revise.todayTitle')}</p>
+          <p className="due-n">{due}</p>
+          <p className="quiet">{t('revise.due', { n: String(due) })}</p>
+        </div>
+        <Button type="button" onClick={() => navigate('/revise/practice')}>{t('revise.cta.practice')}</Button>
+        <div className="meter"><span style={{ width: `${due ? Math.min(100, Math.round((doneToday / due) * 100)) : 0}%` }} /></div>
+        <p className="quiet">{t('revise.todayProgress', { n: String(doneToday), total: String(due) })}</p>
+      </article>
+      <article className="panel">
+        <div className="section-head">
+          <h2>{t('revise.classGoal')}</h2>
+          <strong>{classPct} %</strong>
+        </div>
+        <p className="quiet">{t('revise.classMastery', { n: String(mastered), total: String(items.length) })}</p>
+        <div className="meter hi"><span style={{ width: `${classPct}%` }} /></div>
+        <p className="quiet">{t('revise.goal.class', { met: String(progress.metGoalToday || 0), total: String(progress.students || 0), goal: String(progress.classDailyGoal || 20) })}</p>
+      </article>
+      {exposes.length > 0 ? (
+        <div>
+          <div className="section-head">
+            <h2>{t('revise.exposes')}</h2>
+          </div>
+          <ul className="expose-grid">
+            {exposes.map((theme) => {
+              const row = progressByTheme[theme.id] || { ratio: 0, seen: 0, total: countFor(theme.id) }
+              const value = row.ratio || 0
+              const shot = EXPOSE_PHOTOS[theme.id]
+              return (
+                <li key={theme.id}>
+                  <button type="button" className="expose-card" onClick={() => navigate(`/revise/practice?theme=${encodeURIComponent(theme.id)}`)}>
+                    {shot ? <Photo photo={shot} caption={false} className="expose-photo" /> : null}
+                    <strong>{theme.titre}</strong>
+                    <p>{theme.description}</p>
+                    <div className={`meter ${barClass(value)}`}><span style={{ width: `${Math.round(value * 100)}%` }} /></div>
+                    <small>{t('revise.themeProgress', { seen: String(row.seen || 0), total: String(row.total || 0) })} · {Math.round(value * 100)} %</small>
+                  </button>
+                </li>
+              )
+            })}
+          </ul>
+        </div>
+      ) : null}
+      <div className="section-head">
+        <h2>{t('revise.byTheme')}</h2>
+        {other.length > 4 ? <button type="button" className="text-button" onClick={() => setShowAll((v) => !v)}>{showAll ? t('revise.themesLess') : t('revise.themesMore')}</button> : null}
+      </div>
+      <ul className="theme-bars">
+        {visible.map((theme) => {
+          const row = progressByTheme[theme.id] || { ratio: 0, seen: 0, total: countFor(theme.id) }
+          const value = row.ratio || 0
+          return (
+            <li key={theme.id}>
+              <span>{theme.titre}</span>
+              <div className={`meter ${barClass(value)}`}><span style={{ width: `${Math.round(value * 100)}%` }} /></div>
+              <em>{Math.round(value * 100)} %</em>
+              <small>{t('revise.themeProgress', { seen: String(row.seen || 0), total: String(row.total || 0) })}</small>
+            </li>
+          )
+        })}
+      </ul>
+      {sug ? <p>{t('revise.suggested', { theme: sug.titre })}</p> : null}
+    </div>
+  )
+}
+
+function Practice({ pack, t, archived }) {
+  const [events, setEvents] = useState([])
+  const [theme, setTheme] = useState(() => {
+    if (typeof location === 'undefined') return ''
+    return new URLSearchParams(location.search).get('theme') || ''
+  })
+  const [source, setSource] = useState('')
+  const [count, setCount] = useState(10)
+  const [queue, setQueue] = useState(null)
+  const [index, setIndex] = useState(0)
+  const [done, setDone] = useState([])
+
+  useEffect(() => { localEvents(pack.id).then(setEvents) }, [pack.id])
+
+  function start() {
+    const missed = new Set(events.filter((e) => missedResult(e.result)).map((e) => e.item_id))
+    const seen = new Set(events.map((e) => e.item_id))
+    const due = new Set(events.filter(function (row) { return Number(row.due || 0) <= Date.now() }).map((row) => row.item_id))
+    const picked = pickPractice(pack.pack.items, {
+      theme: theme || undefined,
+      source: theme ? undefined : (source || undefined),
+      missedIds: missed,
+      seenIds: seen,
+      dueIds: due,
+      count: Number(count) || 10,
+    })
+    setQueue(picked.map((item) => shuffleChoices(item)))
+    setIndex(0)
+    setDone([])
+  }
+
+  if (!queue) {
+    const chosenTheme = (pack.pack.themes || []).find((row) => row.id === theme)
+    const papers = (pack.pack.sources || []).filter((row) => row.categorie !== 'expose')
+    const linked = (chosenTheme?.sources || []).map((id) => (pack.pack.sources || []).find((row) => row.id === id)?.titre || id)
+    return (
+      <form className="narrow" onSubmit={(event) => { event.preventDefault(); start() }}>
+        <p className="quiet">{t('revise.filter.pickOne')}</p>
+        <Field id="theme" label={t('revise.filter.theme')}>
+          <select id="theme" value={theme} onChange={(e) => { setTheme(e.target.value); setSource('') }}>
+            <option value="">{t('revise.filter.all')}</option>
+            {(pack.pack.themes || []).map((row) => <option key={row.id} value={row.id}>{row.titre}</option>)}
+          </select>
+        </Field>
+        {theme ? <p className="hint">{t('revise.filter.linkedSources', { names: linked.join(', ') || t('revise.filter.none') })}</p> : null}
+        <Field id="source" label={t('revise.filter.source')}>
+          <select id="source" value={source} disabled={!!theme} onChange={(e) => { setSource(e.target.value); setTheme('') }}>
+            <option value="">{t('revise.filter.all')}</option>
+            {papers.map((row) => <option key={row.id} value={row.id}>{row.titre}</option>)}
+          </select>
+        </Field>
+        <Field id="count" label={t('revise.filter.count')}>
+          <input id="count" type="number" min="1" max="40" value={count} onChange={(e) => setCount(e.target.value)} />
+        </Field>
+        <Button type="submit">{t('revise.cta.start')}</Button>
+      </form>
+    )
+  }
+
+  if (index >= queue.length) {
+    return (
+      <AttemptReport
+        t={t}
+        pack={pack}
+        title={t('revise.practice.done')}
+        results={queue.map((item, i) => ({ item, ...(done[i] || { status: 'blank', correct: false }) }))}
+        onAgain={() => { setQueue(null); setDone([]); setIndex(0) }}
+      />
+    )
+  }
+
+  const item = queue[index]
+  const answered = done.length
+  const themeItems = (pack.pack.items || []).filter((row) => row.theme === item.theme)
+  const themeRow = themeProgress(themeItems, events)[item.theme] || { ratio: 0, seen: 0, total: themeItems.length }
+  return (
+    <Question
+      key={item.id}
+      item={item}
+      pack={pack}
+      progress={`${index + 1} / ${queue.length}`}
+      sessionPct={Math.round((answered / queue.length) * 100)}
+      themePct={Math.round((themeRow.ratio || 0) * 100)}
+      reveal
+      disabled={archived}
+      onAnswer={async (answer, meta) => {
+        const result = gradeItem(item, answer)
+        const rating = ratingFromAnswer(result.correct, meta.confidence, meta.durationMs)
+        const row = {
+          subject_id: pack.id,
+          item_id: item.id,
+          result: result.status === 'blank' ? 'skipped' : rating,
+          mode: 'fsrs',
+          payload: { answer, rating },
+          confidence: meta.confidence,
+          duration_ms: meta.durationMs,
+        }
+        const stored = await enqueueEvent(row)
+        setEvents((current) => [...current, stored])
+        flushSync(pack.id)
+        setDone((d) => [...d, result])
+        return result
+      }}
+      onNext={() => setIndex((i) => i + 1)}
+      t={t}
+    />
+  )
+}
+
+function Exam({ pack, t, archived, user }) {
+  const formats = pack.pack.formats_examen || []
+  const [formatId, setFormatId] = useState(formats[0]?.id || '')
+  const [running, setRunning] = useState(null)
+  const [index, setIndex] = useState(0)
+  const [answers, setAnswers] = useState({})
+  const [left, setLeft] = useState(0)
+  const [report, setReport] = useState(null)
+  const [history, setHistory] = useState([])
+  const [settings, setSettings] = useState({ scoreCorrect: 0.5, scoreWrong: -1, scoreBlank: 0 })
+
+  useEffect(() => {
+    api(`/api/revise/exams?subjectId=${pack.id}`).then(setHistory).catch(() => {})
+    api(`/api/revise/settings?subjectId=${pack.id}`).then((row) => setSettings({ ...settings, ...row })).catch(() => {})
+  }, [pack.id])
+
+  useEffect(() => {
+    if (!running) return undefined
+    const tick = setInterval(() => setLeft((v) => Math.max(0, v - 1)), 1000)
+    return () => clearInterval(tick)
+  }, [running])
+
+  function begin(items, format, official) {
+    setRunning({ format, items, started: Date.now(), official })
+    setIndex(0)
+    setAnswers({})
+    setLeft(Math.max(1, format.minutes) * 60)
+    setReport(null)
+  }
+
+  function startBlank() {
+    const format = formats.find((f) => f.id === formatId) || formats[0]
+    if (!format) return
+    begin(drawByWeight(pack.pack.items, pack.pack.themes, format.questions, { types: format.types }), format, false)
+  }
+
+  function startPaper(source) {
+    const items = officialOrder(pack.pack.items, source)
+    const minutes = paperMinutes(source, items)
+    begin(items, { id: source.id, titre: source.titre, minutes, questions: items.length }, true)
+  }
+
+  function finish() {
+    const results = running.items.map((item) => {
+      const answer = answers[item.id]
+      return { item, ...gradeItem(item, answer) }
+    })
+    const bareme = { bonne: Number(settings.scoreCorrect ?? 0.5), mauvaise: Number(settings.scoreWrong ?? -1), absente: Number(settings.scoreBlank ?? 0) }
+    const score = examScore(results, bareme)
+    const cost = abstentionCost(results, bareme)
+    setReport({ results, score, cost, title: running.format.titre })
+    api('/api/revise/exams', {
+      method: 'POST',
+      body: {
+        subjectId: pack.id,
+        formatId: running.format.id,
+        startedAt: new Date(running.started).toISOString(),
+        durationSeconds: Math.round((Date.now() - running.started) / 1000),
+        score: score.raw,
+        maxScore: score.max,
+        gradeOn20: score.grade,
+        itemIds: running.items.map((i) => i.id),
+        answers,
+        officialReplay: running.official,
+      },
+    }).then(() => api(`/api/revise/exams?subjectId=${pack.id}`).then(setHistory).catch(() => {})).catch(() => {})
+    setRunning(null)
+  }
+
+  if (left === 0 && running) finish()
+
+  if (report) {
+    return (
+      <AttemptReport
+        t={t}
+        pack={pack}
+        title={report.title || t('revise.exam.bilanTitle')}
+        results={report.results}
+        score={report.score}
+        cost={report.cost}
+        onAgain={() => setReport(null)}
+      />
+    )
+  }
+
+  if (!running) {
+    const years = papersByYear(pack.pack)
+    return (
+      <div className="exam-home">
+        <section>
+          <div className="section-head">
+            <div>
+              <p className="eyebrow">{t('revise.exam.pastKicker')}</p>
+              <h2>{t('revise.exam.pastTitle')}</h2>
+            </div>
+          </div>
+          <p className="quiet">{t('revise.exam.pastLead')}</p>
+          {years.length === 0 ? <Empty text={t('revise.exam.pastEmpty')} /> : years.map((group) => (
+            <div key={group.year} className="year-block">
+              <h3>{t('revise.exam.year', { year: String(group.year) })}</h3>
+              <ul className="paper-grid">
+                {group.papers.map((source) => {
+                  const items = officialOrder(pack.pack.items, source)
+                  const minutes = paperMinutes(source, items)
+                  return (
+                    <li key={source.id}>
+                      <article className="paper-card">
+                        <strong>{source.titre}</strong>
+                        <p>{t('revise.exam.paperMeta', { n: String(items.length), minutes: String(minutes) })}</p>
+                        <Button type="button" disabled={archived || items.length === 0} onClick={() => startPaper(source)}>{t('revise.exam.startPaper')}</Button>
+                      </article>
+                    </li>
+                  )
+                })}
+              </ul>
+            </div>
+          ))}
+        </section>
+        <section className="panel">
+          <h2>{t('revise.exam.blankTitle')}</h2>
+          <Field id="format" label={t('revise.exam.format')}>
+            <select id="format" value={formatId} onChange={(e) => setFormatId(e.target.value)}>
+              {formats.map((row) => <option key={row.id} value={row.id}>{row.titre}</option>)}
+            </select>
+          </Field>
+          <div className="actions">
+            <Button type="button" disabled={archived || formats.length === 0} onClick={startBlank}>{t('revise.cta.exam')}</Button>
+          </div>
+        </section>
+        <section>
+          <h2>{t('revise.exam.history')}</h2>
+          {history.length === 0 ? <Empty text={t('revise.exam.none')} /> : (
+            <ul className="history-list">
+              {history.map((row) => (
+                <li key={row.id}>
+                  <strong>{row.formatId}</strong>
+                  <span>{t('revise.exam.result', { grade: String(row.gradeOn20) })}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      </div>
+    )
+  }
+
+  const item = running.items[index]
+  return (
+    <div>
+      <p className="bar">
+        <span>{index + 1} / {running.items.length}</span>
+        <span>{Math.floor(left / 60)}:{String(left % 60).padStart(2, '0')}</span>
+        <Button type="button" variant="ghost" onClick={finish}>{t('revise.exam.finish')}</Button>
+      </p>
+      <Question
+        item={shuffleChoices({ ...item, ordre_fixe: true })}
+        pack={pack}
+        reveal={false}
+        disabled={archived}
+        onAnswer={(answer) => {
+          setAnswers((current) => ({ ...current, [item.id]: answer }))
+          return { status: 'recorded' }
+        }}
+        onNext={() => {
+          if (index + 1 >= running.items.length) finish()
+          else setIndex((i) => i + 1)
+        }}
+        t={t}
+      />
+    </div>
+  )
+}
+
+function Errors({ pack, t }) {
+  const [events, setEvents] = useState([])
+  useEffect(() => { localEvents(pack.id).then(setEvents) }, [pack.id])
+  const last = new Map()
+  for (const event of events) last.set(event.item_id, event)
+  const missed = [...last.values()].filter((e) => missedResult(e.result)).map((e) => e.item_id)
+  const items = (pack.pack.items || []).filter((item) => missed.includes(item.id))
+  if (!items.length) {
+    return (
+      <div>
+        <Photo name="errorsHero" caption={false} className="page-hero-photo" />
+        <Empty text={t('revise.errors.none')} />
+      </div>
+    )
+  }
+  return (
+    <div>
+      <Photo name="errorsHero" caption={false} className="page-hero-photo" />
+      <ul className="cards">
+      {items.map((item) => (
+        <li key={item.id}>
+          <strong>{item.id}</strong>
+          <p dangerouslySetInnerHTML={{ __html: renderMarkdown(item.enonce) }} />
+          <p>{item.explication}</p>
+        </li>
+      ))}
+    </ul>
+    </div>
+  )
+}
+
+function Library({ pack, t }) {
+  const [query, setQuery] = useState('')
+  const q = fold(query)
+  const focus = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('fiche') : null
+  const themes = (pack.pack.themes || []).filter((theme) => fold((theme.titre || '') + (theme.description || '')).includes(q))
+  const fiches = (pack.pack.fiches || []).filter((f) => fold(f.titre + f.contenu).includes(q))
+  const gloss = (pack.pack.glossaire || []).filter((g) => fold(g.terme + g.definition).includes(q))
+  return (
+    <div className="library">
+      <Photo name="libraryHero" caption={false} className="page-hero-photo" />
+      <Field id="search" label={t('revise.search')}>
+        <input id="search" value={query} onChange={(e) => setQuery(e.target.value)} />
+      </Field>
+      <h2>{t('revise.exposes')}</h2>
+      <ul className="expose-grid">
+        {themes.filter((theme) => theme.categorie === 'expose').map((theme) => {
+          const shot = EXPOSE_PHOTOS[theme.id]
+          return (
+            <li key={theme.id}>
+              <article className="expose-card static">
+                {shot ? <Photo photo={shot} caption={false} className="expose-photo" /> : null}
+                <strong>{theme.titre}</strong>
+                <p>{theme.description || t('revise.library.noDesc')}</p>
+                <Button type="button" variant="ghost" onClick={() => navigate(`/revise/practice?theme=${encodeURIComponent(theme.id)}`)}>{t('revise.cta.practice')}</Button>
+              </article>
+            </li>
+          )
+        })}
+      </ul>
+      <h2>{t('revise.library.themes')}</h2>
+      <ul className="expose-grid">
+        {themes.filter((theme) => theme.categorie !== 'expose').map((theme) => (
+          <li key={theme.id}>
+            <article className="expose-card static">
+              <strong>{theme.titre}</strong>
+              <p>{theme.description || t('revise.library.noDesc')}</p>
+              <Button type="button" variant="ghost" onClick={() => navigate(`/revise/practice?theme=${encodeURIComponent(theme.id)}`)}>{t('revise.cta.practice')}</Button>
+            </article>
+          </li>
+        ))}
+      </ul>
+      <h2>{t('revise.fiches')}</h2>
+      {fiches.map((fiche) => (
+        <article key={fiche.id} className="record fiche-card" id={fiche.id}>
+          <h3>{fiche.titre}{focus === fiche.id ? ` (${t('revise.fiches.open')})` : ''}</h3>
+          <div dangerouslySetInnerHTML={{ __html: renderMarkdown(fiche.contenu) }} />
+        </article>
+      ))}
+      <h2>{t('revise.glossary')}</h2>
+      <ul className="plain">{gloss.map((g) => <li key={g.terme}><strong>{g.terme}</strong>{' : '}{g.definition}</li>)}</ul>
+      <p><a href="/revise/about" onClick={(e) => { e.preventDefault(); navigate('/revise/about') }}>{t('revise.about.link')}</a></p>
+    </div>
+  )
+}
+
+function ReviseSettings({ pack, t, archived, user }) {
+  const [form, setForm] = useState({ examAt: '', examLabel: '', scoreCorrect: 0.5, scoreWrong: -1, scoreBlank: 0, dailyGoal: 20, remind: false, remindHour: 19, remindMinute: 0, classDailyGoal: pack.classDailyGoal || 20 })
+  const [message, setMessage] = useState('')
+  useEffect(() => {
+    api(`/api/revise/settings?subjectId=${pack.id}`).then((row) => setForm((f) => ({ ...f, ...row, classDailyGoal: pack.classDailyGoal || f.classDailyGoal }))).catch(() => {})
+  }, [pack.id])
+  return (
+    <form className="narrow" onSubmit={async (event) => {
+      event.preventDefault()
+      await api(`/api/revise/settings?subjectId=${pack.id}`, { method: 'PUT', body: form })
+      setMessage(t('settings.saved'))
+    }}>
+      <Field id="examAt" label={t('revise.settings.examAt')}>
+        <input id="examAt" type="date" value={form.examAt || ''} onChange={(e) => setForm({ ...form, examAt: e.target.value })} />
+      </Field>
+      <Field id="examLabel" label={t('revise.settings.examLabel')}>
+        <input id="examLabel" value={form.examLabel || ''} onChange={(e) => setForm({ ...form, examLabel: e.target.value })} />
+      </Field>
+      <Field id="wrong" label={t('revise.settings.wrong')}>
+        <input id="wrong" type="number" step="0.1" value={form.scoreWrong} onChange={(e) => setForm({ ...form, scoreWrong: Number(e.target.value) })} />
+      </Field>
+      <Field id="dailyGoal" label={t('revise.settings.dailyGoal')}>
+        <input id="dailyGoal" type="number" min="1" max="200" value={form.dailyGoal || 20} onChange={(e) => setForm({ ...form, dailyGoal: Number(e.target.value) })} />
+      </Field>
+      <label className="check">
+        <input type="checkbox" checked={!!form.remind} onChange={(e) => setForm({ ...form, remind: e.target.checked })} />
+        {t('revise.settings.remind')}
+      </label>
+      <Field id="remindAt" label={t('revise.settings.remindAt')}>
+        <input
+          id="remindAt"
+          type="time"
+          value={`${String(form.remindHour ?? 19).padStart(2, '0')}:${String(form.remindMinute ?? 0).padStart(2, '0')}`}
+          onChange={(e) => {
+            const [hour, minute] = (e.target.value || '19:00').split(':')
+            setForm({ ...form, remindHour: Number(hour), remindMinute: Number(minute) })
+          }}
+        />
+      </Field>
+      {user.admin ? (
+        <Field id="classDailyGoal" label={t('revise.settings.classGoal')}>
+          <input id="classDailyGoal" type="number" min="1" max="200" value={form.classDailyGoal || 20} onChange={(e) => setForm({ ...form, classDailyGoal: Number(e.target.value) })} />
+        </Field>
+      ) : null}
+      <p>{message}</p>
+      <div className="actions">
+        <Button type="submit" disabled={archived}>{t('revise.settings.save')}</Button>
+        <Button type="button" variant="ghost" disabled={archived} onClick={async () => { await api('/api/revise/reset', { method: 'POST', body: { subjectId: pack.id } }); setMessage(t('revise.settings.resetOk')) }}>{t('revise.settings.reset')}</Button>
+      </div>
+    </form>
+  )
+}
+
+function ImportPack({ t, user, pack }) {
+  const [report, setReport] = useState(null)
+  const [error, setError] = useState(null)
+  const [subjectId, setSubjectId] = useState(pack?.id || null)
+  const [stats, setStats] = useState(null)
+  const [reports, setReports] = useState([])
+  if (!user.admin && !pack?.manager) return <Notice error={{ code: 'DROITS' }} />
+  useEffect(() => {
+    if (!pack?.id) return undefined
+    api(`/api/revise/subjects/${pack.id}/stats`).then(setStats).catch(() => {})
+    api(`/api/revise/reports?subjectId=${pack.id}`).then(setReports).catch(() => {})
+    return undefined
+  }, [pack?.id])
+  return (
+    <div className="narrow">
+      <p>{t('revise.import.help')}</p>
+      <input type="file" accept=".json,.zip,.kam.json,.txt,.aiken,.gift,.md,.csv" onChange={async (event) => {
+        const file = event.target.files[0]
+        if (!file) return
+        const name = file.name.toLowerCase()
+        if (name.endsWith('.json')) setReport(validatePack(JSON.parse(await file.text())))
+        else if (!name.endsWith('.zip')) setReport(validatePack(textToPack(file.name, await file.text())))
+        const data = new FormData()
+        data.append('file', file)
+        try {
+          const reply = await api('/api/revise/subjects/import', { method: 'POST', body: data })
+          setReport(reply.report)
+          setSubjectId(reply.subjectId)
+          setError(null)
+        } catch (caught) {
+          setError(caught)
+          if (caught.data?.report) setReport(caught.data.report)
+        }
+      }} />
+      {error ? <Notice error={error} /> : null}
+      {report ? (
+        <div>
+          <p>{report.ok ? t('revise.import.ok') : t('revise.import.bad')}</p>
+          <ul>{(report.issues || []).map((issue, i) => <li key={i}>{issue.severity}: {issue.path} {issue.message}</li>)}</ul>
+          {subjectId && report.ok ? <Button type="button" onClick={async () => { await api(`/api/revise/subjects/${subjectId}/publish`, { method: 'POST', body: { notes: 'import' } }); navigate('/revise') }}>{t('revise.import.publish')}</Button> : null}
+        </div>
+      ) : null}
+      {stats ? (
+        <div>
+          <h2>{t('revise.stats.title')}</h2>
+          <p>{t('revise.stats.body', { reviews: String(stats.reviews7d), errors: String(stats.errors7d), reports: String(stats.openReports), met: String(stats.metGoalToday), students: String(stats.students) })}</p>
+        </div>
+      ) : null}
+      <h2>{t('revise.reports.title')}</h2>
+      {reports.length === 0 ? <Empty text={t('revise.reports.none')} /> : (
+        <ul className="cards">
+          {reports.map((row) => (
+            <li key={row.id}>
+              <strong>{row.itemId}</strong>
+              <p>{row.message}</p>
+              {row.resolvedAt ? <p className="quiet">{t('revise.reports.done')}</p> : (
+                <Button type="button" onClick={async () => {
+                  await api(`/api/revise/reports/${row.id}/resolve`, { method: 'POST', body: {} })
+                  setReports((cur) => cur.map((r) => (r.id === row.id ? { ...r, resolvedAt: new Date().toISOString() } : r)))
+                }}>{t('revise.reports.resolve')}</Button>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  )
+}
+
+function AttemptReport({ t, pack, title, results, score, cost, onAgain }) {
+  const graded = results.filter((row) => row.correct === true).length
+  const blank = results.filter((row) => row.status === 'blank').length
+  const wrong = results.length - graded - blank
+  const byTheme = {}
+  for (const row of results) {
+    const id = row.item.theme
+    if (!byTheme[id]) byTheme[id] = { ok: 0, n: 0 }
+    byTheme[id].n += 1
+    if (row.correct) byTheme[id].ok += 1
+  }
+  const themeName = (id) => (pack.pack.themes || []).find((theme) => theme.id === id)?.titre || id
+  return (
+    <div className="bilan">
+      <p className="eyebrow">{t('revise.exam.bilanTitle')}</p>
+      <h2>{title}</h2>
+      {score ? <p className="bilan-score">{t('revise.exam.result', { grade: String(score.grade) })}</p> : <p className="bilan-score">{t('revise.practice.summary', { n: String(graded), total: String(results.length) })}</p>}
+      <p className="quiet">{t('revise.exam.bilanLead')}</p>
+      <ul className="bilan-stats">
+        <li><strong>{graded}</strong><span>{t('revise.exam.ok')}</span></li>
+        <li><strong>{wrong}</strong><span>{t('revise.exam.wrong')}</span></li>
+        <li><strong>{blank}</strong><span>{t('revise.exam.blank')}</span></li>
+      </ul>
+      {cost != null ? <p>{t('revise.exam.cost', { cost: String(cost) })}</p> : null}
+      <h3>{t('revise.exam.byTheme')}</h3>
+      <ul className="theme-bars">
+        {Object.entries(byTheme).map(([id, row]) => (
+          <li key={id}>
+            <span>{themeName(id)}</span>
+            <div className="meter hi"><span style={{ width: `${row.n ? Math.round((row.ok / row.n) * 100) : 0}%` }} /></div>
+            <em>{row.ok}/{row.n}</em>
+          </li>
+        ))}
+      </ul>
+      <ul className="bilan-items">
+        {results.map((row, index) => (
+          <li key={row.item.id} className={row.correct ? 'ok' : row.status === 'blank' ? 'blank' : 'bad'}>
+            <p className="quiet">{index + 1}. {themeName(row.item.theme)}</p>
+            <div dangerouslySetInnerHTML={{ __html: renderMarkdown(row.item.enonce) }} />
+            <p><strong>{row.correct ? t('revise.correct') : row.status === 'blank' ? t('revise.exam.blank') : t('revise.incorrect')}</strong></p>
+            {row.item.explication ? <p>{row.item.explication}</p> : null}
+          </li>
+        ))}
+      </ul>
+      <div className="actions">
+        <Button type="button" onClick={onAgain}>{t('revise.cta.again')}</Button>
+        <Button type="button" variant="ghost" onClick={() => navigate('/revise')}>{t('revise.exam.back')}</Button>
+      </div>
+    </div>
+  )
+}
+
+function About() {
+  const { t } = useI18n()
+  return (
+    <section className="narrow">
+      <h2>{t('revise.about.title')}</h2>
+      <p>{t('revise.about.body')}</p>
+    </section>
+  )
+}
+
+function Question({ item, pack, progress, sessionPct, themePct, reveal, onAnswer, onNext, t, disabled }) {
+  const [choice, setChoice] = useState(item.type === 'qcm' ? [] : '')
+  const [result, setResult] = useState(null)
+  const [open, setOpen] = useState(false)
+  const [note, setNote] = useState('')
+  const [started] = useState(() => Date.now())
+  const [confidence, setConfidence] = useState('medium')
+
+  useEffect(() => {
+    setChoice(item.type === 'qcm' ? [] : '')
+    setResult(null)
+    setOpen(false)
+    setConfidence('medium')
+  }, [item.id])
+
+  async function submit() {
+    const graded = await onAnswer(item.type === 'qcm' ? choice : choice, { confidence, durationMs: Date.now() - started })
+    setResult(graded)
+    if (!reveal) onNext()
+  }
+
+  return (
+    <article className="stack question-card">
+      {progress ? <p className="quiet">{progress}</p> : null}
+      {sessionPct != null ? (
+        <div className="session-meter">
+          <div className="meter hi"><span style={{ width: `${sessionPct}%` }} /></div>
+          {themePct != null ? <small>{t('revise.mastery', { value: String(themePct) })}</small> : null}
+        </div>
+      ) : null}
+      <div dangerouslySetInnerHTML={{ __html: renderMarkdown(item.enonce) }} />
+      {item.type === 'qcm' ? (
+        <ul className="plain">
+          {item.choix.map((label, i) => (
+            <li key={i}>
+              <label className="check">
+                <input
+                  type={item.reponses?.length > 1 ? 'checkbox' : 'radio'}
+                  name={item.id}
+                  checked={item.reponses?.length > 1 ? choice.includes(i) : choice[0] === i}
+                  onChange={() => {
+                    if (item.reponses?.length > 1) {
+                      setChoice((cur) => (cur.includes(i) ? cur.filter((x) => x !== i) : [...cur, i]))
+                    } else setChoice([i])
+                  }}
+                />
+                {label}
+              </label>
+            </li>
+          ))}
+        </ul>
+      ) : item.type === 'vrai_faux' ? (
+        <div className="actions">
+          <Button type="button" variant="ghost" onClick={() => setChoice(true)}>{t('revise.true')}</Button>
+          <Button type="button" variant="ghost" onClick={() => setChoice(false)}>{t('revise.false')}</Button>
+        </div>
+      ) : item.type === 'ouverte' ? (
+        <textarea value={choice} onChange={(e) => setChoice(e.target.value)} />
+      ) : (
+        <input value={choice} onChange={(e) => setChoice(e.target.value)} />
+      )}
+      {result && reveal ? (
+        <div className={`banner ${result.correct ? 'ok' : ''}`}>
+          <p><StatusWord ok={result.correct} t={t} /></p>
+          {item.corrige?.statut === 'discute' ? <p>{t('revise.discussed')}</p> : null}
+          <p>{t('revise.corrige.' + (item.corrige?.statut || 'officiel'))}</p>
+          {open ? <p>{item.explication}</p> : <button type="button" className="text-button" onClick={() => setOpen(true)}>{t('revise.explain')}</button>}
+          {item.fiche ? (
+            <p>
+              <a href={`/revise/library?fiche=${encodeURIComponent(item.fiche)}`} onClick={(e) => { e.preventDefault(); navigate(`/revise/library?fiche=${encodeURIComponent(item.fiche)}`) }}>{t('revise.seeFiche')}</a>
+            </p>
+          ) : null}
+        </div>
+      ) : null}
+      {reveal && !result ? (
+        <Field id={`conf-${item.id}`} label={t('revise.confidence')}>
+          <select id={`conf-${item.id}`} value={confidence} onChange={(e) => setConfidence(e.target.value)}>
+            <option value="low">{t('revise.confidence.low')}</option>
+            <option value="medium">{t('revise.confidence.medium')}</option>
+            <option value="high">{t('revise.confidence.high')}</option>
+          </select>
+        </Field>
+      ) : null}
+      <div className="actions">
+        {!result || !reveal ? <Button type="button" disabled={disabled} onClick={submit}>{t('revise.submit')}</Button> : <Button type="button" onClick={onNext}>{t('revise.next')}</Button>}
+        <button type="button" className="text-button" onClick={async () => {
+          const message = window.prompt(t('revise.report.prompt'), note)
+          if (message) await api('/api/revise/reports', { method: 'POST', body: { subjectId: pack.id, itemId: item.id, message } })
+        }}>{t('revise.report')}</button>
+      </div>
+    </article>
+  )
+}
+
+function StatusWord({ ok, t }) {
+  return (
+    <span className="status">
+      <span aria-hidden="true">{ok ? '✓' : '×'}</span>
+      {ok ? t('revise.correct') : t('revise.incorrect')}
+    </span>
+  )
+}
+
+function fold(value) {
+  return String(value || '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+}
