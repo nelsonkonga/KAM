@@ -1,0 +1,351 @@
+{
+ "titre": "Exposé Snort",
+ "categorie": "expose",
+ "annee": 2026,
+ "questions": [
+  {
+   "id": "snort-01",
+   "theme": "ids",
+   "type": "qcm",
+   "enonce": "Dans la triade CIA des objectifs fondamentaux de la sécurité des systèmes d’information, à quoi correspond l’intégrité ?",
+   "choix": [
+    "Garantir que les informations ne sont accessibles qu’aux personnes autorisées.",
+    "Préserver l’exactitude et la cohérence des données contre toute modification non autorisée.",
+    "Assurer l’accès continu aux services pour les utilisateurs légitimes.",
+    "Conserver la trace de toutes les actions réalisées sur le système."
+   ],
+   "reponses": [
+    1
+   ],
+   "detail": "question 1",
+   "corrige": "ares"
+  },
+  {
+   "id": "snort-02",
+   "theme": "ids",
+   "type": "qcm",
+   "enonce": "Selon le vocabulaire du risque, comment définit-on une « vulnérabilité » ?",
+   "choix": [
+    "Un élément ayant de la valeur pour une organisation et nécessitant une protection.",
+    "Une action entreprise dans le but de compromettre un système.",
+    "Une faiblesse présente dans un système, un logiciel ou une configuration, susceptible d’être exploitée.",
+    "Un programme technique permettant de tirer parti d’une faille."
+   ],
+   "reponses": [
+    2
+   ],
+   "detail": "question 2",
+   "corrige": "ares"
+  },
+  {
+   "id": "snort-03",
+   "theme": "ids",
+   "type": "qcm",
+   "enonce": "Quelle est la différence fondamentale entre un IDS et un IPS ?",
+   "choix": [
+    "L’IDS analyse uniquement les journaux système alors que l’IPS analyse le trafic réseau.",
+    "L’IDS fonctionne de manière passive (génération d’alertes) tandis que l’IPS est placé en coupure (actif) et peut bloquer le trafic malveillant.",
+    "L’IDS utilise la détection par anomalies tandis que l’IPS utilise uniquement des signatures.",
+    "L’IDS fonctionne uniquement sur les réseaux sans fil et l’IPS sur les réseaux filaires."
+   ],
+   "reponses": [
+    1
+   ],
+   "detail": "question 3",
+   "corrige": "ares"
+  },
+  {
+   "id": "snort-04",
+   "theme": "ids",
+   "type": "qcm",
+   "enonce": "Lors de l’évaluation d’un système de détection, comment qualifie-t-on une situation où une attaque est réellement présente, mais le système ne déclenche aucune alerte ?",
+   "choix": [
+    "Un vrai positif (VP).",
+    "Un faux positif (FP).",
+    "Un vrai négatif (VN).",
+    "Un faux négatif (FN)."
+   ],
+   "reponses": [
+    3
+   ],
+   "detail": "question 4",
+   "corrige": "ares"
+  },
+  {
+   "id": "snort-05",
+   "theme": "ids",
+   "type": "qcm",
+   "enonce": "Quel indicateur d’évaluation mesure la proportion des alertes déclenchées qui correspondent effectivement à de vraies attaques ?",
+   "choix": [
+    "Le taux de détection (Recall ou sensibilité).",
+    "Le taux de faux positifs.",
+    "La précision (Precision).",
+    "Le taux de bonne classification (Accuracy)."
+   ],
+   "reponses": [
+    2
+   ],
+   "explication": "La précision = vrais positifs / toutes les alertes. Le rappel mesure la part des attaques détectées.",
+   "detail": "question 5",
+   "corrige": "ares"
+  },
+  {
+   "id": "snort-06",
+   "theme": "ids",
+   "type": "qcm",
+   "enonce": "Quel document de 1980 est généralement considéré comme le point de départ historique de la détection d’intrusion ?",
+   "choix": [
+    "L’article de Martin Roesch présentant Snort à la conférence LISA.",
+    "Le rapport de James P. Anderson sur l’exploitation des journaux d’audit.",
+    "Le modèle statistique publié par Dorothy Denning pour le projet IDES.",
+    "L’analyse technique du ver Morris par le CERT/CC."
+   ],
+   "reponses": [
+    1
+   ],
+   "detail": "question 6",
+   "corrige": "ares"
+  },
+  {
+   "id": "snort-07",
+   "theme": "ids",
+   "type": "qcm",
+   "enonce": "Quelle est la principale limite de la détection par signatures par rapport à la détection par anomalies ?",
+   "choix": [
+    "Elle génère un nombre beaucoup plus élevé de faux positifs sur le trafic normal.",
+    "Elle est incapable de détecter des attaques inédites (Zero-Day) dont le motif n’est pas encore enregistré dans sa base.",
+    "Elle nécessite un apprentissage statistique long avant de pouvoir fonctionner.",
+    "Elle ne peut analyser que les en-têtes IP sans inspecter la charge utile."
+   ],
+   "reponses": [
+    1
+   ],
+   "detail": "question 7",
+   "corrige": "ares"
+  },
+  {
+   "id": "snort-08",
+   "theme": "ids",
+   "type": "qcm",
+   "enonce": "Sur un réseau moderne relié par un commutateur (switch), pourquoi le simple passage en mode promiscuité de la carte réseau de Snort ne suffit-il pas à voir tout le trafic ?",
+   "choix": [
+    "Parce que le mode promiscuité bloque les trames de diffusion générale (broadcast).",
+    "Parce que le commutateur isole les flux entre les ports grâce à sa table d’adresses MAC (CAM table).",
+    "Parce que la bibliothèque libpcap ne fonctionne qu’avec des concentrateurs (hubs).",
+    "Parce que le mode promiscuité chiffre automatiquement les paquets capturés."
+   ],
+   "reponses": [
+    1
+   ],
+   "detail": "question 8",
+   "corrige": "ares"
+  },
+  {
+   "id": "snort-09",
+   "theme": "ids",
+   "type": "qcm",
+   "enonce": "Quelle fonctionnalité d’un commutateur administrable permet de dupliquer le trafic d’un port ou d’un VLAN vers la sonde Snort ?",
+   "choix": [
+    "Le port miroir (SPAN – Switched Port Analyzer).",
+    "Le protocole STP (Spanning Tree Protocol).",
+    "La translation d’adresses réseau (NAT).",
+    "Le routage inter-VLAN (Router-on-a-Stick)."
+   ],
+   "reponses": [
+    0
+   ],
+   "detail": "question 9",
+   "corrige": "ares"
+  },
+  {
+   "id": "snort-10",
+   "theme": "ids",
+   "type": "qcm",
+   "enonce": "Quel composant interne de Snort a pour rôle de réassembler les fragments IP et les flux TCP, et de normaliser les protocoles applicatifs pour contrer les techniques d’évasion ?",
+   "choix": [
+    "Le décodeur de paquets (Packet Decoder).",
+    "Les préprocesseurs (ou Inspecteurs sous Snort 3).",
+    "Le moteur de détection (Detection Engine).",
+    "Les modules de sortie (Output Plugins)."
+   ],
+   "reponses": [
+    1
+   ],
+   "detail": "question 10",
+   "corrige": "ares"
+  },
+  {
+   "id": "snort-11",
+   "theme": "ids",
+   "type": "qcm",
+   "enonce": "Quel algorithme le moteur de détection de Snort utilise-t-il pour rechercher simultanément des centaines de chaînes de caractères dans la charge utile en une seule passe ?",
+   "choix": [
+    "L’algorithme de Dijkstra.",
+    "L’algorithme d’Aho-Corasick.",
+    "L’algorithme RSA.",
+    "L’algorithme de Kruskal."
+   ],
+   "reponses": [
+    1
+   ],
+   "detail": "question 11",
+   "corrige": "ares"
+  },
+  {
+   "id": "snort-12",
+   "theme": "ids",
+   "type": "qcm",
+   "enonce": "Dans l’en-tête d’une règle Snort, que signifie l’opérateur de direction <> ?",
+   "choix": [
+    "Le trafic est analysé uniquement de la source vers la destination.",
+    "Le trafic est ignoré par le moteur de détection.",
+    "Le trafic est analysé de manière bidirectionnelle (dans les deux sens).",
+    "Le paquet doit être rejeté immédiatement sans journalisation."
+   ],
+   "reponses": [
+    2
+   ],
+   "detail": "question 12",
+   "corrige": "ares",
+   "ordreFixe": true
+  },
+  {
+   "id": "snort-13",
+   "theme": "ids",
+   "type": "qcm",
+   "enonce": "Quelle action d’une règle Snort, utilisée en mode IPS, bloque le paquet et tente en plus d’envoyer un signal de fermeture de connexion (TCP RST ou ICMP Unreachable) à l’émetteur ?",
+   "choix": [
+    "drop",
+    "sdrop",
+    "reject",
+    "pass"
+   ],
+   "reponses": [
+    2
+   ],
+   "explication": "drop bloque en silence, sdrop bloque sans journaliser, reject bloque et renvoie un RST ou un ICMP Unreachable.",
+   "detail": "question 13",
+   "corrige": "ares"
+  },
+  {
+   "id": "snort-14",
+   "theme": "ids",
+   "type": "qcm",
+   "enonce": "Pourquoi Snort utilise-t-il le format binaire Unified2 sur les réseaux à fort trafic ?",
+   "choix": [
+    "Pour chiffrer les journaux d’alertes avec une clé publique avant leur stockage.",
+    "Pour écrire très rapidement sur le disque en limitant les entrées/sorties (I/O) et déléguer la mise en forme à un agent tiers (comme Barnyard2 ou Filebeat).",
+    "Pour compresser les règles de détection avant de les charger en mémoire vive.",
+    "Pour convertir automatiquement les alertes en pages web HTML."
+   ],
+   "reponses": [
+    1
+   ],
+   "detail": "question 14",
+   "corrige": "ares"
+  },
+  {
+   "id": "snort-15",
+   "theme": "ids",
+   "type": "qcm",
+   "enonce": "Quelle est l’une des limites majeures de Snort face à l’évolution du trafic réseau moderne ?",
+   "choix": [
+    "Il ne fonctionne que sous le système d’exploitation Windows.",
+    "Il ne peut pas inspecter le contenu (charge utile) du trafic chiffré de bout en bout (HTTPS/TLS) sans équipement de déchiffrement en amont.",
+    "Il est incapable d’analyser le protocole UDP.",
+    "Il ne permet pas d’écrire des règles personnalisées."
+   ],
+   "reponses": [
+    1
+   ],
+   "detail": "question 15",
+   "corrige": "ares"
+  },
+  {
+   "id": "snort-16",
+   "theme": "ids",
+   "type": "qcm",
+   "enonce": "Quelle est une différence architecturale et de configuration majeure introduite par Snort 3 par rapport à Snort 2.9 ?",
+   "choix": [
+    "Snort 3 est monothread et utilise le fichier snort.conf.",
+    "Snort 3 est nativement multi-thread (écrit en C++) et utilise un fichier de configuration en langage Lua (snort.lua).",
+    "Snort 3 supprime totalement le support des règles locales personnalisées.",
+    "Snort 3 s’installe directement via un simple paquet officiel dans les dépôts par défaut d’Ubuntu sans compilation."
+   ],
+   "reponses": [
+    1
+   ],
+   "detail": "question 16",
+   "corrige": "ares"
+  },
+  {
+   "id": "snort-17",
+   "theme": "ids",
+   "type": "qcm",
+   "enonce": "À partir de quelle valeur l’identifiant unique d’une règle (sid) est-il réservé aux règles locales créées par l’administrateur ?",
+   "choix": [
+    "À partir de 100.",
+    "À partir de 1000.",
+    "À partir de 100000.",
+    "À partir de 1000000."
+   ],
+   "reponses": [
+    3
+   ],
+   "explication": "Les sid inférieurs à 1 000 000 sont réservés aux règles officielles.",
+   "detail": "question 17",
+   "corrige": "ares"
+  },
+  {
+   "id": "snort-18",
+   "theme": "ids",
+   "type": "qcm",
+   "enonce": "Quelle option en ligne de commande permet de vérifier la syntaxe du fichier snort.lua et des règles chargées sans démarrer l’analyse réseau ?",
+   "choix": [
+    "-V",
+    "-T",
+    "-U",
+    "-q"
+   ],
+   "reponses": [
+    1
+   ],
+   "detail": "question 18",
+   "corrige": "ares"
+  },
+  {
+   "id": "snort-19",
+   "theme": "ids",
+   "type": "qcm",
+   "enonce": "Dans le laboratoire expérimental sur réseau Wi-Fi avec une seule carte réseau, comment Snort 3 parvient-il à bloquer une connexion HTTP en mode IPS (Scénario 3) ?",
+   "choix": [
+    "En créant un pont réseau matériel (bridge) entre deux cartes Wi-Fi.",
+    "Par injection réseau d’un paquet contrefait de réinitialisation TCP (TCP Reset ou RST) via le module active = { } et l’action reject.",
+    "En désactivant physiquement la carte réseau de la machine attaquante.",
+    "En bloquant les ondes radio du point d’accès Wi-Fi."
+   ],
+   "reponses": [
+    1
+   ],
+   "detail": "question 19",
+   "corrige": "ares"
+  },
+  {
+   "id": "snort-20",
+   "theme": "ids",
+   "type": "qcm",
+   "enonce": "Lors de la mise en pratique de Snort 3, quel problème l’ajout de l’option -U en ligne de commande permet-il de résoudre ?",
+   "choix": [
+    "Les conflits de binaires entre Snort 2.9 et Snort 3.",
+    "L’erreur de bibliothèque partagée libdaq.so.3 introuvable.",
+    "Le fichier d’alertes alert_fast.txt restant vide (0 octet) à cause de la mise en mémoire tampon, en forçant le vidage continu sur le disque.",
+    "La duplication des identifiants sid dans le fichier local.rules."
+   ],
+   "reponses": [
+    2
+   ],
+   "detail": "question 20",
+   "corrige": "ares"
+  }
+ ]
+}
