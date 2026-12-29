@@ -1,0 +1,17 @@
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import { App } from './App.jsx'
+import { listenInstall, registerShell } from './install.js'
+import { applyTheme, watchTheme } from './theme.js'
+import './styles.css'
+
+applyTheme(localStorage.getItem('kam-theme') || 'system')
+watchTheme()
+listenInstall()
+registerShell()
+
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+)
