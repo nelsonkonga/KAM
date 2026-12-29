@@ -1,0 +1,657 @@
+{
+ "titre": "SN 2019",
+ "categorie": "annale",
+ "annee": 2019,
+ "questions": [
+  {
+   "id": "sn2019-01",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Soit le service Nagios suivant :\ndefine service {\n  use                 generic-service\n  host_name           router\n  service_description PING\n  contact_groups      admins-routers,admins-ubuntu\n  check_command       check_ping!100.0,20%!500.0,60%\n}\nOn passe en warning si l'on perd plus de 20 % des paquets ou si la réponse dépasse 100 ms, et en critical au-delà de 60 % ou de 500 ms.",
+   "choix": [
+    "Vrai",
+    "Faux"
+   ],
+   "reponses": [
+    0
+   ],
+   "explication": "check_ping!avertissement!critique, chaque seuil étant « temps en ms, pourcentage de pertes »."
+  },
+  {
+   "id": "sn2019-02",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Soit le service Nagios suivant :\ndefine service {\n  use                 generic-service\n  host_name           router\n  service_description PING\n  contact_groups      admins-routers,admins-ubuntu\n  check_command       check_ping!100.0,20%!500.0,60%\n}\nLa ligne use generic-service illustre quel concept de l'approche objet ?",
+   "choix": [
+    "L'héritage",
+    "L'encapsulation",
+    "Le polymorphisme",
+    "L'abstraction"
+   ],
+   "reponses": [
+    0
+   ],
+   "explication": "Le service hérite des réglages du modèle generic-service.",
+   "detail": "question à trous"
+  },
+  {
+   "id": "sn2019-03",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Le système de tickets ne permet pas de garder la trace des échanges entre les techniciens.",
+   "choix": [
+    "Vrai",
+    "Faux"
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "Au contraire : le ticket conserve tout l'historique de l'incident."
+  },
+  {
+   "id": "sn2019-04",
+   "theme": "principes",
+   "type": "qcm",
+   "enonce": "Le modèle d'information de l'administration réseau :",
+   "choix": [
+    "Propose comment transporter les informations d'administration",
+    "Propose une structure de stockage des informations d'administration",
+    "Propose des méthodes de gestion des objets administrés"
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "Le modèle d'information décrit la structure des données de gestion : SMI et MIB.",
+   "prudence": "Les notes d'étudiant indiquent a, mais leur propre commentaire décrit la réponse b.",
+   "corrige": "notes"
+  },
+  {
+   "id": "sn2019-05",
+   "theme": "principes",
+   "type": "qcm",
+   "enonce": "La station d'administration interagit avec les agents à travers :",
+   "choix": [
+    "Une communication de type question/réponse",
+    "L'interrogation de l'état des objets locaux d'un agent",
+    "Le changement de l'état d'un objet",
+    "Toutes les propositions sont correctes"
+   ],
+   "reponses": [
+    3
+   ],
+   "corrige": "notes"
+  },
+  {
+   "id": "sn2019-06",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Laquelle de ces commandes n'est pas un outil actif de l'administration réseau ?",
+   "choix": [
+    "Ping",
+    "Traceroute",
+    "Collecteurs SNMP (polling)",
+    "NetFlow"
+   ],
+   "reponses": [
+    3
+   ],
+   "explication": "Ping, traceroute et le polling SNMP injectent du trafic ; NetFlow observe passivement les flux.",
+   "corrige": "notes"
+  },
+  {
+   "id": "sn2019-07",
+   "theme": "principes",
+   "type": "qcm",
+   "enonce": "En quoi consiste la gestion des erreurs dans un réseau ?",
+   "choix": [
+    "Détecter les erreurs",
+    "Corriger les erreurs",
+    "Détecter, isoler et corriger les erreurs"
+   ],
+   "reponses": [
+    2
+   ],
+   "corrige": "notes"
+  },
+  {
+   "id": "sn2019-08",
+   "theme": "reseau",
+   "type": "qcm",
+   "enonce": "Que désigne l'URL http://www.monsite.org/default.htm ?",
+   "choix": [
+    "L'adresse IP de la page web default.htm",
+    "La machine default.htm sur le réseau www.monsite.org",
+    "La page web default.htm sur la machine www du domaine monsite.org",
+    "Le répertoire default.htm sur la machine www du domaine monsite.org"
+   ],
+   "reponses": [
+    2
+   ],
+   "prudence": "Les notes d'étudiant indiquent a, ce qui est faux.",
+   "corrige": "notes"
+  },
+  {
+   "id": "sn2019-09",
+   "theme": "principes",
+   "type": "qcm",
+   "enonce": "Between those propositions, which one isn't a network management ?",
+   "choix": [
+    "System & Service monitoring",
+    "Performance monitoring (RTT, throughput)",
+    "Statistics & Accounting/Metering",
+    "All propositions are true"
+   ],
+   "reponses": [
+    3
+   ],
+   "prudence": "Énoncé ambigu : les trois premières sont bien des fonctions de gestion, d'où la réponse d.",
+   "corrige": "notes"
+  },
+  {
+   "id": "sn2019-10",
+   "theme": "principes",
+   "type": "qcm",
+   "enonce": "Lequel n'est pas un type d'action d'un administrateur réseau ?",
+   "choix": [
+    "Action de base",
+    "Action prévisionnelle",
+    "Action en temps réel",
+    "Action différée"
+   ],
+   "reponses": [
+    0
+   ],
+   "explication": "Ancien découpage du cours : temps réel, différées, prévisionnelles. Le cours 2026 dit : préventives, correctives, de suivi.",
+   "corrige": "notes"
+  },
+  {
+   "id": "sn2019-11",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Dans Nagios, les définitions de services :",
+   "choix": [
+    "Doivent être dans un fichier de configuration précis",
+    "Peuvent être mises dans n'importe quel fichier de configuration",
+    "Sont dans un fichier de configuration qui a une particularité bien définie",
+    "Rien de tout cela"
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "Nagios lit les objets de tout fichier déclaré par cfg_file ou cfg_dir.",
+   "prudence": "Les notes d'étudiant indiquent c.",
+   "corrige": "notes"
+  },
+  {
+   "id": "sn2019-12",
+   "theme": "snmp",
+   "type": "qcm",
+   "enonce": "Parmi les messages SNMP, une trap est :",
+   "choix": [
+    "Un chargement d'une grande table (SNMPv2)",
+    "Une erreur matérielle provenant du nœud géré",
+    "Une indication de déroutement provenant d'un agent",
+    "Aucune réponse n'est correcte"
+   ],
+   "reponses": [
+    2
+   ],
+   "corrige": "notes"
+  },
+  {
+   "id": "sn2019-13",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Where to consolidate all the functions of knowing when to upgrade and keeping an audit trace of changes ?",
+   "choix": [
+    "In the NOC (Network Operation Center)",
+    "In the MIB",
+    "In the SLA",
+    "In the ticket"
+   ],
+   "reponses": [
+    0
+   ],
+   "detail": "question à trous",
+   "corrige": "notes"
+  },
+  {
+   "id": "sn2019-14",
+   "theme": "reseau",
+   "type": "qcm",
+   "enonce": "Wireshark peut capturer les paquets d'un réseau même si on n'y est pas connecté.",
+   "choix": [
+    "Vrai",
+    "Faux"
+   ],
+   "reponses": [
+    1
+   ],
+   "corrige": "notes"
+  },
+  {
+   "id": "sn2019-15",
+   "theme": "reseau",
+   "type": "qcm",
+   "enonce": "Dans Wireshark, la fenêtre d'arborescence des protocoles :",
+   "choix": [
+    "Affiche le paquet du plus haut niveau vers le plus bas niveau de protocole",
+    "Affiche le paquet du plus bas niveau vers le plus haut niveau de protocole",
+    "Permet de visualiser les couches d'encapsulation d'un paquet",
+    "L'ordre des protocoles est aléatoire"
+   ],
+   "reponses": [
+    1,
+    2
+   ],
+   "explication": "Le détail commence par la trame, puis Ethernet, IP, TCP, et l'application : chaque ligne est une couche d'encapsulation.",
+   "prudence": "Les notes d'étudiant ne retiennent que b.",
+   "corrige": "notes"
+  },
+  {
+   "id": "sn2019-16",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Ticketing systems are important because with them we can :",
+   "choix": [
+    "Open ticket",
+    "Track all events, failures and issues",
+    "Define dispatch/escalation rules"
+   ],
+   "reponses": [
+    0,
+    1,
+    2
+   ],
+   "corrige": "notes"
+  },
+  {
+   "id": "sn2019-17",
+   "theme": "principes",
+   "type": "qcm",
+   "enonce": "If you want to have a network to deliver 99.9% uptime, you should put it down at most :",
+   "choix": [
+    "1 hour per month",
+    "30 minutes per week",
+    "45 minutes per month",
+    "1 hour per week"
+   ],
+   "reponses": [
+    2
+   ],
+   "explication": "30,5 × 24 = 762 h par mois ; 0,1 % de 762 h ≈ 45 minutes.",
+   "corrige": "notes"
+  },
+  {
+   "id": "sn2019-18",
+   "theme": "principes",
+   "type": "qcm",
+   "enonce": "La qualité de l'administration du réseau est généralement jugée en fonction de (deux réponses) :",
+   "choix": [
+    "Sa possibilité de notifier lorsqu'il y a une panne",
+    "La durée de fonctionnement sans interruption",
+    "Le temps de réponse",
+    "Sa rapidité d'exécution des tâches",
+    "Les protocoles et applications d'administration utilisés"
+   ],
+   "reponses": [
+    1,
+    2
+   ],
+   "explication": "Disponibilité et temps de réponse.",
+   "corrige": "notes"
+  },
+  {
+   "id": "sn2019-19",
+   "theme": "principes",
+   "type": "qcm",
+   "enonce": "What are some of the obligations of a local manager ?",
+   "choix": [
+    "Offer an internet access 24H/24",
+    "Not offer internet access anonymously",
+    "RFC 1173"
+   ],
+   "reponses": [
+    1,
+    2
+   ],
+   "explication": "La RFC 1173 fixe les responsabilités des gestionnaires de réseaux et d'hôtes.",
+   "corrige": "notes"
+  },
+  {
+   "id": "sn2019-20",
+   "theme": "reseau",
+   "type": "qcm",
+   "enonce": "Lesquels sont des protocoles de la couche application ?",
+   "choix": [
+    "HTTP",
+    "FTP",
+    "ARP",
+    "SMTP"
+   ],
+   "reponses": [
+    0,
+    1,
+    3
+   ],
+   "detail": "question à trous reformulée",
+   "corrige": "notes"
+  },
+  {
+   "id": "sn2019-21",
+   "theme": "principes",
+   "type": "qcm",
+   "enonce": "Dans la gestion des opérations, la commande M-SET :",
+   "choix": [
+    "Crée une nouvelle instance d'un objet",
+    "Met à jour une information de gestion",
+    "Exécute une action",
+    "Permet d'obtenir une valeur"
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "M-CREATE crée, M-ACTION exécute, M-GET lit.",
+   "corrige": "notes"
+  },
+  {
+   "id": "sn2019-22",
+   "theme": "principes",
+   "type": "qcm",
+   "enonce": "Le manager envoie des ordres aux agents (self-test) et reçoit des informations des agents.",
+   "choix": [
+    "Vrai",
+    "Faux"
+   ],
+   "reponses": [
+    0
+   ],
+   "corrige": "notes"
+  },
+  {
+   "id": "sn2019-23",
+   "theme": "principes",
+   "type": "qcm",
+   "enonce": "What uptime do you get if you need to shut down 1 hour per week ?",
+   "choix": [
+    "97 % uptime",
+    "99.4 % uptime",
+    "100 % uptime"
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "(762 − 4) / 762 ≈ 99,4 %.",
+   "corrige": "notes"
+  },
+  {
+   "id": "sn2019-24",
+   "theme": "reseau",
+   "type": "qcm",
+   "enonce": "L'encapsulation dot1Q fait référence à la norme IEEE 802.1q et a pour rôle de :",
+   "choix": [
+    "Faire en sorte que le routeur ne puisse pas accéder à un paquet qui ne lui est pas destiné",
+    "Permettre à un switch d'appartenir à plusieurs domaines VTP simultanément",
+    "Assurer la continuité d'un VLAN issu d'un switch vers un routeur via un lien trunk",
+    "Aucune des réponses n'est exacte"
+   ],
+   "reponses": [
+    2
+   ],
+   "corrige": "notes"
+  },
+  {
+   "id": "sn2019-25",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "NetFlow est un outil de :",
+   "choix": [
+    "Monitoring",
+    "Performance",
+    "Diagnostic"
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "Le cours classe NetFlow et NfSen parmi les outils de performance.",
+   "prudence": "Les notes d'étudiant indiquent a (monitoring).",
+   "corrige": "notes"
+  },
+  {
+   "id": "sn2019-26",
+   "theme": "reseau",
+   "type": "qcm",
+   "enonce": "Wireshark est une application de supervision.",
+   "choix": [
+    "Vrai",
+    "Faux"
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "C'est un analyseur de protocoles.",
+   "corrige": "notes"
+  },
+  {
+   "id": "sn2019-27",
+   "theme": "principes",
+   "type": "qcm",
+   "enonce": "Quelles sont les opérations sur des ensembles d'objets dans CMIS ?",
+   "choix": [
+    "Filtering",
+    "Creating",
+    "Managing",
+    "Scoping"
+   ],
+   "reponses": [
+    0,
+    3
+   ],
+   "explication": "Le scoping choisit la portée dans l'arbre, le filtering trie les objets retenus.",
+   "corrige": "notes"
+  },
+  {
+   "id": "sn2019-28",
+   "theme": "principes",
+   "type": "qcm",
+   "enonce": "Les protocoles suivants sont des protocoles d'administration :",
+   "choix": [
+    "CMIP, HTTP",
+    "CMIP, SNMP, SMI",
+    "SNMP, POP3, FTP",
+    "Aucune réponse juste"
+   ],
+   "reponses": [
+    1
+   ],
+   "prudence": "Énoncé imprécis : SMI n'est pas un protocole mais une règle d'écriture des objets.",
+   "corrige": "notes"
+  },
+  {
+   "id": "sn2019-29",
+   "theme": "principes",
+   "type": "qcm",
+   "enonce": "Le protocole VeSMP :",
+   "choix": [
+    "Permet d'administrer un réseau à distance en envoyant les commandes par SMS via son téléphone mobile",
+    "Est un protocole d'administration à distance basé sur la pile TCP/IP",
+    "Est un protocole d'administration à distance basé sur la pile GSM",
+    "Est un protocole d'administration à distance ou non basé sur la pile TCP/IP"
+   ],
+   "reponses": [
+    0
+   ],
+   "corrige": "notes"
+  },
+  {
+   "id": "sn2019-30",
+   "theme": "securite",
+   "type": "qcm",
+   "enonce": "Parmi les protocoles ci-dessous, lequel n'est pas un protocole d'authentification ?",
+   "choix": [
+    "POP",
+    "CHAP",
+    "PAP",
+    "SPAP"
+   ],
+   "reponses": [
+    0
+   ],
+   "explication": "POP sert à relever le courrier.",
+   "corrige": "notes"
+  },
+  {
+   "id": "sn2019-31",
+   "theme": "reseau",
+   "type": "qcm",
+   "enonce": "Deux ordinateurs reliés par câble à un serveur peuvent établir une connexion VPN sur ce serveur.",
+   "choix": [
+    "Vrai",
+    "Faux"
+   ],
+   "reponses": [
+    0
+   ],
+   "corrige": "notes"
+  },
+  {
+   "id": "sn2019-32",
+   "theme": "securite",
+   "type": "qcm",
+   "enonce": "Le chiffrement asymétrique utilise deux clés pour les échanges entre le client et le serveur.",
+   "choix": [
+    "Vrai",
+    "Faux"
+   ],
+   "reponses": [
+    0
+   ],
+   "explication": "Une clé publique et une clé privée.",
+   "prudence": "Les notes d'étudiant indiquent faux.",
+   "corrige": "notes"
+  },
+  {
+   "id": "sn2019-33",
+   "theme": "snmp",
+   "type": "qcm",
+   "enonce": "Quels sont des messages SNMP ?",
+   "choix": [
+    "Set-bulk",
+    "Trap",
+    "Get-bulk",
+    "Confirm"
+   ],
+   "reponses": [
+    1,
+    2
+   ],
+   "corrige": "notes"
+  },
+  {
+   "id": "sn2019-34",
+   "theme": "securite",
+   "type": "qcm",
+   "enonce": "SSTP (Secure Socket Tunneling Protocol) est une nouvelle forme de tunnel SSH.",
+   "choix": [
+    "Vrai",
+    "Faux"
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "SSTP transporte PPP dans SSL/TLS (HTTPS), pas dans SSH.",
+   "corrige": "notes"
+  },
+  {
+   "id": "sn2019-35",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Le sigle NMS signifie :",
+   "choix": [
+    "Network Management Security",
+    "Network Management System"
+   ],
+   "reponses": [
+    1
+   ],
+   "corrige": "notes"
+  },
+  {
+   "id": "sn2019-36",
+   "theme": "snmp",
+   "type": "qcm",
+   "enonce": "À propos de la MIB :",
+   "choix": [
+    "Elle a une structure en arbre définie par l'ISO",
+    "Manager Interaction Base"
+   ],
+   "reponses": [
+    0
+   ],
+   "corrige": "notes"
+  },
+  {
+   "id": "sn2019-37",
+   "theme": "principes",
+   "type": "qcm",
+   "enonce": "Le modèle d'organisation :",
+   "choix": [
+    "Décrit les composants de l'administration réseau (administrateur, agent…) avec leurs relations",
+    "Est responsable de l'organisation de la MIB"
+   ],
+   "reponses": [
+    0
+   ],
+   "corrige": "notes"
+  },
+  {
+   "id": "sn2019-38",
+   "theme": "principes",
+   "type": "qcm",
+   "enonce": "En réseau :",
+   "choix": [
+    "L'administrateur s'assure du bon fonctionnement et prend des décisions",
+    "Le superviseur prend aussi des décisions en ce qui concerne la gestion du réseau"
+   ],
+   "reponses": [
+    0
+   ],
+   "corrige": "notes"
+  },
+  {
+   "id": "sn2019-39",
+   "theme": "principes",
+   "type": "qcm",
+   "enonce": "Dans l'architecture OSI :",
+   "choix": [
+    "Il y a deux processus : manager sur le poste administré et agent sur le système administrateur",
+    "Une connexion de niveau 7 est nécessaire pour que deux AE communiquent"
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "La proposition a inverse les rôles : l'agent est sur le poste administré.",
+   "corrige": "notes"
+  },
+  {
+   "id": "sn2019-40",
+   "theme": "principes",
+   "type": "qcm",
+   "enonce": "Quels sont les trois grands types d'actions dont un administrateur réseau a besoin pour agir et suivre son réseau (selon l'ancien cours) ?",
+   "choix": [
+    "Des actions en temps réel",
+    "Des actions différées",
+    "Des actions d'anticipation",
+    "Des actions de base"
+   ],
+   "reponses": [
+    0,
+    1,
+    2
+   ],
+   "explication": "Le cours 2026 dit désormais : préventives, correctives, de suivi.",
+   "corrige": "notes"
+  }
+ ],
+ "remarque": "Le corrigé vient de notes d'étudiant, vérifiées une à une. Barème de 2019 : une erreur n'annulait pas une bonne réponse."
+}
