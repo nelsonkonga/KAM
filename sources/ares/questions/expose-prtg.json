@@ -1,0 +1,348 @@
+{
+ "titre": "Exposé PRTG",
+ "categorie": "expose",
+ "annee": 2026,
+ "questions": [
+  {
+   "id": "prtg-01",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Que signifie l'acronyme PRTG ?",
+   "choix": [
+    "Protocol Routing Traffic Gateway",
+    "Paessler Router Traffic Grapher",
+    "Paessler Remote Telemetry Gateway",
+    "Performance Reporting & Traffic Grapher"
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "Le nom rend hommage à MRTG (Multi Router Traffic Grapher). PRTG en reprend l'idée, mais pas le code.",
+   "detail": "question 1"
+  },
+  {
+   "id": "prtg-02",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Quel éditeur publie PRTG, et dans quelle ville est-il établi ?",
+   "choix": [
+    "Zabbix LLC, à Riga",
+    "Paessler, à Munich",
+    "Paessler, à Nuremberg",
+    "SolarWinds, à Austin"
+   ],
+   "reponses": [
+    2
+   ],
+   "explication": "PRTG est édité par Paessler, une société établie à Nuremberg, en Allemagne, et fondée par Dirk Paessler.",
+   "detail": "question 2"
+  },
+  {
+   "id": "prtg-03",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Quand la version 1.0 de PRTG a-t-elle été publiée ?",
+   "choix": [
+    "En 1995",
+    "Le 29 mai 2003",
+    "À l'été 2008",
+    "En 2017"
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "PRTG 1.0 est sorti le 29 mai 2003. 1995 est l'année de MRTG, 2008 celle de PRTG 7 (qui intègre IPCheck) et 2017 celle de PRTG Enterprise Monitor.",
+   "detail": "question 3"
+  },
+  {
+   "id": "prtg-04",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Sur quel système d'exploitation le serveur central (core server) de PRTG s'exécute-t-il ?",
+   "choix": [
+    "Linux uniquement",
+    "Windows uniquement",
+    "Windows, Linux ou macOS au choix",
+    "Dans un conteneur Docker uniquement"
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "Le cœur de PRTG est un service Windows. C'est une limite dans un parc surtout Linux : même la sonde multi-plateformes a besoin d'un serveur central Windows ou de la version hébergée.",
+   "detail": "question 4"
+  },
+  {
+   "id": "prtg-05",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Quel est l'avantage pratique du fait que la connexion entre une sonde distante et le serveur central soit initiée par la sonde (en SSL/TLS) ?",
+   "choix": [
+    "La sonde n'a pas besoin d'ouvrir de port entrant sur son réseau",
+    "La sonde peut fonctionner sans configuration",
+    "Le trafic SNMP n'a plus besoin d'être chiffré",
+    "Le serveur central peut interroger directement les équipements distants"
+   ],
+   "reponses": [
+    0
+   ],
+   "explication": "Comme c'est la sonde qui ouvre la connexion, il n'y a aucun port entrant à exposer. On peut donc facilement la déployer derrière un pare-feu.",
+   "detail": "question 5"
+  },
+  {
+   "id": "prtg-06",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Que fait une sonde lorsqu'elle perd la connexion avec le serveur central ?",
+   "choix": [
+    "Elle s'arrête jusqu'au rétablissement de la liaison",
+    "Elle supprime les mesures en attente",
+    "Elle continue à superviser et garde jusqu'à 500 000 mesures en mémoire tampon",
+    "Elle transmet ses mesures à une autre sonde"
+   ],
+   "reponses": [
+    2
+   ],
+   "explication": "La sonde reste autonome : elle place ses résultats dans un tampon (jusqu'à 500 000 mesures) et les envoie dès que la liaison revient. Aucune donnée n'est perdue.",
+   "detail": "question 6"
+  },
+  {
+   "id": "prtg-07",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Par quel intermédiaire la sonde multi-plateformes (Linux) transmet-elle ses résultats au serveur central ?",
+   "choix": [
+    "Un serveur de messages NATS",
+    "Un serveur Syslog",
+    "Des traps SNMP",
+    "Un partage de fichiers SMB"
+   ],
+   "reponses": [
+    0
+   ],
+   "explication": "La sonde multi-plateformes (Debian, Ubuntu, RHEL, Raspberry Pi OS) passe par un serveur NATS. PRTG installe d'ailleurs un serveur NATS lors de son installation.",
+   "detail": "question 7"
+  },
+  {
+   "id": "prtg-08",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Quel est le bon ordre de la hiérarchie des objets dans PRTG, du haut vers le bas ?",
+   "choix": [
+    "Sonde → Groupe racine → Équipement → Groupe → Canal → Capteur",
+    "Groupe racine → Sonde → Groupe → Équipement → Capteur → Canal",
+    "Groupe racine → Équipement → Sonde → Capteur → Groupe → Canal",
+    "Équipement → Groupe → Sonde → Capteur → Canal → Groupe racine"
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "L'ordre est Root Group, puis Probe, Group, Device, Sensor et enfin Channel. Chaque niveau hérite par défaut des paramètres du niveau au-dessus.",
+   "detail": "question 8"
+  },
+  {
+   "id": "prtg-09",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Dans PRTG, comment appelle-t-on un flux de données élémentaire à l'intérieur d'un capteur, comme « Traffic In » ou « Traffic Out » ?",
+   "choix": [
+    "Une sonde",
+    "Un groupe",
+    "Un canal",
+    "Un déclencheur"
+   ],
+   "reponses": [
+    2
+   ],
+   "explication": "Le canal (channel) est la donnée de base qui est stockée, affichée et comparée aux seuils. Un même capteur peut avoir plusieurs canaux : trafic entrant, sortant, total et temps mort.",
+   "detail": "question 9"
+  },
+  {
+   "id": "prtg-10",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Combien de capteurs l'édition gratuite (Freeware) de PRTG permet-elle de superviser ?",
+   "choix": [
+    "10 capteurs",
+    "100 capteurs, soit environ 10 équipements",
+    "100 équipements",
+    "500 capteurs"
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "La licence se compte en capteurs, pas en équipements. Le Freeware est limité à 100 capteurs, ce qui fait environ 10 équipements à raison d'une dizaine de capteurs chacun.",
+   "detail": "question 10"
+  },
+  {
+   "id": "prtg-11",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Par défaut, quand un capteur passe-t-il à l'état Down (rouge) ?",
+   "choix": [
+    "Dès le premier échec d'une requête",
+    "Après un second échec consécutif",
+    "Après dix minutes sans réponse",
+    "Seulement après une validation manuelle de l'administrateur"
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "Un premier échec met le capteur en Warning. Il ne passe en Down qu'au second échec consécutif, ce qui évite les fausses alertes dues à une surcharge passagère.",
+   "detail": "question 11"
+  },
+  {
+   "id": "prtg-12",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "De quoi l'état Unusual (orange) a-t-il besoin pour être pertinent ?",
+   "choix": [
+    "D'au moins quatre semaines de données historiques",
+    "D'un seuil d'avertissement fixé manuellement",
+    "D'une licence Enterprise",
+    "D'un capteur de flux NetFlow"
+   ],
+   "reponses": [
+    0
+   ],
+   "explication": "L'état Unusual compare la valeur actuelle à la moyenne historique pour le même jour de la semaine et la même heure. Il faut donc au moins quatre semaines de données.",
+   "detail": "question 12"
+  },
+  {
+   "id": "prtg-13",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Un capteur à l'état Paused compte-t-il dans le nombre de capteurs autorisé par la licence ?",
+   "choix": [
+    "Oui, toujours",
+    "Non, il ne compte pas",
+    "Oui, mais seulement dans l'édition Freeware",
+    "Seulement s'il est en pause depuis plus de 30 jours"
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "Un capteur en pause ne collecte rien, ne change pas d'état, n'envoie aucune notification et n'est pas compté dans la licence.",
+   "detail": "question 13"
+  },
+  {
+   "id": "prtg-14",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Dans une dépendance parent/enfant, que se passe-t-il quand le capteur maître (par exemple le Ping d'un routeur) passe à l'état Down ?",
+   "choix": [
+    "Tous les capteurs enfants passent aussi en Down",
+    "Les objets enfants sont automatiquement mis en pause (Paused)",
+    "Les capteurs enfants sont supprimés",
+    "Le routeur est redémarré automatiquement"
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "Les enfants sont mis en pause, si bien que l'administrateur ne reçoit qu'une alerte, celle de la cause. Attention : une pause manuelle ou planifiée du maître, elle, ne se propage pas aux dépendants.",
+   "detail": "question 14",
+   "ordreFixe": true
+  },
+  {
+   "id": "prtg-15",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Quel déclencheur le groupe racine porte-t-il par défaut ?",
+   "choix": [
+    "Un SMS dès qu'un capteur passe en Warning",
+    "Un e-mail et une notification push si un capteur reste en Down pendant au moins 10 minutes",
+    "Un trap SNMP à chaque changement d'état",
+    "Aucun déclencheur : tout est à configurer"
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "Par défaut, un déclencheur d'état envoie un e-mail et une notification push à l'administrateur quand un capteur reste en Down au moins dix minutes. Grâce à l'héritage, il s'applique à tous les capteurs.",
+   "detail": "question 15"
+  },
+  {
+   "id": "prtg-16",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Quelle famille de capteurs a le niveau d'impact « très élevé » sur le serveur ?",
+   "choix": [
+    "Les capteurs Ping",
+    "Les capteurs SNMP Traffic",
+    "Les capteurs de flux (NetFlow, IPFIX, sFlow, Packet Sniffer)",
+    "Les capteurs Port TCP"
+   ],
+   "reponses": [
+    2
+   ],
+   "explication": "Les capteurs de flux sont les plus gourmands. À l'inverse, SNMP est le protocole qui charge le moins le processeur et le réseau.",
+   "detail": "question 16"
+  },
+  {
+   "id": "prtg-17",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Pour produire des rapports de conformité SLA à valeur contractuelle, que propose Paessler ?",
+   "choix": [
+    "Les rapports natifs, qui suffisent",
+    "Le capteur Sensor Factory",
+    "L'extension distincte PRTG SLA Reporter",
+    "L'application PRTG Desktop"
+   ],
+   "reponses": [
+    2
+   ],
+   "explication": "Les rapports natifs conviennent pour un suivi interne, mais ne servent pas de preuve contractuelle. PRTG SLA Reporter récupère l'historique par l'API, le stocke dans une base SQL et produit des rapports de conformité.",
+   "detail": "question 17"
+  },
+  {
+   "id": "prtg-18",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Lors de l'expérience de panne, pourquoi le capteur Ping est-il resté vert alors que la machine cible était injoignable ?",
+   "choix": [
+    "La machine cible répondait encore par une autre interface",
+    "L'hôte 192.168.56.1 renvoyait un ICMP « Destination Host Unreachable », compté comme une réponse",
+    "L'intervalle d'analyse était trop long pour détecter la panne",
+    "Le capteur Ping était en pause"
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "Le message ICMP de type 3 venait de l'hôte et non de la cible, mais il a été compté comme une réponse. La correction consiste à prendre un capteur SNMP (par exemple Disponibilité (SNMP)) comme maître de dépendance.",
+   "detail": "question 18"
+  },
+  {
+   "id": "prtg-19",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Selon l'analyse FCAPS du rapport, quels domaines PRTG couvre-t-il fortement ?",
+   "choix": [
+    "Configuration et Accounting",
+    "Security et Configuration",
+    "Fault et Performance",
+    "Les cinq domaines de façon égale"
+   ],
+   "reponses": [
+    2
+   ],
+   "explication": "PRTG est un outil de supervision opérationnelle (F + P). Sa couverture est partielle pour Security et faible pour Configuration et Accounting : il observe le réseau, mais ne le configure pas.",
+   "detail": "question 19"
+  },
+  {
+   "id": "prtg-20",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Quels sont les identifiants par défaut de l'interface web de PRTG, à changer dès la première connexion ?",
+   "choix": [
+    "admin / admin",
+    "prtgadmin / prtgadmin",
+    "root / paessler",
+    "administrator / prtg"
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "Les identifiants prtgadmin / prtgadmin sont publics et documentés. Le serveur détient les identifiants de tout le parc : il faut donc changer ce mot de passe tout de suite et ne jamais exposer l'interface sur Internet.",
+   "detail": "question 20"
+  }
+ ]
+}
