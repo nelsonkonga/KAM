@@ -20,6 +20,8 @@ Types d'items : `qcm`, `vrai_faux`, `reponse_courte`, `numerique`, `trous`, `app
 
 Bloc `corrige.statut` : `officiel`, `etabli`, `notes`, `discute`. Obligatoire sauf flashcard. Une question ouverte sans corrigé est refusée.
 
+Le pack Administration réseau livré (`packs/admin-reseau.kam.json`) ne contient que les QCM d'exposé 2026. L'entraînement révèle la correction à la fin du minuteur de la question, mélange questions et choix, et enregistre les réponses par identifiant d'option d'origine.
+
 ## Erreurs fréquentes
 
 - Identifiants dupliqués.

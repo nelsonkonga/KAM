@@ -2,10 +2,12 @@
  "titre": "Exposé Netdata",
  "categorie": "expose",
  "annee": 2026,
+ "famille": "supervision",
  "questions": [
   {
    "id": "netdata-01",
-   "theme": "supervision",
+   "theme": "netdata",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "Quel est l'intervalle de collecte de métriques par défaut offert par Netdata pour observer les variations système en temps réel ?",
    "choix": [
@@ -17,11 +19,16 @@
    "reponses": [
     1
    ],
-   "detail": "question 1"
+   "explication": "Netdata collecte par défaut toutes les secondes, d'où sa supervision « temps réel ».",
+   "detail": "question 1",
+   "difficulte": 3,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (tableau récapitulatif du QCM Netdata)."
   },
   {
    "id": "netdata-02",
-   "theme": "supervision",
+   "theme": "netdata",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "En quel langage le démon principal de Netdata Agent est-il programmé et optimisé afin de garantir des performances maximales avec une empreinte ressource minimale ?",
    "choix": [
@@ -33,11 +40,16 @@
    "reponses": [
     3
    ],
-   "detail": "question 2"
+   "explication": "Le démon principal de l'agent Netdata est écrit en C.",
+   "detail": "question 2",
+   "difficulte": 3,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (tableau récapitulatif du QCM Netdata)."
   },
   {
    "id": "netdata-03",
-   "theme": "supervision",
+   "theme": "netdata",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "Qui a fondé le projet Netdata en 2013 à la suite de pannes de transactions dans son entreprise fintech ?",
    "choix": [
@@ -49,11 +61,16 @@
    "reponses": [
     1
    ],
-   "detail": "question 3"
+   "explication": "Netdata a été fondé par Costa Tsaousis en 2013.",
+   "detail": "question 3",
+   "difficulte": 3,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (tableau récapitulatif du QCM Netdata)."
   },
   {
    "id": "netdata-04",
-   "theme": "supervision",
+   "theme": "netdata",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "Quelle est l'architecture adoptée par Netdata, où les métriques sont collectées, indexées et évaluées localement à la source sans point unique de défaillance (No SPOF) ?",
    "choix": [
@@ -65,11 +82,16 @@
    "reponses": [
     2
    ],
-   "detail": "question 4"
+   "explication": "Architecture edge-native distribuée : chaque agent traite ses métriques localement, sans point unique de défaillance.",
+   "detail": "question 4",
+   "difficulte": 3,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (tableau récapitulatif du QCM Netdata)."
   },
   {
    "id": "netdata-05",
-   "theme": "supervision",
+   "theme": "netdata",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "Dans l'architecture distribuée de Netdata, quel est le rôle attribué à un nœud « Parent » ?",
    "choix": [
@@ -81,12 +103,16 @@
    "reponses": [
     1
    ],
-   "explication": "Centralisation et stockage des métriques des Child",
-   "detail": "question 5"
+   "explication": "Le Parent reçoit, centralise, agrège et stocke les métriques envoyées en streaming par les Child.",
+   "detail": "question 5",
+   "difficulte": 4,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (tableau récapitulatif du QCM Netdata)."
   },
   {
    "id": "netdata-06",
-   "theme": "supervision",
+   "theme": "netdata",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "Quel moteur interne de séries temporelles Netdata utilise-t-il pour stocker les métriques à plusieurs niveaux de résolution ?",
    "choix": [
@@ -98,11 +124,16 @@
    "reponses": [
     2
    ],
-   "detail": "question 6"
+   "explication": "dbengine est le moteur de séries temporelles de Netdata, avec plusieurs niveaux de résolution.",
+   "detail": "question 6",
+   "difficulte": 3,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (tableau récapitulatif du QCM Netdata)."
   },
   {
    "id": "netdata-07",
-   "theme": "supervision",
+   "theme": "netdata",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "Quel est le numéro de port d'écoute réseau par défaut du tableau de bord Web interactif de Netdata ?",
    "choix": [
@@ -114,11 +145,16 @@
    "reponses": [
     3
    ],
-   "detail": "question 7"
+   "explication": "Le tableau de bord de Netdata est servi par défaut sur le port 19999.",
+   "detail": "question 7",
+   "difficulte": 2,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (tableau récapitulatif du QCM Netdata)."
   },
   {
    "id": "netdata-08",
-   "theme": "supervision",
+   "theme": "netdata",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "Quel protocole permet d'interroger Netdata en langage naturel et de connecter des assistants IA externes (ex. Claude, Cursor, VS Code) ?",
    "choix": [
@@ -130,11 +166,16 @@
    "reponses": [
     1
    ],
-   "detail": "question 8"
+   "explication": "Netdata expose un serveur MCP pour les assistants IA.",
+   "detail": "question 8",
+   "difficulte": 3,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (tableau récapitulatif du QCM Netdata)."
   },
   {
    "id": "netdata-09",
-   "theme": "supervision",
+   "theme": "netdata",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "Dans le pipeline interne modulaire en 9 étapes exécuté par l'Agent, quelle étape suit immédiatement l'étape « Collect » ?",
    "choix": [
@@ -146,11 +187,16 @@
    "reponses": [
     0
    ],
-   "detail": "question 9"
+   "explication": "Après la collecte (Collect), l'agent stocke les métriques (Store).",
+   "detail": "question 9",
+   "difficulte": 3,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (tableau récapitulatif du QCM Netdata)."
   },
   {
    "id": "netdata-10",
-   "theme": "supervision",
+   "theme": "netdata",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "Quel script universel d'installation est officiellement recommandé par le projet Netdata pour déployer l'agent sous Linux ?",
    "choix": [
@@ -162,11 +208,16 @@
    "reponses": [
     2
    ],
-   "detail": "question 10"
+   "explication": "kickstart.sh est le script d'installation recommandé.",
+   "detail": "question 10",
+   "difficulte": 3,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (tableau récapitulatif du QCM Netdata)."
   },
   {
    "id": "netdata-11",
-   "theme": "supervision",
+   "theme": "netdata",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "Dans quel répertoire système sont placés les fichiers de configuration des alertes et alarmes personnalisées ?",
    "choix": [
@@ -178,11 +229,16 @@
    "reponses": [
     1
    ],
-   "detail": "question 11"
+   "explication": "Les alarmes personnalisées se placent dans /etc/netdata/health.d/.",
+   "detail": "question 11",
+   "difficulte": 3,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (tableau récapitulatif du QCM Netdata)."
   },
   {
    "id": "netdata-12",
-   "theme": "supervision",
+   "theme": "netdata",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "Quelle commande en ligne de commande permet de recharger la configuration des alertes sans devoir redémarrer le démon Netdata ?",
    "choix": [
@@ -194,11 +250,16 @@
    "reponses": [
     2
    ],
-   "detail": "question 12"
+   "explication": "netdatacli reload-health recharge la configuration des alertes sans redémarrer le démon.",
+   "detail": "question 12",
+   "difficulte": 3,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (tableau récapitulatif du QCM Netdata)."
   },
   {
    "id": "netdata-13",
-   "theme": "supervision",
+   "theme": "netdata",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "Dans la définition d'une alarme Netdata, à quoi sert le paramètre « delay » (exemple : delay: up 30s down 5m) ?",
    "choix": [
@@ -210,12 +271,16 @@
    "reponses": [
     1
    ],
-   "explication": "Hystérésis contre le battement d'alertes",
-   "detail": "question 13"
+   "explication": "delay retarde le passage en alerte ou le retour à la normale : c'est une hystérésis contre les alertes qui clignotent.",
+   "detail": "question 13",
+   "difficulte": 4,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (tableau récapitulatif du QCM Netdata)."
   },
   {
    "id": "netdata-14",
-   "theme": "supervision",
+   "theme": "netdata",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "Quel type d'identifiant unique est requis pour sécuriser et autoriser le flux de streaming entre un Child et un Parent ?",
    "choix": [
@@ -227,12 +292,16 @@
    "reponses": [
     2
    ],
-   "explication": "UUID (uuidgen)",
-   "detail": "question 14"
+   "explication": "Le streaming Child → Parent est autorisé par une clé API de type UUID, générée avec uuidgen.",
+   "detail": "question 14",
+   "difficulte": 3,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (tableau récapitulatif du QCM Netdata)."
   },
   {
    "id": "netdata-15",
-   "theme": "supervision",
+   "theme": "netdata",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "Quel outil Linux a été employé lors de la simulation pratique pour saturer le CPU et faire passer l'alarme aux états WARNING puis CRITICAL ?",
    "choix": [
@@ -244,11 +313,16 @@
    "reponses": [
     1
    ],
-   "detail": "question 15"
+   "explication": "stress-ng a servi à saturer le CPU pendant la démonstration.",
+   "detail": "question 15",
+   "difficulte": 3,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (tableau récapitulatif du QCM Netdata)."
   },
   {
    "id": "netdata-16",
-   "theme": "supervision",
+   "theme": "netdata",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "Quel rôle précis joue la plateforme SaaS Netdata Cloud vis-à-vis des métriques brutes des infrastructures surveillées ?",
    "choix": [
@@ -260,12 +334,16 @@
    "reponses": [
     1
    ],
-   "explication": "Courtier d'affichage sans stockage centralisé",
-   "detail": "question 16"
+   "explication": "Netdata Cloud affiche de façon unifiée mais ne stocke pas les échantillons bruts, qui restent sur les agents.",
+   "detail": "question 16",
+   "difficulte": 4,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (tableau récapitulatif du QCM Netdata)."
   },
   {
    "id": "netdata-17",
-   "theme": "supervision",
+   "theme": "netdata",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "Sur quel système d'exploitation le périmètre de supervision matérielle, noyau (kernel) et conteneurs est-il le plus complet ?",
    "choix": [
@@ -277,11 +355,16 @@
    "reponses": [
     3
    ],
-   "detail": "question 17"
+   "explication": "C'est sous Linux que la supervision matérielle, noyau et conteneurs est la plus complète.",
+   "detail": "question 17",
+   "difficulte": 3,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (tableau récapitulatif du QCM Netdata)."
   },
   {
    "id": "netdata-18",
-   "theme": "supervision",
+   "theme": "netdata",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "Comment est encadré l'usage des fonctionnalités d'investigation avancées de Netdata AI (telles qu'Insights) dans Netdata Cloud ?",
    "choix": [
@@ -293,13 +376,16 @@
    "reponses": [
     0
    ],
-   "explication": "Système de crédits (10 crédits offerts)",
+   "explication": "Les fonctions IA avancées fonctionnent avec des crédits (10 crédits gratuits au départ pour les espaces éligibles).",
    "detail": "question 18",
-   "ordreFixe": true
+   "difficulte": 4,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (tableau récapitulatif du QCM Netdata)."
   },
   {
    "id": "netdata-19",
-   "theme": "supervision",
+   "theme": "netdata",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "D'après l'analyse comparative de l'état de l'art, quel goulot d'étranglement majeur rencontre Zabbix lors d'une surveillance haute fréquence à la seconde ?",
    "choix": [
@@ -311,12 +397,16 @@
    "reponses": [
     1
    ],
-   "explication": "Saturation E/S de la BDD relationnelle",
-   "detail": "question 19"
+   "explication": "À la seconde, la base relationnelle centrale de Zabbix sature en écritures disque.",
+   "detail": "question 19",
+   "difficulte": 4,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (tableau récapitulatif du QCM Netdata)."
   },
   {
    "id": "netdata-20",
-   "theme": "supervision",
+   "theme": "netdata",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "Quelle caractéristique fait partie des limites et points de vigilance soulignés dans le document d'étude ?",
    "choix": [
@@ -328,8 +418,11 @@
    "reponses": [
     1
    ],
-   "explication": "Netdata Cloud et composants IA fermés",
-   "detail": "question 20"
+   "explication": "L'agent est open source, mais Netdata Cloud et certaines composantes IA sont propriétaires.",
+   "detail": "question 20",
+   "difficulte": 4,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (tableau récapitulatif du QCM Netdata)."
   }
  ]
 }

@@ -1,11 +1,13 @@
 {
- "titre": "Exposé redBorder",
+ "titre": "Exposé RedBorder",
  "categorie": "expose",
  "annee": 2026,
+ "famille": "securite-ids",
  "questions": [
   {
    "id": "redborder-01",
-   "theme": "ids",
+   "theme": "redborder",
+   "famille": "securite-ids",
    "type": "qcm",
    "enonce": "redBorder est principalement une plateforme de :",
    "choix": [
@@ -17,14 +19,18 @@
    "reponses": [
     1
    ],
-   "explication": "redBorder est une plateforme de détection et réponse réseau (NDR) et de supervision des performances (NPM).",
-   "detail": "question 1"
+   "explication": "redBorder est une plateforme NDR (détection et réponse réseau) et de supervision des performances (NPM).",
+   "detail": "question 1",
+   "difficulte": 3,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (fin du QCM redBorder)."
   },
   {
    "id": "redborder-02",
-   "theme": "ids",
+   "theme": "redborder",
+   "famille": "securite-ids",
    "type": "qcm",
-   "enonce": "Que signi e le sigle « NDR » ?",
+   "enonce": "Que signifie le sigle « NDR » ?",
    "choix": [
     "Network Data Recovery",
     "Network Detection and Response",
@@ -34,12 +40,16 @@
    "reponses": [
     1
    ],
-   "explication": "NDR = Network Detection and Response (détection et réponse réseau).",
-   "detail": "question 2"
+   "explication": "NDR = Network Detection and Response.",
+   "detail": "question 2",
+   "difficulte": 2,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (fin du QCM redBorder)."
   },
   {
    "id": "redborder-03",
-   "theme": "ids",
+   "theme": "redborder",
+   "famille": "securite-ids",
    "type": "qcm",
    "enonce": "Historiquement, redBorder est issu de quel moteur de détection d'intrusion ?",
    "choix": [
@@ -51,12 +61,16 @@
    "reponses": [
     1
    ],
-   "explication": "redBorder est né dans l'écosystème de Snort (détection d'intrusion).",
-   "detail": "question 3"
+   "explication": "redBorder est né dans l'écosystème de Snort.",
+   "detail": "question 3",
+   "difficulte": 2,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (fin du QCM redBorder)."
   },
   {
    "id": "redborder-04",
-   "theme": "ids",
+   "theme": "redborder",
+   "famille": "securite-ids",
    "type": "qcm",
    "enonce": "Sous quelle licence le code de redBorder (manager, IPS) est-il publié ?",
    "choix": [
@@ -68,29 +82,37 @@
    "reponses": [
     2
    ],
-   "explication": "Les dépôts principaux (manager, IPS) sont publiés sous AGPL-3.0.",
-   "detail": "question 4"
+   "explication": "Les dépôts principaux (manager, IPS) sont sous AGPL-3.0.",
+   "detail": "question 4",
+   "difficulte": 2,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (fin du QCM redBorder)."
   },
   {
    "id": "redborder-05",
-   "theme": "ids",
+   "theme": "redborder",
+   "famille": "securite-ids",
    "type": "qcm",
-   "enonce": "Le modèle « open core » signi e que :",
+   "enonce": "Le modèle « open core » signifie que :",
    "choix": [
     "tout est payant",
     "tout est gratuit et sans restriction",
-    "un c÷ur libre coexiste avec des fonctions payantes",
+    "un cœur libre coexiste avec des fonctions payantes",
     "le code est fermé mais gratuit"
    ],
    "reponses": [
     2
    ],
-   "explication": "L'open core associe un c÷ur de logiciel libre à des fonctions commerciales payantes.",
-   "detail": "question 5"
+   "explication": "L'open core associe un cœur libre à des fonctions commerciales payantes.",
+   "detail": "question 5",
+   "difficulte": 3,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (fin du QCM redBorder)."
   },
   {
    "id": "redborder-06",
-   "theme": "ids",
+   "theme": "redborder",
+   "famille": "securite-ids",
    "type": "qcm",
    "enonce": "Sur quel système d'exploitation le Manager redBorder a-t-il été installé ?",
    "choix": [
@@ -103,11 +125,15 @@
     2
    ],
    "explication": "Le Manager a été installé sur Rocky Linux 9 (version 9.8).",
-   "detail": "question 6"
+   "detail": "question 6",
+   "difficulte": 2,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (fin du QCM redBorder)."
   },
   {
    "id": "redborder-07",
-   "theme": "ids",
+   "theme": "redborder",
+   "famille": "securite-ids",
    "type": "qcm",
    "enonce": "Quel outil en ligne de commande sert à administrer redBorder ?",
    "choix": [
@@ -119,14 +145,18 @@
    "reponses": [
     1
    ],
-   "explication": "est l'outil en ligne de commande d'administration de redBorder.",
-   "detail": "question 7"
+   "explication": "rbcli est l'outil en ligne de commande d'administration de redBorder.",
+   "detail": "question 7",
+   "difficulte": 2,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (fin du QCM redBorder)."
   },
   {
    "id": "redborder-08",
-   "theme": "ids",
+   "theme": "redborder",
+   "famille": "securite-ids",
    "type": "qcm",
-   "enonce": "Quel outil automatise la con guration des machines dans redBorder ?",
+   "enonce": "Quel outil automatise la configuration des machines dans redBorder ?",
    "choix": [
     "Ansible",
     "Chef",
@@ -136,12 +166,16 @@
    "reponses": [
     1
    ],
-   "explication": "redBorder utilise Chef pour automatiser la con guration des n÷uds.",
-   "detail": "question 8"
+   "explication": "redBorder utilise Chef pour automatiser la configuration des nœuds.",
+   "detail": "question 8",
+   "difficulte": 2,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (fin du QCM redBorder)."
   },
   {
    "id": "redborder-09",
-   "theme": "ids",
+   "theme": "redborder",
+   "famille": "securite-ids",
    "type": "qcm",
    "enonce": "Quel composant transporte les événements entre les briques de redBorder ?",
    "choix": [
@@ -154,30 +188,38 @@
     1
    ],
    "explication": "Kafka est le bus de messages qui transporte les événements.",
-   "detail": "question 9"
+   "detail": "question 9",
+   "difficulte": 2,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (fin du QCM redBorder)."
   },
   {
    "id": "redborder-10",
-   "theme": "ids",
+   "theme": "redborder",
+   "famille": "securite-ids",
    "type": "qcm",
    "enonce": "À quoi sert Apache Druid dans redBorder ?",
    "choix": [
     "au stockage analytique et aux requêtes des tableaux de bord",
     "à l'envoi de courriels",
     "à la capture des paquets",
-    "à l'authenti cation des utilisateurs"
+    "à l'authentification des utilisateurs"
    ],
    "reponses": [
     0
    ],
    "explication": "Druid est le magasin analytique qui alimente les tableaux de bord.",
-   "detail": "question 10"
+   "detail": "question 10",
+   "difficulte": 3,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (fin du QCM redBorder)."
   },
   {
    "id": "redborder-11",
-   "theme": "ids",
+   "theme": "redborder",
+   "famille": "securite-ids",
    "type": "qcm",
-   "enonce": "Le sigle CEP signi e :",
+   "enonce": "Le sigle CEP signifie :",
    "choix": [
     "Central Event Processor",
     "Complex Event Processing",
@@ -188,11 +230,15 @@
     1
    ],
    "explication": "CEP = Complex Event Processing (traitement d'événements complexes).",
-   "detail": "question 11"
+   "detail": "question 11",
+   "difficulte": 2,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (fin du QCM redBorder)."
   },
   {
    "id": "redborder-12",
-   "theme": "ids",
+   "theme": "redborder",
+   "famille": "securite-ids",
    "type": "qcm",
    "enonce": "Le moteur CEP de redBorder repose sur la bibliothèque :",
    "choix": [
@@ -205,28 +251,36 @@
     1
    ],
    "explication": "Le CEP de redBorder s'appuie sur la bibliothèque Siddhi (WSO2).",
-   "detail": "question 12"
+   "detail": "question 12",
+   "difficulte": 2,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (fin du QCM redBorder)."
   },
   {
    "id": "redborder-13",
-   "theme": "ids",
+   "theme": "redborder",
+   "famille": "securite-ids",
    "type": "qcm",
    "enonce": "Une règle de corrélation sert à :",
    "choix": [
     "chiffrer les communications",
-    "déclencher une alerte quand un motif apparaît dans un ux d'événements",
+    "déclencher une alerte quand un motif apparaît dans un flux d'événements",
     "sauvegarder les journaux",
     "attribuer des adresses IP"
    ],
    "reponses": [
     1
    ],
-   "explication": "Une règle de corrélation transforme un ux d'événements en alerte lorsqu'un motif est reconnu.",
-   "detail": "question 13"
+   "explication": "Une règle de corrélation transforme un flux d'événements en alerte quand un motif est reconnu.",
+   "detail": "question 13",
+   "difficulte": 3,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (fin du QCM redBorder)."
   },
   {
    "id": "redborder-14",
-   "theme": "ids",
+   "theme": "redborder",
+   "famille": "securite-ids",
    "type": "qcm",
    "enonce": "Quel protocole permet d'interroger à distance l'état d'un équipement réseau ?",
    "choix": [
@@ -238,14 +292,18 @@
    "reponses": [
     2
    ],
-   "explication": "permet d'interroger à distance l'état d'un équipement réseau.",
-   "detail": "question 14"
+   "explication": "SNMP permet d'interroger à distance l'état d'un équipement.",
+   "detail": "question 14",
+   "difficulte": 2,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (fin du QCM redBorder)."
   },
   {
    "id": "redborder-15",
-   "theme": "ids",
+   "theme": "redborder",
+   "famille": "securite-ids",
    "type": "qcm",
-   "enonce": "Que signi e le sigle « SNMP » ?",
+   "enonce": "Que signifie le sigle « SNMP » ?",
    "choix": [
     "Secure Network Mail Protocol",
     "Simple Network Management Protocol",
@@ -256,11 +314,15 @@
     1
    ],
    "explication": "SNMP = Simple Network Management Protocol.",
-   "detail": "question 15"
+   "detail": "question 15",
+   "difficulte": 3,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (fin du QCM redBorder)."
   },
   {
    "id": "redborder-16",
-   "theme": "ids",
+   "theme": "redborder",
+   "famille": "securite-ids",
    "type": "qcm",
    "enonce": "L'OID ssCpuIdle renvoie :",
    "choix": [
@@ -272,14 +334,18 @@
    "reponses": [
     1
    ],
-   "explication": "ssCpuIdle donne le taux d'inactivité ; le collecteur calcule cpu = 100 - idle.",
-   "detail": "question 16"
+   "explication": "ssCpuIdle donne le taux d'inactivité ; le collecteur calcule cpu = 100 − idle.",
+   "detail": "question 16",
+   "difficulte": 2,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (fin du QCM redBorder)."
   },
   {
    "id": "redborder-17",
-   "theme": "ids",
+   "theme": "redborder",
+   "famille": "securite-ids",
    "type": "qcm",
-   "enonce": "Que signi e le sigle « IPS » ?",
+   "enonce": "Que signifie le sigle « IPS » ?",
    "choix": [
     "Internet Protocol Service",
     "Intrusion Prevention System",
@@ -289,29 +355,37 @@
    "reponses": [
     1
    ],
-   "explication": "IPS = Intrusion Prevention System (système de prévention d'intrusion).",
-   "detail": "question 17"
+   "explication": "IPS = Intrusion Prevention System.",
+   "detail": "question 17",
+   "difficulte": 2,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (fin du QCM redBorder)."
   },
   {
    "id": "redborder-18",
-   "theme": "ids",
+   "theme": "redborder",
+   "famille": "securite-ids",
    "type": "qcm",
    "enonce": "Pour qu'une sonde redBorder puisse bloquer du trafic, elle doit être :",
    "choix": [
     "en écoute passive",
     "placée en coupure (inline) avec le module IPS",
     "installée sur le Manager",
-    "con gurée en SNMP"
+    "configurée en SNMP"
    ],
    "reponses": [
     1
    ],
    "explication": "Seule une sonde en coupure, avec le module IPS, peut rejeter le trafic.",
-   "detail": "question 18"
+   "detail": "question 18",
+   "difficulte": 3,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (fin du QCM redBorder)."
   },
   {
    "id": "redborder-19",
-   "theme": "ids",
+   "theme": "redborder",
+   "famille": "securite-ids",
    "type": "qcm",
    "enonce": "redBorder peut-il arrêter un processus qui surcharge un serveur surveillé ?",
    "choix": [
@@ -324,11 +398,15 @@
     2
    ],
    "explication": "redBorder agit au niveau réseau ; il n'intervient pas sur le système des machines surveillées.",
-   "detail": "question 19"
+   "detail": "question 19",
+   "difficulte": 3,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (fin du QCM redBorder)."
   },
   {
    "id": "redborder-20",
-   "theme": "ids",
+   "theme": "redborder",
+   "famille": "securite-ids",
    "type": "qcm",
    "enonce": "Quelle est la différence entre un « capteur » SNMP et une « sonde » réseau ?",
    "choix": [
@@ -341,7 +419,10 @@
     2
    ],
    "explication": "Un capteur est interrogé (lecture SNMP) ; une sonde capture le trafic et peut, en coupure, bloquer.",
-   "detail": "question 20"
+   "detail": "question 20",
+   "difficulte": 3,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (fin du QCM redBorder)."
   }
  ]
 }

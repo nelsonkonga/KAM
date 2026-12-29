@@ -2,27 +2,33 @@
  "titre": "Exposé pfSense",
  "categorie": "expose",
  "annee": 2026,
+ "famille": "securite-ids",
  "questions": [
   {
    "id": "pfsense-01",
-   "theme": "securite",
+   "theme": "pfsense",
+   "famille": "securite-ids",
    "type": "qcm",
    "enonce": "pfSense est :",
    "choix": [
     "une application à installer sous Windows",
     "un switch manageable",
-    "une distribution basée sur FreeBSD faisant oﬀice de pare-feu et de routeur",
+    "une distribution basée sur FreeBSD faisant office de pare-feu et de routeur",
     "un antivirus réseau"
    ],
    "reponses": [
     2
    ],
+   "explication": "pfSense est une distribution libre basée sur FreeBSD qui transforme une machine en pare-feu à états et en routeur.",
    "detail": "question 1",
-   "corrige": "ares"
+   "difficulte": 3,
+   "corrige_statut": "etabli",
+   "corrige_justification": "Corrigé déduit du rapport pfSense (pas de grille fournie)."
   },
   {
    "id": "pfsense-02",
-   "theme": "securite",
+   "theme": "pfsense",
+   "famille": "securite-ids",
    "type": "qcm",
    "enonce": "Dans « pfSense », les lettres « pf » signifient :",
    "choix": [
@@ -34,14 +40,18 @@
    "reponses": [
     0
    ],
+   "explication": "pf = Packet Filter, le moteur de filtrage hérité d'OpenBSD.",
    "detail": "question 2",
-   "corrige": "ares"
+   "difficulte": 2,
+   "corrige_statut": "etabli",
+   "corrige_justification": "Corrigé déduit du rapport pfSense (pas de grille fournie)."
   },
   {
    "id": "pfsense-03",
-   "theme": "securite",
+   "theme": "pfsense",
+   "famille": "securite-ids",
    "type": "qcm",
-   "enonce": "Le moteur de filtrage pf provient à l’origine de :",
+   "enonce": "Le moteur de filtrage pf provient à l'origine de :",
    "choix": [
     "Linux",
     "Windows Server",
@@ -51,14 +61,18 @@
    "reponses": [
     3
    ],
+   "explication": "pf vient d'OpenBSD et a été porté sur FreeBSD.",
    "detail": "question 3",
-   "corrige": "ares"
+   "difficulte": 2,
+   "corrige_statut": "etabli",
+   "corrige_justification": "Corrigé déduit du rapport pfSense (pas de grille fournie)."
   },
   {
    "id": "pfsense-04",
-   "theme": "securite",
+   "theme": "pfsense",
+   "famille": "securite-ids",
    "type": "qcm",
-   "enonce": "L’édition libre et gratuite de pfSense s’appelle :",
+   "enonce": "L'édition libre et gratuite de pfSense s'appelle :",
    "choix": [
     "pfSense Plus",
     "pfSense CE",
@@ -68,12 +82,16 @@
    "reponses": [
     1
    ],
+   "explication": "pfSense CE (Community Edition) est l'édition libre ; pfSense Plus est maintenue par Netgate.",
    "detail": "question 4",
-   "corrige": "ares"
+   "difficulte": 2,
+   "corrige_statut": "etabli",
+   "corrige_justification": "Corrigé déduit du rapport pfSense (pas de grille fournie)."
   },
   {
    "id": "pfsense-05",
-   "theme": "securite",
+   "theme": "pfsense",
+   "famille": "securite-ids",
    "type": "qcm",
    "enonce": "Toute la configuration de pfSense est enregistrée dans le fichier :",
    "choix": [
@@ -85,29 +103,37 @@
    "reponses": [
     0
    ],
+   "explication": "Toute la configuration tient dans config.xml : le sauvegarder suffit.",
    "detail": "question 5",
-   "corrige": "ares"
+   "difficulte": 2,
+   "corrige_statut": "etabli",
+   "corrige_justification": "Corrigé déduit du rapport pfSense (pas de grille fournie)."
   },
   {
    "id": "pfsense-06",
-   "theme": "securite",
+   "theme": "pfsense",
+   "famille": "securite-ids",
    "type": "qcm",
    "enonce": "Pour servir de passerelle entre un LAN et Internet, pfSense a besoin au minimum :",
    "choix": [
-    "d’une seule carte réseau",
-    "de deux interfaces (WAN et LAN)",
+    "d'une seule carte réseau",
+    "de deux interfaces réseau (WAN et LAN)",
     "de quatre cartes réseau",
-    "d’une carte Wi-Fi"
+    "d'une carte Wi-Fi"
    ],
    "reponses": [
     1
    ],
+   "explication": "Au moins deux cartes réseau : une pour le WAN, une pour le LAN.",
    "detail": "question 6",
-   "corrige": "ares"
+   "difficulte": 3,
+   "corrige_statut": "etabli",
+   "corrige_justification": "Corrigé déduit du rapport pfSense (pas de grille fournie)."
   },
   {
    "id": "pfsense-07",
-   "theme": "securite",
+   "theme": "pfsense",
+   "famille": "securite-ids",
    "type": "qcm",
    "enonce": "Sous VMware, une carte réseau Intel émulée apparaît dans pfSense sous le nom :",
    "choix": [
@@ -119,29 +145,37 @@
    "reponses": [
     3
    ],
+   "explication": "FreeBSD nomme les cartes d'après le pilote : em0, em1 (eth0 et enp0s3 sont des noms Linux).",
    "detail": "question 7",
-   "corrige": "ares"
+   "difficulte": 2,
+   "corrige_statut": "etabli",
+   "corrige_justification": "Corrigé déduit du rapport pfSense (pas de grille fournie)."
   },
   {
    "id": "pfsense-08",
-   "theme": "securite",
+   "theme": "pfsense",
+   "famille": "securite-ids",
    "type": "qcm",
    "enonce": "Le principe fondamental du pare-feu pfSense est :",
    "choix": [
     "tout est autorisé sauf ce qui est interdit",
     "seul le WAN est filtré",
     "seul le trafic web est filtré",
-    "tout ce qui n’est pas explicitement autorisé est bloqué"
+    "tout ce qui n'est pas explicitement autorisé est bloqué"
    ],
    "reponses": [
     3
    ],
+   "explication": "Principe fondateur : tout ce qui n'est pas explicitement autorisé est bloqué.",
    "detail": "question 8",
-   "corrige": "ares"
+   "difficulte": 3,
+   "corrige_statut": "etabli",
+   "corrige_justification": "Corrigé déduit du rapport pfSense (pas de grille fournie)."
   },
   {
    "id": "pfsense-09",
-   "theme": "securite",
+   "theme": "pfsense",
+   "famille": "securite-ids",
    "type": "qcm",
    "enonce": "Un pare-feu à états :",
    "choix": [
@@ -153,48 +187,60 @@
    "reponses": [
     1
    ],
+   "explication": "Il mémorise les connexions dans la table d'états et laisse revenir les réponses automatiquement.",
    "detail": "question 9",
-   "corrige": "ares"
+   "difficulte": 3,
+   "corrige_statut": "etabli",
+   "corrige_justification": "Corrigé déduit du rapport pfSense (pas de grille fournie)."
   },
   {
    "id": "pfsense-10",
-   "theme": "securite",
+   "theme": "pfsense",
+   "famille": "securite-ids",
    "type": "qcm",
    "enonce": "Avec un pare-feu sans état, autoriser la navigation web nécessite :",
    "choix": [
     "une seule règle",
     "aucune règle",
-    "une règle pour l’aller et une pour le retour",
+    "une règle pour l'aller et une pour le retour",
     "une règle de NAT"
    ],
    "reponses": [
     2
    ],
+   "explication": "Sans état, il faut une règle pour l'aller et une pour le retour.",
    "detail": "question 10",
-   "corrige": "ares"
+   "difficulte": 3,
+   "corrige_statut": "etabli",
+   "corrige_justification": "Corrigé déduit du rapport pfSense (pas de grille fournie)."
   },
   {
    "id": "pfsense-11",
-   "theme": "securite",
+   "theme": "pfsense",
+   "famille": "securite-ids",
    "type": "qcm",
-   "enonce": "Les règles de l’onglet LAN s’appliquent au trafic :",
+   "enonce": "Les règles de l'onglet LAN s'appliquent au trafic :",
    "choix": [
-    "entrant dans pfSense par l’interface LAN",
+    "entrant dans pfSense par l'interface LAN",
     "sortant de pfSense vers le LAN",
-    "venant d’Internet",
+    "venant d'Internet",
     "échangé entre deux VLAN uniquement"
    ],
    "reponses": [
     0
    ],
+   "explication": "Les règles s'appliquent à l'entrée de l'interface : l'onglet LAN filtre le trafic qui vient des machines du LAN.",
    "detail": "question 11",
-   "corrige": "ares"
+   "difficulte": 3,
+   "corrige_statut": "etabli",
+   "corrige_justification": "Corrigé déduit du rapport pfSense (pas de grille fournie)."
   },
   {
    "id": "pfsense-12",
-   "theme": "securite",
+   "theme": "pfsense",
+   "famille": "securite-ids",
    "type": "qcm",
-   "enonce": "Lorsque plusieurs règles correspondent à un paquet, pf- Sense applique :",
+   "enonce": "Lorsque plusieurs règles correspondent à un paquet, pfSense applique :",
    "choix": [
     "la dernière de la liste",
     "la plus restrictive",
@@ -204,81 +250,100 @@
    "reponses": [
     2
    ],
+   "explication": "Les règles sont lues de haut en bas ; la première qui correspond s'applique, les suivantes sont ignorées.",
    "detail": "question 12",
-   "corrige": "ares"
+   "difficulte": 3,
+   "corrige_statut": "etabli",
+   "corrige_justification": "Corrigé déduit du rapport pfSense (pas de grille fournie)."
   },
   {
    "id": "pfsense-13",
-   "theme": "securite",
+   "theme": "pfsense",
+   "famille": "securite-ids",
    "type": "qcm",
    "enonce": "Une règle « Block 10.0.10.25 → any » placée sous « Pass LAN net → any » :",
    "choix": [
     "bloque bien ce poste",
-    "n’a aucun effet sur ce poste",
+    "n'a aucun effet sur ce poste",
     "bloque tout le LAN",
     "provoque une erreur de configuration"
    ],
    "reponses": [
     1
    ],
-   "explication": "pfSense applique la première règle qui correspond : la règle Pass placée au-dessus laisse passer ce poste.",
+   "explication": "La règle Pass placée au-dessus correspond en premier : le blocage n'est jamais atteint. On range du plus précis au plus général.",
    "detail": "question 13",
-   "corrige": "ares"
+   "difficulte": 3,
+   "corrige_statut": "etabli",
+   "corrige_justification": "Corrigé déduit du rapport pfSense (pas de grille fournie)."
   },
   {
    "id": "pfsense-14",
-   "theme": "securite",
+   "theme": "pfsense",
+   "famille": "securite-ids",
    "type": "qcm",
-   "enonce": "Sans aucune règle ajoutée, l’onglet WAN :",
+   "enonce": "Sans aucune règle ajoutée, l'onglet WAN :",
    "choix": [
     "autorise tout le trafic",
-    "n’existe pas",
-    "autorise seulement le web",
+    "n'existe pas",
+    "autorise seulement le web entrant",
     "bloque tout le trafic entrant non sollicité"
    ],
    "reponses": [
     3
    ],
+   "explication": "À l'installation, le WAN n'a aucune règle d'autorisation : tout le trafic entrant est bloqué.",
    "detail": "question 14",
-   "corrige": "ares"
+   "difficulte": 3,
+   "corrige_statut": "etabli",
+   "corrige_justification": "Corrigé déduit du rapport pfSense (pas de grille fournie)."
   },
   {
    "id": "pfsense-15",
-   "theme": "securite",
+   "theme": "pfsense",
+   "famille": "securite-ids",
    "type": "qcm",
    "enonce": "La règle « Anti-Lockout » sert à :",
    "choix": [
     "bloquer les attaques par force brute",
-    "garantir l’accès à l’interface web depuis le LAN",
+    "garantir l'accès à l'interface web depuis le LAN",
     "chiffrer le trafic du LAN",
     "limiter le débit"
    ],
    "reponses": [
     1
    ],
+   "explication": "Elle garantit l'accès à l'interface web depuis le LAN, pour ne pas se bloquer soi-même.",
    "detail": "question 15",
-   "corrige": "ares"
+   "difficulte": 3,
+   "corrige_statut": "etabli",
+   "corrige_justification": "Corrigé déduit du rapport pfSense (pas de grille fournie)."
   },
   {
    "id": "pfsense-16",
-   "theme": "securite",
+   "theme": "pfsense",
+   "famille": "securite-ids",
    "type": "qcm",
    "enonce": "La différence entre les actions Block et Reject est :",
    "choix": [
     "Reject jette le paquet en silence",
-    "Block renvoie un message d’erreur",
-    "Block jette en silence, Reject répond immédiatement à l’émetteur",
-    "il n’y en a aucune"
+    "Block renvoie un message d'erreur",
+    "Block jette en silence, Reject répond immédiatement à l'émetteur",
+    "il n'y en a aucune"
    ],
    "reponses": [
     2
    ],
+   "explication": "Block jette sans répondre (délai d'attente) ; Reject répond tout de suite (TCP RST ou ICMP).",
    "detail": "question 16",
-   "corrige": "ares"
+   "difficulte": 3,
+   "corrige_statut": "etabli",
+   "corrige_justification": "Corrigé déduit du rapport pfSense (pas de grille fournie)."
   },
   {
    "id": "pfsense-17",
-   "theme": "securite",
+   "theme": "pfsense",
+   "famille": "securite-ids",
    "type": "qcm",
    "enonce": "Un alias dans pfSense est :",
    "choix": [
@@ -290,32 +355,39 @@
    "reponses": [
     0
    ],
+   "explication": "Un alias est un nom qui regroupe adresses, réseaux ou ports, utilisable dans les règles.",
    "detail": "question 17",
-   "corrige": "ares"
+   "difficulte": 3,
+   "corrige_statut": "etabli",
+   "corrige_justification": "Corrigé déduit du rapport pfSense (pas de grille fournie)."
   },
   {
    "id": "pfsense-18",
-   "theme": "securite",
+   "theme": "pfsense",
+   "famille": "securite-ids",
    "type": "qcm",
-   "enonce": "Après l’ajout d’une règle de blocage, un utilisateur continue de regarder sa vidéo. La cause est :",
+   "enonce": "Après l'ajout d'une règle de blocage, un utilisateur continue de regarder sa vidéo. La cause est :",
    "choix": [
     "une règle mal écrite",
     "un problème de DNS",
     "un problème de NAT",
-    "l’état de sa connexion existait déjà"
+    "l'état de sa connexion existait déjà"
    ],
    "reponses": [
     3
    ],
-   "explication": "Une règle ne coupe pas les connexions déjà inscrites dans la table d'états.",
+   "explication": "Une nouvelle règle n'agit pas sur les connexions déjà ouvertes : il faut supprimer leurs états.",
    "detail": "question 18",
-   "corrige": "ares"
+   "difficulte": 3,
+   "corrige_statut": "etabli",
+   "corrige_justification": "Corrigé déduit du rapport pfSense (pas de grille fournie)."
   },
   {
    "id": "pfsense-19",
-   "theme": "securite",
+   "theme": "pfsense",
+   "famille": "securite-ids",
    "type": "qcm",
-   "enonce": "Pour supprimer uniquement les connexions d’un poste, on utilise :",
+   "enonce": "Pour supprimer uniquement les connexions d'un poste, on utilise :",
    "choix": [
     "Reset States",
     "un redémarrage de pfSense",
@@ -325,14 +397,18 @@
    "reponses": [
     2
    ],
+   "explication": "Dans Diagnostics › States, on filtre sur l'IP du poste puis on clique sur Kill States.",
    "detail": "question 19",
-   "corrige": "ares"
+   "difficulte": 3,
+   "corrige_statut": "etabli",
+   "corrige_justification": "Corrigé déduit du rapport pfSense (pas de grille fournie)."
   },
   {
    "id": "pfsense-20",
-   "theme": "securite",
+   "theme": "pfsense",
+   "famille": "securite-ids",
    "type": "qcm",
-   "enonce": "Dans la table d’états, « ESTABLISHED :ESTABLISHED » indique :",
+   "enonce": "Dans la table d'états, « ESTABLISHED :ESTABLISHED » indique :",
    "choix": [
     "une connexion TCP active dans les deux sens",
     "une connexion refusée",
@@ -342,34 +418,41 @@
    "reponses": [
     0
    ],
+   "explication": "Les deux côtés sont établis : connexion TCP active.",
    "detail": "question 20",
-   "corrige": "ares",
-   "ordreFixe": true
+   "difficulte": 3,
+   "corrige_statut": "etabli",
+   "corrige_justification": "Corrigé déduit du rapport pfSense (pas de grille fournie)."
   },
   {
    "id": "pfsense-21",
-   "theme": "securite",
+   "theme": "pfsense",
+   "famille": "securite-ids",
    "type": "qcm",
    "enonce": "Le NAT sortant consiste à :",
    "choix": [
     "rediriger un port vers un serveur interne",
-    "remplacer l’adresse privée des postes par l’adresse WAN",
+    "remplacer l'adresse privée des postes par l'adresse WAN",
     "chiffrer le trafic sortant",
     "bloquer le trafic sortant"
    ],
    "reponses": [
     1
    ],
+   "explication": "Quand un poste du LAN sort vers Internet, pfSense remplace son adresse privée par l'adresse du WAN.",
    "detail": "question 21",
-   "corrige": "ares"
+   "difficulte": 3,
+   "corrige_statut": "etabli",
+   "corrige_justification": "Corrigé déduit du rapport pfSense (pas de grille fournie)."
   },
   {
    "id": "pfsense-22",
-   "theme": "securite",
+   "theme": "pfsense",
+   "famille": "securite-ids",
    "type": "qcm",
    "enonce": "Le PAT permet à plusieurs postes de partager une adresse publique en modifiant aussi :",
    "choix": [
-    "l’adresse MAC",
+    "l'adresse MAC",
     "le TTL",
     "le port source",
     "le numéro de VLAN"
@@ -377,12 +460,16 @@
    "reponses": [
     2
    ],
+   "explication": "Comme deux postes peuvent utiliser le même port source, pfSense modifie aussi le port : c'est le PAT.",
    "detail": "question 22",
-   "corrige": "ares"
+   "difficulte": 2,
+   "corrige_statut": "etabli",
+   "corrige_justification": "Corrigé déduit du rapport pfSense (pas de grille fournie)."
   },
   {
    "id": "pfsense-23",
-   "theme": "securite",
+   "theme": "pfsense",
+   "famille": "securite-ids",
    "type": "qcm",
    "enonce": "Le mode par défaut du NAT sortant dans pfSense est :",
    "choix": [
@@ -394,16 +481,20 @@
    "reponses": [
     3
    ],
+   "explication": "En mode Automatic (défaut), pfSense crée seul les règles : les réseaux internes sortent avec l'adresse du WAN.",
    "detail": "question 23",
-   "corrige": "ares"
+   "difficulte": 2,
+   "corrige_statut": "etabli",
+   "corrige_justification": "Corrigé déduit du rapport pfSense (pas de grille fournie)."
   },
   {
    "id": "pfsense-24",
-   "theme": "securite",
+   "theme": "pfsense",
+   "famille": "securite-ids",
    "type": "qcm",
    "enonce": "Une redirection de port (Port Forward) sert à :",
    "choix": [
-    "publier un serveur interne pour qu’il soit joignable depuis Internet",
+    "publier un serveur interne pour qu'il soit joignable depuis Internet",
     "bloquer un port",
     "donner Internet au LAN",
     "créer un VLAN"
@@ -411,30 +502,37 @@
    "reponses": [
     0
    ],
+   "explication": "La redirection de port publie un serveur interne.",
    "detail": "question 24",
-   "corrige": "ares"
+   "difficulte": 3,
+   "corrige_statut": "etabli",
+   "corrige_justification": "Corrigé déduit du rapport pfSense (pas de grille fournie)."
   },
   {
    "id": "pfsense-25",
-   "theme": "securite",
+   "theme": "pfsense",
+   "famille": "securite-ids",
    "type": "qcm",
-   "enonce": "La règle WAN associée à une redirection de port vise l’adresse privée du serveur parce que :",
+   "enonce": "La règle WAN associée à une redirection de port vise l'adresse privée du serveur parce que :",
    "choix": [
-    "c’est une erreur de pfSense",
+    "c'est une erreur de pfSense",
     "le NAT est appliqué avant le filtrage",
-    "l’adresse publique change sans cesse",
-    "c’est obligatoire en IPv6"
+    "l'adresse publique change sans cesse",
+    "c'est obligatoire en IPv6"
    ],
    "reponses": [
     1
    ],
-   "explication": "Le NAT (redirection) est appliqué avant le filtrage : la règle voit déjà l'adresse privée.",
+   "explication": "Le NAT est appliqué avant le filtrage : la règle WAN doit viser l'adresse privée.",
    "detail": "question 25",
-   "corrige": "ares"
+   "difficulte": 3,
+   "corrige_statut": "etabli",
+   "corrige_justification": "Corrigé déduit du rapport pfSense (pas de grille fournie)."
   },
   {
    "id": "pfsense-26",
-   "theme": "securite",
+   "theme": "pfsense",
+   "famille": "securite-ids",
    "type": "qcm",
    "enonce": "Laquelle de ces plages est une plage privée (RFC 1918) ?",
    "choix": [
@@ -446,12 +544,16 @@
    "reponses": [
     2
    ],
+   "explication": "Les plages privées sont 10.0.0.0/8, 172.16.0.0/12 et 192.168.0.0/16.",
    "detail": "question 26",
-   "corrige": "ares"
+   "difficulte": 2,
+   "corrige_statut": "etabli",
+   "corrige_justification": "Corrigé déduit du rapport pfSense (pas de grille fournie)."
   },
   {
    "id": "pfsense-27",
-   "theme": "securite",
+   "theme": "pfsense",
+   "famille": "securite-ids",
    "type": "qcm",
    "enonce": "Un VLAN est :",
    "choix": [
@@ -463,12 +565,16 @@
    "reponses": [
     1
    ],
+   "explication": "Un VLAN est un réseau local logique créé sur un même switch physique.",
    "detail": "question 27",
-   "corrige": "ares"
+   "difficulte": 2,
+   "corrige_statut": "etabli",
+   "corrige_justification": "Corrigé déduit du rapport pfSense (pas de grille fournie)."
   },
   {
    "id": "pfsense-28",
-   "theme": "securite",
+   "theme": "pfsense",
+   "famille": "securite-ids",
    "type": "qcm",
    "enonce": "La norme qui ajoute une étiquette de VLAN aux trames Ethernet est :",
    "choix": [
@@ -480,14 +586,18 @@
    "reponses": [
     2
    ],
+   "explication": "IEEE 802.1Q ajoute l'étiquette de VLAN. 802.1X est l'authentification par port, 802.11 le Wi-Fi.",
    "detail": "question 28",
-   "corrige": "ares"
+   "difficulte": 2,
+   "corrige_statut": "etabli",
+   "corrige_justification": "Corrigé déduit du rapport pfSense (pas de grille fournie)."
   },
   {
    "id": "pfsense-29",
-   "theme": "securite",
+   "theme": "pfsense",
+   "famille": "securite-ids",
    "type": "qcm",
-   "enonce": "Un port « trunk » d’un switch :",
+   "enonce": "Un port « trunk » d'un switch :",
    "choix": [
     "transporte plusieurs VLAN étiquetés sur un seul câble",
     "appartient à un seul VLAN",
@@ -497,29 +607,37 @@
    "reponses": [
     0
    ],
+   "explication": "Le trunk transporte plusieurs VLAN étiquetés ; c'est le lien vers pfSense (router on a stick).",
    "detail": "question 29",
-   "corrige": "ares"
+   "difficulte": 3,
+   "corrige_statut": "etabli",
+   "corrige_justification": "Corrigé déduit du rapport pfSense (pas de grille fournie)."
   },
   {
    "id": "pfsense-30",
-   "theme": "securite",
+   "theme": "pfsense",
+   "famille": "securite-ids",
    "type": "qcm",
-   "enonce": "Les postes d’un VLAN qui vient d’être créé dans pfSense ne joignent rien. La cause la plus probable est :",
+   "enonce": "Les postes d'un VLAN qui vient d'être créé dans pfSense ne joignent rien. La cause la plus probable est :",
    "choix": [
     "un switch défectueux",
-    "un problème d’IPv6",
+    "un problème d'IPv6",
     "un serveur DNS en panne",
-    "l’onglet de règles de ce VLAN est vide, donc tout est bloqué"
+    "l'onglet de règles de ce VLAN est vide, donc tout est bloqué"
    ],
    "reponses": [
     3
    ],
+   "explication": "Une nouvelle interface a un onglet de règles vide et bloque tout tant qu'aucune règle d'autorisation n'est ajoutée.",
    "detail": "question 30",
-   "corrige": "ares"
+   "difficulte": 3,
+   "corrige_statut": "etabli",
+   "corrige_justification": "Corrigé déduit du rapport pfSense (pas de grille fournie)."
   },
   {
    "id": "pfsense-31",
-   "theme": "securite",
+   "theme": "pfsense",
+   "famille": "securite-ids",
    "type": "qcm",
    "enonce": "Le résolveur DNS activé par défaut dans pfSense repose sur :",
    "choix": [
@@ -531,16 +649,20 @@
    "reponses": [
     3
    ],
+   "explication": "Le DNS Resolver, activé par défaut, repose sur Unbound.",
    "detail": "question 31",
-   "corrige": "ares"
+   "difficulte": 2,
+   "corrige_statut": "etabli",
+   "corrige_justification": "Corrigé déduit du rapport pfSense (pas de grille fournie)."
   },
   {
    "id": "pfsense-32",
-   "theme": "securite",
+   "theme": "pfsense",
+   "famille": "securite-ids",
    "type": "qcm",
    "enonce": "Un « Static Mapping » du serveur DHCP permet :",
    "choix": [
-    "d’attribuer toujours la même IP à une machine selon son adresse MAC",
+    "d'attribuer toujours la même IP à une machine selon son adresse MAC",
     "de bloquer une machine",
     "de changer la passerelle du LAN",
     "de créer un VLAN"
@@ -548,12 +670,16 @@
    "reponses": [
     0
    ],
+   "explication": "Un bail statique associe une adresse fixe à une adresse MAC.",
    "detail": "question 32",
-   "corrige": "ares"
+   "difficulte": 3,
+   "corrige_statut": "etabli",
+   "corrige_justification": "Corrigé déduit du rapport pfSense (pas de grille fournie)."
   },
   {
    "id": "pfsense-33",
-   "theme": "securite",
+   "theme": "pfsense",
+   "famille": "securite-ids",
    "type": "qcm",
    "enonce": "Un « Host Override » du DNS Resolver permet :",
    "choix": [
@@ -565,14 +691,18 @@
    "reponses": [
     1
    ],
+   "explication": "Un Host Override fait pointer un nom choisi par l'administrateur vers une adresse.",
    "detail": "question 33",
-   "corrige": "ares"
+   "difficulte": 3,
+   "corrige_statut": "etabli",
+   "corrige_justification": "Corrigé déduit du rapport pfSense (pas de grille fournie)."
   },
   {
    "id": "pfsense-34",
-   "theme": "securite",
+   "theme": "pfsense",
+   "famille": "securite-ids",
    "type": "qcm",
-   "enonce": "Le VPN le plus utilisé pour l’accès distant, sur le port UDP 1194 par défaut, est :",
+   "enonce": "Le VPN le plus utilisé pour l'accès distant, sur le port UDP 1194 par défaut, est :",
    "choix": [
     "IPsec",
     "WireGuard",
@@ -582,31 +712,39 @@
    "reponses": [
     2
    ],
+   "explication": "OpenVPN sert à l'accès distant, sur UDP 1194 par défaut.",
    "detail": "question 34",
-   "corrige": "ares"
+   "difficulte": 2,
+   "corrige_statut": "etabli",
+   "corrige_justification": "Corrigé déduit du rapport pfSense (pas de grille fournie)."
   },
   {
    "id": "pfsense-35",
-   "theme": "securite",
+   "theme": "pfsense",
+   "famille": "securite-ids",
    "type": "qcm",
    "enonce": "Un portail captif :",
    "choix": [
     "cache le trafic web",
     "est un type de VPN",
     "bloque tout le WAN",
-    "impose une page d’authentification avant l’accès à Internet"
+    "impose une page d'authentification avant l'accès à Internet"
    ],
    "reponses": [
     3
    ],
+   "explication": "Il intercepte la première requête web d'un utilisateur non authentifié et impose une page d'authentification.",
    "detail": "question 35",
-   "corrige": "ares"
+   "difficulte": 2,
+   "corrige_statut": "etabli",
+   "corrige_justification": "Corrigé déduit du rapport pfSense (pas de grille fournie)."
   },
   {
    "id": "pfsense-36",
-   "theme": "securite",
+   "theme": "pfsense",
+   "famille": "securite-ids",
    "type": "qcm",
-   "enonce": "Pour bloquer eﬀicacement YouTube sur le LAN, on préfère :",
+   "enonce": "Pour bloquer efficacement YouTube sur le LAN, on préfère :",
    "choix": [
     "bloquer les adresses IP de YouTube",
     "filtrer le nom de domaine par le DNS et interdire les DNS externes",
@@ -616,29 +754,37 @@
    "reponses": [
     1
    ],
+   "explication": "YouTube change d'adresses et utilise d'autres serveurs pour les vidéos : on bloque par le DNS et on interdit les DNS externes.",
    "detail": "question 36",
-   "corrige": "ares"
+   "difficulte": 3,
+   "corrige_statut": "etabli",
+   "corrige_justification": "Corrigé déduit du rapport pfSense (pas de grille fournie)."
   },
   {
    "id": "pfsense-37",
-   "theme": "securite",
+   "theme": "pfsense",
+   "famille": "securite-ids",
    "type": "qcm",
-   "enonce": "La directive local-zone: \"youtube.com\" always_nxdomain fait répondre au résolveur :",
+   "enonce": "La directive local-zone: \"youtube.com\" `always_nxdomain` fait répondre au résolveur :",
    "choix": [
     "NXDOMAIN (domaine inexistant)",
     "SERVFAIL",
-    "l’adresse de pfSense",
+    "l'adresse de pfSense",
     "rien (délai dépassé)"
    ],
    "reponses": [
     0
    ],
+   "explication": "`always_nxdomain` répond systématiquement « domaine inexistant », pour le domaine et ses sous-domaines.",
    "detail": "question 37",
-   "corrige": "ares"
+   "difficulte": 3,
+   "corrige_statut": "etabli",
+   "corrige_justification": "Corrigé déduit du rapport pfSense (pas de grille fournie)."
   },
   {
    "id": "pfsense-38",
-   "theme": "securite",
+   "theme": "pfsense",
+   "famille": "securite-ids",
    "type": "qcm",
    "enonce": "Le DNS over TLS (DoT) utilise le port :",
    "choix": [
@@ -650,30 +796,37 @@
    "reponses": [
     2
    ],
+   "explication": "Le DoT utilise le port 853 ; le rapport le bloque par une règle Reject vers le port 853.",
    "detail": "question 38",
-   "corrige": "ares"
+   "difficulte": 2,
+   "corrige_statut": "etabli",
+   "corrige_justification": "Corrigé déduit du rapport pfSense (pas de grille fournie)."
   },
   {
    "id": "pfsense-39",
-   "theme": "securite",
+   "theme": "pfsense",
+   "famille": "securite-ids",
    "type": "qcm",
-   "enonce": "Le résolveur renvoie SERVFAIL pour tous les domaines et l’heure de pfSense est fausse. La cause est :",
+   "enonce": "Le résolveur renvoie SERVFAIL pour tous les domaines et l'heure de pfSense est fausse. La cause est :",
    "choix": [
     "un câble débranché",
-    "l’échec de la validation DNSSEC",
+    "l'échec de la validation DNSSEC",
     "une erreur de NAT",
     "un VLAN mal configuré"
    ],
    "reponses": [
     1
    ],
-   "explication": "DNSSEC vérifie des signatures datées : avec une heure fausse, toutes les validations échouent.",
+   "explication": "Une heure fausse fait échouer la validation DNSSEC, d'où SERVFAIL ; correction : remettre l'heure.",
    "detail": "question 39",
-   "corrige": "ares"
+   "difficulte": 3,
+   "corrige_statut": "etabli",
+   "corrige_justification": "Corrigé déduit du rapport pfSense (pas de grille fournie)."
   },
   {
    "id": "pfsense-40",
-   "theme": "securite",
+   "theme": "pfsense",
+   "famille": "securite-ids",
    "type": "qcm",
    "enonce": "Dans VMware, le mode réseau qui relie la VM directement au réseau physique de la box est :",
    "choix": [
@@ -685,8 +838,11 @@
    "reponses": [
     2
    ],
+   "explication": "Le mode Bridged relie la VM directement au réseau physique.",
    "detail": "question 40",
-   "corrige": "ares"
+   "difficulte": 2,
+   "corrige_statut": "etabli",
+   "corrige_justification": "Corrigé déduit du rapport pfSense (pas de grille fournie)."
   }
  ]
 }

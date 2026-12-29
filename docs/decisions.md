@@ -210,3 +210,9 @@ Raison : même schéma que les codes provisoires déjà ajoutés pour les actes 
 Question : pack complet sans Drive.
 Décision (mise à jour le même jour) : `sources/ares/` = JSON AReS ; `node tools/build-admin-reseau.mjs` → 474 items. Corrigés `notes` sauf `prudence` → `discute`. Aucun `officiel`. Fiches = puces d’explications d’exposé. Sujet 2022 : scans seulement, hors pack. Pack de test `exemple-types` inchangé.
 Raison : Drive branché ; vérité = QCM Drive + annales ; AReS comme départ recoupé (Grafana identique).
+
+## 2026-12-29 — Pack limité aux QCM d'exposé
+
+Question : le module Réviser mélangeait annales, cours et exposés.
+Décision : le pack Administration réseau ne garde que les 318 QCM des rapports d'exposé 2026, groupés par outil et par famille. L'entraînement suit le format à révélation différée (minuteur, mélange, commentaires, bilan copiable).
+Raison : révision ciblée des exposés de la promo.

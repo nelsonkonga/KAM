@@ -2,10 +2,12 @@
  "titre": "Exposé gNMIc",
  "categorie": "expose",
  "annee": 2026,
+ "famille": "supervision",
  "questions": [
   {
    "id": "gnmic-01",
-   "theme": "moderne",
+   "theme": "gnmic",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "Quelles sont les quatre opérations (procédures) du service gNMI ?",
    "choix": [
@@ -17,33 +19,37 @@
    "reponses": [
     1
    ],
-   "explication": "gNMI est un service gRPC qui offre quatre procédures : Capabilities, Get, Set et Subscribe.",
+   "explication": "gNMI est un service gRPC à quatre procédures : Capabilities, Get, Set et Subscribe.",
    "detail": "question 1",
+   "difficulte": 3,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (qcm_corrige.pdf gNMIc)."
   },
   {
    "id": "gnmic-02",
-   "theme": "moderne",
+   "theme": "gnmic",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "Quel groupe a défini le protocole gNMI ?",
    "choix": [
-    "L’IETF",
+    "L'IETF",
     "Le consortium W3C",
     "Le groupe de travail OpenConfig",
-    "L’IEEE"
+    "L'IEEE"
    ],
    "reponses": [
     2
    ],
-   "explication": "gNMI a été défini par OpenConfig, groupe d’opérateurs de réseaux mené notamment par Google.",
+   "explication": "gNMI a été défini par OpenConfig, groupe d'opérateurs mené notamment par Google.",
    "detail": "question 2",
+   "difficulte": 2,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (qcm_corrige.pdf gNMIc)."
   },
   {
    "id": "gnmic-03",
-   "theme": "moderne",
+   "theme": "gnmic",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "Sur quel transport repose gNMI ?",
    "choix": [
@@ -55,14 +61,16 @@
    "reponses": [
     0
    ],
-   "explication": "gNMI combine le transport gRPC sur HTTP/2 (protégé par TLS), Protocol Buffers et YANG.",
+   "explication": "gNMI combine gRPC sur HTTP/2 (protégé par TLS), Protocol Buffers et YANG.",
    "detail": "question 3",
+   "difficulte": 2,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (qcm_corrige.pdf gNMIc)."
   },
   {
    "id": "gnmic-04",
-   "theme": "moderne",
+   "theme": "gnmic",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "Quels ports utilise SNMP pour les requêtes et pour les traps ?",
    "choix": [
@@ -74,14 +82,16 @@
    "reponses": [
     3
    ],
-   "explication": "Les échanges SNMP se font en UDP, sur le port 161 pour les requêtes et 162 pour les traps.",
+   "explication": "SNMP utilise UDP : 161 pour les requêtes, 162 pour les traps.",
    "detail": "question 4",
+   "difficulte": 3,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (qcm_corrige.pdf gNMIc)."
   },
   {
    "id": "gnmic-05",
-   "theme": "moderne",
+   "theme": "gnmic",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "Quel format de sérialisation binaire est utilisé pour les messages gRPC de gNMI ?",
    "choix": [
@@ -93,35 +103,39 @@
    "reponses": [
     1
    ],
-   "explication": "Les messages sont encodés avec Protocol Buffers, format binaire issu de Google et décrit par des fichiers .proto.",
+   "explication": "Les messages sont encodés en Protocol Buffers, format binaire de Google décrit par des fichiers .proto.",
    "detail": "question 5",
+   "difficulte": 2,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (qcm_corrige.pdf gNMIc)."
   },
   {
    "id": "gnmic-06",
-   "theme": "moderne",
+   "theme": "gnmic",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "Quel est le rôle du langage YANG ?",
    "choix": [
     "Décrire la structure arborescente des données exposées par un équipement",
-    "Chiffrer les échanges entre le client et l’équipement",
+    "Chiffrer les échanges entre le client et l'équipement",
     "Multiplexer plusieurs flux sur une même connexion TCP",
     "Stocker les séries temporelles collectées"
    ],
    "reponses": [
     0
    ],
-   "explication": "YANG (RFC 7950) est un langage de modélisation : il décrit quelles données existent, leur type, lesquelles sont modifiables et comment elles s’organisent.",
+   "explication": "YANG (RFC 7950) est un langage de modélisation : quelles données existent, leur type, ce qui est modifiable.",
    "detail": "question 6",
+   "difficulte": 3,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (qcm_corrige.pdf gNMIc)."
   },
   {
    "id": "gnmic-07",
-   "theme": "moderne",
+   "theme": "gnmic",
+   "famille": "supervision",
    "type": "qcm",
-   "enonce": "Quel type d’appel gRPC est utilisé par l’opération Subscribe ?",
+   "enonce": "Quel type d'appel gRPC est utilisé par l'opération Subscribe ?",
    "choix": [
     "Un appel unaire",
     "Un flux client uniquement",
@@ -131,130 +145,144 @@
    "reponses": [
     2
    ],
-   "explication": "Capabilities, Get et Set sont des appels unaires ; Subscribe est un flux bidirectionnel (mot-clé stream des deux côtés).",
+   "explication": "Capabilities, Get et Set sont unaires ; Subscribe est un flux bidirectionnel.",
    "detail": "question 7",
+   "difficulte": 3,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (qcm_corrige.pdf gNMIc)."
   },
   {
    "id": "gnmic-08",
-   "theme": "moderne",
+   "theme": "gnmic",
+   "famille": "supervision",
    "type": "qcm",
-   "enonce": "Quel sous-mode du mode STREAM est le plus adapté pour suivre l’état d’un lien (actif / inactif) ?",
+   "enonce": "Quel sous-mode du mode STREAM est le plus adapté pour suivre l'état d'un lien (actif / inactif) ?",
    "choix": [
     "SAMPLE",
     "POLL",
     "ONCE",
-    "ON_CHANGE"
+    "`ON_CHANGE`"
    ],
    "reponses": [
     3
    ],
-   "explication": "n’envoie une valeur que lorsqu’elle change : c’est le mode adapté aux états, comme celui d’un lien ou d’une session BGP.",
+   "explication": "`ON_CHANGE` n'envoie une valeur que lorsqu'elle change : adapté aux états (lien, session BGP).",
    "detail": "question 8",
+   "difficulte": 2,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (qcm_corrige.pdf gNMIc)."
   },
   {
    "id": "gnmic-09",
-   "theme": "moderne",
+   "theme": "gnmic",
+   "famille": "supervision",
    "type": "qcm",
-   "enonce": "Que signifie le message sync_response dans une session Subscribe ?",
+   "enonce": "Que signifie le message `sync_response` dans une session Subscribe ?",
    "choix": [
-    "Que l’abonnement a été refusé par l’équipement",
-    "Que l’état initial complet a été transmis et que la suite sera faite de mises à jour",
-    "Que les horloges du client et de l’équipement sont synchronisées",
-    "Que le client doit renvoyer sa requête d’abonnement"
+    "Que l'abonnement a été refusé par l'équipement",
+    "Que l'état initial complet a été transmis et que la suite sera faite de mises à jour",
+    "Que les horloges du client et de l'équipement sont synchronisées",
+    "Que le client doit renvoyer sa requête d'abonnement"
    ],
    "reponses": [
     1
    ],
-   "explication": "Après les valeurs initiales, la cible envoie sync_response : l’image de l’équipement est complète, les messages suivants sont de vraies mises à jour.",
+   "explication": "Après les valeurs initiales, `sync_response` indique que l'image est complète ; ensuite viennent les mises à jour.",
    "detail": "question 9",
+   "difficulte": 3,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (qcm_corrige.pdf gNMIc)."
   },
   {
    "id": "gnmic-10",
-   "theme": "moderne",
+   "theme": "gnmic",
+   "famille": "supervision",
    "type": "qcm",
-   "enonce": "Dans quel ordre la cible doit-elle traiter les opérations d’une même requête Set ?",
+   "enonce": "Dans quel ordre la cible doit-elle traiter les opérations d'une même requête Set ?",
    "choix": [
     "delete, puis replace, puis update",
     "update, puis replace, puis delete",
     "replace, puis update, puis delete",
-    "Dans l’ordre choisi librement par l’équipement"
+    "Dans l'ordre choisi librement par l'équipement"
    ],
    "reponses": [
     0
    ],
-   "explication": "La spécification impose l’ordre suppressions, remplacements, mises à jour, appliqués comme une transaction unique.",
+   "explication": "Ordre imposé : suppressions, remplacements, mises à jour, comme une transaction unique.",
    "detail": "question 10",
+   "difficulte": 3,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (qcm_corrige.pdf gNMIc)."
   },
   {
    "id": "gnmic-11",
-   "theme": "moderne",
+   "theme": "gnmic",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "Quelle est la différence entre update et replace dans une requête Set ?",
    "choix": [
     "update crée des éléments, replace ne fait que les supprimer",
-    "Il n’y a aucune différence, ce sont deux noms pour la même opération",
-    "update fusionne avec l’existant, replace écrase tout le sous-arbre désigné",
-    "replace n’est disponible qu’en encodage PROTO"
+    "Il n'y a aucune différence, ce sont deux noms pour la même opération",
+    "update fusionne avec l'existant, replace écrase tout le sous-arbre désigné",
+    "replace n'est disponible qu'en encodage PROTO"
    ],
    "reponses": [
     2
    ],
-   "explication": "Une mise à jour ne modifie que les valeurs indiquées ; un remplacement donne au sous-arbre exactement le contenu envoyé, le reste est supprimé ou remis par défaut.",
+   "explication": "update ne modifie que les valeurs indiquées ; replace donne au sous-arbre exactement le contenu envoyé.",
    "detail": "question 11",
+   "difficulte": 3,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (qcm_corrige.pdf gNMIc)."
   },
   {
    "id": "gnmic-12",
-   "theme": "moderne",
+   "theme": "gnmic",
+   "famille": "supervision",
    "type": "qcm",
-   "enonce": "Que fait l’option --skip-verify de gNMIc ?",
+   "enonce": "Que fait l'option --skip-verify de gNMIc ?",
    "choix": [
     "Elle supprime complètement TLS",
-    "Elle désactive l’authentification par nom d’utilisateur et mot de passe",
+    "Elle désactive l'authentification par nom d'utilisateur et mot de passe",
     "Elle ignore les erreurs de chemin inexistant",
     "Elle conserve le chiffrement TLS mais ne vérifie pas le certificat du serveur"
    ],
    "reponses": [
     3
    ],
-   "explication": "--skip-verify garde TLS sans vérifier le certificat (usage de laboratoire) ; c’est --insecure qui supprime TLS.",
+   "explication": "--skip-verify garde TLS sans vérifier le certificat (laboratoire) ; c'est --insecure qui supprime TLS.",
    "detail": "question 12",
+   "difficulte": 3,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (qcm_corrige.pdf gNMIc)."
   },
   {
    "id": "gnmic-13",
-   "theme": "moderne",
+   "theme": "gnmic",
+   "famille": "supervision",
    "type": "qcm",
-   "enonce": "Lorsqu’un même paramètre est défini à plusieurs endroits, quel est l’ordre de priorité dans gNMIc (du plus fort au plus faible) ?",
+   "enonce": "Lorsqu'un même paramètre est défini à plusieurs endroits, quel est l'ordre de priorité dans gNMIc (du plus fort au plus faible) ?",
    "choix": [
-    "Fichier de configuration, variables d’environnement, ligne de commande",
-    "Ligne de commande, variables d’environnement, fichier de configuration",
-    "Variables d’environnement, fichier de configuration, ligne de commande",
-    "Ligne de commande, fichier de configuration, variables d’environnement"
+    "Fichier de configuration, variables d'environnement, ligne de commande",
+    "Ligne de commande, variables d'environnement, fichier de configuration",
+    "Variables d'environnement, fichier de configuration, ligne de commande",
+    "Ligne de commande, fichier de configuration, variables d'environnement"
    ],
    "reponses": [
     1
    ],
-   "explication": "Les options de la ligne de commande l’emportent sur les variables d’environnement, qui l’emportent sur le fichier.",
+   "explication": "La ligne de commande l'emporte sur les variables d'environnement, qui l'emportent sur le fichier.",
    "detail": "question 13",
+   "difficulte": 4,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (qcm_corrige.pdf gNMIc)."
   },
   {
    "id": "gnmic-14",
-   "theme": "moderne",
+   "theme": "gnmic",
+   "famille": "supervision",
    "type": "qcm",
-   "enonce": "Quel préfixe portent les variables d’environnement reconnues par gNMIc ?",
+   "enonce": "Quel préfixe portent les variables d'environnement reconnues par gNMIc ?",
    "choix": [
     "GNMIC_",
     "GNMI_CLIENT_",
@@ -264,52 +292,58 @@
    "reponses": [
     0
    ],
-   "explication": "Par exemple GNMIC_USERNAME, GNMIC_PASSWORD ou GNMIC_SKIP_VERIFY.",
+   "explication": "Par exemple `GNMIC_USERNAME`, `GNMIC_PASSWORD` ou GNMIC_SKIP_VERIFY.",
    "detail": "question 14",
+   "difficulte": 2,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (qcm_corrige.pdf gNMIc)."
   },
   {
    "id": "gnmic-15",
-   "theme": "moderne",
+   "theme": "gnmic",
+   "famille": "supervision",
    "type": "qcm",
-   "enonce": "Dans le laboratoire, la relecture sur les trois commutateurs échoue sans option d’encodage. Quel encodage faut-il préciser pour SR Linux ?",
+   "enonce": "Dans le laboratoire, la relecture sur les trois commutateurs échoue sans option d'encodage. Quel encodage faut-il préciser pour SR Linux ?",
    "choix": [
     "BYTES",
     "JSON",
-    "JSON_IETF",
+    "`JSON_IETF`",
     "XML"
    ],
    "reponses": [
     2
    ],
-   "explication": "gNMIc demande JSON par défaut, que SR Linux refuse (erreur Unimplemented) ; il faut ajouter -e json_ietf.",
+   "explication": "gNMIc demande JSON par défaut, que SR Linux refuse (Unimplemented) ; il faut -e json_ietf.",
    "detail": "question 15",
+   "difficulte": 3,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (qcm_corrige.pdf gNMIc)."
   },
   {
    "id": "gnmic-16",
-   "theme": "moderne",
+   "theme": "gnmic",
+   "famille": "supervision",
    "type": "qcm",
-   "enonce": "Pourquoi le collecteur du laboratoire utilise-t-il l’encodage proto ?",
+   "enonce": "Pourquoi le collecteur du laboratoire utilise-t-il l'encodage proto ?",
    "choix": [
-    "Parce que c’est le seul encodage chiffré",
-    "Parce qu’il est plus lisible à l’œil que JSON",
-    "Parce qu’il est obligatoire pour le mode ON_CHANGE",
-    "Pour que les compteurs restent des nombres, ce qu’attend Prometheus"
+    "Parce que c'est le seul encodage chiffré",
+    "Parce qu'il est plus lisible à l'œil que JSON",
+    "Parce qu'il est obligatoire pour le mode `ON_CHANGE`",
+    "Pour que les compteurs restent des nombres, ce qu'attend Prometheus"
    ],
    "reponses": [
     3
    ],
-   "explication": "En JSON_IETF les compteurs 64 bits sont transmis comme des chaînes, alors que Prometheus n’accepte que des nombres.",
+   "explication": "En `JSON_IETF`, les compteurs 64 bits sont des chaînes, alors que Prometheus n'accepte que des nombres.",
    "detail": "question 16",
+   "difficulte": 3,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (qcm_corrige.pdf gNMIc)."
   },
   {
    "id": "gnmic-17",
-   "theme": "moderne",
+   "theme": "gnmic",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "Sur une liaison à 10 Gbit/s, en combien de temps environ le compteur SNMP historique de 32 bits des octets reçus déborde-t-il ?",
    "choix": [
@@ -321,14 +355,16 @@
    "reponses": [
     1
    ],
-   "explication": "Le compteur repart de zéro vers 4,3 milliards d’octets ; à environ 1,25 milliard d’octets par seconde, il déborde en moins de 4 s.",
+   "explication": "Le compteur repart de zéro vers 4,3 milliards d'octets ; à environ 1,25 milliard d'octets par seconde, il déborde en moins de 4 s.",
    "detail": "question 17",
+   "difficulte": 3,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (qcm_corrige.pdf gNMIc)."
   },
   {
    "id": "gnmic-18",
-   "theme": "moderne",
+   "theme": "gnmic",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "En quelle année Nokia a-t-il fait don de gNMIc au projet OpenConfig ?",
    "choix": [
@@ -340,48 +376,53 @@
    "reponses": [
     0
    ],
-   "explication": "Né chez Nokia vers 2019-2020, gNMIc a été donné à OpenConfig en 2022, qui l’héberge aujourd’hui.",
+   "explication": "Né chez Nokia vers 2019-2020, gNMIc a été donné à OpenConfig en 2022.",
    "detail": "question 18",
+   "difficulte": 2,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (qcm_corrige.pdf gNMIc)."
   },
   {
    "id": "gnmic-19",
-   "theme": "moderne",
+   "theme": "gnmic",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "En télémétrie dial-out, qui établit la connexion ?",
    "choix": [
-    "Le collecteur, qui contacte l’équipement",
+    "Le collecteur, qui contacte l'équipement",
     "Prometheus, qui contacte gNMIc",
-    "L’équipement, qui contacte le collecteur",
-    "Grafana, qui contacte l’équipement"
+    "L'équipement, qui contacte le collecteur",
+    "Grafana, qui contacte l'équipement"
    ],
    "reponses": [
     2
    ],
-   "explication": "En dial-out, l’équipement ouvre la connexion (un tunnel gRPC pour gNMIc), utile derrière un pare-feu ou une translation d’adresses.",
+   "explication": "En dial-out, l'équipement ouvre la connexion, utile derrière un pare-feu ou un NAT.",
    "detail": "question 19",
+   "difficulte": 3,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (qcm_corrige.pdf gNMIc)."
   },
   {
    "id": "gnmic-20",
-   "theme": "moderne",
+   "theme": "gnmic",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "Comment se comporte un abonnement en mode ONCE ?",
    "choix": [
     "La cible envoie les valeurs à chaque relance du client",
     "La cible envoie les valeurs en continu tant que le flux est ouvert",
-    "La cible n’envoie une valeur que lorsqu’elle change",
+    "La cible n'envoie une valeur que lorsqu'elle change",
     "La cible envoie les valeurs une seule fois, puis termine le flux"
    ],
    "reponses": [
     3
    ],
-   "explication": "ONCE correspond à une extraction ponctuelle ; POLL attend les relances du client et STREAM envoie en continu.",
+   "explication": "ONCE est une extraction ponctuelle ; POLL attend les relances du client, STREAM envoie en continu.",
    "detail": "question 20",
+   "difficulte": 3,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (qcm_corrige.pdf gNMIc)."
   }
  ]
 }

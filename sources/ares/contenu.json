@@ -1,89 +1,195 @@
 {
- "version": 1,
- "themes": [
-  {
-   "id": "snmp",
-   "titre": "SNMP et MIB",
-   "icone": "lan",
-   "poids": 23,
-   "description": "Manager, agent, MIB, OID, traps, versions de SNMP."
-  },
-  {
-   "id": "ids",
-   "titre": "Snort, Suricata, IDS et IPS",
-   "icone": "radar",
-   "poids": 23,
-   "description": "Détection d'intrusion, règles, préprocesseurs, modes."
-  },
-  {
-   "id": "principes",
-   "titre": "Principes, ISO, CMIP et ASN.1",
-   "icone": "account_tree",
-   "poids": 20,
-   "description": "FCAPS, modèles OSI, CMIS, ASN.1, BER, disponibilité."
-  },
-  {
-   "id": "reseau",
-   "titre": "Réseau général",
-   "icone": "router",
-   "poids": 18,
-   "description": "TCP/IP, ARP, DNS, VLAN, IPv6, BGP, Wireshark."
-  },
-  {
-   "id": "identite",
-   "titre": "Identité et accès",
-   "icone": "badge",
-   "poids": 17,
-   "description": "Active Directory, Kerberos, LDAP, RADIUS, Keycloak, Auth0."
-  },
-  {
-   "id": "supervision",
-   "titre": "Supervision et NOC",
-   "icone": "monitoring",
-   "poids": 16,
-   "description": "Nagios, Munin, Netdata, PRTG, Grafana, Graylog, tickets."
-  },
-  {
-   "id": "securite",
-   "titre": "Pare-feu, scans et vulnérabilités",
-   "icone": "shield",
-   "poids": 9,
-   "description": "pfSense, nmap, Metasploit, OpenVAS."
-  },
-  {
-   "id": "moderne",
-   "titre": "Automatisation et télémétrie",
-   "icone": "hub",
-   "poids": 4,
-   "description": "NETCONF, YANG, gNMI, SDN, NFV, observabilité."
+  "version": 1,
+  "themes": [
+    {
+      "id": "supervision",
+      "titre": "Supervision",
+      "icone": "monitoring",
+      "poids": 37,
+      "parent": null,
+      "categorie": "famille",
+      "description": "Grafana, Netdata, Munin, PRTG, Graylog, gNMIc."
+    },
+    {
+      "id": "grafana",
+      "titre": "Grafana",
+      "icone": "monitoring",
+      "poids": 20,
+      "parent": "supervision",
+      "categorie": "expose",
+      "description": "Visualisation, sources de données, alertes et collecteurs Grafana."
+    },
+    {
+      "id": "netdata",
+      "titre": "Netdata",
+      "icone": "monitoring",
+      "poids": 20,
+      "parent": "supervision",
+      "categorie": "expose",
+      "description": "Agent Netdata, collecte temps réel, alarmes et streaming."
+    },
+    {
+      "id": "munin",
+      "titre": "Munin",
+      "icone": "monitoring",
+      "poids": 20,
+      "parent": "supervision",
+      "categorie": "expose",
+      "description": "Architecture maître/nœud, RRD, plugins et alertes Munin."
+    },
+    {
+      "id": "prtg",
+      "titre": "PRTG",
+      "icone": "monitoring",
+      "poids": 20,
+      "parent": "supervision",
+      "categorie": "expose",
+      "description": "Sondes, capteurs, états et licence PRTG."
+    },
+    {
+      "id": "graylog",
+      "titre": "Graylog",
+      "icone": "monitoring",
+      "poids": 18,
+      "parent": "supervision",
+      "categorie": "expose",
+      "description": "Collecte, indexation, streams et exploitation des logs Graylog."
+    },
+    {
+      "id": "gnmic",
+      "titre": "gNMIc",
+      "icone": "hub",
+      "poids": 20,
+      "parent": "supervision",
+      "categorie": "expose",
+      "description": "gNMI, Subscribe, Set, encodages et collecteur gNMIc."
+    },
+    {
+      "id": "securite-ids",
+      "titre": "Sécurité / IDS",
+      "icone": "shield",
+      "poids": 38,
+      "parent": null,
+      "categorie": "famille",
+      "description": "Snort, Suricata, redBorder, OpenVAS, pfSense."
+    },
+    {
+      "id": "snort",
+      "titre": "Snort",
+      "icone": "radar",
+      "poids": 20,
+      "parent": "securite-ids",
+      "categorie": "expose",
+      "description": "IDS/IPS, préprocesseurs, règles et déploiement Snort."
+    },
+    {
+      "id": "suricata",
+      "titre": "Suricata",
+      "icone": "radar",
+      "poids": 20,
+      "parent": "securite-ids",
+      "categorie": "expose",
+      "description": "Moteur Suricata, EVE, règles et détection protocolaire."
+    },
+    {
+      "id": "redborder",
+      "titre": "redBorder",
+      "icone": "radar",
+      "poids": 20,
+      "parent": "securite-ids",
+      "categorie": "expose",
+      "description": "Plateforme NDR redBorder, capteurs et supervision."
+    },
+    {
+      "id": "openvas",
+      "titre": "OpenVAS",
+      "icone": "shield",
+      "poids": 20,
+      "parent": "securite-ids",
+      "categorie": "expose",
+      "description": "GVM, scans de vulnérabilités et rapports OpenVAS."
+    },
+    {
+      "id": "pfsense",
+      "titre": "pfSense",
+      "icone": "shield",
+      "poids": 40,
+      "parent": "securite-ids",
+      "categorie": "expose",
+      "description": "Pare-feu, règles, NAT, VPN et services pfSense."
+    },
+    {
+      "id": "identite-aaa",
+      "titre": "Identité / AAA",
+      "icone": "badge",
+      "poids": 25,
+      "parent": null,
+      "categorie": "famille",
+      "description": "Keycloak, Auth0, FreeRADIUS, OpenLDAP."
+    },
+    {
+      "id": "keycloak",
+      "titre": "Keycloak",
+      "icone": "badge",
+      "poids": 20,
+      "parent": "identite-aaa",
+      "categorie": "expose",
+      "description": "Realms, clients, jetons et fédération Keycloak."
+    },
+    {
+      "id": "auth0",
+      "titre": "Auth0",
+      "icone": "badge",
+      "poids": 20,
+      "parent": "identite-aaa",
+      "categorie": "expose",
+      "description": "Tenants, applications, connexions et règles Auth0."
+    },
+    {
+      "id": "freeradius",
+      "titre": "FreeRADIUS",
+      "icone": "badge",
+      "poids": 20,
+      "parent": "identite-aaa",
+      "categorie": "expose",
+      "description": "AAA, NAS, Access-Accept/Reject/Challenge et comptabilité RADIUS."
+    },
+    {
+      "id": "openldap",
+      "titre": "OpenLDAP",
+      "icone": "badge",
+      "poids": 20,
+      "parent": "identite-aaa",
+      "categorie": "expose",
+      "description": "Annuaire, ACL, TLS, réplication et commandes OpenLDAP."
+    }
+  ],
+  "examens": [
+    {
+      "id": "court",
+      "titre": "Série courte",
+      "description": "8 QCM d'exposés pour une pause",
+      "questions": 8,
+      "minutes": 12
+    },
+    {
+      "id": "sn",
+      "titre": "Série SN",
+      "description": "20 QCM tirés des exposés",
+      "questions": 20,
+      "minutes": 30
+    },
+    {
+      "id": "cc",
+      "titre": "Série longue",
+      "description": "40 QCM tirés des exposés",
+      "questions": 40,
+      "minutes": 60
+    }
+  ],
+  "bareme": {
+    "bonne": 0.5,
+    "mauvaise": -1.0,
+    "absente": 0.0
   }
- ],
- "examens": [
-  {
-   "id": "sn",
-   "titre": "SN",
-   "description": "Comme le SN 2025 : 20 QCM",
-   "questions": 20,
-   "minutes": 30
-  },
-  {
-   "id": "cc",
-   "titre": "CC",
-   "description": "Comme le CC 2025 : 40 QCM",
-   "questions": 40,
-   "minutes": 60
-  },
-  {
-   "id": "court",
-   "titre": "Court",
-   "description": "10 QCM pour une pause",
-   "questions": 10,
-   "minutes": 15
-  }
- ],
- "bareme": {
-  "bonne": 0.5,
-  "mauvaise": -1.0,
-  "absente": 0.0
- }
 }

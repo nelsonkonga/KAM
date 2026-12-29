@@ -445,6 +445,11 @@ hr { border: 0; border-top: 1px solid var(--line); }
 @keyframes rise { from { opacity: 0; transform: translateY(0.35rem); } to { opacity: 1; transform: none; } }
 .app-main > *, .public-main > * { animation: rise 280ms var(--ease); }
 .question-card { animation: rise 240ms var(--ease); }
+.timer { margin: 0; font-variant-numeric: tabular-nums; font-weight: 800; color: var(--accent); }
+.choice-list .choice { align-items: flex-start; padding: 0.55rem 0.2rem; }
+.choice-list .choice.ok { color: var(--ok); }
+.choice-list .choice.bad { color: var(--lo); }
+.choice-list p { margin: 0; }
 .session-meter { display: grid; gap: 0.35rem; margin: 0 0 0.85rem; }
 .session-meter small { color: var(--ink-soft); font-weight: 650; }
 .banner.ok { animation: settle 320ms var(--ease); }

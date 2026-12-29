@@ -2,10 +2,12 @@
  "titre": "Exposé Auth0",
  "categorie": "expose",
  "annee": 2026,
+ "famille": "identite-aaa",
  "questions": [
   {
    "id": "auth0-01",
-   "theme": "identite",
+   "theme": "auth0",
+   "famille": "identite-aaa",
    "type": "qcm",
    "enonce": "Auth0 est souvent décrite comme une solution de type :",
    "choix": [
@@ -17,16 +19,18 @@
    "reponses": [
     1
    ],
-   "explication": "Auth0 est une plateforme cloud de gestion des identités et des accès, souvent qualifiée d’IDaaS (Identity as a Service), car elle fournit des services d’identité par Internet.",
+   "explication": "Auth0 est une plateforme cloud d'identité fournie par Internet : IDaaS.",
    "detail": "question 1",
+   "difficulte": 2,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (fin du QCM Auth0)."
   },
   {
    "id": "auth0-02",
-   "theme": "identite",
+   "theme": "auth0",
+   "famille": "identite-aaa",
    "type": "qcm",
-   "enonce": "Quels sont les trois piliers de la gestion de l’identité ?",
+   "enonce": "Quels sont les trois piliers de la gestion de l'identité ?",
    "choix": [
     "DNS, TLS et pare-feu",
     "OAuth, SAML et SCIM",
@@ -36,16 +40,18 @@
    "reponses": [
     2
    ],
-   "explication": "Le document identifie trois piliers : l’authentification (« Qui êtes-vous ? »), l’autorisation (« Que pouvez-vous faire ? ») et la gestion du cycle de vie des comptes.",
+   "explication": "Authentification (« Qui êtes-vous ? »), autorisation (« Que pouvez-vous faire ? ») et cycle de vie des comptes.",
    "detail": "question 2",
+   "difficulte": 3,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (fin du QCM Auth0)."
   },
   {
    "id": "auth0-03",
-   "theme": "identite",
+   "theme": "auth0",
+   "famille": "identite-aaa",
    "type": "qcm",
-   "enonce": "L’authentification répond principalement à la question :",
+   "enonce": "L'authentification répond principalement à la question :",
    "choix": [
     "« Que pouvez-vous faire ? »",
     "« Qui êtes-vous ? »",
@@ -55,16 +61,18 @@
    "reponses": [
     1
    ],
-   "explication": "L’authentification vérifie l’identité déclarée de l’utilisateur. Elle repose sur des facteurs : connaissance, possession ou caractéristique biométrique.",
+   "explication": "L'authentification vérifie l'identité déclarée, par un facteur de connaissance, de possession ou biométrique.",
    "detail": "question 3",
+   "difficulte": 3,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (fin du QCM Auth0)."
   },
   {
    "id": "auth0-04",
-   "theme": "identite",
+   "theme": "auth0",
+   "famille": "identite-aaa",
    "type": "qcm",
-   "enonce": "L’autorisation répond principalement à la question :",
+   "enonce": "L'autorisation répond principalement à la question :",
    "choix": [
     "« Qui êtes-vous ? »",
     "« Que pouvez-vous faire ? »",
@@ -74,14 +82,16 @@
    "reponses": [
     1
    ],
-   "explication": "L’autorisation détermine les droits d’accès après l’authentification. Elle peut s’appuyer sur RBAC, ABAC ou ReBAC.",
+   "explication": "L'autorisation détermine les droits après l'authentification (RBAC, ABAC…).",
    "detail": "question 4",
+   "difficulte": 3,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (fin du QCM Auth0)."
   },
   {
    "id": "auth0-05",
-   "theme": "identite",
+   "theme": "auth0",
+   "famille": "identite-aaa",
    "type": "qcm",
    "enonce": "Parmi les propositions suivantes, laquelle constitue réellement du MFA ?",
    "choix": [
@@ -93,37 +103,41 @@
    "reponses": [
     1
    ],
-   "explication": "Le MFA combine des facteurs de natures différentes. Un mot de passe plus un code SMS combine un facteur de connaissance et un facteur de possession. Deux mots de passe ne constituent pas du MFA.",
+   "explication": "Le MFA combine des facteurs de natures différentes : connaissance (mot de passe) + possession (SMS).",
    "detail": "question 5",
+   "difficulte": 3,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (fin du QCM Auth0)."
   },
   {
    "id": "auth0-06",
-   "theme": "identite",
+   "theme": "auth0",
+   "famille": "identite-aaa",
    "type": "qcm",
    "enonce": "OAuth 2.0 est avant tout :",
    "choix": [
-    "Un protocole d’autorisation",
-    "Un annuaire d’entreprise",
+    "Un protocole d'autorisation",
+    "Un annuaire d'entreprise",
     "Un format de jeton",
-    "Un protocole d’authentification Wi-Fi"
+    "Un protocole d'authentification Wi-Fi"
    ],
    "reponses": [
     0
    ],
-   "explication": "OAuth 2.0 est un protocole d’autorisation. Il permet à une application d’accéder à des ressources au nom d’un utilisateur sans connaître son mot de passe.",
+   "explication": "OAuth 2.0 permet à une application d'accéder à des ressources au nom d'un utilisateur sans connaître son mot de passe.",
    "detail": "question 6",
+   "difficulte": 2,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (fin du QCM Auth0)."
   },
   {
    "id": "auth0-07",
-   "theme": "identite",
+   "theme": "auth0",
+   "famille": "identite-aaa",
    "type": "qcm",
    "enonce": "OpenID Connect (OIDC) :",
    "choix": [
-    "Ajoute une couche d’identité au-dessus d’OAuth 2.0 et introduit l’ID token",
+    "Ajoute une couche d'identité au-dessus d'OAuth 2.0 et introduit l'ID token",
     "Remplace TLS",
     "Est un protocole de provisionnement",
     "Est un serveur DNS"
@@ -131,35 +145,39 @@
    "reponses": [
     0
    ],
-   "explication": "OIDC ajoute une couche d’identité au-dessus d’OAuth 2.0. Il introduit notamment l’ID token, qui contient l’identité de l’utilisateur.",
+   "explication": "OIDC ajoute l'identité au-dessus d'OAuth 2.0, notamment avec l'ID token.",
    "detail": "question 7",
+   "difficulte": 3,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (fin du QCM Auth0)."
   },
   {
    "id": "auth0-08",
-   "theme": "identite",
+   "theme": "auth0",
+   "famille": "identite-aaa",
    "type": "qcm",
    "enonce": "Un JWT est composé de :",
    "choix": [
     "Deux parties",
     "Trois parties : en-tête, charge utile et signature",
-    "Uniquement d’un fichier XML",
-    "D’un mot de passe haché"
+    "Uniquement d'un fichier XML",
+    "D'un mot de passe haché"
    ],
    "reponses": [
     1
    ],
-   "explication": "Un JWT est composé d’un en-tête, d’une charge utile et d’une signature. La signature permet de vérifier que le contenu n’a pas été modifié.",
+   "explication": "En-tête, charge utile et signature ; la signature permet de vérifier que le contenu n'a pas été modifié.",
    "detail": "question 8",
+   "difficulte": 2,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (fin du QCM Auth0)."
   },
   {
    "id": "auth0-09",
-   "theme": "identite",
+   "theme": "auth0",
+   "famille": "identite-aaa",
    "type": "qcm",
-   "enonce": "Pour qu’un navigateur puisse joindre le domaine du tenant Auth0, quel service réseau est indispensable ?",
+   "enonce": "Pour qu'un navigateur puisse joindre le domaine du tenant Auth0, quel service réseau est indispensable ?",
    "choix": [
     "Le DNS",
     "Le protocole SMTP",
@@ -169,14 +187,16 @@
    "reponses": [
     0
    ],
-   "explication": "traduit un nom de domaine en informations nécessaires à la connexion. Si le domaine du tenant ne peut pas être résolu, le navigateur ne peut pas joindre Auth0.",
+   "explication": "Le DNS traduit le nom du tenant ; sans résolution, le navigateur ne peut pas joindre Auth0.",
    "detail": "question 9",
+   "difficulte": 3,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (fin du QCM Auth0)."
   },
   {
    "id": "auth0-10",
-   "theme": "identite",
+   "theme": "auth0",
+   "famille": "identite-aaa",
    "type": "qcm",
    "enonce": "Quel protocole sécurise les échanges HTTPS entre le navigateur et Auth0 ?",
    "choix": [
@@ -188,14 +208,16 @@
    "reponses": [
     0
    ],
-   "explication": "HTTPS protège les échanges web en utilisant TLS. Le chiffrement protège les données en transit et la validation du certificat aide le client à vérifier l’identité du serveur.",
+   "explication": "HTTPS protège les échanges avec TLS.",
    "detail": "question 10",
+   "difficulte": 2,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (fin du QCM Auth0)."
   },
   {
    "id": "auth0-11",
-   "theme": "identite",
+   "theme": "auth0",
+   "famille": "identite-aaa",
    "type": "qcm",
    "enonce": "Quel port TCP est généralement utilisé pour joindre les endpoints Auth0 en HTTPS ?",
    "choix": [
@@ -207,18 +229,20 @@
    "reponses": [
     1
    ],
-   "explication": "Les endpoints Auth0 sont généralement joints en HTTPS sur le port TCP 443. Les règles de filtrage doivent être fondées sur les flux réellement requis.",
+   "explication": "HTTPS utilise le port TCP 443.",
    "detail": "question 11",
+   "difficulte": 2,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (fin du QCM Auth0)."
   },
   {
    "id": "auth0-12",
-   "theme": "identite",
+   "theme": "auth0",
+   "famille": "identite-aaa",
    "type": "qcm",
    "enonce": "Dans Auth0, un tenant désigne :",
    "choix": [
-    "Un espace logique de configuration de l’environnement Auth0",
+    "Un espace logique de configuration de l'environnement Auth0",
     "Une base MySQL obligatoire",
     "Un pare-feu physique",
     "Un SDK mobile"
@@ -226,16 +250,18 @@
    "reponses": [
     0
    ],
-   "explication": "Le tenant est l’espace logique dans lequel une organisation configure ses applications, connexions, paramètres d’authentification et réglages d’identité.",
+   "explication": "Le tenant est l'espace où une organisation configure applications, connexions et réglages d'identité.",
    "detail": "question 12",
+   "difficulte": 3,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (fin du QCM Auth0)."
   },
   {
    "id": "auth0-13",
-   "theme": "identite",
+   "theme": "auth0",
+   "famille": "identite-aaa",
    "type": "qcm",
-   "enonce": "Quel modèle d’autorisation attache les droits à des rôles, par exemple administrateur, éditeur ou lecteur ?",
+   "enonce": "Quel modèle d'autorisation attache les droits à des rôles, par exemple administrateur, éditeur ou lecteur ?",
    "choix": [
     "RBAC (Role-Based Access Control)",
     "DNS",
@@ -245,91 +271,100 @@
    "reponses": [
     0
    ],
-   "explication": "Le modèle RBAC (Role-Based Access Control) attache les droits à des rôles. Un utilisateur reçoit un rôle et hérite des permissions associées.",
+   "explication": "En RBAC, l'utilisateur reçoit un rôle et hérite de ses permissions.",
    "detail": "question 13",
+   "difficulte": 3,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (fin du QCM Auth0)."
   },
   {
    "id": "auth0-14",
-   "theme": "identite",
+   "theme": "auth0",
+   "famille": "identite-aaa",
    "type": "qcm",
-   "enonce": "Quelle est la principale différence entre l’IAM et le CIAM ?",
+   "enonce": "Quelle est la principale différence entre l'IAM et le CIAM ?",
    "choix": [
-    "L’IAM vise les utilisateurs internes d’une organisation ; le CIAM est orienté vers les utilisateurs externes comme les clients, prospects ou partenaires",
-    "L’IAM remplace OAuth 2.0 ; le CIAM remplace TLS",
-    "L’IAM ne concerne que le Wi-Fi ; le CIAM ne concerne que le DNS",
-    "L’IAM et le CIAM sont exactement identiques en tout point"
+    "L'IAM vise les utilisateurs internes d'une organisation ; le CIAM est orienté vers les utilisateurs externes comme les clients, prospects ou partenaires",
+    "L'IAM remplace OAuth 2.0 ; le CIAM remplace TLS",
+    "L'IAM ne concerne que le Wi-Fi ; le CIAM ne concerne que le DNS",
+    "L'IAM et le CIAM sont exactement identiques en tout point"
    ],
    "reponses": [
     0
    ],
-   "explication": "L’IAM désigne la gestion des identités et des accès pour les utilisateurs d’un système d’information. Le CIAM est une spécialisation orientée vers les utilisateurs externes : clients, prospects, partenaires ou abonnés.",
+   "explication": "Le CIAM est une spécialisation de l'IAM pour les utilisateurs externes.",
    "detail": "question 14",
+   "difficulte": 4,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (fin du QCM Auth0)."
   },
   {
    "id": "auth0-15",
-   "theme": "identite",
+   "theme": "auth0",
+   "famille": "identite-aaa",
    "type": "qcm",
-   "enonce": "Dans le processus d’authentification avec Auth0, que fait l’application après avoir reçu le code d’autorisation ?",
+   "enonce": "Dans le processus d'authentification avec Auth0, que fait l'application après avoir reçu le code d'autorisation ?",
    "choix": [
     "Elle échange ce code contre des jetons via un appel HTTPS sécurisé",
     "Elle désactive TLS",
     "Elle supprime le tenant",
-    "Elle modifie directement le mot de passe de l’utilisateur"
+    "Elle modifie directement le mot de passe de l'utilisateur"
    ],
    "reponses": [
     0
    ],
-   "explication": "Dans le flux OAuth 2.0 / OIDC, l’application reçoit un code d’autorisation temporaire, puis l’échange contre des jetons via un appel HTTPS sécurisé, souvent vers l’endpoint /oauth/token.",
+   "explication": "Le code temporaire est échangé contre des jetons, souvent via /oauth/token.",
    "detail": "question 15",
+   "difficulte": 3,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (fin du QCM Auth0)."
   },
   {
    "id": "auth0-16",
-   "theme": "identite",
+   "theme": "auth0",
+   "famille": "identite-aaa",
    "type": "qcm",
-   "enonce": "Parmi les inconvénients d’Auth0, lequel est directement lié à son fonctionnement en SaaS ?",
+   "enonce": "Parmi les inconvénients d'Auth0, lequel est directement lié à son fonctionnement en SaaS ?",
    "choix": [
-    "Une indisponibilité du lien Internet ou du service peut empêcher l’authentification, sans mode dégradé hors ligne par défaut",
+    "Une indisponibilité du lien Internet ou du service peut empêcher l'authentification, sans mode dégradé hors ligne par défaut",
     "Auth0 ne prend pas en charge OAuth 2.0",
-    "Auth0 ne permet pas d’utiliser le MFA",
+    "Auth0 ne permet pas d'utiliser le MFA",
     "Auth0 ne fournit aucun journal"
    ],
    "reponses": [
     0
    ],
-   "explication": "Auth0 étant un service SaaS, une indisponibilité du lien Internet ou du service luimême peut empêcher l’authentification. Contrairement à un annuaire LDAP local, il n’existe pas de mode dégradé hors ligne par défaut.",
+   "explication": "Contrairement à un annuaire LDAP local, pas de mode dégradé hors ligne par défaut.",
    "detail": "question 16",
+   "difficulte": 3,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (fin du QCM Auth0)."
   },
   {
    "id": "auth0-17",
-   "theme": "identite",
+   "theme": "auth0",
+   "famille": "identite-aaa",
    "type": "qcm",
-   "enonce": "Parmi les avantages d’Auth0, lequel concerne l’exploitation ?",
+   "enonce": "Parmi les avantages d'Auth0, lequel concerne l'exploitation ?",
    "choix": [
-    "L’équipe réseau n’a pas de serveur d’authentification à dimensionner ni de correctif de sécurité à déployer",
-    "Auth0 oblige à développer tous les protocoles d’authentification soi-même",
+    "L'équipe réseau n'a pas de serveur d'authentification à dimensionner ni de correctif de sécurité à déployer",
+    "Auth0 oblige à développer tous les protocoles d'authentification soi-même",
     "Auth0 supprime la nécessité de vérifier les jetons côté API",
-    "Auth0 interdit l’usage de domaines personnalisés"
+    "Auth0 interdit l'usage de domaines personnalisés"
    ],
    "reponses": [
     0
    ],
-   "explication": "L’un des avantages d’Auth0 est l’exploitation déléguée à l’éditeur : l’équipe réseau n’a pas de serveur d’authentification à dimensionner ni de correctif de sécurité à déployer.",
+   "explication": "L'exploitation est déléguée à l'éditeur.",
    "detail": "question 17",
-   "ordreFixe": true,
+   "difficulte": 4,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (fin du QCM Auth0)."
   },
   {
    "id": "auth0-18",
-   "theme": "identite",
+   "theme": "auth0",
+   "famille": "identite-aaa",
    "type": "qcm",
    "enonce": "Quelle mesure de protection offerte par Auth0 permet de vérifier si un mot de passe utilisé figure dans des bases de données de fuites connues ?",
    "choix": [
@@ -341,18 +376,20 @@
    "reponses": [
     0
    ],
-   "explication": "Auth0 vérifie si les mots de passe des utilisateurs figurent dans des bases de données de fuites connues. Le cas échéant, l’utilisateur est invité à changer son mot de passe ou une MFA peut être imposée.",
+   "explication": "Si le mot de passe a fuité, l'utilisateur doit le changer ou une MFA peut être imposée.",
    "detail": "question 18",
+   "difficulte": 3,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (fin du QCM Auth0)."
   },
   {
    "id": "auth0-19",
-   "theme": "identite",
+   "theme": "auth0",
+   "famille": "identite-aaa",
    "type": "qcm",
-   "enonce": "Quelle mesure de protection d’Auth0 déclenche une vérification supplémentaire uniquement lorsque la connexion paraît suspecte ?",
+   "enonce": "Quelle mesure de protection d'Auth0 déclenche une vérification supplémentaire uniquement lorsque la connexion paraît suspecte ?",
    "choix": [
-    "L’Adaptive MFA",
+    "L'Adaptive MFA",
     "Le protocole SMTP",
     "Le protocole ICMP",
     "La désactivation de TLS"
@@ -360,18 +397,20 @@
    "reponses": [
     0
    ],
-   "explication": "déclenche une vérification supplémentaire uniquement lorsque la connexion paraît suspecte, par exemple depuis un nouvel appareil ou une localisation inhabituelle.",
+   "explication": "L'Adaptive MFA ne demande un facteur en plus que si la connexion est suspecte (nouvel appareil, lieu inhabituel).",
    "detail": "question 19",
+   "difficulte": 3,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (fin du QCM Auth0)."
   },
   {
    "id": "auth0-20",
-   "theme": "identite",
+   "theme": "auth0",
+   "famille": "identite-aaa",
    "type": "qcm",
-   "enonce": "Parmi les inconvénients d’Auth0, lequel concerne la sortie de la plateforme ?",
+   "enonce": "Parmi les inconvénients d'Auth0, lequel concerne la sortie de la plateforme ?",
    "choix": [
-    "La migration peut être lourde, car les flux, règles, Actions et mécanismes d’extension sont propres à la plateforme",
+    "La migration peut être lourde, car les flux, règles, Actions et mécanismes d'extension sont propres à la plateforme",
     "Auth0 ne permet aucune journalisation",
     "Auth0 ne prend pas en charge les JWT",
     "Auth0 ne peut pas utiliser de certificat TLS"
@@ -379,10 +418,11 @@
    "reponses": [
     0
    ],
-   "explication": "La migration hors d’Auth0 peut être lourde, car les flux, règles, Actions et mécanismes d’extension sont propres à la plateforme. L’architecture propriétaire et les mécanismes d’extension rendent la migration techniquement complexe.",
+   "explication": "Les mécanismes propres à Auth0 rendent la migration techniquement complexe.",
    "detail": "question 20",
+   "difficulte": 3,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (fin du QCM Auth0)."
   }
  ]
 }

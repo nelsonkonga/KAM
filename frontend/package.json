@@ -7,6 +7,7 @@
     "build": "vite build",
     "preview": "vite preview --host 127.0.0.1",
     "test": "node scripts/check-i18n.mjs && node --test src/revise/logic/*.test.js src/revise/*.test.js src/inboxView.test.js src/forms.test.js",
+    "pack:build": "node ../tools/build-admin-reseau.mjs",
     "pack:validate": "node scripts/pack-validate.mjs"
   },
   "dependencies": {

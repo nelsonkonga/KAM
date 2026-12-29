@@ -52,30 +52,51 @@ function fillFiche(fiche, items) {
   return { ...fiche, contenu: body }
 }
 
+function toolIdFromSource(source) {
+  return String(source?.id || '').replace(/^expose-/, '')
+}
+
 export function presentPack(pack) {
   if (!pack) return pack
   const sources = pack.sources || []
+  const knownThemes = new Set((pack.themes || []).map((theme) => theme.id))
   const items = (pack.items || []).map((item) => {
     const source = sources.find((row) => row.id === item.source)
-    if (source?.categorie === 'expose') return { ...item, theme: source.id, courseTheme: item.theme }
+    if (source?.categorie === 'expose') {
+      const toolId = toolIdFromSource(source)
+      const current = (pack.themes || []).find((theme) => theme.id === item.theme)
+      const keep = knownThemes.has(item.theme) && current?.categorie !== 'famille' && item.theme !== source.famille
+      const theme = keep ? item.theme : (knownThemes.has(toolId) ? toolId : toolId || source.id)
+      return { ...item, theme, famille: item.famille || source.famille, courseTheme: item.theme }
+    }
     return { ...item }
   })
   const fiches = (pack.fiches || []).map((fiche) => fillFiche(fiche, items))
   const filled = { ...pack, items, fiches }
-  const exposeThemes = sources
-    .filter((source) => source.categorie === 'expose')
-    .map((source) => ({
-      id: source.id,
-      titre: exposeTitle(source),
-      parent: null,
-      poids: (source.ordre_officiel || []).length || 10,
-      icone: 'school',
-      description: descriptionFor(filled, source),
-      categorie: 'expose',
+  const existingExpose = (pack.themes || []).filter((theme) => theme.categorie === 'expose' || theme.parent)
+  const exposeThemes = existingExpose.length
+    ? existingExpose.map((theme) => ({
+      ...theme,
+      titre: theme.titre || exposeTitle({ titre: theme.id }),
+      description: theme.description || descriptionFor(filled, sources.find((source) => toolIdFromSource(source) === theme.id)),
+      categorie: theme.categorie || 'expose',
     }))
+    : sources
+      .filter((source) => source.categorie === 'expose')
+      .map((source) => ({
+        id: toolIdFromSource(source) || source.id,
+        titre: exposeTitle(source),
+        parent: source.famille || null,
+        poids: (source.ordre_officiel || []).length || 10,
+        icone: 'school',
+        description: descriptionFor(filled, source),
+        categorie: 'expose',
+        famille: source.famille,
+      }))
+  const families = (pack.themes || []).filter((theme) => theme.categorie === 'famille')
   const used = new Set(items.map((item) => item.theme))
-  const rest = (pack.themes || []).filter((theme) => used.has(theme.id) && !exposeThemes.some((row) => row.id === theme.id))
-  const themes = [...exposeThemes, ...rest].map((theme) => ({
+  const rest = (pack.themes || []).filter((theme) => used.has(theme.id) && !exposeThemes.some((row) => row.id === theme.id) && theme.categorie !== 'famille')
+  const themes = [...families, ...exposeThemes, ...rest].map((theme) => ({
     ...theme,
     sources: [...new Set(items.filter((item) => item.theme === theme.id).map((item) => item.source).filter(Boolean))],
   }))
@@ -89,4 +110,17 @@ export function papersByYear(pack) {
     year,
     papers: sources.filter((source) => source.annee === year),
   }))
+}
+
+export function familyThemes(pack) {
+  return (pack?.themes || []).filter((theme) => theme.categorie === 'famille')
+}
+
+export function toolThemes(pack, familyId) {
+  return (pack?.themes || []).filter((theme) => {
+    if (theme.categorie !== 'expose' && !theme.parent) return false
+    if (theme.categorie === 'famille') return false
+    if (familyId) return theme.parent === familyId
+    return theme.categorie === 'expose' || Boolean(theme.parent)
+  })
 }

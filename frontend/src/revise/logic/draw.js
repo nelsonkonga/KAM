@@ -9,13 +9,14 @@ export function shuffle(list, rng = Math.random) {
 
 export function shuffleChoices(item, rng = Math.random) {
   if (item.type !== 'qcm' || item.ordre_fixe) return item
-  const order = item.choix.map((_, i) => i)
-  const shuffled = shuffle(order, rng)
+  const origin = item.choixOrigine || item.choix
+  const order = shuffle(origin.map((_, i) => String(i)), rng)
   return {
     ...item,
-    choix: shuffled.map((i) => item.choix[i]),
-    reponses: (item.reponses || []).map((r) => shuffled.indexOf(r)),
-    _map: shuffled,
+    choixOrigine: origin,
+    choixIds: order,
+    choix: order.map((id) => origin[Number(id)]),
+    reponses: item.reponses,
   }
 }
 
@@ -23,9 +24,10 @@ export function missedResult(result) {
   return result === 'incorrect' || result === 'again'
 }
 
-export function pickPractice(items, { theme, source, unseenFirst = true, missedIds = new Set(), seenIds = new Set(), dueIds = new Set(), count = 10, rng = Math.random } = {}) {
+export function pickPractice(items, { theme, family, source, unseenFirst = true, missedIds = new Set(), seenIds = new Set(), dueIds = new Set(), count = 10, rng = Math.random } = {}) {
   let pool = items.filter((item) => item.type !== 'flashcard')
   if (theme) pool = pool.filter((item) => item.theme === theme)
+  if (family) pool = pool.filter((item) => item.famille === family || item.theme === family)
   if (source) pool = pool.filter((item) => item.source === source)
   const due = pool.filter((item) => dueIds.has(item.id))
   const missed = pool.filter((item) => missedIds.has(item.id) && !dueIds.has(item.id))

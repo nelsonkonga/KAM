@@ -2,30 +2,33 @@
  "titre": "Exposé FreeRADIUS",
  "categorie": "expose",
  "annee": 2026,
+ "famille": "identite-aaa",
  "questions": [
   {
    "id": "freeradius-01",
-   "theme": "identite",
+   "theme": "freeradius",
+   "famille": "identite-aaa",
    "type": "qcm",
    "enonce": "Quel est le rôle principal de FreeRADIUS dans un réseau ?",
    "choix": [
     "Créer le réseau Wi-Fi et réparer les équipements.",
-    "Centraliser la vérification des connexions et la décision d’accès des utilisateurs.",
+    "Centraliser la vérification des connexions et la décision d'accès des utilisateurs.",
     "Remplacer tous les équipements réseau.",
-    "Fournir directement l’accès à Internet."
+    "Fournir directement l'accès à Internet."
    ],
    "reponses": [
     1
    ],
-   "explication": "FreeRADIUS centralise la vérification des demandes de connexion et les décisions d’accès.",
+   "explication": "FreeRADIUS centralise la vérification des demandes de connexion et les décisions d'accès.",
    "detail": "question 1",
-   "ordreFixe": true,
+   "difficulte": 3,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (fin du QCM FreeRADIUS)."
   },
   {
    "id": "freeradius-02",
-   "theme": "identite",
+   "theme": "freeradius",
+   "famille": "identite-aaa",
    "type": "qcm",
    "enonce": "Que signifie AAA ?",
    "choix": [
@@ -37,355 +40,389 @@
    "reponses": [
     0
    ],
-   "explication": "AAA signifie authentification, autorisation et comptabilisation.",
+   "explication": "AAA = authentification, autorisation et comptabilisation (accounting).",
    "detail": "question 2",
+   "difficulte": 3,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (fin du QCM FreeRADIUS)."
   },
   {
    "id": "freeradius-03",
-   "theme": "identite",
+   "theme": "freeradius",
+   "famille": "identite-aaa",
    "type": "qcm",
-   "enonce": "Que cherche-t-on à vérifier lors de l’authentification ?",
+   "enonce": "Que cherche-t-on à vérifier lors de l'authentification ?",
    "choix": [
     "La quantité de données consommées.",
-    "Les droits accordés à l’utilisateur.",
-    "L’identité de la personne qui demande l’accès.",
+    "Les droits accordés à l'utilisateur.",
+    "L'identité de la personne qui demande l'accès.",
     "La marque de son équipement."
    ],
    "reponses": [
     2
    ],
-   "explication": "L’authentification sert à vérifier l’identité de la personne qui demande l’accès.",
+   "explication": "L'authentification vérifie l'identité de celui qui demande l'accès.",
    "detail": "question 3",
+   "difficulte": 3,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (fin du QCM FreeRADIUS)."
   },
   {
    "id": "freeradius-04",
-   "theme": "identite",
+   "theme": "freeradius",
+   "famille": "identite-aaa",
    "type": "qcm",
-   "enonce": "À quelle question répond principalement l’autorisation ?",
+   "enonce": "À quelle question répond principalement l'autorisation ?",
    "choix": [
-    "Quelle est l’identité de l’utilisateur ?",
-    "Combien de données l’utilisateur a-t-il consommées ?",
+    "Quelle est l'identité de l'utilisateur ?",
+    "Combien de données l'utilisateur a-t-il consommées ?",
     "Quel équipement est le plus rapide ?",
-    "À quelles ressources ou actions l’utilisateur a-t-il droit ?"
+    "À quelles ressources ou actions l'utilisateur a-t-il droit ?"
    ],
    "reponses": [
     3
    ],
-   "explication": "L’autorisation détermine les ressources et les actions permises à l’utilisateur.",
+   "explication": "L'autorisation détermine les ressources et actions permises.",
    "detail": "question 4",
+   "difficulte": 3,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (fin du QCM FreeRADIUS)."
   },
   {
    "id": "freeradius-05",
-   "theme": "identite",
+   "theme": "freeradius",
+   "famille": "identite-aaa",
    "type": "qcm",
    "enonce": "À quoi sert la comptabilisation ?",
    "choix": [
-    "À vérifier l’identité avant la connexion.",
-    "À garder des informations sur la session et l’utilisation du réseau.",
+    "À vérifier l'identité avant la connexion.",
+    "À garder des informations sur la session et l'utilisation du réseau.",
     "À attribuer un mot de passe à chaque équipement.",
     "À remplacer le serveur RADIUS."
    ],
    "reponses": [
     1
    ],
-   "explication": "La comptabilisation garde des informations sur les sessions et l’utilisation du réseau.",
+   "explication": "La comptabilisation garde des informations sur les sessions et l'utilisation du réseau.",
    "detail": "question 5",
+   "difficulte": 3,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (fin du QCM FreeRADIUS)."
   },
   {
    "id": "freeradius-06",
-   "theme": "identite",
+   "theme": "freeradius",
+   "famille": "identite-aaa",
    "type": "qcm",
-   "enonce": "Dans une connexion RADIUS, qu’est-ce que le NAS ?",
+   "enonce": "Dans une connexion RADIUS, qu'est-ce que le NAS ?",
    "choix": [
-    "Le mot de passe de l’utilisateur.",
+    "Le mot de passe de l'utilisateur.",
     "La base de données qui contient tous les comptes.",
-    "L’équipement d’accès qui relaie la demande entre l’utilisateur et le serveur.",
-    "Un type de réponse indiquant que l’accès est refusé."
+    "L'équipement d'accès qui relaie la demande entre l'utilisateur et le serveur.",
+    "Un type de réponse indiquant que l'accès est refusé."
    ],
    "reponses": [
     2
    ],
-   "explication": "Le NAS est l’équipement d’accès qui relaie la demande de l’utilisateur vers le serveur.",
+   "explication": "Le NAS (Network Access Server) est l'équipement d'accès qui relaie la demande vers le serveur.",
    "detail": "question 6",
-   "ordreFixe": true,
+   "difficulte": 3,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (fin du QCM FreeRADIUS)."
   },
   {
    "id": "freeradius-07",
-   "theme": "identite",
+   "theme": "freeradius",
+   "famille": "identite-aaa",
    "type": "qcm",
-   "enonce": "Que fait principalement le serveur FreeRADIUS lorsqu’il reçoit une demande ?",
+   "enonce": "Que fait principalement le serveur FreeRADIUS lorsqu'il reçoit une demande ?",
    "choix": [
     "Il examine les informations reçues et renvoie une décision au NAS.",
-    "Il remplace l’équipement d’accès.",
-    "Il choisit lui-même le site Web que l’utilisateur doit visiter.",
+    "Il remplace l'équipement d'accès.",
+    "Il choisit lui-même le site Web que l'utilisateur doit visiter.",
     "Il enregistre uniquement les pannes électriques."
    ],
    "reponses": [
     0
    ],
-   "explication": "FreeRADIUS examine les informations reçues, puis renvoie sa décision au NAS.",
+   "explication": "Il examine la demande puis renvoie sa décision au NAS.",
    "detail": "question 7",
+   "difficulte": 3,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (fin du QCM FreeRADIUS)."
   },
   {
    "id": "freeradius-08",
-   "theme": "identite",
+   "theme": "freeradius",
+   "famille": "identite-aaa",
    "type": "qcm",
-   "enonce": "Quel est le déroulement général d’une demande d’accès ?",
+   "enonce": "Quel est le déroulement général d'une demande d'accès ?",
    "choix": [
-    "Le serveur demande d’abord à l’utilisateur de configurer le routeur.",
-    "La base de données ouvre directement la connexion sans équipement d’accès.",
-    "L’utilisateur contacte le serveur RADIUS sans passer par aucun équipement.",
-    "L’utilisateur passe par un équipement d’accès, qui transmet la demande au serveur et reçoit sa réponse."
+    "Le serveur demande d'abord à l'utilisateur de configurer le routeur.",
+    "La base de données ouvre directement la connexion sans équipement d'accès.",
+    "L'utilisateur contacte le serveur RADIUS sans passer par aucun équipement.",
+    "L'utilisateur passe par un équipement d'accès, qui transmet la demande au serveur et reçoit sa réponse."
    ],
    "reponses": [
     3
    ],
-   "explication": "La demande passe par l’équipement d’accès, qui l’envoie au serveur et reçoit ensuite sa réponse.",
+   "explication": "La demande passe par l'équipement d'accès, qui l'envoie au serveur et reçoit sa réponse.",
    "detail": "question 8",
+   "difficulte": 4,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (fin du QCM FreeRADIUS)."
   },
   {
    "id": "freeradius-09",
-   "theme": "identite",
+   "theme": "freeradius",
+   "famille": "identite-aaa",
    "type": "qcm",
    "enonce": "Que signifie une réponse Access-Accept ?",
    "choix": [
     "Le serveur est arrêté.",
-    "L’accès est accepté, et l’équipement d’accès peut appliquer la réponse.",
+    "L'accès est accepté, et l'équipement d'accès peut appliquer la réponse.",
     "La session est terminée.",
     "Le serveur demande toujours un nouveau mot de passe."
    ],
    "reponses": [
     1
    ],
-   "explication": "Access-Accept signifie que le serveur accepte la demande d’accès.",
+   "explication": "Access-Accept : le serveur accepte la demande d'accès.",
    "detail": "question 9",
+   "difficulte": 3,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (fin du QCM FreeRADIUS)."
   },
   {
    "id": "freeradius-10",
-   "theme": "identite",
+   "theme": "freeradius",
+   "famille": "identite-aaa",
    "type": "qcm",
    "enonce": "Que signifie une réponse Access-Reject ?",
    "choix": [
     "La connexion est automatiquement prolongée.",
-    "L’utilisateur est invité à consulter ses statistiques.",
-    "L’accès est refusé.",
+    "L'utilisateur est invité à consulter ses statistiques.",
+    "L'accès est refusé.",
     "Le NAS est devenu le serveur."
    ],
    "reponses": [
     2
    ],
-   "explication": "Access-Reject signifie que la demande d’accès est refusée.",
+   "explication": "Access-Reject : la demande d'accès est refusée.",
    "detail": "question 10",
+   "difficulte": 3,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (fin du QCM FreeRADIUS)."
   },
   {
    "id": "freeradius-11",
-   "theme": "identite",
+   "theme": "freeradius",
+   "famille": "identite-aaa",
    "type": "qcm",
    "enonce": "Pourquoi le serveur peut-il demander des informations supplémentaires avant de répondre ?",
    "choix": [
-    "Parce qu’il lui manque un élément pour terminer la vérification.",
+    "Parce qu'il lui manque un élément pour terminer la vérification.",
     "Parce que la comptabilisation est toujours désactivée.",
-    "Parce que l’équipement d’accès ne peut pas envoyer de demande.",
-    "Parce qu’il veut remplacer la base de données."
+    "Parce que l'équipement d'accès ne peut pas envoyer de demande.",
+    "Parce qu'il veut remplacer la base de données."
    ],
    "reponses": [
     0
    ],
-   "explication": "Le serveur peut demander une information supplémentaire lorsqu’il ne peut pas encore terminer sa vérification.",
+   "explication": "C'est l'Access-Challenge : le serveur demande une information supplémentaire quand il ne peut pas encore terminer la vérification.",
    "detail": "question 11",
+   "difficulte": 3,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (fin du QCM FreeRADIUS)."
   },
   {
    "id": "freeradius-12",
-   "theme": "identite",
+   "theme": "freeradius",
+   "famille": "identite-aaa",
    "type": "qcm",
    "enonce": "Quelles informations la comptabilisation peut-elle aider à suivre ?",
    "choix": [
-    "Le contenu de chaque message privé de l’utilisateur.",
+    "Le contenu de chaque message privé de l'utilisateur.",
     "La marque de tous les appareils du réseau.",
     "Les pages Web exactes consultées par chaque utilisateur.",
-    "Le début et la fin d’une session, sa durée et les volumes échangés."
+    "Le début et la fin d'une session, sa durée et les volumes échangés."
    ],
    "reponses": [
     3
    ],
-   "explication": "La comptabilisation peut suivre le début et la fin d’une session, sa durée et les volumes échangés.",
+   "explication": "Début, fin, durée de session et volumes échangés.",
    "detail": "question 12",
-   "ordreFixe": true,
+   "difficulte": 3,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (fin du QCM FreeRADIUS)."
   },
   {
    "id": "freeradius-13",
-   "theme": "identite",
+   "theme": "freeradius",
+   "famille": "identite-aaa",
    "type": "qcm",
    "enonce": "La comptabilisation RADIUS donne-t-elle automatiquement la liste détaillée des sites visités ?",
    "choix": [
-    "Oui, chaque site est enregistré dans la réponse d’authentification.",
-    "Oui, mais seulement si l’utilisateur est administrateur.",
+    "Oui, chaque site est enregistré dans la réponse d'authentification.",
+    "Oui, mais seulement si l'utilisateur est administrateur.",
     "Non, elle donne surtout des informations résumées sur la session.",
     "Non, car RADIUS ne peut jamais suivre une session."
    ],
    "reponses": [
     2
    ],
-   "explication": "La comptabilisation fournit surtout un résumé de session, pas la liste détaillée des sites visités.",
+   "explication": "Elle fournit un résumé de session, pas la liste des sites visités.",
    "detail": "question 13",
+   "difficulte": 4,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (fin du QCM FreeRADIUS)."
   },
   {
    "id": "freeradius-14",
-   "theme": "identite",
+   "theme": "freeradius",
+   "famille": "identite-aaa",
    "type": "qcm",
-   "enonce": "Quel est l’avantage principal de centraliser les comptes ?",
+   "enonce": "Quel est l'avantage principal de centraliser les comptes ?",
    "choix": [
     "Chaque équipement utilise un mot de passe différent pour la même personne.",
     "Une modification de compte peut être faite en un seul endroit et appliquée de façon cohérente.",
-    "Il n’est plus nécessaire de vérifier l’identité des utilisateurs.",
-    "Les utilisateurs n’ont plus besoin d’équipement d’accès."
+    "Il n'est plus nécessaire de vérifier l'identité des utilisateurs.",
+    "Les utilisateurs n'ont plus besoin d'équipement d'accès."
    ],
    "reponses": [
     1
    ],
-   "explication": "Avec des comptes centralisés, une modification peut être faite en un seul endroit et appliquée de façon cohérente.",
+   "explication": "Une modification faite en un seul endroit s'applique partout de façon cohérente.",
    "detail": "question 14",
+   "difficulte": 4,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (fin du QCM FreeRADIUS)."
   },
   {
    "id": "freeradius-15",
-   "theme": "identite",
+   "theme": "freeradius",
+   "famille": "identite-aaa",
    "type": "qcm",
    "enonce": "À quoi sert une base de données ou un annuaire utilisé par FreeRADIUS ?",
    "choix": [
     "À stocker des informations sur les utilisateurs que FreeRADIUS peut consulter.",
-    "À décider seul de toutes les règles d’accès, sans serveur.",
+    "À décider seul de toutes les règles d'accès, sans serveur.",
     "À remplacer le NAS dans le réseau.",
     "À mesurer la vitesse de chaque câble."
    ],
    "reponses": [
     0
    ],
-   "explication": "Une base de données ou un annuaire stocke les informations que FreeRADIUS peut consulter.",
+   "explication": "La base ou l'annuaire stocke les informations que FreeRADIUS consulte.",
    "detail": "question 15",
+   "difficulte": 3,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (fin du QCM FreeRADIUS)."
   },
   {
    "id": "freeradius-16",
-   "theme": "identite",
+   "theme": "freeradius",
+   "famille": "identite-aaa",
    "type": "qcm",
    "enonce": "À quoi sert le secret partagé entre le NAS et le serveur ?",
    "choix": [
     "À donner le même mot de passe à tous les utilisateurs.",
     "À créer un réseau Wi-Fi.",
     "À aider à authentifier les échanges entre le NAS et le serveur et à protéger certains attributs ; il doit rester confidentiel.",
-    "À mesurer la durée d’une session."
+    "À mesurer la durée d'une session."
    ],
    "reponses": [
     2
    ],
-   "explication": "Le secret partagé contribue à authentifier les échanges entre le NAS et le serveur et à protéger certains attributs.",
+   "explication": "Le secret partagé authentifie les échanges NAS ↔ serveur et protège certains attributs.",
    "detail": "question 16",
-   "ordreFixe": true,
+   "difficulte": 3,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (fin du QCM FreeRADIUS)."
   },
   {
    "id": "freeradius-17",
-   "theme": "identite",
+   "theme": "freeradius",
+   "famille": "identite-aaa",
    "type": "qcm",
    "enonce": "Faut-il toujours utiliser les trois fonctions AAA ensemble ?",
    "choix": [
     "Oui, elles doivent toujours être activées simultanément.",
-    "Non, une organisation peut utiliser l’authentification et l’autorisation sans activer la comptabilisation.",
+    "Non, une organisation peut utiliser l'authentification et l'autorisation sans activer la comptabilisation.",
     "Non, mais seule la comptabilisation peut être utilisée.",
     "Oui, sinon FreeRADIUS ne peut pas répondre."
    ],
    "reponses": [
     1
    ],
-   "explication": "Les trois fonctions AAA ne sont pas toujours obligatoires ensemble ; la comptabilisation peut être omise selon les besoins.",
+   "explication": "La comptabilisation peut être omise selon les besoins.",
    "detail": "question 17",
+   "difficulte": 3,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (fin du QCM FreeRADIUS)."
   },
   {
    "id": "freeradius-18",
-   "theme": "identite",
+   "theme": "freeradius",
+   "famille": "identite-aaa",
    "type": "qcm",
-   "enonce": "Qui applique concrètement la décision d’accès renvoyée par le serveur ?",
+   "enonce": "Qui applique concrètement la décision d'accès renvoyée par le serveur ?",
    "choix": [
-    "L’utilisateur lui-même.",
+    "L'utilisateur lui-même.",
     "La base de données uniquement.",
-    "Le serveur RADIUS, en modifiant directement l’appareil de l’utilisateur.",
-    "L’équipement d’accès, par exemple le point d’accès ou le commutateur."
+    "Le serveur RADIUS, en modifiant directement l'appareil de l'utilisateur.",
+    "L'équipement d'accès, par exemple le point d'accès ou le commutateur."
    ],
    "reponses": [
     3
    ],
-   "explication": "C’est l’équipement d’accès, comme le point d’accès Wi-Fi ou le commutateur, qui applique la décision.",
+   "explication": "C'est l'équipement d'accès (point d'accès, commutateur) qui applique la décision.",
    "detail": "question 18",
+   "difficulte": 3,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (fin du QCM FreeRADIUS)."
   },
   {
    "id": "freeradius-19",
-   "theme": "identite",
+   "theme": "freeradius",
+   "famille": "identite-aaa",
    "type": "qcm",
    "enonce": "Le serveur RADIUS peut-il demander au NAS des renseignements supplémentaires après avoir reçu sa demande ?",
    "choix": [
     "Non, il doit décider à partir des informations contenues dans la demande reçue.",
-    "Oui, il peut interroger le NAS autant de fois qu’il le souhaite.",
+    "Oui, il peut interroger le NAS autant de fois qu'il le souhaite.",
     "Oui, mais seulement après la fin de la session.",
     "Non, parce que le NAS ne communique jamais avec le serveur."
    ],
    "reponses": [
     0
    ],
-   "explication": "Le serveur prend sa décision à partir des informations reçues et ne peut pas demander de précisions supplémentaires au NAS.",
+   "explication": "Corrigé des étudiants : le serveur décide à partir des informations reçues. Attention : avec Access-Challenge, le serveur peut demander une information en plus (voir Q11) ; la réponse dépend donc de l'interprétation. Corrigé des étudiants conservé, mais douteux : il contredit la Q11 (Access-Challenge permet au serveur de demander une information supplémentaire via le NAS).",
    "detail": "question 19",
-   "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "difficulte": 4,
+   "corrige_statut": "discute",
+   "corrige_justification": "Corrigé des étudiants conservé, mais douteux : il contredit la Q11 (Access-Challenge permet au serveur de demander une information supplémentaire via le NAS)."
   },
   {
    "id": "freeradius-20",
-   "theme": "identite",
+   "theme": "freeradius",
+   "famille": "identite-aaa",
    "type": "qcm",
    "enonce": "Lequel de ces équipements peut jouer le rôle de NAS ?",
    "choix": [
-    "Un annuaire d’utilisateurs uniquement.",
+    "Un annuaire d'utilisateurs uniquement.",
     "Un logiciel de traitement de texte.",
-    "Un écran d’ordinateur.",
-    "Un point d’accès Wi-Fi, un commutateur ou un concentrateur VPN."
+    "Un écran d'ordinateur.",
+    "Un point d'accès Wi-Fi, un commutateur ou un concentrateur VPN."
    ],
    "reponses": [
     3
    ],
-   "explication": "Un point d’accès Wi-Fi, un commutateur ou un concentrateur VPN peut jouer le rôle de NAS.",
+   "explication": "Point d'accès Wi-Fi, commutateur ou concentrateur VPN peuvent être des NAS.",
    "detail": "question 20",
+   "difficulte": 3,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (fin du QCM FreeRADIUS)."
   }
  ]
 }

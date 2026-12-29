@@ -2,10 +2,12 @@
  "titre": "Exposé Graylog",
  "categorie": "expose",
  "annee": 2026,
+ "famille": "supervision",
  "questions": [
   {
    "id": "graylog-01",
-   "theme": "supervision",
+   "theme": "graylog",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "Sous quelle licence Graylog Open est-il publié depuis la version 4.0 ?",
    "choix": [
@@ -17,14 +19,18 @@
    "reponses": [
     1
    ],
-   "explication": "Avant la version 4.0, Graylog était sous licence GPLv3.",
-   "detail": "question 1"
+   "explication": "Depuis la version 4.0, Graylog Open est sous licence SSPL ; avant, il était sous GPLv3.",
+   "detail": "question 1",
+   "difficulte": 2,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (QCM Graylog)."
   },
   {
    "id": "graylog-02",
-   "theme": "supervision",
+   "theme": "graylog",
+   "famille": "supervision",
    "type": "qcm",
-   "enonce": "Quelle édition de Graylog est gratuite et s’installe sur ses propres serveurs ?",
+   "enonce": "Quelle édition de Graylog est gratuite et s'installe sur ses propres serveurs ?",
    "choix": [
     "Graylog Enterprise",
     "Graylog Cloud",
@@ -34,31 +40,39 @@
    "reponses": [
     3
    ],
-   "explication": "est l’édition gratuite et auto-hébergée ; les autres éditions sont commerciales.",
-   "detail": "question 2"
+   "explication": "Graylog Open est l'édition gratuite et auto-hébergée ; les autres sont commerciales.",
+   "detail": "question 2",
+   "difficulte": 2,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (QCM Graylog)."
   },
   {
    "id": "graylog-03",
-   "theme": "supervision",
+   "theme": "graylog",
+   "famille": "supervision",
    "type": "qcm",
-   "enonce": "Qu’est-ce qui caractérise Graylog Cloud ?",
+   "enonce": "Qu'est-ce qui caractérise Graylog Cloud ?",
    "choix": [
-    "C’est une version gratuite sous licence GPLv3",
-    "Graylog est hébergé et maintenu par l’éditeur",
-    "C’est un module réservé aux règles Sigma",
-    "C’est un outil de sauvegarde de MongoDB"
+    "C'est une version gratuite sous licence GPLv3",
+    "Graylog est hébergé et maintenu par l'éditeur",
+    "C'est un module réservé aux règles Sigma",
+    "C'est un outil de sauvegarde de MongoDB"
    ],
    "reponses": [
     1
    ],
-   "explication": "Il n’y a aucun serveur Graylog à installer ni à gérer soi-même.",
-   "detail": "question 3"
+   "explication": "Avec Graylog Cloud, il n'y a aucun serveur Graylog à installer ni à gérer soi-même.",
+   "detail": "question 3",
+   "difficulte": 3,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (QCM Graylog)."
   },
   {
    "id": "graylog-04",
-   "theme": "supervision",
+   "theme": "graylog",
+   "famille": "supervision",
    "type": "qcm",
-   "enonce": "Une alerte se déclenche après plus de cinq « Failed password » en cinq minutes depuis la même IP. De quel cas d’usage s’agit-il ?",
+   "enonce": "Une alerte se déclenche après plus de cinq « Failed password » en cinq minutes depuis la même IP. De quel cas d'usage s'agit-il ?",
    "choix": [
     "Supervision",
     "Dépannage",
@@ -69,11 +83,15 @@
     2
    ],
    "explication": "Ce motif révèle une tentative de force brute, ce qui relève de la sécurité.",
-   "detail": "question 4"
+   "detail": "question 4",
+   "difficulte": 3,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (QCM Graylog)."
   },
   {
    "id": "graylog-05",
-   "theme": "supervision",
+   "theme": "graylog",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "Parmi les trois composants de l'architecture de Graylog, lequel stocke et indexe les messages de logs ?",
    "choix": [
@@ -85,12 +103,16 @@
    "reponses": [
     1
    ],
-   "explication": "OpenSearch (ou Data Node, ou Elasticsearch) stocke les messages, les indexe et exécute les recherches en texte intégral. MongoDB ne contient que la configuration.",
-   "detail": "question 5"
+   "explication": "OpenSearch (ou Data Node, ou Elasticsearch) stocke les messages, les indexe et fait les recherches plein texte. MongoDB ne contient que la configuration.",
+   "detail": "question 5",
+   "difficulte": 3,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (QCM Graylog)."
   },
   {
    "id": "graylog-06",
-   "theme": "supervision",
+   "theme": "graylog",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "Quel est le rôle de MongoDB dans l'architecture de Graylog ?",
    "choix": [
@@ -103,11 +125,15 @@
     2
    ],
    "explication": "MongoDB est le « cahier de règles » de Graylog : il ne contient pas les logs. S'il tombe, Graylog ne peut plus lire sa configuration.",
-   "detail": "question 6"
+   "detail": "question 6",
+   "difficulte": 3,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (QCM Graylog)."
   },
   {
    "id": "graylog-07",
-   "theme": "supervision",
+   "theme": "graylog",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "Sur quel port Graylog Server écoute-t-il par défaut pour l'interface web et l'API REST ?",
    "choix": [
@@ -119,12 +145,16 @@
    "reponses": [
     1
    ],
-   "explication": "Le port 9000 (TCP) sert l'interface web et l'API REST. 9200 correspond à OpenSearch et 27017 à MongoDB.",
-   "detail": "question 7"
+   "explication": "Le port 9000 (TCP) sert l'interface web et l'API REST. 9200 correspond à OpenSearch, 27017 à MongoDB, 514 à Syslog.",
+   "detail": "question 7",
+   "difficulte": 2,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (QCM Graylog)."
   },
   {
    "id": "graylog-08",
-   "theme": "supervision",
+   "theme": "graylog",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "Que change le Data Node, fourni par Graylog à partir de la série 7, par rapport à une installation de la série 5.x ?",
    "choix": [
@@ -136,12 +166,16 @@
    "reponses": [
     1
    ],
-   "explication": "Le Data Node embarque OpenSearch et gère automatiquement les certificats, l'appartenance au cluster et les mises à jour. MongoDB reste un composant séparé.",
-   "detail": "question 8"
+   "explication": "Le Data Node embarque OpenSearch et gère certificats, appartenance au cluster et mises à jour. MongoDB reste séparé.",
+   "detail": "question 8",
+   "difficulte": 4,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (QCM Graylog)."
   },
   {
    "id": "graylog-09",
-   "theme": "supervision",
+   "theme": "graylog",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "Quels ports ne doivent jamais être accessibles depuis le réseau des utilisateurs ni depuis Internet ?",
    "choix": [
@@ -153,13 +187,16 @@
    "reponses": [
     2
    ],
-   "explication": "Les ports d'OpenSearch (9200, 9300) et de MongoDB (27017) sont internes et réservés à Graylog. Seuls le port 9000 (administrateurs) et les ports des inputs (sources de logs) sont ouverts.",
+   "explication": "Les ports d'OpenSearch (9200, 9300) et de MongoDB (27017) sont internes. Seuls 9000 (administrateurs) et les ports des inputs sont ouverts.",
    "detail": "question 9",
-   "ordreFixe": true
+   "difficulte": 3,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (QCM Graylog)."
   },
   {
    "id": "graylog-10",
-   "theme": "supervision",
+   "theme": "graylog",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "Qu'est-ce qu'un input dans Graylog ?",
    "choix": [
@@ -171,12 +208,16 @@
    "reponses": [
     1
    ],
-   "explication": "Un input est le point d’entrée de Graylog : c’est le processus qui écoute sur un port réseau pour recevoir les messages émis par les sources (routeurs, serveurs, pare-feu, applications).",
-   "detail": "question 10"
+   "explication": "Un input est le processus qui écoute sur un port pour recevoir les messages des sources (routeurs, serveurs, pare-feu, applications).",
+   "detail": "question 10",
+   "difficulte": 3,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (QCM Graylog)."
   },
   {
    "id": "graylog-11",
-   "theme": "supervision",
+   "theme": "graylog",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "Quels sont les trois principaux types d'inputs présentés dans l'exposé ?",
    "choix": [
@@ -188,12 +229,16 @@
    "reponses": [
     2
    ],
-   "explication": "Les trois principaux types d’inputs sont Syslog (port 514 ou 1514), GELF (port 12201) et Beats (port 5044). SNMP n’a pas d’input natif dans Graylog.",
-   "detail": "question 11"
+   "explication": "Syslog (port 514 ou 1514), GELF (12201) et Beats (5044). SNMP n'a pas d'input natif dans Graylog.",
+   "detail": "question 11",
+   "difficulte": 3,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (QCM Graylog)."
   },
   {
    "id": "graylog-12",
-   "theme": "supervision",
+   "theme": "graylog",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "À quoi servent les extracteurs et les pipelines ?",
    "choix": [
@@ -205,12 +250,16 @@
    "reponses": [
     3
    ],
-   "explication": "Ils transforment un message brut en champs clé-valeur (par exemple interface = Gi0/2 et status = down), ce qui rend les recherches ultérieures précises.",
-   "detail": "question 12"
+   "explication": "Ils transforment un message brut en champs clé-valeur (ex. interface = Gi0/2, status = down), ce qui rend les recherches précises.",
+   "detail": "question 12",
+   "difficulte": 3,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (QCM Graylog)."
   },
   {
    "id": "graylog-13",
-   "theme": "supervision",
+   "theme": "graylog",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "Qu'est-ce qu'un stream dans Graylog, et dans quel stream arrive un message qui ne correspond à aucune règle ?",
    "choix": [
@@ -222,12 +271,16 @@
    "reponses": [
     0
    ],
-   "explication": "Un stream classe et oriente les messages en temps réel selon des critères de filtrage ; un message qui n’est routé vers aucun stream va dans le Default Stream.",
-   "detail": "question 13"
+   "explication": "Un stream classe et oriente les messages en temps réel ; un message routé vers aucun stream va dans le Default Stream.",
+   "detail": "question 13",
+   "difficulte": 4,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (QCM Graylog)."
   },
   {
    "id": "graylog-14",
-   "theme": "supervision",
+   "theme": "graylog",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "Quels sont les trois outils qui permettent d'exploiter les logs une fois stockés ?",
    "choix": [
@@ -239,12 +292,16 @@
    "reponses": [
     1
    ],
-   "explication": "Une fois les messages stockés, on les exploite grâce à la recherche textuelle, aux tableaux de bord (dashboards) et aux alertes.",
-   "detail": "question 14"
+   "explication": "Une fois stockés, les messages s'exploitent par la recherche textuelle, les tableaux de bord et les alertes.",
+   "detail": "question 14",
+   "difficulte": 3,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (QCM Graylog)."
   },
   {
    "id": "graylog-15",
-   "theme": "supervision",
+   "theme": "graylog",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "Quel est le setup recommandé pour Graylog en production ?",
    "choix": [
@@ -256,12 +313,16 @@
    "reponses": [
     1
    ],
-   "explication": "Séparer Graylog Server et Data Node améliore l’isolation, la montée en charge et la maintenance en production.",
-   "detail": "question 15"
+   "explication": "Séparer Graylog Server et Data Node améliore l'isolation, la montée en charge et la maintenance.",
+   "detail": "question 15",
+   "difficulte": 3,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (QCM Graylog)."
   },
   {
    "id": "graylog-16",
-   "theme": "supervision",
+   "theme": "graylog",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "Quel service de gestion de logs est généralement présent sur Debian/Ubuntu ?",
    "choix": [
@@ -273,29 +334,37 @@
    "reponses": [
     1
    ],
-   "explication": "est le démon syslog utilisé pour collecter, écrire et transférer les messages de journalisation.",
-   "detail": "question 16"
+   "explication": "rsyslog est le démon syslog qui collecte, écrit et transfère les messages de journalisation.",
+   "detail": "question 16",
+   "difficulte": 2,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (QCM Graylog)."
   },
   {
    "id": "graylog-17",
-   "theme": "supervision",
+   "theme": "graylog",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "Que désigne la configuration kernel.warning dans rsyslog ?",
    "choix": [
     "Facilité kernel et sévérité warning",
     "Facilité warning et sévérité kernel",
     "Le nom du serveur et le port",
-    "Un type d’authentification"
+    "Un type d'authentification"
    ],
    "reponses": [
     0
    ],
-   "explication": "kernel est la facility (source : noyau) et warning est la severity (niveau : avertissement).",
-   "detail": "question 17"
+   "explication": "kernel est la facility (la source : le noyau) et warning la severity (le niveau : avertissement).",
+   "detail": "question 17",
+   "difficulte": 3,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (QCM Graylog)."
   },
   {
    "id": "graylog-18",
-   "theme": "supervision",
+   "theme": "graylog",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "Comment faire écouter Graylog sur un port pour recevoir des logs ?",
    "choix": [
@@ -307,8 +376,11 @@
    "reponses": [
     1
    ],
-   "explication": "Un Input définit le protocole, l’adresse d’écoute et le port sur lesquels Graylog accepte les logs.",
-   "detail": "question 18"
+   "explication": "Un Input définit le protocole, l'adresse d'écoute et le port sur lesquels Graylog accepte les logs.",
+   "detail": "question 18",
+   "difficulte": 3,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (QCM Graylog)."
   }
  ]
 }
