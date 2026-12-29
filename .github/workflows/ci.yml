@@ -89,9 +89,10 @@ jobs:
           severity: CRITICAL
           ignore-unfixed: true
 
+  # Cible de déploiement : variable de dépôt DEPLOY_TARGET = azure | render | none
   azure:
     needs: [backend, viability, frontend, images]
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    if: vars.DEPLOY_TARGET == 'azure' && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
     timeout-minutes: 90
     concurrency:
@@ -162,3 +163,55 @@ jobs:
         env:
           AZURE_RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
         run: az containerapp logs show --name kam-api --resource-group "$AZURE_RESOURCE_GROUP" --type console --tail 80 || true
+
+  render:
+    needs: [backend, viability, frontend, images]
+    if: vars.DEPLOY_TARGET == 'render' && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: kam-render
+      cancel-in-progress: false
+    environment: production
+    steps:
+      - name: variables et déploiement Render
+        env:
+          RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
+          SID: ${{ secrets.RENDER_SERVICE_ID }}
+          APP_BASE_URL: ${{ vars.APP_BASE_URL }}
+          CORS_ORIGINS: ${{ vars.CORS_ORIGINS }}
+          DB_URL: ${{ vars.DB_URL }}
+          FLYWAY_URL: ${{ vars.FLYWAY_URL }}
+          DB_USER: ${{ vars.DB_USER }}
+          DB_MIGRATION_USER: ${{ vars.DB_MIGRATION_USER }}
+          VAPID_SUBJECT: ${{ vars.VAPID_SUBJECT }}
+          SMTP_HOST: ${{ vars.SMTP_HOST }}
+          SMTP_PORT: ${{ vars.SMTP_PORT }}
+          SMTP_USER: ${{ vars.SMTP_USER }}
+          EMAIL_FROM: ${{ vars.EMAIL_FROM }}
+          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+          DB_MIGRATION_PASSWORD: ${{ secrets.DB_MIGRATION_PASSWORD }}
+          VIABILITY_KEY: ${{ secrets.VIABILITY_KEY }}
+          VAPID_PUBLIC_KEY: ${{ secrets.VAPID_PUBLIC_KEY }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+          EMAIL_WEBHOOK_SECRET: ${{ secrets.EMAIL_WEBHOOK_SECRET }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+        run: |
+          set -eu
+          jq -n '[
+            {key:"SPRING_PROFILES_ACTIVE",value:"prod"},
+            {key:"JAVA_TOOL_OPTIONS",value:"-XX:MaxRAMPercentage=60"},
+            {key:"DB_POOL_SIZE",value:"3"}
+          ] + ([
+            "APP_BASE_URL","CORS_ORIGINS","DB_URL","FLYWAY_URL","DB_USER","DB_MIGRATION_USER",
+            "VAPID_SUBJECT","SMTP_HOST","SMTP_PORT","SMTP_USER","EMAIL_FROM",
+            "DB_PASSWORD","DB_MIGRATION_PASSWORD","VIABILITY_KEY","VAPID_PUBLIC_KEY",
+            "VAPID_PRIVATE_KEY","EMAIL_WEBHOOK_SECRET","SMTP_PASSWORD"
+          ] | map({key:., value:env[.]}))' > env.json
+          curl -fsS -X PUT "https://api.render.com/v1/services/$SID/env-vars" \
+            -H "Authorization: Bearer $RENDER_API_KEY" -H "Content-Type: application/json" \
+            --data @env.json > /dev/null
+          curl -fsS -X POST "https://api.render.com/v1/services/$SID/deploys" \
+            -H "Authorization: Bearer $RENDER_API_KEY" -H "Content-Type: application/json" \
+            --data '{}' > /dev/null
+          echo "Variables envoyées, déploiement Render lancé"
