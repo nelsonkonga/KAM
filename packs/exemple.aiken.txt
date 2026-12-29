@@ -1,0 +1,11 @@
+Combien font 2 + 2 ?
+A. 3
+B. 4
+C. 5
+D. 22
+ANSWER: B
+
+Le protocole SNMP utilise UDP.
+A. Vrai
+B. Faux
+ANSWER: A
