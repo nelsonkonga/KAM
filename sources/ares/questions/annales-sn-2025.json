@@ -1,0 +1,392 @@
+{
+ "titre": "SN 2025",
+ "categorie": "annale",
+ "annee": 2025,
+ "questions": [
+  {
+   "id": "sn2025-01",
+   "theme": "snmp",
+   "type": "qcm",
+   "enonce": "Quel mécanisme est utilisé pour chiffrer les messages SNMPv3 ?",
+   "choix": [
+    "DES",
+    "AES",
+    "RC4",
+    "3DES"
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "SNMPv3 chiffre avec le module USM. AES est l'algorithme recommandé (RFC 3826).",
+   "prudence": "DES est aussi prévu par SNMPv3 (RFC 3414). Le corrigé attend AES."
+  },
+  {
+   "id": "sn2025-02",
+   "theme": "identite",
+   "type": "qcm",
+   "enonce": "Dans Active Directory, quel type de contrôleur permet la restauration rapide d'une forêt entière ?",
+   "choix": [
+    "Contrôleur de domaine standard",
+    "Contrôleur de domaine en lecture seule (RODC)",
+    "Contrôleur de catalogue global",
+    "Contrôleur d'opérations maître"
+   ],
+   "reponses": [
+    2
+   ],
+   "prudence": "Un catalogue global sert à chercher des objets dans toute la forêt, pas à la restaurer. Le corrigé attend pourtant cette réponse."
+  },
+  {
+   "id": "sn2025-03",
+   "theme": "identite",
+   "type": "qcm",
+   "enonce": "Le protocole EAP-TLS nécessite :",
+   "choix": [
+    "Une clé pré-partagée (PSK)",
+    "Un certificat client et un certificat serveur",
+    "Une authentification par mot de passe uniquement",
+    "Une clé privée serveur uniquement"
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "EAP-TLS authentifie les deux côtés par certificat."
+  },
+  {
+   "id": "sn2025-04",
+   "theme": "ids",
+   "type": "qcm",
+   "enonce": "Quelle règle Snort détecte une tentative de connexion SSH brute-force ?",
+   "choix": [
+    "alert tcp any any -> any 22 (content:\"SSH\";)",
+    "alert tcp any any -> any 22 (flow:to_server,established; content:\"Failed password\";)",
+    "alert tcp any any -> any 22 (msg:\"SSH brute force\"; dsize:>500;)",
+    "alert udp any any -> any 22 (msg:\"UDP SSH traffic detected\";)"
+   ],
+   "reponses": [
+    1
+   ],
+   "prudence": "SSH est chiffré : Snort ne peut pas y lire « Failed password ». En pratique, on compte les tentatives de connexion avec threshold ou detection_filter. Le corrigé attend cette réponse."
+  },
+  {
+   "id": "sn2025-05",
+   "theme": "identite",
+   "type": "qcm",
+   "enonce": "Dans une infrastructure Active Directory complexe, quel outil permet de vérifier la réplication entre plusieurs contrôleurs de domaine ?",
+   "choix": [
+    "DCDiag",
+    "RepAdmin",
+    "NetDiag",
+    "GPUpdate"
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "repadmin affiche et force la réplication ; dcdiag teste la santé générale d'un contrôleur."
+  },
+  {
+   "id": "sn2025-06",
+   "theme": "snmp",
+   "type": "qcm",
+   "enonce": "En SNMP, quel est l'objectif du Trap ?",
+   "choix": [
+    "Permettre un transfert de fichiers entre l'agent et le gestionnaire",
+    "Alerter le gestionnaire d'événements spécifiques",
+    "Établir une session chiffrée entre deux entités SNMP",
+    "Répliquer les informations de gestion entre deux agents SNMP"
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "L'agent envoie la trap de lui-même, sans requête, sur le port UDP 162."
+  },
+  {
+   "id": "sn2025-07",
+   "theme": "reseau",
+   "type": "qcm",
+   "enonce": "Quel scénario nécessite un VLAN privé ?",
+   "choix": [
+    "Isoler les utilisateurs finaux sur un même VLAN tout en leur permettant d'accéder aux ressources réseau communes",
+    "Permettre un routage inter-VLAN sans commutateur de niveau 3",
+    "Garantir que tous les utilisateurs du VLAN peuvent communiquer directement",
+    "Configurer des VLAN pour un usage dynamique basé sur les adresses MAC"
+   ],
+   "reponses": [
+    0
+   ]
+  },
+  {
+   "id": "sn2025-08",
+   "theme": "securite",
+   "type": "qcm",
+   "enonce": "Metasploit peut être utilisé pour :",
+   "choix": [
+    "Déployer des IDS réseau",
+    "Exploiter des failles de sécurité de type buffer overflow",
+    "Configurer des règles Snort",
+    "Créer des tunnels chiffrés via OpenVPN"
+   ],
+   "reponses": [
+    1
+   ]
+  },
+  {
+   "id": "sn2025-09",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Dans Nagios, quelle directive est utilisée pour spécifier une commande personnalisée pour un service ?",
+   "choix": [
+    "define command",
+    "command_line",
+    "check_command",
+    "service_command"
+   ],
+   "reponses": [
+    2
+   ],
+   "explication": "Dans define service, check_command désigne la commande de vérification ; define command la déclare."
+  },
+  {
+   "id": "sn2025-10",
+   "theme": "identite",
+   "type": "qcm",
+   "enonce": "Dans un environnement utilisant Kerberos, quel est le rôle du TGT (Ticket-Granting Ticket) ?",
+   "choix": [
+    "Fournir un accès direct aux ressources réseau",
+    "Authentifier le client auprès des serveurs d'application",
+    "Autoriser l'utilisateur à demander des tickets de service supplémentaires",
+    "Remplacer la double authentification"
+   ],
+   "reponses": [
+    2
+   ],
+   "explication": "Le TGT prouve que l'utilisateur est authentifié ; il le présente au TGS pour obtenir un ticket par service."
+  },
+  {
+   "id": "sn2025-11",
+   "theme": "ids",
+   "type": "qcm",
+   "enonce": "Quelle commande Snort permet d'activer des règles personnalisées ?",
+   "choix": [
+    "snort -c custom.rules",
+    "snort -p",
+    "snort -A full",
+    "snort -r config.rules"
+   ],
+   "reponses": [
+    0
+   ],
+   "explication": "-c indique le fichier de configuration ou de règles à charger ; -r relit une capture."
+  },
+  {
+   "id": "sn2025-12",
+   "theme": "identite",
+   "type": "qcm",
+   "enonce": "Quel port est par défaut utilisé pour l'authentification Kerberos ?",
+   "choix": [
+    "80",
+    "443",
+    "88",
+    "53"
+   ],
+   "reponses": [
+    2
+   ]
+  },
+  {
+   "id": "sn2025-13",
+   "theme": "identite",
+   "type": "qcm",
+   "enonce": "Dans Active Directory, quelle stratégie est appliquée pour bloquer les connexions via RDP ?",
+   "choix": [
+    "Stratégie de mot de passe",
+    "Stratégie de restriction locale",
+    "Stratégie de groupe (GPO)",
+    "Stratégie de routage réseau"
+   ],
+   "reponses": [
+    2
+   ]
+  },
+  {
+   "id": "sn2025-14",
+   "theme": "snmp",
+   "type": "qcm",
+   "enonce": "Quel type de base de données est utilisé pour les MIB en SNMP ?",
+   "choix": [
+    "Base de données relationnelle",
+    "Fichier hiérarchique OID",
+    "NoSQL",
+    "Base de données orientée document"
+   ],
+   "reponses": [
+    1
+   ]
+  },
+  {
+   "id": "sn2025-15",
+   "theme": "securite",
+   "type": "qcm",
+   "enonce": "Quelle option Metasploit permet de définir un exploit spécifique ?",
+   "choix": [
+    "use exploit/name",
+    "set exploit",
+    "exploit config",
+    "exploit run"
+   ],
+   "reponses": [
+    0
+   ],
+   "explication": "use charge le module ; set RHOSTS règle la cible ; exploit (ou run) le lance."
+  },
+  {
+   "id": "sn2025-16",
+   "theme": "snmp",
+   "type": "qcm",
+   "enonce": "Dans SNMP, le message GetRequest est utilisé pour :",
+   "choix": [
+    "Modifier un objet MIB",
+    "Lire une valeur d'objet MIB",
+    "Transmettre des données entre agents",
+    "Supprimer un objet MIB"
+   ],
+   "reponses": [
+    1
+   ]
+  },
+  {
+   "id": "sn2025-17",
+   "theme": "securite",
+   "type": "qcm",
+   "enonce": "Lequel des éléments suivants est une faille de sécurité exploitable avec Metasploit ?",
+   "choix": [
+    "Heartbleed",
+    "ZeroTrust",
+    "IDS/IPS",
+    "VLAN hopping"
+   ],
+   "reponses": [
+    0
+   ],
+   "explication": "Heartbleed (CVE-2014-0160) est une faille d'OpenSSL ; les autres sont des concepts ou des équipements."
+  },
+  {
+   "id": "sn2025-18",
+   "theme": "snmp",
+   "type": "qcm",
+   "enonce": "Quel port est utilisé par défaut pour envoyer un Trap SNMP ?",
+   "choix": [
+    "161",
+    "162",
+    "514",
+    "80"
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "161 pour les requêtes vers l'agent, 162 pour les traps vers le manager, 514 pour syslog."
+  },
+  {
+   "id": "sn2025-19",
+   "theme": "snmp",
+   "type": "qcm",
+   "enonce": "Dans un environnement sécurisé, SNMPv3 offre :",
+   "choix": [
+    "Authentification uniquement",
+    "Authentification et chiffrement",
+    "Pas de sécurité",
+    "Uniquement des Trap sécurisés"
+   ],
+   "reponses": [
+    1
+   ]
+  },
+  {
+   "id": "sn2025-20",
+   "theme": "reseau",
+   "type": "qcm",
+   "enonce": "Quel outil est utilisé pour analyser les paquets réseau en profondeur ?",
+   "choix": [
+    "Metasploit",
+    "Wireshark",
+    "Nagios",
+    "Snort uniquement"
+   ],
+   "reponses": [
+    1
+   ]
+  },
+  {
+   "id": "sn2025-e1",
+   "theme": "identite",
+   "type": "ouverte",
+   "enonce": "Vous venez d'installer un nouveau contrôleur de domaine. Quels sont les deux outils que vous pourriez utiliser pour vérifier qu'il a été ajouté au domaine ?",
+   "reponse": "1. Active Directory Users and Computers (ADUC) : le contrôleur apparaît dans l'unité Domain Controllers.\n2. nltest /dclist:nomdudomaine, ou dcdiag, pour confirmer qu'il est listé et fonctionnel.",
+   "detail": "exercice 1"
+  },
+  {
+   "id": "sn2025-e2",
+   "theme": "identite",
+   "type": "ouverte",
+   "enonce": "Quels composants physiques Active Directory (contrôleurs, sites) déployer ?\n• Contoso : un seul lieu, 20 employés, le chef d'entreprise administre AD.\n• NorthWind : un siège de 250 personnes et une succursale de 25, reliés par une liaison lente et peu fiable.",
+   "reponse": "Contoso : un contrôleur de domaine et un seul site.\nNorthWind : deux sites (siège et succursale), un contrôleur au siège et un autre à la succursale, pour que la succursale continue de fonctionner si la liaison tombe.",
+   "detail": "exercice 1"
+  },
+  {
+   "id": "sn2025-e3",
+   "theme": "identite",
+   "type": "ouverte",
+   "enonce": "Vous voulez regrouper tous les utilisateurs d'un bâtiment pour leur donner des droits sur un dossier partagé. Quel objet AD créez-vous ?",
+   "reponse": "Un groupe de sécurité. On donne les autorisations au groupe, puis on y place les utilisateurs.",
+   "detail": "exercice 1"
+  },
+  {
+   "id": "sn2025-e4",
+   "theme": "identite",
+   "type": "ouverte",
+   "enonce": "Quelles sont les différences entre une arborescence de domaines et une forêt ?",
+   "reponse": "Arborescence : des domaines qui partagent un espace de noms contigu (paris.exemple.local sous exemple.local), liés par des approbations transitives.\nForêt : une ou plusieurs arborescences, éventuellement aux noms disjoints, qui partagent le même schéma et le même catalogue global. C'est la limite de sécurité d'AD.",
+   "detail": "exercice 1"
+  },
+  {
+   "id": "sn2025-e5",
+   "theme": "ids",
+   "type": "ouverte",
+   "enonce": "Expliquez la différence entre un IDS fondé sur les signatures et un IDS fondé sur les anomalies.",
+   "reponse": "Signatures : compare le trafic à une base d'attaques connues. Précis, mais aveugle aux attaques inédites.\nAnomalies : apprend le comportement normal et signale les écarts. Peut voir l'inédit, mais produit plus de faux positifs.",
+   "detail": "exercice 2"
+  },
+  {
+   "id": "sn2025-e6",
+   "theme": "ids",
+   "type": "ouverte",
+   "enonce": "Comparez un IDS et un IPS. Où les placer dans le réseau ?",
+   "reponse": "L'IDS observe une copie du trafic (port miroir), hors du chemin, et alerte.\nL'IPS est placé en ligne, sur le chemin du trafic, et bloque en temps réel. S'il tombe en panne, il peut couper le réseau.",
+   "detail": "exercice 2"
+  },
+  {
+   "id": "sn2025-e7",
+   "theme": "ids",
+   "type": "ouverte",
+   "enonce": "Comment les alertes d'un IDS sont-elles gérées, et quelles actions peut-on prendre ?",
+   "reponse": "On les classe par gravité, on les centralise dans un SIEM, on les corrèle, puis on agit : bloquer une adresse au pare-feu, isoler une machine, corriger la faille, ajuster les règles pour réduire les faux positifs.",
+   "detail": "exercice 2"
+  },
+  {
+   "id": "sn2025-e8",
+   "theme": "ids",
+   "type": "ouverte",
+   "enonce": "Quels sont les modes de fonctionnement de Snort ?",
+   "reponse": "Sniffer : affiche les paquets.\nPacket logger : les enregistre sur disque.\nIDS (NIDS) : les compare aux règles et alerte. En ligne, il peut aussi fonctionner en IPS et bloquer.",
+   "detail": "exercice 2"
+  },
+  {
+   "id": "sn2025-e9",
+   "theme": "ids",
+   "type": "ouverte",
+   "enonce": "Donnez un exemple de règle Snort simple et expliquez ses composants.",
+   "reponse": "alert tcp any any -> 192.168.1.0/24 80 (msg:\"Accès HTTP\"; sid:1000001; rev:1;)\nalert : action. tcp : protocole. any any : adresse et port source. -> : sens. 192.168.1.0/24 80 : adresse et port destination. Entre parenthèses, les options : msg (texte de l'alerte), sid (identifiant, à partir de 1 000 000 pour une règle locale), rev (version).",
+   "detail": "exercice 2"
+  }
+ ]
+}
