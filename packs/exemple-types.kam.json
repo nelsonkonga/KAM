@@ -1,0 +1,102 @@
+{
+  "format": "kam-pack",
+  "schemaVersion": 1,
+  "matiere": {
+    "id": "exemple-types",
+    "titre": "Exemple de types (test)",
+    "langue": "fr",
+    "niveau": "test",
+    "description": "Matière fictive pour valider l'import. Aucun contenu de cours.",
+    "credits": ["Pack de test KAM"]
+  },
+  "themes": [
+    { "id": "alpha", "titre": "Alpha", "parent": null, "poids": 40, "icone": "lan", "description": "Thème A" },
+    { "id": "beta", "titre": "Beta", "parent": null, "poids": 60, "icone": "lan", "description": "Thème B" }
+  ],
+  "sources": [
+    { "id": "demo-sn", "categorie": "annale", "titre": "Démo SN", "annee": 2026, "duree_minutes": 30, "ordre_officiel": ["q-01", "q-02", "q-03"] }
+  ],
+  "formats_examen": [
+    { "id": "sn", "titre": "SN", "questions": 4, "minutes": 10, "types": ["qcm", "vrai_faux", "numerique"], "tirage": "poids" }
+  ],
+  "bareme": { "bonne": 0.5, "mauvaise": -1, "absente": 0 },
+  "fiches": [
+    { "id": "fiche-alpha", "titre": "Rappel Alpha", "theme": "alpha", "contenu": "## Alpha\n\nUn thème d'exemple.\n", "origine": { "source": "test", "pages": "1" } }
+  ],
+  "glossaire": [
+    { "terme": "MIB", "definition": "Base d'information de gestion (exemple).", "fiche": "fiche-alpha" }
+  ],
+  "items": [
+    {
+      "id": "q-01",
+      "type": "qcm",
+      "theme": "alpha",
+      "source": "demo-sn",
+      "detail": "question 1",
+      "enonce": "Combien font 2 + 2 ?",
+      "choix": ["3", "4", "5", "22"],
+      "reponses": [1],
+      "explication": "Addition entière.",
+      "difficulte": 1,
+      "corrige": { "statut": "officiel" }
+    },
+    {
+      "id": "q-02",
+      "type": "vrai_faux",
+      "theme": "alpha",
+      "source": "demo-sn",
+      "enonce": "Un octet contient 8 bits.",
+      "reponse": true,
+      "explication": "Définition.",
+      "corrige": { "statut": "officiel" }
+    },
+    {
+      "id": "q-03",
+      "type": "numerique",
+      "theme": "beta",
+      "source": "demo-sn",
+      "enonce": "Combien d'hôtes utilisables dans un /26 ?",
+      "valeur": 62,
+      "tolerance": 0,
+      "explication": "2^6 − 2.",
+      "corrige": { "statut": "etabli", "justification": "Calcul d'adressage standard, à faire valider." }
+    },
+    {
+      "id": "q-04",
+      "type": "appariement",
+      "theme": "beta",
+      "enonce": "Associez le port au service.",
+      "paires": [
+        { "gauche": "SNMP traps", "droit": "162" },
+        { "gauche": "SNMP requêtes", "droit": "161" }
+      ],
+      "explication": "Ports UDP SNMP.",
+      "corrige": { "statut": "etabli", "justification": "IANA, à faire valider." }
+    },
+    {
+      "id": "q-05",
+      "type": "ouverte",
+      "theme": "beta",
+      "enonce": "Comparez un IDS et un IPS.",
+      "reponse_modele": "L'IDS observe et alerte ; l'IPS est en ligne et bloque.",
+      "criteres": ["IDS passif", "IPS en ligne", "alerte vs blocage"],
+      "corrige": { "statut": "officiel" }
+    },
+    {
+      "id": "q-06",
+      "type": "reponse_courte",
+      "theme": "alpha",
+      "enonce": "Commande pour lister les interfaces (mot unique attendu).",
+      "acceptees": ["ip", "ifconfig"],
+      "mode": "commande",
+      "corrige": { "statut": "notes" }
+    },
+    {
+      "id": "q-07",
+      "type": "flashcard",
+      "theme": "alpha",
+      "recto": "Port des traps SNMP ?",
+      "verso": "162/udp"
+    }
+  ]
+}
