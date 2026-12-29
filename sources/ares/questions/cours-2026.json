@@ -1,0 +1,537 @@
+{
+ "titre": "Cours 2026",
+ "categorie": "cours",
+ "annee": 2026,
+ "questions": [
+  {
+   "id": "cours-01",
+   "theme": "principes",
+   "type": "qcm",
+   "enonce": "Que signifie l'acronyme FCAPS ?",
+   "choix": [
+    "Fautes, Configuration, Comptabilisation, Performances, Sécurité",
+    "Fichiers, Câblage, Accès, Protocoles, Serveurs",
+    "Filtrage, Contrôle, Authentification, Pare-feu, Supervision",
+    "Flux, Capacité, Adressage, Paquets, Sessions"
+   ],
+   "reponses": [
+    0
+   ],
+   "explication": "Les cinq domaines fonctionnels (SMFA) de l'ISO.",
+   "corrige": "ares"
+  },
+  {
+   "id": "cours-02",
+   "theme": "principes",
+   "type": "qcm",
+   "enonce": "Quels sont les quatre modèles de l'administration OSI ?",
+   "choix": [
+    "Organisationnel, informationnel, fonctionnel, de communication",
+    "Physique, liaison, réseau, transport",
+    "Centralisé, hiérarchique, distribué, hybride",
+    "Préventif, correctif, de suivi, stratégique"
+   ],
+   "reponses": [
+    0
+   ],
+   "corrige": "ares"
+  },
+  {
+   "id": "cours-03",
+   "theme": "principes",
+   "type": "qcm",
+   "enonce": "Dans la pile CMIP, quel élément établit l'association entre deux entités ?",
+   "choix": [
+    "ACSE",
+    "ROSE",
+    "CMISE",
+    "BER"
+   ],
+   "reponses": [
+    0
+   ],
+   "explication": "ACSE ouvre l'association, ROSE invoque les opérations distantes, CMISE fournit le service d'administration.",
+   "corrige": "ares"
+  },
+  {
+   "id": "cours-04",
+   "theme": "principes",
+   "type": "qcm",
+   "enonce": "Quelle primitive CMIS sert à notifier un événement ?",
+   "choix": [
+    "M-GET",
+    "M-ACTION",
+    "M-EVENT-REPORT",
+    "M-CREATE"
+   ],
+   "reponses": [
+    2
+   ],
+   "explication": "C'est l'équivalent CMIP de la trap SNMP.",
+   "corrige": "ares"
+  },
+  {
+   "id": "cours-05",
+   "theme": "principes",
+   "type": "qcm",
+   "enonce": "Qu'est-ce que CMOT ?",
+   "choix": [
+    "CMIP adapté pour fonctionner au-dessus de TCP/IP",
+    "Une version chiffrée de SNMP",
+    "Un format de MIB",
+    "Un outil de supervision"
+   ],
+   "reponses": [
+    0
+   ],
+   "explication": "La tentative n'a pas duré : SNMP s'est imposé.",
+   "corrige": "ares"
+  },
+  {
+   "id": "cours-06",
+   "theme": "principes",
+   "type": "qcm",
+   "enonce": "À quoi sert ASN.1 ?",
+   "choix": [
+    "Décrire des structures de données indépendamment des machines et des langages",
+    "Chiffrer les messages SNMP",
+    "Router les paquets",
+    "Compresser les MIB"
+   ],
+   "reponses": [
+    0
+   ],
+   "corrige": "ares"
+  },
+  {
+   "id": "cours-07",
+   "theme": "principes",
+   "type": "qcm",
+   "enonce": "Selon quel principe BER encode-t-il chaque valeur ?",
+   "choix": [
+    "Type, Longueur, Valeur",
+    "Clé, Valeur",
+    "En-tête, Charge, Somme de contrôle",
+    "Nom, Type, Accès"
+   ],
+   "reponses": [
+    0
+   ],
+   "corrige": "ares"
+  },
+  {
+   "id": "cours-08",
+   "theme": "principes",
+   "type": "qcm",
+   "enonce": "Que représentent les octets BER 02 01 05 ?",
+   "choix": [
+    "Un entier, codé sur 1 octet, qui vaut 5",
+    "Une chaîne de 5 caractères",
+    "Une séquence de 2 éléments",
+    "Un OID 2.1.5"
+   ],
+   "reponses": [
+    0
+   ],
+   "explication": "02 = INTEGER, 01 = longueur 1, 05 = valeur.",
+   "corrige": "ares"
+  },
+  {
+   "id": "cours-09",
+   "theme": "principes",
+   "type": "qcm",
+   "enonce": "Comment s'écrit une longueur de 300 octets en BER ?",
+   "choix": [
+    "82 01 2C",
+    "01 2C",
+    "2C",
+    "81 2C"
+   ],
+   "reponses": [
+    0
+   ],
+   "explication": "Au-delà de 127, forme longue : 82 annonce 2 octets de longueur, puis 01 2C = 300.",
+   "corrige": "ares"
+  },
+  {
+   "id": "cours-10",
+   "theme": "principes",
+   "type": "qcm",
+   "enonce": "Le message Foo du cours fait 21 octets en DER et 108 en XER. Que montre cette comparaison ?",
+   "choix": [
+    "DER est compact, XER plus lisible mais bien plus volumineux",
+    "XER est plus compact",
+    "Les deux sont identiques sur le réseau",
+    "DER ne peut pas encoder de chaînes"
+   ],
+   "reponses": [
+    0
+   ],
+   "explication": "Le même compromis oppose NETCONF (XML) et gNMI (binaire).",
+   "corrige": "ares"
+  },
+  {
+   "id": "cours-11",
+   "theme": "snmp",
+   "type": "qcm",
+   "enonce": "Quelle RFC définit la MIB-II ?",
+   "choix": [
+    "RFC 1157",
+    "RFC 1213",
+    "RFC 3411",
+    "RFC 6241"
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "RFC 1157 : SNMPv1 ; RFC 3411-3418 : SNMPv3 ; RFC 6241 : NETCONF.",
+   "corrige": "ares"
+  },
+  {
+   "id": "cours-12",
+   "theme": "snmp",
+   "type": "qcm",
+   "enonce": "Quel préfixe d'OID correspond à la branche internet ?",
+   "choix": [
+    "1.3.6.1",
+    "1.1.1.1",
+    "2.5.4",
+    "1.2.840"
+   ],
+   "reponses": [
+    0
+   ],
+   "explication": "iso(1).org(3).dod(6).internet(1). La MIB-II est sous 1.3.6.1.2.1.",
+   "corrige": "ares"
+  },
+  {
+   "id": "cours-13",
+   "theme": "snmp",
+   "type": "qcm",
+   "enonce": "Comment lire avec un Get la description de la première interface ?",
+   "choix": [
+    "ifDescr.1",
+    "ifDescr",
+    "ifDescr.0",
+    "ifTable"
+   ],
+   "reponses": [
+    0
+   ],
+   "explication": "Une colonne de table s'interroge avec le numéro de ligne ; .0 est réservé aux objets simples (sysDescr.0).",
+   "corrige": "ares"
+  },
+  {
+   "id": "cours-14",
+   "theme": "snmp",
+   "type": "qcm",
+   "enonce": "Que définit la SMI ?",
+   "choix": [
+    "Comment décrire un objet de gestion : SYNTAX, ACCESS, STATUS, DESCRIPTION",
+    "Le transport des messages SNMP",
+    "Le chiffrement de SNMPv3",
+    "La liste des traps génériques"
+   ],
+   "reponses": [
+    0
+   ],
+   "corrige": "ares"
+  },
+  {
+   "id": "cours-15",
+   "theme": "snmp",
+   "type": "qcm",
+   "enonce": "Que signale souvent l'erreur SNMP noSuchName ?",
+   "choix": [
+    "Un OID inexistant ou mal tapé",
+    "Une communauté erronée",
+    "Un agent éteint",
+    "Un message trop grand"
+   ],
+   "reponses": [
+    0
+   ],
+   "corrige": "ares"
+  },
+  {
+   "id": "cours-16",
+   "theme": "snmp",
+   "type": "qcm",
+   "enonce": "Avec quelle version de SNMP apparaît GetBulk ?",
+   "choix": [
+    "SNMPv1",
+    "SNMPv2",
+    "SNMPv3",
+    "Il n'existe pas"
+   ],
+   "reponses": [
+    1
+   ],
+   "explication": "GetBulk lit une table en peu d'échanges ; il est repris par SNMPv3.",
+   "corrige": "ares"
+  },
+  {
+   "id": "cours-17",
+   "theme": "snmp",
+   "type": "qcm",
+   "enonce": "Que faut-il toujours faire avec les communautés « public » et « private » ?",
+   "choix": [
+    "Les changer, car ce sont les valeurs par défaut",
+    "Les garder pour la compatibilité",
+    "Les chiffrer avec AES",
+    "Les publier dans la MIB"
+   ],
+   "reponses": [
+    0
+   ],
+   "corrige": "ares"
+  },
+  {
+   "id": "cours-18",
+   "theme": "snmp",
+   "type": "qcm",
+   "enonce": "Quel est le principe de RMON ?",
+   "choix": [
+    "Placer une sonde près du trafic qui collecte elle-même les statistiques",
+    "Chiffrer les échanges SNMP",
+    "Remplacer les traps par des e-mails",
+    "Interroger chaque équipement toutes les secondes"
+   ],
+   "reponses": [
+    0
+   ],
+   "corrige": "ares"
+  },
+  {
+   "id": "cours-19",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Qu'est-ce qu'une baseline ?",
+   "choix": [
+    "La référence du fonctionnement normal du réseau",
+    "La première ligne d'une MIB",
+    "Le débit maximal d'un lien",
+    "Le niveau d'alerte critique"
+   ],
+   "reponses": [
+    0
+   ],
+   "explication": "Sans elle, impossible de reconnaître une anomalie.",
+   "corrige": "ares"
+  },
+  {
+   "id": "cours-20",
+   "theme": "supervision",
+   "type": "qcm",
+   "enonce": "Pourquoi déclarer les dépendances parent-enfant entre équipements ?",
+   "choix": [
+    "Pour recevoir une seule alerte quand un routeur tombe, au lieu d'une par équipement derrière lui",
+    "Pour accélérer le polling",
+    "Pour chiffrer les alertes",
+    "Pour remplacer la MIB"
+   ],
+   "reponses": [
+    0
+   ],
+   "corrige": "ares"
+  },
+  {
+   "id": "cours-21",
+   "theme": "principes",
+   "type": "qcm",
+   "enonce": "Que pose la RFC 1173 ?",
+   "choix": [
+    "L'obligation de désigner un responsable joignable pour tout réseau relié à Internet",
+    "Le format des traps",
+    "Le chiffrement de SNMP",
+    "La structure des OID"
+   ],
+   "reponses": [
+    0
+   ],
+   "corrige": "ares"
+  },
+  {
+   "id": "cours-22",
+   "theme": "principes",
+   "type": "qcm",
+   "enonce": "Combien de temps d'arrêt par an autorise une disponibilité de 99,99 % ?",
+   "choix": [
+    "Environ 52 minutes",
+    "Environ 8 h 45",
+    "Environ 5 minutes",
+    "Environ 3 jours"
+   ],
+   "reponses": [
+    0
+   ],
+   "explication": "8 760 h × 0,01 % ≈ 52,6 minutes. 99,9 % autorise environ 8 h 45.",
+   "corrige": "ares"
+  },
+  {
+   "id": "cours-23",
+   "theme": "reseau",
+   "type": "qcm",
+   "enonce": "Sur quel protocole repose la commande ping ?",
+   "choix": [
+    "ICMP",
+    "UDP",
+    "TCP",
+    "ARP"
+   ],
+   "reponses": [
+    0
+   ],
+   "explication": "ICMP Echo Request et Echo Reply.",
+   "prudence": "Une diapositive du cours 2026 (page 143) indique UDP par erreur.",
+   "corrige": "ares"
+  },
+  {
+   "id": "cours-24",
+   "theme": "reseau",
+   "type": "qcm",
+   "enonce": "Sur quel champ joue traceroute pour découvrir le chemin ?",
+   "choix": [
+    "Le TTL",
+    "Le numéro de port",
+    "La somme de contrôle",
+    "Le drapeau SYN"
+   ],
+   "reponses": [
+    0
+   ],
+   "explication": "Chaque routeur qui ramène le TTL à zéro répond par un message ICMP « Time Exceeded ».",
+   "corrige": "ares"
+  },
+  {
+   "id": "cours-25",
+   "theme": "moderne",
+   "type": "qcm",
+   "enonce": "Sur quel transport et quel port fonctionne NETCONF ?",
+   "choix": [
+    "SSH, port 830",
+    "UDP, port 161",
+    "HTTP, port 80",
+    "gRPC, port 57400"
+   ],
+   "reponses": [
+    0
+   ],
+   "corrige": "ares"
+  },
+  {
+   "id": "cours-26",
+   "theme": "moderne",
+   "type": "qcm",
+   "enonce": "Quel est le rôle de YANG ?",
+   "choix": [
+    "Modéliser les données de configuration et d'état, comme SMI pour SNMP",
+    "Transporter les messages NETCONF",
+    "Chiffrer les échanges",
+    "Remplacer le DNS"
+   ],
+   "reponses": [
+    0
+   ],
+   "corrige": "ares"
+  },
+  {
+   "id": "cours-27",
+   "theme": "moderne",
+   "type": "qcm",
+   "enonce": "Avec NETCONF, à quoi sert le datastore candidate ?",
+   "choix": [
+    "Préparer une configuration, la valider, puis l'appliquer à running",
+    "Stocker les traps",
+    "Garder les journaux",
+    "Sauvegarder la MIB"
+   ],
+   "reponses": [
+    0
+   ],
+   "corrige": "ares"
+  },
+  {
+   "id": "cours-28",
+   "theme": "moderne",
+   "type": "qcm",
+   "enonce": "Qu'apporte la télémétrie (gNMI) par rapport au polling SNMP ?",
+   "choix": [
+    "L'équipement envoie ses mesures en continu au lieu d'attendre les questions",
+    "Elle supprime le besoin de modèle de données",
+    "Elle fonctionne sans réseau",
+    "Elle remplace le pare-feu"
+   ],
+   "reponses": [
+    0
+   ],
+   "corrige": "ares"
+  },
+  {
+   "id": "cours-29",
+   "theme": "moderne",
+   "type": "qcm",
+   "enonce": "Quels sont les trois signaux de l'observabilité ?",
+   "choix": [
+    "Métriques, journaux, traces",
+    "Traps, MIB, OID",
+    "Ping, traceroute, netstat",
+    "Alertes, tickets, rapports"
+   ],
+   "reponses": [
+    0
+   ],
+   "explication": "Prometheus pour les métriques, Loki ou Elastic pour les journaux, Jaeger pour les traces.",
+   "corrige": "ares"
+  },
+  {
+   "id": "cours-30",
+   "theme": "moderne",
+   "type": "qcm",
+   "enonce": "Que sépare le SDN ?",
+   "choix": [
+    "Le plan de contrôle du plan de données",
+    "Le LAN du WAN",
+    "Les VLAN entre eux",
+    "Le chiffrement de l'authentification"
+   ],
+   "reponses": [
+    0
+   ],
+   "corrige": "ares"
+  },
+  {
+   "id": "cours-31",
+   "theme": "moderne",
+   "type": "qcm",
+   "enonce": "Dans le cycle NetDevOps, que désigne le Day-0 ?",
+   "choix": [
+    "La préparation et le premier démarrage d'un équipement (adresse, accès, découverte du contrôleur)",
+    "Le déploiement des services (VLAN, QoS)",
+    "L'exploitation et l'optimisation continue",
+    "La mise au rebut"
+   ],
+   "reponses": [
+    0
+   ],
+   "explication": "Day-1 : déploiement des services ; Day-2 : exploitation.",
+   "corrige": "ares"
+  },
+  {
+   "id": "cours-32",
+   "theme": "moderne",
+   "type": "qcm",
+   "enonce": "Qu'est-ce qu'une approche déclarative en Infrastructure as Code ?",
+   "choix": [
+    "Décrire l'état final voulu et laisser l'outil y arriver",
+    "Écrire chaque commande à exécuter dans l'ordre",
+    "Configurer chaque équipement à la main",
+    "Documenter après coup"
+   ],
+   "reponses": [
+    0
+   ],
+   "corrige": "ares"
+  }
+ ]
+}
