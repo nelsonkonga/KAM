@@ -1,0 +1,10 @@
+spring:
+  task:
+    scheduling:
+      enabled: false
+
+app:
+  test-clock: ${KAM_TEST_CLOCK:false}
+  viability:
+    url: http://127.0.0.1:9
+    key: test-key
