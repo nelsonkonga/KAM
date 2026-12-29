@@ -1,0 +1,253 @@
+{
+  "titre": "SN 2022 (17 janvier, 3 h)",
+  "categorie": "annale",
+  "annee": 2022,
+  "questions": [
+    {
+      "id": "sn2022-q01",
+      "theme": "identite",
+      "type": "ouverte",
+      "enonce": "Quelle commande est utilisée pour accéder à l’adresse que SISH vous a donnée ?\n(a) ssh -p 2222 -R foo:80:httpbin.org:80 YOURDOMAIN\n(b) curl -vvv http://foo.YOURDOMAIN/anything\n(c) curl -vv http://foo.YOURDOMAIN/anything\n(d) ssh -p 2222 -R foo:80:httpbin.org:80 YOURDOMAIN (variante)\n(e) aucune réponse",
+      "reponse": "Corrigé enseignant absent du Drive (scans énoncé seulement).",
+      "corrige_statut": "etabli",
+      "corrige_justification": "Sujet SN 2022 transcrit des scans Examen2022-1/2. Pas de clé dans Drive.",
+      "detail": "QCM 1"
+    },
+    {
+      "id": "sn2022-q02",
+      "theme": "securite",
+      "type": "ouverte",
+      "enonce": "Quelle est la commande utilisée pour ajouter des pays à la liste blanche avec le protocole SISH ?\n(a) --whitelisted-countries  (b) --banned-ips strings  (c) --whitelisted_countries  (d) --banned-aliases string  (e) aucune réponse",
+      "reponse": "Corrigé enseignant absent du Drive.",
+      "corrige_statut": "etabli",
+      "corrige_justification": "Transcription scan SN 2022, sans clé.",
+      "detail": "QCM 2"
+    },
+    {
+      "id": "sn2022-q03",
+      "theme": "reseau",
+      "type": "ouverte",
+      "enonce": "Which type of proxy does the Pagekite protocol implement?\n(a) Static proxy  (b) Variable proxy  (c) Reverse proxy  (d) Forward proxy",
+      "reponse": "Corrigé enseignant absent du Drive.",
+      "corrige_statut": "etabli",
+      "corrige_justification": "Transcription scan SN 2022, sans clé.",
+      "detail": "QCM 3"
+    },
+    {
+      "id": "sn2022-q04",
+      "theme": "reseau",
+      "type": "ouverte",
+      "enonce": "Which is true when implementing Pagekite?\n(a) The server does not communicate directly with the server\n(b) Clients communicate directly with the server\n(c) The client does not communicate directly with the server\n(d) The client and the server never communicate",
+      "reponse": "Corrigé enseignant absent du Drive.",
+      "corrige_statut": "etabli",
+      "corrige_justification": "Transcription scan SN 2022, sans clé.",
+      "detail": "QCM 4"
+    },
+    {
+      "id": "sn2022-q05",
+      "theme": "identite",
+      "type": "ouverte",
+      "enonce": "Dans Keycloak, lequel de ces éléments ne figure pas dans la console ?\n(a) Realm  (b) Role  (c) client  (d) Project",
+      "reponse": "Corrigé enseignant absent du Drive.",
+      "corrige_statut": "etabli",
+      "corrige_justification": "Transcription scan SN 2022, sans clé.",
+      "detail": "QCM 5"
+    },
+    {
+      "id": "sn2022-q06",
+      "theme": "identite",
+      "type": "ouverte",
+      "enonce": "Quel est le niveau de priorité le plus élevé lorsque vous utilisez Keycloak ?\n(a) Admin  (b) root  (c) Master (maître)  (d) Fondateur  (e) Founder",
+      "reponse": "Corrigé enseignant absent du Drive.",
+      "corrige_statut": "etabli",
+      "corrige_justification": "Transcription scan SN 2022, sans clé.",
+      "detail": "QCM 6"
+    },
+    {
+      "id": "sn2022-q07",
+      "theme": "identite",
+      "type": "ouverte",
+      "enonce": "Comment empêcher la vulnérabilité dans Implicit Grant (l’attaquant héberge OAuth sur son site Web et la victime se connecte via OAuth) ?\n(a) Ajouter un paramètre client_id  (b) Valider le paramètre client_id  (c) Ajouter un paramètre server_id  (d) Ajouter un paramètre d’état  (e) Valider le paramètre d’état",
+      "reponse": "Corrigé enseignant absent du Drive.",
+      "corrige_statut": "etabli",
+      "corrige_justification": "Transcription scan SN 2022, sans clé.",
+      "detail": "QCM 7"
+    },
+    {
+      "id": "sn2022-q08",
+      "theme": "identite",
+      "type": "ouverte",
+      "enonce": "Comment empêcher la redirection d’URL ?\n(a) Valeur de la liste blanche de redirect_uri  (b) Valeur de la liste blanche de redirect_uri (variante)  (c) Mappage de redirect_uri vers client_id  (d) Installation de WAF dans le système",
+      "reponse": "Corrigé enseignant absent du Drive.",
+      "corrige_statut": "etabli",
+      "corrige_justification": "Transcription scan SN 2022, sans clé. Scan peu lisible.",
+      "detail": "QCM 8"
+    },
+    {
+      "id": "sn2022-q09",
+      "theme": "identite",
+      "type": "ouverte",
+      "enonce": "L’URL pour générer l’ID pour le préfixe et le type donnés (Gluu) ?\n(a) http://gluu.com/oxauth/restv1/revoke/\n(b) http://gluu.org/id/restv1/introspection/\n(c) http://gluu.org/id/ (prefix)/(type)/\n(d) http://<hostname of Gluu Server>/oxauth/restv1/authorize/",
+      "reponse": "Corrigé enseignant absent du Drive.",
+      "corrige_statut": "etabli",
+      "corrige_justification": "Transcription scan SN 2022, sans clé.",
+      "detail": "QCM 9"
+    },
+    {
+      "id": "sn2022-q10",
+      "theme": "identite",
+      "type": "ouverte",
+      "enonce": "Gluu server implémente les protocoles :\n(a) OpenID  (b) Connect  (c) SAML  (d) NASA",
+      "reponse": "Corrigé enseignant absent du Drive.",
+      "corrige_statut": "etabli",
+      "corrige_justification": "Transcription scan SN 2022, sans clé.",
+      "detail": "QCM 10"
+    },
+    {
+      "id": "sn2022-q11",
+      "theme": "identite",
+      "type": "ouverte",
+      "enonce": "Un serveur FreeIPA fournit les informations :\n(a) D’autorisation, de gestion de groupes, de sécurité\n(b) D’authentification, d’autorisation et de sécurité\n(c) D’authentification, d’autorisation et de comptes centralisés / comptabilité\n(d) D’authentification, d’autorisation et de\n(e) Aucune réponse n’est vraie",
+      "reponse": "Corrigé enseignant absent du Drive.",
+      "corrige_statut": "etabli",
+      "corrige_justification": "Transcription scan SN 2022, sans clé.",
+      "detail": "QCM 11"
+    },
+    {
+      "id": "sn2022-q12",
+      "theme": "moderne",
+      "type": "ouverte",
+      "enonce": "Les conteneurs Docker s’appuient sur deux fonctionnalités du noyau Linux : lesquelles ?\n(a) Les namespaces  (b) Les PID  (c) Les cgroups  (d) Users",
+      "reponse": "Corrigé enseignant absent du Drive.",
+      "corrige_statut": "etabli",
+      "corrige_justification": "Transcription scan SN 2022, sans clé.",
+      "detail": "QCM 12"
+    },
+    {
+      "id": "sn2022-q13",
+      "theme": "moderne",
+      "type": "ouverte",
+      "enonce": "ISPConfig is:\n(a) a paid hosting control panel for Linux  (b) a paid hosting control panel for Windows  (c) an open source hosting control panel for Linux  (d) an open source hosting control panel for Windows",
+      "reponse": "Corrigé enseignant absent du Drive.",
+      "corrige_statut": "etabli",
+      "corrige_justification": "Transcription scan SN 2022, sans clé.",
+      "detail": "QCM 13"
+    },
+    {
+      "id": "sn2022-q14",
+      "theme": "moderne",
+      "type": "ouverte",
+      "enonce": "ISPConfig cons are the following:\n(a) Clean, user-friendly interface  (b) Not easy to install  (c) Complicated to install  (d) Free, open-source multi-host control panel for Linux",
+      "reponse": "Corrigé enseignant absent du Drive.",
+      "corrige_statut": "etabli",
+      "corrige_justification": "Transcription scan SN 2022 page 2, sans clé.",
+      "detail": "QCM 14"
+    },
+    {
+      "id": "sn2022-q15",
+      "theme": "identite",
+      "type": "ouverte",
+      "enonce": "La capacité minimale de la RAM pour un déploiement de base d’OpenAM est :\n(a) 1 Go  (b) 2 Go  (c) 4 Go  (d) 8 Go",
+      "reponse": "Corrigé enseignant absent du Drive.",
+      "corrige_statut": "etabli",
+      "corrige_justification": "Transcription scan SN 2022 page 2, sans clé.",
+      "detail": "QCM 15"
+    },
+    {
+      "id": "sn2022-q16",
+      "theme": "identite",
+      "type": "ouverte",
+      "enonce": "La procédure d’installation/déploiement d’OpenAM sur une machine/serveur nécessite :\n(a) Le fichier de déploiement .jar  (b) Le fichier de déploiement .java  (c) Le fichier de déploiement .war  (d) Le fichier de déploiement .class",
+      "reponse": "Corrigé enseignant absent du Drive.",
+      "corrige_statut": "etabli",
+      "corrige_justification": "Transcription scan SN 2022 page 2, sans clé.",
+      "detail": "QCM 16"
+    },
+    {
+      "id": "sn2022-q17",
+      "theme": "moderne",
+      "type": "ouverte",
+      "enonce": "C’est quoi le docker registry ?\n(a) Une bibliothèque de dockerfile  (b) Une bibliothèque de conteneur  (c) Une bibliothèque de docker image  (d) L’environnement d’exécution des conteneurs",
+      "reponse": "Corrigé enseignant absent du Drive.",
+      "corrige_statut": "etabli",
+      "corrige_justification": "Transcription scan SN 2022 page 2, sans clé.",
+      "detail": "QCM 17"
+    },
+    {
+      "id": "sn2022-q18",
+      "theme": "reseau",
+      "type": "ouverte",
+      "enonce": "Accès au serveur web à travers une URL via Yaler est faite par :\n(a) https://relay_domain.try.yaler.io/\n(b) http://ls3.yaler.net/yalertunnel/...\n(c) https://gist.github.com/...\n(d) autre URL du scan",
+      "reponse": "Corrigé enseignant absent du Drive.",
+      "corrige_statut": "etabli",
+      "corrige_justification": "Scan page 2 peu lisible (Yaler).",
+      "detail": "QCM 18"
+    },
+    {
+      "id": "sn2022-q19",
+      "theme": "reseau",
+      "type": "ouverte",
+      "enonce": "Quel est le rôle d’un proxy inverse ?\n(a) Permet aux utilisateurs d’Internet d’accéder indirectement à certains serveurs internes\n(b) Permet aux utilisateurs d’Internet d’accéder indirectement à certains serveurs externes\n(c) Permet aux utilisateurs d’accéder au réseau Internet\n(d) Permet de protéger le serveur web contre les attaques directes de l’extérieur",
+      "reponse": "Corrigé enseignant absent du Drive.",
+      "corrige_statut": "etabli",
+      "corrige_justification": "Transcription scan SN 2022 page 2, sans clé.",
+      "detail": "QCM 19"
+    },
+    {
+      "id": "sn2022-q20",
+      "theme": "moderne",
+      "type": "ouverte",
+      "enonce": "Pour accéder à son propre PC depuis le web via Yaler quelle installation est primordiale dans l’environnement path ?\n(a) JRE  (b) JVM  (c) JDK  (d) Jython",
+      "reponse": "Corrigé enseignant absent du Drive.",
+      "corrige_statut": "etabli",
+      "corrige_justification": "Transcription scan SN 2022 page 2, sans clé.",
+      "detail": "QCM 20"
+    },
+    {
+      "id": "sn2022-e1",
+      "theme": "principes",
+      "type": "ouverte",
+      "enonce": "Exercice 1 (5 pts). C’est quoi l’administration réseau ? Citez deux rôles d’un administrateur réseau. Quelles sont les actions essentielles en administration réseau ? Donnez l’architecture classique d’administration. Quels sont les critères de la gestion ISO en administration réseau ? Quels sont les modèles sur lesquels l’administration se base ? Donnez 4 outils systèmes et réseaux natifs. Qu’est-ce qu’un MIB ? Quelle est la différence un outil et un protocole d’administration réseau ? Donnez un exemple pour chacun d’eux. Donnez deux exemples de messages SNMP et leur signification.",
+      "reponse": "Corrigé enseignant absent du Drive.",
+      "criteres": [
+        "Définition de l’administration réseau",
+        "Rôles et actions de l’administrateur",
+        "FCAPS / ISO",
+        "MIB, SNMP, outil vs protocole"
+      ],
+      "corrige_statut": "etabli",
+      "corrige_justification": "Énoncé transcrit du scan SN 2022 page 2.",
+      "detail": "exercice 1"
+    },
+    {
+      "id": "sn2022-e2",
+      "theme": "snmp",
+      "type": "ouverte",
+      "enonce": "Exercice 2 SNMP (8 pts). Vrai ou faux, justifiez : 1) Un manager qui a les droits de lecture et d’écriture ne peut pas modifier la valeur de n’importe quel objet de la MIB. 2) Tout objet de la MIB est lui associé une valeur. 3) SNMP peut utiliser le même message pour lire la valeur d’un objet et modifier la valeur d’un autre objet puisqu’il permet un accès multiple. 4) La taille d’un message SNMP est fixe. 5) Dans SNMPv2, les messages GET, GETNEXT et SET ne sont envoyés que par le manager. 6) La station d’administration communique directement avec les objets administrés. 7) SNMP peut utiliser le même message pour lire plusieurs objets de la MIB. 8) Un hub ne peut pas être administrable car il agit au niveau physique.",
+      "reponse": "Corrigé enseignant absent du Drive.",
+      "criteres": [
+        "Droits manager / MIB",
+        "GET SET GETNEXT SNMPv2",
+        "Taille des messages SNMP",
+        "Hub / couche physique"
+      ],
+      "corrige_statut": "etabli",
+      "corrige_justification": "Énoncé transcrit du scan SN 2022 page 2.",
+      "detail": "exercice 2"
+    },
+    {
+      "id": "sn2022-e3",
+      "theme": "supervision",
+      "type": "ouverte",
+      "enonce": "Exercice 3 Nagios (2 pts). Pour déployer Nagios, quel est le plugin qui doit être installé sur l’agent et celui qui doit être installé sur le manager ? Citez deux exemples de logiciels de supervision basés sur Nagios.",
+      "reponse": "Corrigé enseignant absent du Drive.",
+      "criteres": [
+        "Plugin agent vs manager",
+        "Exemples dérivés de Nagios"
+      ],
+      "corrige_statut": "etabli",
+      "corrige_justification": "Énoncé transcrit du scan SN 2022 page 2.",
+      "detail": "exercice 3"
+    }
+  ]
+}
