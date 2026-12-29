@@ -2,10 +2,12 @@
  "titre": "Exposé PRTG",
  "categorie": "expose",
  "annee": 2026,
+ "famille": "supervision",
  "questions": [
   {
    "id": "prtg-01",
-   "theme": "supervision",
+   "theme": "prtg",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "Que signifie l'acronyme PRTG ?",
    "choix": [
@@ -17,12 +19,16 @@
    "reponses": [
     1
    ],
-   "explication": "Le nom rend hommage à MRTG (Multi Router Traffic Grapher). PRTG en reprend l'idée, mais pas le code.",
-   "detail": "question 1"
+   "explication": "Le nom rend hommage à MRTG (Multi Router Traffic Grapher).",
+   "detail": "question 1",
+   "difficulte": 3,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (fin du QCM PRTG)."
   },
   {
    "id": "prtg-02",
-   "theme": "supervision",
+   "theme": "prtg",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "Quel éditeur publie PRTG, et dans quelle ville est-il établi ?",
    "choix": [
@@ -34,12 +40,16 @@
    "reponses": [
     2
    ],
-   "explication": "PRTG est édité par Paessler, une société établie à Nuremberg, en Allemagne, et fondée par Dirk Paessler.",
-   "detail": "question 2"
+   "explication": "PRTG est édité par Paessler, société de Nuremberg (Allemagne) fondée par Dirk Paessler.",
+   "detail": "question 2",
+   "difficulte": 2,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (fin du QCM PRTG)."
   },
   {
    "id": "prtg-03",
-   "theme": "supervision",
+   "theme": "prtg",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "Quand la version 1.0 de PRTG a-t-elle été publiée ?",
    "choix": [
@@ -51,12 +61,16 @@
    "reponses": [
     1
    ],
-   "explication": "PRTG 1.0 est sorti le 29 mai 2003. 1995 est l'année de MRTG, 2008 celle de PRTG 7 (qui intègre IPCheck) et 2017 celle de PRTG Enterprise Monitor.",
-   "detail": "question 3"
+   "explication": "PRTG 1.0 est sorti le 29 mai 2003. 1995 est l'année de MRTG.",
+   "detail": "question 3",
+   "difficulte": 2,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (fin du QCM PRTG)."
   },
   {
    "id": "prtg-04",
-   "theme": "supervision",
+   "theme": "prtg",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "Sur quel système d'exploitation le serveur central (core server) de PRTG s'exécute-t-il ?",
    "choix": [
@@ -68,12 +82,16 @@
    "reponses": [
     1
    ],
-   "explication": "Le cœur de PRTG est un service Windows. C'est une limite dans un parc surtout Linux : même la sonde multi-plateformes a besoin d'un serveur central Windows ou de la version hébergée.",
-   "detail": "question 4"
+   "explication": "Le cœur de PRTG est un service Windows, même pour la sonde multi-plateformes.",
+   "detail": "question 4",
+   "difficulte": 3,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (fin du QCM PRTG)."
   },
   {
    "id": "prtg-05",
-   "theme": "supervision",
+   "theme": "prtg",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "Quel est l'avantage pratique du fait que la connexion entre une sonde distante et le serveur central soit initiée par la sonde (en SSL/TLS) ?",
    "choix": [
@@ -85,12 +103,16 @@
    "reponses": [
     0
    ],
-   "explication": "Comme c'est la sonde qui ouvre la connexion, il n'y a aucun port entrant à exposer. On peut donc facilement la déployer derrière un pare-feu.",
-   "detail": "question 5"
+   "explication": "Comme la sonde ouvre la connexion, aucun port entrant n'est exposé : facile derrière un pare-feu.",
+   "detail": "question 5",
+   "difficulte": 4,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (fin du QCM PRTG)."
   },
   {
    "id": "prtg-06",
-   "theme": "supervision",
+   "theme": "prtg",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "Que fait une sonde lorsqu'elle perd la connexion avec le serveur central ?",
    "choix": [
@@ -102,12 +124,16 @@
    "reponses": [
     2
    ],
-   "explication": "La sonde reste autonome : elle place ses résultats dans un tampon (jusqu'à 500 000 mesures) et les envoie dès que la liaison revient. Aucune donnée n'est perdue.",
-   "detail": "question 6"
+   "explication": "La sonde reste autonome, garde jusqu'à 500 000 mesures et les envoie au retour de la liaison.",
+   "detail": "question 6",
+   "difficulte": 3,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (fin du QCM PRTG)."
   },
   {
    "id": "prtg-07",
-   "theme": "supervision",
+   "theme": "prtg",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "Par quel intermédiaire la sonde multi-plateformes (Linux) transmet-elle ses résultats au serveur central ?",
    "choix": [
@@ -119,12 +145,16 @@
    "reponses": [
     0
    ],
-   "explication": "La sonde multi-plateformes (Debian, Ubuntu, RHEL, Raspberry Pi OS) passe par un serveur NATS. PRTG installe d'ailleurs un serveur NATS lors de son installation.",
-   "detail": "question 7"
+   "explication": "La sonde multi-plateformes passe par un serveur de messages NATS, installé avec PRTG.",
+   "detail": "question 7",
+   "difficulte": 3,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (fin du QCM PRTG)."
   },
   {
    "id": "prtg-08",
-   "theme": "supervision",
+   "theme": "prtg",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "Quel est le bon ordre de la hiérarchie des objets dans PRTG, du haut vers le bas ?",
    "choix": [
@@ -136,12 +166,16 @@
    "reponses": [
     1
    ],
-   "explication": "L'ordre est Root Group, puis Probe, Group, Device, Sensor et enfin Channel. Chaque niveau hérite par défaut des paramètres du niveau au-dessus.",
-   "detail": "question 8"
+   "explication": "Root Group → Probe → Group → Device → Sensor → Channel. Chaque niveau hérite des réglages du niveau au-dessus.",
+   "detail": "question 8",
+   "difficulte": 4,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (fin du QCM PRTG)."
   },
   {
    "id": "prtg-09",
-   "theme": "supervision",
+   "theme": "prtg",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "Dans PRTG, comment appelle-t-on un flux de données élémentaire à l'intérieur d'un capteur, comme « Traffic In » ou « Traffic Out » ?",
    "choix": [
@@ -153,12 +187,16 @@
    "reponses": [
     2
    ],
-   "explication": "Le canal (channel) est la donnée de base qui est stockée, affichée et comparée aux seuils. Un même capteur peut avoir plusieurs canaux : trafic entrant, sortant, total et temps mort.",
-   "detail": "question 9"
+   "explication": "Le canal est la donnée de base stockée, affichée et comparée aux seuils.",
+   "detail": "question 9",
+   "difficulte": 3,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (fin du QCM PRTG)."
   },
   {
    "id": "prtg-10",
-   "theme": "supervision",
+   "theme": "prtg",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "Combien de capteurs l'édition gratuite (Freeware) de PRTG permet-elle de superviser ?",
    "choix": [
@@ -170,12 +208,16 @@
    "reponses": [
     1
    ],
-   "explication": "La licence se compte en capteurs, pas en équipements. Le Freeware est limité à 100 capteurs, ce qui fait environ 10 équipements à raison d'une dizaine de capteurs chacun.",
-   "detail": "question 10"
+   "explication": "La licence se compte en capteurs : 100 capteurs en Freeware, environ 10 équipements.",
+   "detail": "question 10",
+   "difficulte": 3,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (fin du QCM PRTG)."
   },
   {
    "id": "prtg-11",
-   "theme": "supervision",
+   "theme": "prtg",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "Par défaut, quand un capteur passe-t-il à l'état Down (rouge) ?",
    "choix": [
@@ -187,12 +229,16 @@
    "reponses": [
     1
    ],
-   "explication": "Un premier échec met le capteur en Warning. Il ne passe en Down qu'au second échec consécutif, ce qui évite les fausses alertes dues à une surcharge passagère.",
-   "detail": "question 11"
+   "explication": "Un premier échec met en Warning ; le second échec consécutif passe en Down, pour éviter les fausses alertes.",
+   "detail": "question 11",
+   "difficulte": 3,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (fin du QCM PRTG)."
   },
   {
    "id": "prtg-12",
-   "theme": "supervision",
+   "theme": "prtg",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "De quoi l'état Unusual (orange) a-t-il besoin pour être pertinent ?",
    "choix": [
@@ -204,12 +250,16 @@
    "reponses": [
     0
    ],
-   "explication": "L'état Unusual compare la valeur actuelle à la moyenne historique pour le même jour de la semaine et la même heure. Il faut donc au moins quatre semaines de données.",
-   "detail": "question 12"
+   "explication": "Unusual compare la valeur à la moyenne historique du même jour et de la même heure : il faut au moins 4 semaines.",
+   "detail": "question 12",
+   "difficulte": 3,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (fin du QCM PRTG)."
   },
   {
    "id": "prtg-13",
-   "theme": "supervision",
+   "theme": "prtg",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "Un capteur à l'état Paused compte-t-il dans le nombre de capteurs autorisé par la licence ?",
    "choix": [
@@ -221,12 +271,16 @@
    "reponses": [
     1
    ],
-   "explication": "Un capteur en pause ne collecte rien, ne change pas d'état, n'envoie aucune notification et n'est pas compté dans la licence.",
-   "detail": "question 13"
+   "explication": "Un capteur en pause ne collecte rien, n'alerte pas et n'est pas compté dans la licence.",
+   "detail": "question 13",
+   "difficulte": 3,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (fin du QCM PRTG)."
   },
   {
    "id": "prtg-14",
-   "theme": "supervision",
+   "theme": "prtg",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "Dans une dépendance parent/enfant, que se passe-t-il quand le capteur maître (par exemple le Ping d'un routeur) passe à l'état Down ?",
    "choix": [
@@ -238,13 +292,16 @@
    "reponses": [
     1
    ],
-   "explication": "Les enfants sont mis en pause, si bien que l'administrateur ne reçoit qu'une alerte, celle de la cause. Attention : une pause manuelle ou planifiée du maître, elle, ne se propage pas aux dépendants.",
+   "explication": "Les enfants sont mis en pause : une seule alerte, celle de la cause. Une pause manuelle du maître ne se propage pas.",
    "detail": "question 14",
-   "ordreFixe": true
+   "difficulte": 3,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (fin du QCM PRTG)."
   },
   {
    "id": "prtg-15",
-   "theme": "supervision",
+   "theme": "prtg",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "Quel déclencheur le groupe racine porte-t-il par défaut ?",
    "choix": [
@@ -256,12 +313,16 @@
    "reponses": [
     1
    ],
-   "explication": "Par défaut, un déclencheur d'état envoie un e-mail et une notification push à l'administrateur quand un capteur reste en Down au moins dix minutes. Grâce à l'héritage, il s'applique à tous les capteurs.",
-   "detail": "question 15"
+   "explication": "Par défaut, e-mail et notification push si un capteur reste Down au moins 10 minutes ; l'héritage l'applique partout.",
+   "detail": "question 15",
+   "difficulte": 3,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (fin du QCM PRTG)."
   },
   {
    "id": "prtg-16",
-   "theme": "supervision",
+   "theme": "prtg",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "Quelle famille de capteurs a le niveau d'impact « très élevé » sur le serveur ?",
    "choix": [
@@ -273,12 +334,16 @@
    "reponses": [
     2
    ],
-   "explication": "Les capteurs de flux sont les plus gourmands. À l'inverse, SNMP est le protocole qui charge le moins le processeur et le réseau.",
-   "detail": "question 16"
+   "explication": "Les capteurs de flux sont les plus gourmands ; SNMP est le protocole le moins coûteux.",
+   "detail": "question 16",
+   "difficulte": 3,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (fin du QCM PRTG)."
   },
   {
    "id": "prtg-17",
-   "theme": "supervision",
+   "theme": "prtg",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "Pour produire des rapports de conformité SLA à valeur contractuelle, que propose Paessler ?",
    "choix": [
@@ -290,12 +355,16 @@
    "reponses": [
     2
    ],
-   "explication": "Les rapports natifs conviennent pour un suivi interne, mais ne servent pas de preuve contractuelle. PRTG SLA Reporter récupère l'historique par l'API, le stocke dans une base SQL et produit des rapports de conformité.",
-   "detail": "question 17"
+   "explication": "Les rapports natifs servent au suivi interne ; PRTG SLA Reporter produit les rapports de conformité.",
+   "detail": "question 17",
+   "difficulte": 3,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (fin du QCM PRTG)."
   },
   {
    "id": "prtg-18",
-   "theme": "supervision",
+   "theme": "prtg",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "Lors de l'expérience de panne, pourquoi le capteur Ping est-il resté vert alors que la machine cible était injoignable ?",
    "choix": [
@@ -307,12 +376,16 @@
    "reponses": [
     1
    ],
-   "explication": "Le message ICMP de type 3 venait de l'hôte et non de la cible, mais il a été compté comme une réponse. La correction consiste à prendre un capteur SNMP (par exemple Disponibilité (SNMP)) comme maître de dépendance.",
-   "detail": "question 18"
+   "explication": "Le message ICMP venait de l'hôte, pas de la cible, mais a été compté comme réponse. Correction : un capteur SNMP comme maître.",
+   "detail": "question 18",
+   "difficulte": 4,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (fin du QCM PRTG)."
   },
   {
    "id": "prtg-19",
-   "theme": "supervision",
+   "theme": "prtg",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "Selon l'analyse FCAPS du rapport, quels domaines PRTG couvre-t-il fortement ?",
    "choix": [
@@ -324,12 +397,16 @@
    "reponses": [
     2
    ],
-   "explication": "PRTG est un outil de supervision opérationnelle (F + P). Sa couverture est partielle pour Security et faible pour Configuration et Accounting : il observe le réseau, mais ne le configure pas.",
-   "detail": "question 19"
+   "explication": "PRTG supervise les pannes et les performances (F + P) ; il observe le réseau mais ne le configure pas.",
+   "detail": "question 19",
+   "difficulte": 3,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (fin du QCM PRTG)."
   },
   {
    "id": "prtg-20",
-   "theme": "supervision",
+   "theme": "prtg",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "Quels sont les identifiants par défaut de l'interface web de PRTG, à changer dès la première connexion ?",
    "choix": [
@@ -341,8 +418,11 @@
    "reponses": [
     1
    ],
-   "explication": "Les identifiants prtgadmin / prtgadmin sont publics et documentés. Le serveur détient les identifiants de tout le parc : il faut donc changer ce mot de passe tout de suite et ne jamais exposer l'interface sur Internet.",
-   "detail": "question 20"
+   "explication": "prtgadmin / prtgadmin sont publics : à changer tout de suite, et ne jamais exposer l'interface sur Internet.",
+   "detail": "question 20",
+   "difficulte": 3,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (fin du QCM PRTG)."
   }
  ]
 }

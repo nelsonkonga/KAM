@@ -61,9 +61,6 @@ public class ReviseService {
     @Transactional
     public void ensureBuiltin(StudentPrincipal actor) {
         readable(actor);
-        Integer existing = jdbc.sql("SELECT count(*) FROM subjects WHERE class_id = :c AND status <> 'archived'")
-                .param("c", actor.classId()).query(Integer.class).single();
-        if (existing != null && existing > 0) return;
         byte[] raw;
         try (InputStream in = ReviseService.class.getResourceAsStream("/packs/admin-reseau.kam.json")) {
             if (in == null) return;
@@ -78,7 +75,13 @@ public class ReviseService {
             log.warn("builtin pack rejected {}", report.asMap().get("issues"));
             return;
         }
+        Integer existing = jdbc.sql("SELECT count(*) FROM subjects WHERE class_id = :c AND status <> 'archived'")
+                .param("c", actor.classId()).query(Integer.class).single();
         long ownerId = gate.load(actor.classId()).ownerId();
+        if (existing != null && existing > 0) {
+            refreshBuiltin(actor.classId(), ownerId, loaded);
+            return;
+        }
         try {
             insertPublished(actor.classId(), ownerId, loaded);
         } catch (DataIntegrityViolationException ignored) {
@@ -749,6 +752,41 @@ public class ReviseService {
                 .param("a", authorId)
                 .query(Long.class).single();
         jdbc.sql("UPDATE subjects SET published_version_id = :v, status = 'published', updated_at = :now WHERE id = :id")
+                .param("v", versionId)
+                .param("now", Timestamp.from(clock.now()))
+                .param("id", subjectId)
+                .update();
+        registry.append(RegistryEvent.SUBJECT_PUBLISHED, authorId, classId, List.of(authorId),
+                Map.of("subjectId", subjectId, "versionId", versionId, "slug", slug, "builtin", true));
+    }
+
+    private void refreshBuiltin(long classId, long authorId, PackArchive.Loaded loaded) {
+        String slug = loaded.pack().path("matiere").path("id").asString("");
+        Long subjectId = jdbc.sql("SELECT id FROM subjects WHERE class_id = :c AND slug = :s AND status <> 'archived'")
+                .param("c", classId).param("s", slug).query(Long.class).optional().orElse(null);
+        if (subjectId == null) return;
+        Long published = jdbc.sql("SELECT published_version_id FROM subjects WHERE id = :id")
+                .param("id", subjectId).query(Long.class).optional().orElse(null);
+        String fingerprint = sha256(json.writeValueAsString(loaded.pack()));
+        if (published != null) {
+            String current = jdbc.sql("SELECT fingerprint FROM subject_versions WHERE id = :id")
+                    .param("id", published).query(String.class).optional().orElse("");
+            if (fingerprint.equals(current)) return;
+        }
+        int next = jdbc.sql("SELECT COALESCE(MAX(version_number), 0) + 1 FROM subject_versions WHERE subject_id = :id")
+                .param("id", subjectId).query(Integer.class).single();
+        long versionId = jdbc.sql("""
+                        INSERT INTO subject_versions (subject_id, version_number, pack, fingerprint, author_id, notes, published)
+                        VALUES (:s, :n, CAST(:pack AS jsonb), :fp, :a, 'pack intégré', true) RETURNING id
+                        """)
+                .param("s", subjectId)
+                .param("n", next)
+                .param("pack", json.writeValueAsString(loaded.pack()))
+                .param("fp", fingerprint)
+                .param("a", authorId)
+                .query(Long.class).single();
+        jdbc.sql("UPDATE subjects SET title = :t, published_version_id = :v, status = 'published', updated_at = :now WHERE id = :id")
+                .param("t", loaded.pack().path("matiere").path("titre").asString())
                 .param("v", versionId)
                 .param("now", Timestamp.from(clock.now()))
                 .param("id", subjectId)

@@ -2,10 +2,12 @@
  "titre": "Exposé Munin",
  "categorie": "expose",
  "annee": 2026,
+ "famille": "supervision",
  "questions": [
   {
    "id": "munin-01",
-   "theme": "supervision",
+   "theme": "munin",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "Munin est un outil de supervision :",
    "choix": [
@@ -17,27 +19,37 @@
    "reponses": [
     1
    ],
-   "detail": "question 1"
+   "explication": "Munin est un outil de supervision open source.",
+   "detail": "question 1",
+   "difficulte": 2,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (réponses du QCM Munin)."
   },
   {
    "id": "munin-02",
-   "theme": "supervision",
+   "theme": "munin",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "Quelle est la particularité du nom « Munin » ?",
    "choix": [
-    "C’est un acronyme technique",
-    "C’est le nom d’un dieu grec",
-    "C’est le nom d’un corbeau d’Odin dans la mythologie nordique",
-    "C’est le nom de son créateur"
+    "C'est un acronyme technique",
+    "C'est le nom d'un dieu grec",
+    "C'est le nom d'un corbeau d'Odin dans la mythologie nordique",
+    "C'est le nom de son créateur"
    ],
    "reponses": [
     2
    ],
-   "detail": "question 2"
+   "explication": "Munin est l'un des deux corbeaux d'Odin (avec Hugin) dans la mythologie nordique.",
+   "detail": "question 2",
+   "difficulte": 3,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (réponses du QCM Munin)."
   },
   {
    "id": "munin-03",
-   "theme": "supervision",
+   "theme": "munin",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "Le nom « Munin » signifie en vieux norrois :",
    "choix": [
@@ -49,11 +61,16 @@
    "reponses": [
     1
    ],
-   "detail": "question 3"
+   "explication": "Munin signifie « mémoire » ; Hugin signifie « pensée ».",
+   "detail": "question 3",
+   "difficulte": 2,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (réponses du QCM Munin)."
   },
   {
    "id": "munin-04",
-   "theme": "supervision",
+   "theme": "munin",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "En quelle année le projet Munin a-t-il été créé sous le nom LRRD ?",
    "choix": [
@@ -65,11 +82,16 @@
    "reponses": [
     1
    ],
-   "detail": "question 4"
+   "explication": "Le projet a été créé en 2002 sous le nom LRRD.",
+   "detail": "question 4",
+   "difficulte": 2,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (réponses du QCM Munin)."
   },
   {
    "id": "munin-05",
-   "theme": "supervision",
+   "theme": "munin",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "Munin repose sur une architecture de type :",
    "choix": [
@@ -81,11 +103,16 @@
    "reponses": [
     1
    ],
-   "detail": "question 5"
+   "explication": "Un maître (munin master) interroge des nœuds (munin-node) installés sur les machines supervisées.",
+   "detail": "question 5",
+   "difficulte": 2,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (réponses du QCM Munin)."
   },
   {
    "id": "munin-06",
-   "theme": "supervision",
+   "theme": "munin",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "Quel port TCP utilise par défaut munin-node ?",
    "choix": [
@@ -97,11 +124,16 @@
    "reponses": [
     2
    ],
-   "detail": "question 6"
+   "explication": "munin-node écoute par défaut sur le port TCP 4949.",
+   "detail": "question 6",
+   "difficulte": 2,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (réponses du QCM Munin)."
   },
   {
    "id": "munin-07",
-   "theme": "supervision",
+   "theme": "munin",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "À quelle fréquence Munin collecte-t-il les données par défaut ?",
    "choix": [
@@ -113,11 +145,16 @@
    "reponses": [
     1
    ],
-   "detail": "question 7"
+   "explication": "Le maître interroge les nœuds toutes les 5 minutes par défaut : pas de temps réel.",
+   "detail": "question 7",
+   "difficulte": 2,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (réponses du QCM Munin)."
   },
   {
    "id": "munin-08",
-   "theme": "supervision",
+   "theme": "munin",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "Quel outil Munin utilise-t-il pour stocker les données historiques ?",
    "choix": [
@@ -129,27 +166,37 @@
    "reponses": [
     2
    ],
-   "detail": "question 8"
+   "explication": "Munin stocke ses mesures dans des bases RRD gérées par RRDtool.",
+   "detail": "question 8",
+   "difficulte": 2,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (réponses du QCM Munin)."
   },
   {
    "id": "munin-09",
-   "theme": "supervision",
+   "theme": "munin",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "Une base RRD :",
    "choix": [
     "Grossit indéfiniment avec le temps",
     "A une taille fixe et remplace les anciennes valeurs par les nouvelles",
-    "Ne peut stocker qu’une seule valeur",
+    "Ne peut stocker qu'une seule valeur",
     "Est un simple fichier texte"
    ],
    "reponses": [
     1
    ],
-   "detail": "question 9"
+   "explication": "Une base RRD (Round Robin Database) a une taille fixe : les anciennes valeurs sont écrasées ou consolidées.",
+   "detail": "question 9",
+   "difficulte": 3,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (réponses du QCM Munin)."
   },
   {
    "id": "munin-10",
-   "theme": "supervision",
+   "theme": "munin",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "Combien de graphiques différents Munin propose-t-il pour chaque mesure ?",
    "choix": [
@@ -161,11 +208,16 @@
    "reponses": [
     2
    ],
-   "detail": "question 10"
+   "explication": "Quatre graphiques par mesure : jour, semaine, mois et année.",
+   "detail": "question 10",
+   "difficulte": 2,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (réponses du QCM Munin)."
   },
   {
    "id": "munin-11",
-   "theme": "supervision",
+   "theme": "munin",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "Parmi ces propositions, quel type de mesure existe dans Munin ?",
    "choix": [
@@ -177,14 +229,18 @@
    "reponses": [
     3
    ],
+   "explication": "Les plugins déclarent le type de donnée : GAUGE, COUNTER, DERIVE (et ABSOLUTE).",
    "detail": "question 11",
-   "ordreFixe": true
+   "difficulte": 2,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (réponses du QCM Munin)."
   },
   {
    "id": "munin-12",
-   "theme": "supervision",
+   "theme": "munin",
+   "famille": "supervision",
    "type": "qcm",
-   "enonce": "Quels sont les deux appels fondamentaux d’un plugin Munin ?",
+   "enonce": "Quels sont les deux appels fondamentaux d'un plugin Munin ?",
    "choix": [
     "config et fetch",
     "start et stop",
@@ -194,11 +250,16 @@
    "reponses": [
     0
    ],
-   "detail": "question 12"
+   "explication": "config décrit le graphique (titres, champs, type) ; fetch renvoie les valeurs mesurées.",
+   "detail": "question 12",
+   "difficulte": 2,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (réponses du QCM Munin)."
   },
   {
    "id": "munin-13",
-   "theme": "supervision",
+   "theme": "munin",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "Dans quel répertoire se trouvent les liens symboliques des plugins actifs ?",
    "choix": [
@@ -210,13 +271,18 @@
    "reponses": [
     1
    ],
-   "detail": "question 13"
+   "explication": "Les plugins disponibles sont dans /usr/share/munin/plugins/ ; ceux qui sont actifs sont des liens dans /etc/munin/plugins/.",
+   "detail": "question 13",
+   "difficulte": 3,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (réponses du QCM Munin)."
   },
   {
    "id": "munin-14",
-   "theme": "supervision",
+   "theme": "munin",
+   "famille": "supervision",
    "type": "qcm",
-   "enonce": "Comment se nomme le programme qui compare les valeurs aux seuils d’alerte ?",
+   "enonce": "Comment se nomme le programme qui compare les valeurs aux seuils d'alerte ?",
    "choix": [
     "munin-graph",
     "munin-html",
@@ -226,13 +292,18 @@
    "reponses": [
     2
    ],
-   "detail": "question 14"
+   "explication": "munin-limits compare les valeurs aux seuils warning et critical.",
+   "detail": "question 14",
+   "difficulte": 2,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (réponses du QCM Munin)."
   },
   {
    "id": "munin-15",
-   "theme": "supervision",
+   "theme": "munin",
+   "famille": "supervision",
    "type": "qcm",
-   "enonce": "Quels sont les deux niveaux d’alerte dans Munin ?",
+   "enonce": "Quels sont les deux niveaux d'alerte dans Munin ?",
    "choix": [
     "Low et High",
     "Warning et Critical",
@@ -242,11 +313,16 @@
    "reponses": [
     1
    ],
-   "detail": "question 15"
+   "explication": "Munin distingue deux seuils : warning (avertissement) et critical (critique).",
+   "detail": "question 15",
+   "difficulte": 2,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (réponses du QCM Munin)."
   },
   {
    "id": "munin-16",
-   "theme": "supervision",
+   "theme": "munin",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "Quel serveur web est le plus simple à intégrer avec Munin sous Ubuntu selon le rapport ?",
    "choix": [
@@ -258,11 +334,16 @@
    "reponses": [
     1
    ],
-   "detail": "question 16"
+   "explication": "Selon le rapport, Apache2 est le plus simple à intégrer avec Munin sous Ubuntu.",
+   "detail": "question 16",
+   "difficulte": 2,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (réponses du QCM Munin)."
   },
   {
    "id": "munin-17",
-   "theme": "supervision",
+   "theme": "munin",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "Par défaut, les échanges entre le maître et les nœuds sont :",
    "choix": [
@@ -274,11 +355,16 @@
    "reponses": [
     1
    ],
-   "detail": "question 17"
+   "explication": "Par défaut, le protocole entre maître et nœuds est en clair, sans authentification ni chiffrement.",
+   "detail": "question 17",
+   "difficulte": 3,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (réponses du QCM Munin)."
   },
   {
    "id": "munin-18",
-   "theme": "supervision",
+   "theme": "munin",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "Quel mécanisme permet de sécuriser les échanges entre le maître et les nœuds ?",
    "choix": [
@@ -290,28 +376,37 @@
    "reponses": [
     1
    ],
-   "detail": "question 18"
+   "explication": "On sécurise ces échanges avec TLS/SSL.",
+   "detail": "question 18",
+   "difficulte": 3,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (réponses du QCM Munin)."
   },
   {
    "id": "munin-19",
-   "theme": "supervision",
+   "theme": "munin",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "Quelles sont les limites de Munin ?",
    "choix": [
     "Pas de supervision en temps réel (cycle de 5 minutes)",
-    "Passage à l’échelle limité",
-    "Moteur d’alerte rudimentaire",
+    "Passage à l'échelle limité",
+    "Moteur d'alerte rudimentaire",
     "Toutes ces réponses"
    ],
    "reponses": [
     3
    ],
+   "explication": "Le rapport cite ces trois limites : cycle de 5 minutes, passage à l'échelle limité, alertes rudimentaires.",
    "detail": "question 19",
-   "ordreFixe": true
+   "difficulte": 3,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (réponses du QCM Munin)."
   },
   {
    "id": "munin-20",
-   "theme": "supervision",
+   "theme": "munin",
+   "famille": "supervision",
    "type": "qcm",
    "enonce": "Dans quel cas Munin est-il le plus adapté ?",
    "choix": [
@@ -323,7 +418,11 @@
    "reponses": [
     1
    ],
-   "detail": "question 20"
+   "explication": "Munin convient aux petites et moyennes infrastructures et à l'analyse de tendances dans le temps.",
+   "detail": "question 20",
+   "difficulte": 3,
+   "corrige_statut": "notes",
+   "corrige_justification": "Corrigé des étudiants (réponses du QCM Munin)."
   }
  ]
 }

@@ -64,6 +64,8 @@ function inline(text, mediaSrc) {
   let out = text
   out = out.replace(/`([^`]+)`/g, '<code class="cmd">$1</code>')
   out = out.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+  out = out.replace(/(^|[^\*])\*([^*\n]+)\*(?!\*)/g, '$1<em>$2</em>')
+  out = out.replace(/\^([A-Za-z0-9]+)/g, '<sup>$1</sup>')
   out = out.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (_, alt, src) => {
     if (DANGEROUS.test(src) || src.includes('://')) return escapeHtml(alt)
     const url = mediaSrc ? mediaSrc(src) : src

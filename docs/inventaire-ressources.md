@@ -1,42 +1,40 @@
 # Inventaire des ressources pédagogiques
 
-Date : 15 décembre 2026 (mise à jour Drive).
+Date : 29 décembre 2026.
 
 ## Accès
 
-- `RESEAU_4GI_2026` (`1ZhKIwsobkr08Oi7P80VvnFPaxB249Zi-`) — 15 exposés
-- `AReS.zip` → `sources/ares/`
-- Anciens Sujets AdminRéseau — 2019, 2022, 2024, 2025
-- Extra Drive : `sources/drive/` (SN 2022 transcrit, fiche Grafana présentation)
+- Banque de QCM des exposés Administration Réseaux 2026 : `sources/ares/banque-qcm-exposes-2026.md`
+- JSON par outil : `sources/ares/questions/expose-*.json`
+- Reconstruction du pack : `node tools/build-admin-reseau.mjs`
 
-## Tableau de couverture
+## Pack publié
 
-| Ressource | Items | Corrigé | Pack | Recoupement Drive |
-| --- | --- | --- | --- | --- |
-| Auth0 QCM PDF | 20 | notes (grille PDF) | oui | énoncés + grille Q1–Q20 |
-| FreeRADIUS `.tex` | 20 | notes (section Correction) | oui | identique |
-| gNMIc `qcm.tex` | 20 | notes (`\vrai`) | oui | identique |
-| Grafana `QCM_grafana.pdf` | 20 | notes (partie II) | oui | identique AReS ; fiche présentation |
-| Grafana présentation | fiche | — | oui | `fiche-expose-grafana.md` |
-| Graylog docx | 18 | notes | oui | 18 questions (pas 20) |
-| Keycloak PDF | 20 | notes | oui | énoncés (pas de grille dans le PDF) |
-| Munin / Netdata / OpenLDAP / OpenVAS / pfSense / PRTG / redBorder / Snort | 20–40 | notes AReS | oui | fichiers QCM présents |
-| Suricata QCM + `Correction_QCM_Suricata.pdf` | 20 | notes ; clé enseignant 1-B … 20-D | oui | Q1 AReS = B, comme la clé |
-| Cours 2026 | 32 | notes / 1 discute | oui | |
-| CC 2025 | 38 | **officiel** (scans correction) | oui | Q30 et Q31 absentes d’AReS (doublons depth / sfPortscan sur le corrigé papier) |
-| SN 2019 | 40 | notes / discute | oui | scans |
-| SN 2022 | 23 (20 QCM + 3 exos) | **etabli** sans clé | oui | transcrit `Examen2022-1.png` et `-2.png` |
-| SN 2024 | 17 ouvertes | notes | oui | |
-| SN 2025 | 29 | notes / discute | oui | |
+Le pack `packs/admin-reseau.kam.json` contient uniquement les QCM des rapports d'exposé 2026.
 
-## Toujours hors pack (sans énoncé transposable)
+| Outil | Famille | Questions | Corrigé |
+| --- | --- | --- | --- |
+| Grafana | Supervision | 20 | notes (étudiants) |
+| Netdata | Supervision | 20 | notes (étudiants) |
+| Munin | Supervision | 20 | notes (étudiants) |
+| PRTG | Supervision | 20 | notes (étudiants) |
+| Graylog | Supervision | 18 | notes (étudiants) |
+| gNMIc | Supervision | 20 | notes (étudiants) |
+| Snort | Sécurité / IDS | 20 | etabli (rapport) |
+| Suricata | Sécurité / IDS | 20 | notes (étudiants) |
+| redBorder | Sécurité / IDS | 20 | notes (étudiants) |
+| OpenVAS | Sécurité / IDS | 20 | notes (étudiants) |
+| pfSense | Sécurité / IDS | 40 | etabli (rapport) |
+| Keycloak | Identité / AAA | 20 | etabli (rapport) ; Q14 discutée |
+| Auth0 | Identité / AAA | 20 | notes (étudiants) |
+| FreeRADIUS | Identité / AAA | 20 | notes (étudiants) ; Q19 discutée |
+| OpenLDAP | Identité / AAA | 20 | etabli (rapport) ; Q2, Q3, Q9, Q10, Q11, Q19 discutées |
+| **Total** | | **318** | |
 
-- Rapports PDF lourds (Grafana 4,6 Mo, OpenVAS 6 Mo, etc.) : pas recopiés ; fiches = présentation + QCM.
-- CC 2025 questions 30 et 31 : le scan n’est que le corrigé (pas le sujet complet) ; AReS les a omises (proches de 28/29).
-- Autre dossier `Examen2022-1…9.png` : sujet **gestion de projet** (PMO), pas Admin réseau.
+Les annales, le cours 2026 et les questions hors exposé restent dans `sources/` pour archive, hors pack.
 
 ## À faire valider
 
-- 13 `discute` AReS.
-- SN 2022 : transcription de scans CamScanner, Q8/Q18 peu lisibles, **aucune clé**.
-- Keycloak : pas de page de correction dans le PDF.
+- FreeRADIUS Q19 : clé étudiante conservée, marquée douteuse (contredit Access-Challenge / Q11).
+- Keycloak Q14 : réponse OIDC standard.
+- OpenLDAP Q2, Q3, Q9, Q10, Q11, Q19 : fonctionnement OpenLDAP standard.

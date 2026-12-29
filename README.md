@@ -59,7 +59,7 @@ Format details: `docs/format-pack.md`. JSON Schema: `schemas/kam-pack-v1.json`.
 
 | File | Role |
 | --- | --- |
-| `packs/admin-reseau.kam.json` | Network Administration (497 items). Rebuild: `node tools/build-admin-reseau.mjs`. Inventory: `docs/inventaire-ressources.md`. |
+| `packs/admin-reseau.kam.json` | Network Administration (318 exposé QCM). Rebuild: `node tools/build-admin-reseau.mjs` (also copies backend and frontend packs). Inventory: `docs/inventaire-ressources.md`. |
 | `packs/exemple-types.kam.json` | Synthetic pack for import tests (not course content). |
 | `packs/exemple.aiken.txt` | Two Aiken questions for text import. |
 

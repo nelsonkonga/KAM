@@ -2,83 +2,96 @@
  "titre": "Exposé Suricata",
  "categorie": "expose",
  "annee": 2026,
+ "famille": "securite-ids",
  "questions": [
   {
    "id": "suricata-01",
-   "theme": "ids",
+   "theme": "suricata",
+   "famille": "securite-ids",
    "type": "qcm",
    "enonce": "Pourquoi un pare-feu classique ne suffit-il pas à protéger un serveur web dont le port 80 est ouvert ?",
    "choix": [
-    "Parce qu’il ne sait pas ouvrir de ports",
-    "Parce qu’il ne regarde que les adresses, les ports et l’état des connexions, pas le contenu du trafic autorisé",
-    "Parce qu’il ne fonctionne qu’en mode IDS",
-    "Parce qu’il chiffre tout le trafic qu’il laisse passer"
+    "Parce qu'il ne sait pas ouvrir de ports",
+    "Parce qu'il ne regarde que les adresses, les ports et l'état des connexions, pas le contenu du trafic autorisé",
+    "Parce qu'il ne fonctionne qu'en mode IDS",
+    "Parce qu'il chiffre tout le trafic qu'il laisse passer"
    ],
    "reponses": [
     1
    ],
+   "explication": "Le pare-feu laisse passer toutes les requêtes vers le port 80, même celles qui contiennent une injection SQL.",
    "detail": "question 1",
+   "difficulte": 4,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (QCM et Correction_QCM_Suricata.pdf)."
   },
   {
    "id": "suricata-02",
-   "theme": "ids",
+   "theme": "suricata",
+   "famille": "securite-ids",
    "type": "qcm",
    "enonce": "Quelle est la différence principale entre un IDS et un IPS ?",
    "choix": [
-    "L’IDS est commercial, l’IPS est gratuit",
-    "L’IDS bloque le trafic, l’IPS se contente d’observer",
-    "L’IDS reçoit une copie du trafic et alerte ; l’IPS est en ligne et peut bloquer",
-    "Il n’y a aucune différence, ce sont deux noms du même mode"
+    "L'IDS est commercial, l'IPS est gratuit",
+    "L'IDS bloque le trafic, l'IPS se contente d'observer",
+    "L'IDS reçoit une copie du trafic et alerte ; l'IPS est en ligne et peut bloquer",
+    "Il n'y a aucune différence, ce sont deux noms du même mode"
    ],
    "reponses": [
     2
    ],
+   "explication": "IDS : hors du chemin, détecte et alerte. IPS : sur le chemin, détecte et bloque.",
    "detail": "question 2",
+   "difficulte": 3,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (QCM et Correction_QCM_Suricata.pdf)."
   },
   {
    "id": "suricata-03",
-   "theme": "ids",
+   "theme": "suricata",
+   "famille": "securite-ids",
    "type": "qcm",
    "enonce": "Que se passe-t-il si la sonde Suricata en mode IDS tombe en panne ?",
    "choix": [
     "Le réseau continue de fonctionner normalement",
     "Tout le trafic est coupé",
     "Tous les paquets sont détruits",
-    "Le pare-feu s’arrête aussi"
+    "Le pare-feu s'arrête aussi"
    ],
    "reponses": [
     0
    ],
+   "explication": "L'IDS ne reçoit qu'une copie du trafic : sa panne n'interrompt pas le réseau, contrairement à l'IPS.",
    "detail": "question 3",
-   "ordreFixe": true,
+   "difficulte": 3,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (QCM et Correction_QCM_Suricata.pdf)."
   },
   {
    "id": "suricata-04",
-   "theme": "ids",
+   "theme": "suricata",
+   "famille": "securite-ids",
    "type": "qcm",
    "enonce": "Qui maintient Suricata et sous quelle licence est-il publié ?",
    "choix": [
     "Cisco, licence MIT",
     "Elastic, licence Apache",
     "Le projet Zeek, licence BSD",
-    "L’OISF, licence GPLv2"
+    "L'OISF, licence GPLv2"
    ],
    "reponses": [
     3
    ],
+   "explication": "Suricata est développé par l'OISF sous licence GPLv2.",
    "detail": "question 4",
+   "difficulte": 3,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (QCM et Correction_QCM_Suricata.pdf)."
   },
   {
    "id": "suricata-05",
-   "theme": "ids",
+   "theme": "suricata",
+   "famille": "securite-ids",
    "type": "qcm",
    "enonce": "Quel mode de Suricata est expérimental dans la version 8 ?",
    "choix": [
@@ -90,49 +103,58 @@
    "reponses": [
     1
    ],
+   "explication": "La version 8 introduit un mode pare-feu expérimental, à ne pas utiliser en production.",
    "detail": "question 5",
+   "difficulte": 2,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (QCM et Correction_QCM_Suricata.pdf)."
   },
   {
    "id": "suricata-06",
-   "theme": "ids",
+   "theme": "suricata",
+   "famille": "securite-ids",
    "type": "qcm",
    "enonce": "Quelle est la politique par défaut du mode pare-feu (FW) ?",
    "choix": [
-    "Tout accepter et bloquer l’exception",
+    "Tout accepter et bloquer l'exception",
     "Alerter seulement",
-    "Tout bloquer et n’autoriser que ce qui est explicitement permis",
+    "Tout bloquer et n'autoriser que ce qui est explicitement permis",
     "Journaliser sans jamais bloquer"
    ],
    "reponses": [
     2
    ],
+   "explication": "Le mode FW applique la politique inverse de l'IPS : drop par défaut, avec des règles accept explicites.",
    "detail": "question 6",
+   "difficulte": 3,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (QCM et Correction_QCM_Suricata.pdf)."
   },
   {
    "id": "suricata-07",
-   "theme": "ids",
+   "theme": "suricata",
+   "famille": "securite-ids",
    "type": "qcm",
-   "enonce": "En mode IDS, que produit une règle d’action drop ?",
+   "enonce": "En mode IDS, que produit une règle d'action drop ?",
    "choix": [
-    "Une alerte avec l’action allowed, mais aucun paquet n’est bloqué",
+    "Une alerte avec l'action allowed, mais aucun paquet n'est bloqué",
     "Le blocage du paquet",
-    "Une réinitialisation TCP envoyée à l’attaquant",
+    "Une réinitialisation TCP envoyée à l'attaquant",
     "Rien, la règle est désactivée"
    ],
    "reponses": [
     0
    ],
+   "explication": "En mode passif, rien n'est bloqué : l'alerte apparaît avec l'action allowed.",
    "detail": "question 7",
+   "difficulte": 3,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (QCM et Correction_QCM_Suricata.pdf)."
   },
   {
    "id": "suricata-08",
-   "theme": "ids",
+   "theme": "suricata",
+   "famille": "securite-ids",
    "type": "qcm",
    "enonce": "En mode IPS avec NFQUEUE, pour protéger la machine sur laquelle Suricata tourne, quelles chaînes iptables doit-on mettre en file ?",
    "choix": [
@@ -144,15 +166,18 @@
    "reponses": [
     3
    ],
+   "explication": "Il faut mettre en file les deux sens du trafic local (INPUT et OUTPUT). FORWARD sert à protéger des machines derrière une passerelle.",
    "detail": "question 8",
+   "difficulte": 3,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (QCM et Correction_QCM_Suricata.pdf)."
   },
   {
    "id": "suricata-09",
-   "theme": "ids",
+   "theme": "suricata",
+   "famille": "securite-ids",
    "type": "qcm",
-   "enonce": "Que produit Suricata en mode NSM, même sans aucune règle d’alerte ?",
+   "enonce": "Que produit Suricata en mode NSM, même sans aucune règle d'alerte ?",
    "choix": [
     "Des blocages automatiques",
     "Des événements de métadonnées dans eve.json (http, dns, tls, flow...)",
@@ -162,49 +187,58 @@
    "reponses": [
     1
    ],
+   "explication": "Les analyseurs de protocoles écrivent des événements qui décrivent l'activité réseau.",
    "detail": "question 9",
+   "difficulte": 3,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (QCM et Correction_QCM_Suricata.pdf)."
   },
   {
    "id": "suricata-10",
-   "theme": "ids",
+   "theme": "suricata",
+   "famille": "securite-ids",
    "type": "qcm",
    "enonce": "Pourquoi Suricata fait-il de la défragmentation IP et du réassemblage TCP avant la détection ?",
    "choix": [
     "Pour compresser les journaux",
     "Pour chiffrer le trafic",
-    "Pour reconstituer ce que la cible va réellement recevoir et empêcher l’évasion par découpage de l’attaque",
+    "Pour reconstituer ce que la cible va réellement recevoir et empêcher l'évasion par découpage de l'attaque",
     "Pour accélérer le réseau"
    ],
    "reponses": [
     2
    ],
+   "explication": "Sans réassemblage, un attaquant pourrait découper la chaîne recherchée en plusieurs segments.",
    "detail": "question 10",
+   "difficulte": 3,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (QCM et Correction_QCM_Suricata.pdf)."
   },
   {
    "id": "suricata-11",
-   "theme": "ids",
+   "theme": "suricata",
+   "famille": "securite-ids",
    "type": "qcm",
-   "enonce": "Comment Suricata reconnaît-il qu’un trafic est du HTTP sur le port 4444 ?",
+   "enonce": "Comment Suricata reconnaît-il qu'un trafic est du HTTP sur le port 4444 ?",
    "choix": [
     "En analysant le contenu des premiers octets, indépendamment du port",
     "En se fiant uniquement au numéro de port",
     "En interrogeant le serveur DNS",
-    "Grâce à une liste de ports déclarée par l’administrateur"
+    "Grâce à une liste de ports déclarée par l'administrateur"
    ],
    "reponses": [
     0
    ],
+   "explication": "Il regarde le contenu, pas le port ; le champ `app_proto` indique le protocole reconnu.",
    "detail": "question 11",
+   "difficulte": 3,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (QCM et Correction_QCM_Suricata.pdf)."
   },
   {
    "id": "suricata-12",
-   "theme": "ids",
+   "theme": "suricata",
+   "famille": "securite-ids",
    "type": "qcm",
    "enonce": "Quel fichier contient la journalisation complète au format JSON ?",
    "choix": [
@@ -216,34 +250,39 @@
    "reponses": [
     3
    ],
+   "explication": "fast.log n'a qu'une alerte par ligne ; eve.json contient tout et se filtre avec jq.",
    "detail": "question 12",
+   "difficulte": 2,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (QCM et Correction_QCM_Suricata.pdf)."
   },
   {
    "id": "suricata-13",
-   "theme": "ids",
+   "theme": "suricata",
+   "famille": "securite-ids",
    "type": "qcm",
-   "enonce": "À quoi sert le champ flow_id d’un événement EVE ?",
+   "enonce": "À quoi sert le champ `flow_id` d'un événement EVE ?",
    "choix": [
     "À mesurer le débit de la connexion",
     "À identifier la règle déclenchée",
-    "À retrouver tous les événements d’une même connexion",
-    "À indiquer la sévérité de l’alerte"
+    "À retrouver tous les événements d'une même connexion",
+    "À indiquer la sévérité de l'alerte"
    ],
    "reponses": [
     2
    ],
+   "explication": "Les événements d'une même connexion portent le même `flow_id`, base de l'enquête.",
    "detail": "question 13",
-   "ordreFixe": true,
+   "difficulte": 3,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (QCM et Correction_QCM_Suricata.pdf)."
   },
   {
    "id": "suricata-14",
-   "theme": "ids",
+   "theme": "suricata",
+   "famille": "securite-ids",
    "type": "qcm",
-   "enonce": "Dans une règle, que signifie flow:established,to_server ?",
+   "enonce": "Dans une règle, que signifie flow:established,`to_server` ?",
    "choix": [
     "Dans une session non établie, du serveur vers le client",
     "Dans une session déjà établie, du client vers le serveur",
@@ -253,18 +292,20 @@
    "reponses": [
     1
    ],
+   "explication": "Grâce au suivi d'état : session établie, sens client vers serveur.",
    "detail": "question 14",
-   "ordreFixe": true,
+   "difficulte": 3,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (QCM et Correction_QCM_Suricata.pdf)."
   },
   {
    "id": "suricata-15",
-   "theme": "ids",
+   "theme": "suricata",
+   "famille": "securite-ids",
    "type": "qcm",
-   "enonce": "Quel est l’effet de flowbits:set,nom;flowbits:noalert; dans une règle ?",
+   "enonce": "Quel est l'effet de flowbits:set,nom;flowbits:noalert; dans une règle ?",
    "choix": [
-    "Il pose un drapeau sur le flux sans produire d’alerte, qu’une règle suivante pourra tester",
+    "Il pose un drapeau sur le flux sans produire d'alerte, qu'une règle suivante pourra tester",
     "Il supprime la règle du moteur",
     "Il bloque le flux",
     "Il désactive toutes les alertes"
@@ -272,15 +313,18 @@
    "reponses": [
     0
    ],
+   "explication": "Le drapeau vit le temps du flux ; une seconde règle le teste avec flowbits:isset.",
    "detail": "question 15",
+   "difficulte": 3,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (QCM et Correction_QCM_Suricata.pdf)."
   },
   {
    "id": "suricata-16",
-   "theme": "ids",
+   "theme": "suricata",
+   "famille": "securite-ids",
    "type": "qcm",
-   "enonce": "Par défaut, quel est l’ordre de priorité des actions quand plusieurs règles correspondent au même trafic ?",
+   "enonce": "Par défaut, quel est l'ordre de priorité des actions quand plusieurs règles correspondent au même trafic ?",
    "choix": [
     "alert, reject, drop, pass",
     "drop, pass, alert, reject",
@@ -290,69 +334,81 @@
    "reponses": [
     3
    ],
+   "explication": "pass > drop > reject > alert : une règle pass peut neutraliser une règle de détection.",
    "detail": "question 16",
+   "difficulte": 3,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (QCM et Correction_QCM_Suricata.pdf)."
   },
   {
    "id": "suricata-17",
-   "theme": "ids",
+   "theme": "suricata",
+   "famille": "securite-ids",
    "type": "qcm",
    "enonce": "Quel est le cycle de vie recommandé pour une nouvelle règle ?",
    "choix": [
     "La passer directement en drop pour être efficace",
     "La valider (suricata -T), la tester sur .pcap, la déployer en alert, la régler, puis éventuellement la passer en drop",
     "La déployer en IPS sans test",
-    "L’écrire directement dans le fichier suricata.rules téléchargé"
+    "L'écrire directement dans le fichier suricata.rules téléchargé"
    ],
    "reponses": [
     1
    ],
+   "explication": "Une règle écrite à la hâte et passée en drop est la première cause d'incident en IPS.",
    "detail": "question 17",
+   "difficulte": 3,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (QCM et Correction_QCM_Suricata.pdf)."
   },
   {
    "id": "suricata-18",
-   "theme": "ids",
+   "theme": "suricata",
+   "famille": "securite-ids",
    "type": "qcm",
    "enonce": "Dans le laboratoire, pourquoi Suricata est-il installé sur le serveur M1 ?",
    "choix": [
     "Pour économiser du matériel",
-    "Parce que Suricata ne fonctionne qu’en mode hôte",
+    "Parce que Suricata ne fonctionne qu'en mode hôte",
     "Parce que sur un réseau Wi-Fi une machine ne voit que son propre trafic (ni port miroir, ni TAP)",
     "Parce que M1 est la passerelle du réseau"
    ],
    "reponses": [
     2
    ],
+   "explication": "La sonde doit être sur la cible pour voir l'attaque.",
    "detail": "question 18",
+   "difficulte": 3,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (QCM et Correction_QCM_Suricata.pdf)."
   },
   {
    "id": "suricata-19",
-   "theme": "ids",
+   "theme": "suricata",
+   "famille": "securite-ids",
    "type": "qcm",
    "enonce": "Dans la manipulation 3 (IPS) du laboratoire, quel est le résultat observé ?",
    "choix": [
-    "L’attaque est bloquée (délai dépassé, code 28), l’alerte indique « blocked » et M3 obtient toujours code=200",
-    "L’attaque réussit et l’alerte indique « allowed »",
+    "L'attaque est bloquée (délai dépassé, code 28), l'alerte indique « blocked » et M3 obtient toujours code=200",
+    "L'attaque réussit et l'alerte indique « allowed »",
     "Tout le trafic, y compris celui de M3, est bloqué",
-    "Aucune alerte n’est générée"
+    "Aucune alerte n'est générée"
    ],
    "reponses": [
     0
    ],
+   "explication": "Le blocage est ciblé : l'attaquant M2 est stoppé, le client légitime M3 n'est pas gêné.",
    "detail": "question 19",
+   "difficulte": 3,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (QCM et Correction_QCM_Suricata.pdf)."
   },
   {
    "id": "suricata-20",
-   "theme": "ids",
+   "theme": "suricata",
+   "famille": "securite-ids",
    "type": "qcm",
-   "enonce": "Selon le rapport, quelle est la vraie protection contre l’injection SQL ?",
+   "enonce": "Selon le rapport, quelle est la vraie protection contre l'injection SQL ?",
    "choix": [
     "Passer Suricata en mode IPS",
     "Ajouter une règle sur les mots UNION SELECT",
@@ -362,9 +418,11 @@
    "reponses": [
     3
    ],
+   "explication": "La règle Suricata est un filet de sécurité contournable ; la correction du code reste la vraie protection.",
    "detail": "question 20",
+   "difficulte": 3,
    "corrige_statut": "notes",
-   "corrige_justification": "Corrigé imprimé dans le QCM Drive de l’exposé, recoupé avec AReS."
+   "corrige_justification": "Corrigé des étudiants (QCM et Correction_QCM_Suricata.pdf)."
   }
  ]
 }

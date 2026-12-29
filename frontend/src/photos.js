@@ -15,22 +15,26 @@ function exposeShot(file) {
   return { src: `/photos/${file}`, alt: 'photo.expose' }
 }
 
-export const EXPOSE_PHOTOS = {
-  'expose-auth0': exposeShot('expose-auth0.webp'),
-  'expose-freeradius': exposeShot('expose-freeradius.webp'),
-  'expose-gnmic': exposeShot('expose-gnmic.webp'),
-  'expose-grafana': exposeShot('expose-grafana.webp'),
-  'expose-graylog': exposeShot('expose-graylog.webp'),
-  'expose-keycloak': exposeShot('expose-keycloak.webp'),
-  'expose-munin': exposeShot('expose-munin.webp'),
-  'expose-netdata': exposeShot('expose-netdata.webp'),
-  'expose-openldap': exposeShot('expose-openldap.webp'),
-  'expose-openvas': exposeShot('expose-openvas.webp'),
-  'expose-pfsense': exposeShot('expose-pfsense.webp'),
-  'expose-prtg': exposeShot('expose-prtg.webp'),
-  'expose-redborder': exposeShot('expose-redborder.webp'),
-  'expose-snort': exposeShot('expose-snort.webp'),
-  'expose-suricata': exposeShot('expose-suricata.webp'),
+const EXPOSE_SHOTS = {
+  auth0: exposeShot('expose-auth0.webp'),
+  freeradius: exposeShot('expose-freeradius.webp'),
+  gnmic: exposeShot('expose-gnmic.webp'),
+  grafana: exposeShot('expose-grafana.webp'),
+  graylog: exposeShot('expose-graylog.webp'),
+  keycloak: exposeShot('expose-keycloak.webp'),
+  munin: exposeShot('expose-munin.webp'),
+  netdata: exposeShot('expose-netdata.webp'),
+  openldap: exposeShot('expose-openldap.webp'),
+  openvas: exposeShot('expose-openvas.webp'),
+  pfsense: exposeShot('expose-pfsense.webp'),
+  prtg: exposeShot('expose-prtg.webp'),
+  redborder: exposeShot('expose-redborder.webp'),
+  snort: exposeShot('expose-snort.webp'),
+  suricata: exposeShot('expose-suricata.webp'),
 }
+
+export const EXPOSE_PHOTOS = Object.fromEntries(
+  Object.entries(EXPOSE_SHOTS).flatMap(([id, shot]) => [[id, shot], [`expose-${id}`, shot]]),
+)
 
 export const MEETING_THUMBS = ['meetingGroup', 'meetingCall', 'landingMeet']

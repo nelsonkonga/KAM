@@ -2,10 +2,12 @@
  "titre": "Exposé OpenLDAP",
  "categorie": "expose",
  "annee": 2026,
+ "famille": "identite-aaa",
  "questions": [
   {
    "id": "openldap-01",
-   "theme": "identite",
+   "theme": "openldap",
+   "famille": "identite-aaa",
    "type": "qcm",
    "enonce": "Les règles olcAccess ordonnées suivantes protègent la base : {0} to attrs=userPassword by self write by anonymous auth by * none ; {1} to * by * read. Un utilisateur authentifié tente de lire l'attribut userPassword d'un autre utilisateur. Que se passe-t-il ?",
    "choix": [
@@ -17,16 +19,18 @@
    "reponses": [
     0
    ],
-   "explication": "slapd s'arrête à la première règle olcAccess dont la cible correspond ; « by * none » refuse donc la lecture.",
+   "explication": "La première clause « to » qui correspond s'applique ; sans break, on ne passe pas à la suivante. Pour un autre utilisateur, « by * none » refuse.",
    "detail": "question 1",
-   "corrige": "ares",
-   "plusieurs": true
+   "difficulte": 4,
+   "corrige_statut": "etabli",
+   "corrige_justification": "Corrigé déduit du rapport et des slides OpenLDAP."
   },
   {
    "id": "openldap-02",
-   "theme": "identite",
+   "theme": "openldap",
+   "famille": "identite-aaa",
    "type": "qcm",
-   "enonce": "À propos de la commande  ldapsearch -x -ZZ -H ldap://ldap.enspy.local -b dc=enspy,dc=local, quelles affirmations sont exactes ?",
+   "enonce": "À propos de la commande ldapsearch -x -ZZ -H ldap://ldap.enspy.local -b dc=enspy,dc=local, quelles affirmations sont exactes ? (plusieurs réponses possibles)",
    "choix": [
     "l'option -ZZ ouvre la connexion sur le port 636",
     "l'option -x active le chiffrement de la connexion",
@@ -37,16 +41,19 @@
     2,
     3
    ],
-   "explication": "-ZZ impose StartTLS sur le port 389 ; -x demande un bind simple, sans rapport avec le chiffrement.",
+   "explication": "-x = liaison simple (le rapport l'utilise « sans compte »). -ZZ exige StartTLS sur le port 389 ; 636 est LDAPS. Réponse déduite du fonctionnement standard, non entièrement explicite dans le rapport. flag: C et D déduits du fonctionnement standard de ldapsearch ; le rapport ne détaille pas -ZZ",
    "detail": "question 2",
-   "corrige": "ares",
+   "difficulte": 4,
+   "corrige_statut": "discute",
+   "corrige_justification": "Réponse déduite du fonctionnement standard, non entièrement explicite dans le rapport. flag: C et D déduits du fonctionnement standard de ldapsearch ; le rapport ne détaille pas -ZZ",
    "plusieurs": true
   },
   {
    "id": "openldap-03",
-   "theme": "identite",
+   "theme": "openldap",
+   "famille": "identite-aaa",
    "type": "qcm",
-   "enonce": "Quelles affirmations sur StartTLS sont exactes ?",
+   "enonce": "Quelles affirmations sur StartTLS sont exactes ? (plusieurs réponses possibles)",
    "choix": [
     "si le client ne l'exige pas (pas de -ZZ), un attaquant actif peut faire échouer la négociation et provoquer un retour en clair",
     "sans vérification du certificat par le client, il protège de l'écoute passive mais pas d'un homme du milieu",
@@ -58,16 +65,19 @@
     1,
     3
    ],
-   "explication": "StartTLS se négocie sur la connexion ouverte au port 389. Sans -ZZ, un attaquant actif peut forcer le repli en clair.",
+   "explication": "StartTLS démarre en clair sur 389 puis bascule en TLS ; sans exigence côté client, la négociation peut être sabotée, et sans vérification du certificat un homme du milieu passe. Réponse déduite du fonctionnement standard, non entièrement explicite dans le rapport. flag: A et B non explicites dans le rapport ; déduits du fonctionnement standard",
    "detail": "question 3",
-   "corrige": "ares",
+   "difficulte": 4,
+   "corrige_statut": "discute",
+   "corrige_justification": "Réponse déduite du fonctionnement standard, non entièrement explicite dans le rapport. flag: A et B non explicites dans le rapport ; déduits du fonctionnement standard",
    "plusieurs": true
   },
   {
    "id": "openldap-04",
-   "theme": "identite",
+   "theme": "openldap",
+   "famille": "identite-aaa",
    "type": "qcm",
-   "enonce": "La commande  ldapmodify -Y EXTERNAL -H ldapi:/// permet de modifier cn=config sans mot de passe. Sur quoi repose l'authentification ?",
+   "enonce": "La commande ldapmodify -Y EXTERNAL -H ldapi:/// permet de modifier cn=config sans mot de passe. Sur quoi repose l'authentification ?",
    "choix": [
     "sur une connexion anonyme à laquelle les ACL donnent tous les droits",
     "sur l'identité (uid/gid) du processus appelant, obtenue via la socket locale Unix",
@@ -77,17 +87,18 @@
    "reponses": [
     1
    ],
-   "explication": "Via ldapi://, slapd lit l'uid et le gid du processus appelant sur la socket Unix.",
+   "explication": "SASL EXTERNAL sur ldapi:/// s'appuie sur l'identité du processus (root) via la socket Unix locale.",
    "detail": "question 4",
-   "corrige": "ares",
-   "ordreFixe": true,
-   "plusieurs": true
+   "difficulte": 4,
+   "corrige_statut": "etabli",
+   "corrige_justification": "Corrigé déduit du rapport et des slides OpenLDAP."
   },
   {
    "id": "openldap-05",
-   "theme": "identite",
+   "theme": "openldap",
+   "famille": "identite-aaa",
    "type": "qcm",
-   "enonce": "À propos de l'overlay memberof, quelles affirmations sont exactes ?",
+   "enonce": "À propos de l'overlay memberof, quelles affirmations sont exactes ? (plusieurs réponses possibles)",
    "choix": [
     "par défaut, il s'applique aux groupes de classe groupOfNames et à leur attribut member",
     "il tient à jour memberOf quand l'attribut member d'un groupe est modifié ensuite",
@@ -98,14 +109,17 @@
     0,
     1
    ],
-   "explication": "memberof n'agit que sur les modifications faites après son chargement : il n'est pas rétroactif.",
+   "explication": "Par défaut groupOfNames/member, et il maintient memberOf à jour. Il doit être chargé AVANT les groupes : chargé après, il ne calcule pas memberOf rétroactivement.",
    "detail": "question 5",
-   "corrige": "ares",
+   "difficulte": 4,
+   "corrige_statut": "etabli",
+   "corrige_justification": "Corrigé déduit du rapport et des slides OpenLDAP.",
    "plusieurs": true
   },
   {
    "id": "openldap-06",
-   "theme": "identite",
+   "theme": "openldap",
+   "famille": "identite-aaa",
    "type": "qcm",
    "enonce": "Dans une configuration syncrepl, quelle est la différence entre type=refreshOnly et type=refreshAndPersist ?",
    "choix": [
@@ -117,15 +131,18 @@
    "reponses": [
     2
    ],
+   "explication": "refreshOnly : le consommateur interroge périodiquement. refreshAndPersist : le fournisseur envoie les changements au fil de l'eau.",
    "detail": "question 6",
-   "corrige": "ares",
-   "plusieurs": true
+   "difficulte": 4,
+   "corrige_statut": "etabli",
+   "corrige_justification": "Corrigé déduit du rapport et des slides OpenLDAP."
   },
   {
    "id": "openldap-07",
-   "theme": "identite",
+   "theme": "openldap",
+   "famille": "identite-aaa",
    "type": "qcm",
-   "enonce": "Parmi les éléments suivants, lesquels sont nécessaires pour qu'un consommateur syncrepl puisse répliquer un annuaire ?",
+   "enonce": "Parmi les éléments suivants, lesquels sont nécessaires pour qu'un consommateur syncrepl puisse répliquer un annuaire ? (plusieurs réponses possibles)",
    "choix": [
     "la directive olcSyncrepl dans la configuration du fournisseur",
     "l'overlay syncprov chargé et configuré sur le fournisseur",
@@ -136,14 +153,17 @@
     1,
     2
    ],
-   "explication": "olcSyncrepl se déclare sur le consommateur ; le fournisseur charge syncprov et accorde un compte de lecture.",
+   "explication": "Le fournisseur charge syncprov ; le consommateur déclare olcSyncrepl. Le compte replicator doit pouvoir tout lire.",
    "detail": "question 7",
-   "corrige": "ares",
+   "difficulte": 4,
+   "corrige_statut": "etabli",
+   "corrige_justification": "Corrigé déduit du rapport et des slides OpenLDAP.",
    "plusieurs": true
   },
   {
    "id": "openldap-08",
-   "theme": "identite",
+   "theme": "openldap",
+   "famille": "identite-aaa",
    "type": "qcm",
    "enonce": "Pourquoi slapcat est-il préféré à ldapsearch pour réaliser une sauvegarde complète ?",
    "choix": [
@@ -155,16 +175,18 @@
    "reponses": [
     2
    ],
-   "explication": "slapcat lit la base directement, sans ACL, et exporte les attributs opérationnels.",
+   "explication": "slapcat fait partie des outils slap* qui travaillent directement sur la base, donc sans filtrage par les ACL.",
    "detail": "question 8",
-   "corrige": "ares",
-   "plusieurs": true
+   "difficulte": 4,
+   "corrige_statut": "etabli",
+   "corrige_justification": "Corrigé déduit du rapport et des slides OpenLDAP."
   },
   {
    "id": "openldap-09",
-   "theme": "identite",
+   "theme": "openldap",
+   "famille": "identite-aaa",
    "type": "qcm",
-   "enonce": "Avec ppolicy, une politique définit  pwdMaxFailure: 3 et  pwdFailureCountInterval: 0. Que signifie  pwdFailureCountInterval: 0 ?",
+   "enonce": "Avec ppolicy, une politique définit pwdMaxFailure: 3 et pwdFailureCountInterval: 0. Que signifie pwdFailureCountInterval: 0 ?",
    "choix": [
     "les échecs ne sont effacés du compteur que par une authentification réussie (ils n'expirent pas avec le temps)",
     "le compteur est remis à zéro à chaque tentative",
@@ -174,16 +196,18 @@
    "reponses": [
     0
    ],
-   "explication": "Avec 0, les échecs n'expirent jamais d'eux-mêmes : seule une authentification réussie remet le compteur à zéro.",
+   "explication": "Avec un intervalle nul, le compteur d'échecs n'expire pas : seule une authentification réussie le remet à zéro. Réponse déduite du fonctionnement standard, non entièrement explicite dans le rapport. flag: ppolicy n'est qu'une « piste d'amélioration » dans le rapport ; réponse déduite de la spécification ppolicy",
    "detail": "question 9",
-   "corrige": "ares",
-   "plusieurs": true
+   "difficulte": 4,
+   "corrige_statut": "discute",
+   "corrige_justification": "Réponse déduite du fonctionnement standard, non entièrement explicite dans le rapport. flag: ppolicy n'est qu'une « piste d'amélioration » dans le rapport ; réponse déduite de la spécification ppolicy"
   },
   {
    "id": "openldap-10",
-   "theme": "identite",
+   "theme": "openldap",
+   "famille": "identite-aaa",
    "type": "qcm",
-   "enonce": "Après  olcSecurity: ssf=1 dans cn=config, quelles connexions sont encore acceptées ?",
+   "enonce": "Après olcSecurity: ssf=1 dans cn=config, quelles connexions sont encore acceptées ? (plusieurs réponses possibles)",
    "choix": [
     "ldap:// en clair, sans StartTLS",
     "ldapi:/// avec SASL EXTERNAL (socket Unix locale)",
@@ -195,16 +219,19 @@
     2,
     3
    ],
-   "explication": "ssf=1 refuse le clair. ldapi, StartTLS et ldaps apportent un niveau de sécurité suffisant.",
+   "explication": "ssf=1 impose un niveau de sécurité minimal : le clair est refusé, TLS (StartTLS ou LDAPS) passe, et la socket locale ldapi est considérée comme sûre. Réponse déduite du fonctionnement standard, non entièrement explicite dans le rapport. flag: le rapport cite ssf sans détailler ldapi ; réponse déduite du fonctionnement standard",
    "detail": "question 10",
-   "corrige": "ares",
+   "difficulte": 4,
+   "corrige_statut": "discute",
+   "corrige_justification": "Réponse déduite du fonctionnement standard, non entièrement explicite dans le rapport. flag: le rapport cite ssf sans détailler ldapi ; réponse déduite du fonctionnement standard",
    "plusieurs": true
   },
   {
    "id": "openldap-11",
-   "theme": "identite",
+   "theme": "openldap",
+   "famille": "identite-aaa",
    "type": "qcm",
-   "enonce": "Un utilisateur anonyme lance  ldapsearch -x -b dc=enspy,dc=local -s base et obtient « No such object (32) » alors que la racine existe. Pourquoi ?",
+   "enonce": "Un utilisateur anonyme lance ldapsearch -x -b dc=enspy,dc=local -s base et obtient « No such object (32) » alors que la racine existe. Pourquoi ?",
    "choix": [
     "la base de données est vide",
     "le suffixe est mal orthographié dans cn=config",
@@ -214,16 +241,18 @@
    "reponses": [
     3
    ],
-   "explication": "Sans droit disclose, slapd répond comme si l'entrée n'existait pas.",
+   "explication": "Sans le droit disclose, slapd répond « No such object » au lieu de « droits insuffisants », pour ne pas révéler l'existence de l'entrée. Réponse déduite du fonctionnement standard, non entièrement explicite dans le rapport. flag: disclose cité dans l'échelle des droits, mais ce cas précis n'est pas détaillé",
    "detail": "question 11",
-   "corrige": "ares",
-   "plusieurs": true
+   "difficulte": 4,
+   "corrige_statut": "discute",
+   "corrige_justification": "Réponse déduite du fonctionnement standard, non entièrement explicite dans le rapport. flag: disclose cité dans l'échelle des droits, mais ce cas précis n'est pas détaillé"
   },
   {
    "id": "openldap-12",
-   "theme": "identite",
+   "theme": "openldap",
+   "famille": "identite-aaa",
    "type": "qcm",
-   "enonce": "Un portail construit le filtre (uid=$identifiant) avec la saisie de l'utilisateur. Quelles mesures réduisent réellement le risque d'injection LDAP ?",
+   "enonce": "Un portail construit le filtre (uid=$identifiant) avec la saisie de l'utilisateur. Quelles mesures réduisent réellement le risque d'injection LDAP ? (plusieurs réponses possibles)",
    "choix": [
     "ne pas comparer le mot de passe dans le filtre, mais le vérifier par un bind avec le DN trouvé",
     "chiffrer la connexion avec TLS",
@@ -235,16 +264,19 @@
     2,
     3
    ],
-   "explication": "TLS protège le transport, pas la construction du filtre.",
+   "explication": "Le portail du rapport valide l'identifiant pour bloquer l'injection. TLS protège le transport mais n'empêche pas une injection.",
    "detail": "question 12",
-   "corrige": "ares",
+   "difficulte": 4,
+   "corrige_statut": "etabli",
+   "corrige_justification": "Corrigé déduit du rapport et des slides OpenLDAP.",
    "plusieurs": true
   },
   {
    "id": "openldap-13",
-   "theme": "identite",
+   "theme": "openldap",
+   "famille": "identite-aaa",
    "type": "qcm",
-   "enonce": "Pour accélérer à la fois (uid=a.ngono) et (uid=a*), quels index olcDbIndex faut-il définir ?",
+   "enonce": "Pour accélérer à la fois (uid=a.ngono) et (uid=a*), quels index olcDbIndex faut-il définir ? (plusieurs réponses possibles)",
    "choix": [
     "uid sub (sous-chaîne)",
     "objectClass eq seul",
@@ -255,16 +287,19 @@
     0,
     2
    ],
-   "explication": "(uid=a*) utilise l'index de sous-chaîne, (uid=a.ngono) l'index d'égalité.",
+   "explication": "eq sert aux recherches d'égalité, sub aux recherches par sous-chaîne comme (uid=a*).",
    "detail": "question 13",
-   "corrige": "ares",
+   "difficulte": 4,
+   "corrige_statut": "etabli",
+   "corrige_justification": "Corrigé déduit du rapport et des slides OpenLDAP.",
    "plusieurs": true
   },
   {
    "id": "openldap-14",
-   "theme": "identite",
+   "theme": "openldap",
+   "famille": "identite-aaa",
    "type": "qcm",
-   "enonce": "Par rapport à une base relationnelle, quelles caractéristiques décrivent un annuaire LDAP ?",
+   "enonce": "Par rapport à une base relationnelle, quelles caractéristiques décrivent un annuaire LDAP ? (plusieurs réponses possibles)",
    "choix": [
     "des transactions ACID portant sur plusieurs entrées arbitraires",
     "un schéma extensible fondé sur des classes d'objets et des attributs",
@@ -275,14 +310,17 @@
     1,
     3
    ],
-   "explication": "Un annuaire est hiérarchique, optimisé pour la lecture, avec un schéma extensible ; pas de jointures ni de transactions multi-entrées.",
+   "explication": "Le tableau du rapport : arbre d'entrées, lecture dominante, atomicité au niveau d'une entrée seulement, schéma en classes d'objets extensibles.",
    "detail": "question 14",
-   "corrige": "ares",
+   "difficulte": 4,
+   "corrige_statut": "etabli",
+   "corrige_justification": "Corrigé déduit du rapport et des slides OpenLDAP.",
    "plusieurs": true
   },
   {
    "id": "openldap-15",
-   "theme": "identite",
+   "theme": "openldap",
+   "famille": "identite-aaa",
    "type": "qcm",
    "enonce": "Dans une topologie fournisseur → consommateur, un client envoie une écriture au consommateur. Que se passe-t-il normalement ?",
    "choix": [
@@ -294,16 +332,18 @@
    "reponses": [
     1
    ],
-   "explication": "Un consommateur est en lecture seule ; il peut renvoyer un referral vers le fournisseur.",
+   "explication": "Le consommateur est en lecture seule pour les clients ; olcUpdateRef renvoie les écritures vers le fournisseur.",
    "detail": "question 15",
-   "corrige": "ares",
-   "plusieurs": true
+   "difficulte": 4,
+   "corrige_statut": "etabli",
+   "corrige_justification": "Corrigé déduit du rapport et des slides OpenLDAP."
   },
   {
    "id": "openldap-16",
-   "theme": "identite",
+   "theme": "openldap",
+   "famille": "identite-aaa",
    "type": "qcm",
-   "enonce": "Le serveur est installé, mais un poste client sur le même point d'accès Wi-Fi n'atteint pas l'annuaire. Quelles causes sont plausibles ?",
+   "enonce": "Le serveur est installé, mais un poste client sur le même point d'accès Wi-Fi n'atteint pas l'annuaire. Quelles causes sont plausibles ? (plusieurs réponses possibles)",
    "choix": [
     "le port 80 est fermé sur le serveur",
     "l'isolation des clients (AP isolation) est activée sur le point d'accès",
@@ -315,16 +355,19 @@
     2,
     3
    ],
-   "explication": "LDAP n'utilise pas le port 80. Les trois autres causes empêchent un poste distant de joindre slapd.",
+   "explication": "Par défaut slapd n'écoute que sur 127.0.0.1 ; un pare-feu ou l'isolation Wi-Fi des clients peuvent aussi bloquer. LDAP n'utilise pas le port 80.",
    "detail": "question 16",
-   "corrige": "ares",
+   "difficulte": 4,
+   "corrige_statut": "etabli",
+   "corrige_justification": "Corrigé déduit du rapport et des slides OpenLDAP.",
    "plusieurs": true
   },
   {
    "id": "openldap-17",
-   "theme": "identite",
+   "theme": "openldap",
+   "famille": "identite-aaa",
    "type": "qcm",
-   "enonce": "Le certificat du serveur contient les noms ldap.enspy.local, localhost et 127.0.0.1 (SAN). Depuis un poste distant, que donne  ldapsearch -ZZ -H ldap://10.0.2.5 ... (10.0.2.5 = adresse du serveur) ?",
+   "enonce": "Le certificat du serveur contient les noms ldap.enspy.local, localhost et 127.0.0.1 (SAN). Depuis un poste distant, que donne ldapsearch -ZZ -H ldap://10.0.2.5 ... (10.0.2.5 = adresse du serveur) ?",
    "choix": [
     "un succès, mais sans chiffrement",
     "un échec : l'adresse utilisée ne figure pas dans le certificat, la vérification du nom échoue",
@@ -334,14 +377,16 @@
    "reponses": [
     1
    ],
-   "explication": "Le nom utilisé (10.0.2.5) ne figure pas dans le certificat : la vérification du nom échoue.",
+   "explication": "Le nom utilisé par le client doit figurer dans le certificat ; le rapport note que le certificat est émis pour ldap.enspy.local, pas pour l'adresse IP.",
    "detail": "question 17",
-   "corrige": "ares",
-   "plusieurs": true
+   "difficulte": 4,
+   "corrige_statut": "etabli",
+   "corrige_justification": "Corrigé déduit du rapport et des slides OpenLDAP."
   },
   {
    "id": "openldap-18",
-   "theme": "identite",
+   "theme": "openldap",
+   "famille": "identite-aaa",
    "type": "qcm",
    "enonce": "Dans une clause by, quelle est la différence entre dn.subtree=\"ou=people,dc=enspy,dc=local\" et dn.children=\"ou=people,dc=enspy,dc=local\" ?",
    "choix": [
@@ -353,17 +398,18 @@
    "reponses": [
     1
    ],
-   "explication": "subtree inclut l'entrée de base ; children seulement ses descendants.",
+   "explication": "subtree = l'entrée et ses descendants ; children = seulement les descendants.",
    "detail": "question 18",
-   "corrige": "ares",
-   "ordreFixe": true,
-   "plusieurs": true
+   "difficulte": 4,
+   "corrige_statut": "etabli",
+   "corrige_justification": "Corrigé déduit du rapport et des slides OpenLDAP."
   },
   {
    "id": "openldap-19",
-   "theme": "identite",
+   "theme": "openldap",
+   "famille": "identite-aaa",
    "type": "qcm",
-   "enonce": "Un utilisateur obtient « Invalid credentials (49) » alors qu'il pense saisir le bon mot de passe. Quelles causes sont possibles ?",
+   "enonce": "Un utilisateur obtient « Invalid credentials (49) » alors qu'il pense saisir le bon mot de passe. Quelles causes sont possibles ? (plusieurs réponses possibles)",
    "choix": [
     "le certificat du serveur a expiré",
     "le DN utilisé pour le bind est incorrect (OpenLDAP répond aussi 49 pour un DN inexistant)",
@@ -375,16 +421,19 @@
     2,
     3
    ],
-   "explication": "Un DN inexistant, un compte verrouillé par ppolicy ou l'absence de userPassword donnent tous l'erreur 49.",
+   "explication": "Le rapport conseille de vérifier le DN complet en cas de code 49. Un compte verrouillé ou sans mot de passe donne aussi un échec d'authentification. Un certificat expiré donnerait une erreur TLS. Réponse déduite du fonctionnement standard, non entièrement explicite dans le rapport. flag: C non explicite dans le rapport",
    "detail": "question 19",
-   "corrige": "ares",
+   "difficulte": 4,
+   "corrige_statut": "discute",
+   "corrige_justification": "Réponse déduite du fonctionnement standard, non entièrement explicite dans le rapport. flag: C non explicite dans le rapport",
    "plusieurs": true
   },
   {
    "id": "openldap-20",
-   "theme": "identite",
+   "theme": "openldap",
+   "famille": "identite-aaa",
    "type": "qcm",
-   "enonce": "Deux utilisateurs choisissent exactement le même mot de passe, stocké au format {SSHA}. Que peut-on dire des valeurs userPassword enregistrées ?",
+   "enonce": "Deux utilisateurs choisissent exactement le même mot de passe, stocké au format {SSHA}. Que peut-on dire des valeurs userPassword enregistrées ? (plusieurs réponses possibles)",
    "choix": [
     "elles sont différentes, car un sel aléatoire est ajouté avant le hachage",
     "elles sont réversibles avec la clé du serveur",
@@ -395,11 +444,12 @@
     0,
     2
    ],
-   "explication": "{SSHA} ajoute un sel aléatoire : deux mots de passe identiques donnent deux valeurs différentes.",
+   "explication": "{SSHA} est un SHA-1 salé : le sel aléatoire rend les deux empreintes différentes et non réversibles.",
    "detail": "question 20",
-   "corrige": "ares",
+   "difficulte": 4,
+   "corrige_statut": "etabli",
+   "corrige_justification": "Corrigé déduit du rapport et des slides OpenLDAP.",
    "plusieurs": true
   }
- ],
- "remarque": "Plusieurs réponses peuvent être justes."
+ ]
 }

@@ -10,8 +10,8 @@ Dans Réviser : Aujourd'hui, S'entraîner, Examen, Erreurs, Bibliothèque, Régl
 
 1. Première visite : liste des matières publiées, choix, date d'épreuve, objectif.
 2. Aujourd'hui : compte à rebours, maîtrise par thème, thème conseillé, un bouton principal.
-3. S'entraîner : filtres, une question, correction immédiate, explication repliable, signalement.
-4. Examen : format, minuteur, aucune correction avant la fin, bilan et coût des erreurs.
+3. S'entraîner : famille ou outil, série courte par défaut, minuteur par question (20 à 45 s), choix cliquables, estimation libre, révélation automatique, bouton « Je suis sûr, montrer la réponse », commentaires, bilan copiable.
+4. Examen : tirage parmi les QCM d'exposé, minuteur global, aucune correction avant la fin, bilan.
 5. Hors ligne : pack IndexedDB, file de sync, même écrans Réviser. Réunions : message hors ligne inchangé.
 
 ## États
