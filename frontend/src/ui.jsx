@@ -11,10 +11,10 @@ import { navigate } from './nav.js'
 import { PHOTOS } from './photos.js'
 import { resolvedTheme } from './theme.js'
 
-export function Button({ variant, children, ...props }) {
+export function Button({ variant, children, className = '', ...props }) {
   const name = variant ? `button ${variant}` : 'button'
   return (
-    <button className={name} {...props}>
+    <button className={`${name}${className ? ` ${className}` : ''}`} {...props}>
       {children}
     </button>
   )

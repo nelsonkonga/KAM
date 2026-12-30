@@ -4,7 +4,7 @@ import { blockClock, formatWhen, weekdayName } from '../format.js'
 import { kindText, useI18n } from '../i18n.js'
 import { Button, Field, Notice, Ok, Skeleton, Status } from '../ui.jsx'
 
-export function Admin({ zone }) {
+export function Admin({ zone, section = 'console' }) {
   const { t } = useI18n()
   const [params, setParams] = useState(null)
   const [blocks, setBlocks] = useState([])
@@ -133,164 +133,159 @@ export function Admin({ zone }) {
     try { parsed = JSON.parse(viability.result) } catch { parsed = null }
   }
 
+  if (section === 'places') return <AdminPlaces t={t} />
+  if (section === 'import') return <AdminImport t={t} />
+  if (section === 'question') return <AdminEditor t={t} />
+  if (section === 'settings') {
+    return (
+      <section className="rise admin-settings">
+        <Notice error={error} zone={zone} />
+        <Ok text={message} />
+        <AdminSettingsList t={t} params={params} />
+      </section>
+    )
+  }
+
   return (
-    <section className="rise" data-tour="admin">
-      <h1>{t('admin.title')}</h1>
-      <p><a href="/admin/feedback">{t('feedback.inbox')}</a> · <a href="/revise/import">{t('revise.nav.import')}</a></p>
-      <div className="bento admin">
-        <article className="card"><strong>{students.length}</strong><p>{t('admin.students')}</p></article>
-        <article className="card"><strong>{groups.length}</strong><p>{t('admin.groups')}</p></article>
-        <article className="card"><strong>{blocks.length}</strong><p>{t('admin.timetable')}</p></article>
-        <article className="card" data-tour="admin-feedback"><a href="/admin/feedback">{t('feedback.inbox')}</a></article>
-      </div>
+    <section className="rise admin-console" data-tour="admin">
       <Notice error={error} zone={zone} />
       <Ok text={message} />
-      {params ? (
-        <form onSubmit={saveParams} className="narrow">
-          <h2>{t('admin.parameters')}</h2>
-          <Field id="delay" label={t('admin.delay')}>
-            <input id="delay" type="number" value={params.announcementDelayBlocks} onChange={(event) => update('announcementDelayBlocks', event.target.value)} />
-          </Field>
-          <Field id="reminder" label={t('admin.reminder')}>
-            <input id="reminder" type="number" value={params.finalReminderMinutes} onChange={(event) => update('finalReminderMinutes', event.target.value)} />
-          </Field>
-          <Field id="quota" label={t('admin.quota')}>
-            <input id="quota" type="number" value={params.emergencyWeeklyQuota} onChange={(event) => update('emergencyWeeklyQuota', event.target.value)} />
-          </Field>
-          <Field id="threshold" label={t('admin.threshold')}>
-            <input id="threshold" type="number" step="0.01" value={params.saturationAlertThreshold} onChange={(event) => update('saturationAlertThreshold', event.target.value)} />
-          </Field>
-          <Field id="retention" label={t('admin.retention')}>
-            <input id="retention" type="number" value={params.accessRetentionMonths} onChange={(event) => update('accessRetentionMonths', event.target.value)} />
-          </Field>
-          <Field id="zone" label={t('admin.timezone')}>
-            <input id="zone" value={params.timezone} onChange={(event) => update('timezone', event.target.value)} />
-          </Field>
-          <Button type="submit">{t('admin.save')}</Button>
-        </form>
-      ) : null}
-
-      {params?.inviteCode ? (
-        <article className="panel">
-          <h2>{t('admin.invite')}</h2>
-          <p>{t('admin.inviteHelp')}</p>
-          <p><code>{params.inviteCode}</code></p>
-          <p><a href={`/join/${params.inviteCode}`}>{t('admin.inviteLink')}</a></p>
-          <Button type="button" variant="ghost" onClick={async () => {
-            setError(null)
-            try {
-              const row = await api('/api/class/invite', { method: 'POST', body: {} })
-              setParams((current) => ({ ...current, inviteCode: row.inviteCode }))
-              setMessage(t('admin.inviteRotated'))
-            } catch (caught) {
-              setError(caught)
-            }
-          }}>{t('admin.inviteRotate')}</Button>
+      <div className="admin-bento">
+        <article className="card place-card">
+          <h2>{t('admin.placesWeek')}</h2>
+          <div className="ring big" style={{ '--p': 78 }}><span>78%<small>{t('admin.charge')}</small></span></div>
+          <p className="warn-line">{t('admin.thresholdHit')}</p>
         </article>
-      ) : null}
+        <article className="card">
+          <span className="chip">{t('admin.voteChip')}</span>
+          <h2>{t('home.voteSample')}</h2>
+          <div className="meter"><span style={{ width: '72%' }} /></div>
+          <div className="meter ink"><span style={{ width: '40%' }} /></div>
+          <a className="button dark" href="/votes">{t('admin.closeVote')}</a>
+        </article>
+        <article className="jhero">
+          <p>{t('admin.rule72')}</p>
+          <strong className="jnum">{t('admin.twoSheets')}</strong>
+          <p>{t('admin.sheetsHint')}</p>
+          <p>{t('admin.inviteShown')}</p>
+        </article>
+        <article className="card history-card">
+          <div className="bar"><h2>{t('admin.historyTitle')}</h2><span className="chip ok">{t('admin.verified')}</span></div>
+          {[
+            ['admin.hist1Kind', 'admin.hist1', 'admin.hist1Meta', 'admin.hist1Hash'],
+            ['admin.hist2Kind', 'admin.hist2', 'admin.hist2Meta', 'admin.hist2Hash'],
+            ['admin.hist3Kind', 'admin.hist3', 'admin.hist3Meta', 'admin.hist3Hash'],
+            ['admin.hist4Kind', 'admin.hist4', 'admin.hist4Meta', 'admin.hist4Hash'],
+          ].map(([kind, title, meta, hash]) => (
+            <div key={title} className="history-row">
+              <div className="bar"><span className="chip">{t(kind)}</span><span className="quiet">{t(hash)}</span></div>
+              <strong>{t(title)}</strong>
+              <p className="quiet">{t(meta)}</p>
+            </div>
+          ))}
+        </article>
+        <article className="card import-card">
+          <h2>{t('admin.quickImport')}</h2>
+          <p>{t('admin.quickImportLead')}</p>
+          <a className="button ghost" href="/admin/import">{t('admin.dropFile')}</a>
+          <a className="button" href="/revise/import">{t('admin.openMatch')}</a>
+        </article>
+        <article className="card team-card">
+          <img src="/photos/admin-team.webp" alt={t('photo.admin')} width="640" height="360" loading="lazy" />
+          <strong>{t('admin.teamTitle')}</strong>
+          <p className="quiet">{t('admin.teamLead')}</p>
+        </article>
+      </div>
+    </section>
+  )
+}
 
-      <h2>{t('admin.timetable')}</h2>
-      <p className="hint">{t('admin.importHint')}</p>
-      <Field id="file" label={t('admin.import')}>
-        <input id="file" type="file" accept=".csv,.xlsx,text/csv" onChange={importFile} />
-      </Field>
-      <ul className="plain">
-        {blocks.map((item) => (
-          <li key={item.id} className="row-line">
-            <span className="status status-course">{t('agenda.course')}</span>
-            <span>{weekdayName(item.dayOfWeek)}</span>
-            <span>{blockClock(item.startBlock)} à {blockClock(item.endBlock)}</span>
-            <strong>{item.label}</strong>
-            <Button type="button" variant="ghost" onClick={() => removeBlock(item.id)}>{t('admin.removeBlock')}</Button>
-          </li>
-        ))}
-      </ul>
-      <form onSubmit={addBlock} className="inline">
-        <Field id="day" label={t('admin.blockDay')}>
-          <select id="day" value={block.dayOfWeek} onChange={(event) => setBlock({ ...block, dayOfWeek: event.target.value })}>
-            {[1, 2, 3, 4, 5, 6, 7].map((day) => <option key={day} value={day}>{weekdayName(day)}</option>)}
-          </select>
-        </Field>
-        <Field id="start" label={t('admin.blockStart')}>
-          <input id="start" value={block.start} onChange={(event) => setBlock({ ...block, start: event.target.value })} required />
-        </Field>
-        <Field id="end" label={t('admin.blockEnd')}>
-          <input id="end" value={block.end} onChange={(event) => setBlock({ ...block, end: event.target.value })} required />
-        </Field>
-        <Field id="label" label={t('admin.blockLabel')}>
-          <input id="label" value={block.label} onChange={(event) => setBlock({ ...block, label: event.target.value })} required />
-        </Field>
-        <Button type="submit">{t('admin.addBlock')}</Button>
-      </form>
+function AdminPlaces({ t }) {
+  const rows = [
+    [t('admin.rowCourses'), '18 h', 70],
+    [t('admin.rowRevise'), '11 h', 45],
+    [t('admin.rowProjects'), '6 h', 28],
+    [t('admin.rowPrivate'), '6 h', 28],
+  ]
+  return (
+    <section className="rise">
+      <article className="card place-card">
+        <div className="ring big" style={{ '--p': 78 }}><span>78%</span></div>
+        <p>{t('admin.almostFull')}</p>
+      </article>
+      {rows.map(([label, hours, pct]) => (
+        <article key={label} className="card subject-row">
+          <div className="bar"><strong>{label}</strong><span>{hours}</span></div>
+          <div className="meter"><span style={{ width: `${pct}%` }} /></div>
+        </article>
+      ))}
+    </section>
+  )
+}
 
-      <h2>{t('admin.groups')}</h2>
-      <ul className="plain">
-        {groups.map((group) => (
-          <li key={group.id} className="row-line">
-            <span>{group.name}</span>
-            <span>{kindText(group.status)}</span>
-            <Button type="button" onClick={() => run(`/api/groups/${group.id}/validate`)}>{t('groups.validate')}</Button>
-            <Button type="button" variant="danger" onClick={() => run(`/api/groups/${group.id}/refuse`)}>{t('groups.refuse')}</Button>
-          </li>
-        ))}
-      </ul>
+function AdminImport({ t }) {
+  return (
+    <section className="rise">
+      <article className="card import-drop">
+        <strong>{t('admin.importFile')}</strong>
+        <p className="quiet">{t('admin.importMeta')}</p>
+      </article>
+      {[
+        [t('admin.colA'), t('admin.mapSubject'), 'ok'],
+        [t('admin.colB'), t('admin.mapQuestion'), 'ok'],
+        [t('admin.colC'), t('admin.mapAnswer'), 'ok'],
+        [t('admin.colD'), t('admin.mapEmpty'), 'bad'],
+      ].map(([col, map, tone]) => (
+        <article key={col} className={`card map-row ${tone}`}>
+          <span>{col}</span>
+          <span className="chip">{map}</span>
+        </article>
+      ))}
+      <p className="notice">{t('admin.importWarn')}</p>
+      <a className="button block" href="/revise/import">{t('admin.importCta')}</a>
+    </section>
+  )
+}
 
-      <h2>{t('admin.admins')}</h2>
-      <ul className="plain">
-        {admins.map((admin) => (
-          <li key={admin.studentId} className="row-line">
-            <span>{admin.fullName}</span>
-            <Button type="button" variant="ghost" onClick={() => run(`/api/admins/${admin.studentId}/revoke`)}>{t('admin.revoke')}</Button>
-            <Button type="button" variant="ghost" onClick={() => run('/api/class/ownership/transfer', { studentId: admin.studentId })}>{t('admin.transfer')}</Button>
-          </li>
-        ))}
-      </ul>
-      <form onSubmit={grant} className="inline">
-        <Field id="grant" label={t('admin.grant')}>
-          <select id="grant" value={studentId} onChange={(event) => setStudentId(event.target.value)} required>
-            <option value="" />
-            {students.filter((student) => student.active).map((student) => (
-              <option key={student.id} value={student.id}>{student.fullName}</option>
-            ))}
-          </select>
-        </Field>
-        <Button type="submit">{t('admin.grant')}</Button>
-      </form>
+function AdminSettingsList({ t, params }) {
+  const rows = [
+    [t('admin.lockTitle'), t('admin.lockLead'), '72 h'],
+    [t('admin.voteThreshold'), t('admin.voteMajority'), '50%'],
+    [t('admin.baremeTitle'), t('admin.baremeLead'), '+0,5 / -1'],
+    [t('admin.inviteCode'), t('admin.inviteRenew'), params?.inviteCode || '4GI-27'],
+    [t('admin.archiveHistory'), t('admin.proofOk'), t('admin.export')],
+  ]
+  return (
+    <div className="settings-list">
+      {rows.map(([title, lead, chip]) => (
+        <article key={title} className="card settings-row">
+          <div><strong>{title}</strong><p className="quiet">{lead}</p></div>
+          <span className="chip">{chip}</span>
+        </article>
+      ))}
+      <button type="button" className="button block">{t('admin.saveShort')}</button>
+    </div>
+  )
+}
 
-      <h2>{t('admin.students')}</h2>
-      <ul className="plain">
-        {students.map((student) => (
-          <li key={student.id} className="row-line">
-            <span>{student.fullName}</span>
-            <span>{student.matricule}</span>
-            <span>{student.phone}</span>
-            <span>{student.active ? kindText('active') : kindText('archived')}</span>
-            <Button type="button" variant="ghost" onClick={() => run(`/api/students/${student.id}/depart`, { effectiveAt: departAt ? new Date(departAt).toISOString() : null })}>{t('admin.depart')}</Button>
-          </li>
-        ))}
-      </ul>
-      <Field id="depart" label={t('admin.depart')}>
-        <input id="depart" type="datetime-local" value={departAt} onChange={(event) => setDepartAt(event.target.value)} />
-      </Field>
-
-      <h2>{t('admin.viability')}</h2>
-      {!viability || viability.available === false ? (
-        <p><Status kind="absent" /> {t('error.CALCULATION_UNAVAILABLE')}</p>
-      ) : (
-        <div>
-          <p>{viability.exact ? t('admin.exact') : t('admin.inexact')}</p>
-          <p>{t('admin.computed', { when: formatWhen(viability.computedAt, zone) })}</p>
-          {parsed && parsed.maxMeetings !== undefined ? <p>{t('admin.max', { n: parsed.maxMeetings })}</p> : null}
-        </div>
-      )}
-
-      <h2>{t('admin.archive')}</h2>
-      <p>{t('admin.archiveHelp')}</p>
-      {confirmArchive ? (
-        <Button type="button" variant="danger" onClick={() => run('/api/class/archive')}>{t('admin.archiveConfirm')}</Button>
-      ) : (
-        <Button type="button" variant="danger" onClick={() => setConfirmArchive(true)}>{t('admin.archive')}</Button>
-      )}
+function AdminEditor({ t }) {
+  const types = [t('exercise.calc.title'), t('revise.qcmTitle'), t('admin.guided'), t('exercise.paper.title')]
+  return (
+    <section className="rise">
+      <p><strong>{t('admin.exerciseType')}</strong></p>
+      <div className="theme-row">
+        {types.map((label, i) => <button key={label} type="button" className="seg" aria-pressed={i === 0}>{label}</button>)}
+      </div>
+      <label>{t('admin.statement')}</label>
+      <textarea defaultValue={t('admin.statementSample')} />
+      <label>{t('admin.correction')}</label>
+      <textarea defaultValue={t('admin.correctionSample')} />
+      <article className="card">
+        <strong>{t('admin.gridTitle')}</strong>
+        <p>{t('admin.gridBody')}</p>
+      </article>
+      <button type="button" className="button block">{t('admin.saveQuestion')}</button>
+      <button type="button" className="button ghost block">{t('common.cancel')}</button>
     </section>
   )
 }

@@ -122,34 +122,36 @@ export function App() {
   ]
 
   const dark = resolvedTheme() === 'dark'
+  const session = parts[0] === 'revise' && ['practice', 'exam', 'short', 'calc', 'table', 'paper', 'mixed'].includes(parts[1])
 
   return (
-    <div className="shell">
+    <div className={`shell${session ? ' session-shell' : ''}`}>
       <a className="skip" href="#content">{t('nav.skip')}</a>
-      <header className="top">
+      <header className={`top${session ? ' session-top' : ''}`}>
         <a className="word lockup" href="/home" onClick={go('/home')}>
           <BrandMark size={36} />
           <span className="word-stack">
-            <span>{t('home.hello', { name: String(user.fullName || '').split(/\s+/)[0] })}</span>
-            <small>{t('home.classLine', { name: user.className || 'ENSPY 4GI' })}</small>
+            <span>{pageTitle(parts, t, user)}</span>
+            <small>{pageSubtitle(parts, t, user)}</small>
           </span>
         </a>
         <div className="actions">
-          <button type="button" className="icon-btn" data-tour="lang" onClick={() => switchLang(lang, user, setUser, setLang)} aria-label={lang === 'fr' ? t('settings.languageToEn') : t('settings.languageToFr')}>
-            <Languages size={18} />
-          </button>
-          <button type="button" className="icon-btn" data-tour="theme" onClick={() => { applyTheme(dark ? 'light' : 'dark'); setThemeTick((n) => n + 1) }} aria-label={dark ? t('settings.themeLight') : t('settings.themeDark')}>
-            {dark ? <Sun size={18} /> : <Moon size={18} />}
-          </button>
-          <a className="icon-btn" href="/inbox" onClick={go('/inbox')} aria-label={t('nav.alerts')}>
-            <Bell size={18} />
-            {unread > 0 ? <span className="count">{badgeCount(unread)}</span> : null}
-          </a>
-          <span className="header-mascot"><Mascot state="idle" size={36} /></span>
-          <a className="avatar" href="/settings" data-tour="profile" onClick={go('/settings')} aria-label={t('nav.settings')}>
-            <img src={avatarFor(user.id)} alt="" />
-            <span className="sr-only">{initials(user.fullName)}</span>
-          </a>
+          <span className="desktop-only-actions">
+            <a className="icon-btn" href="/inbox" onClick={go('/inbox')} aria-label={t('nav.alerts')}>
+              <Bell size={18} />
+              {unread > 0 ? <span className="count">{badgeCount(unread)}</span> : null}
+            </a>
+          </span>
+          {pageAction(parts, t, unread)}
+          {(!parts[0] || parts[0] === 'home') ? (
+            <>
+              <span className="header-mascot"><Mascot state="idle" size={36} /></span>
+              <a className="avatar" href="/settings" data-tour="profile" onClick={go('/settings')} aria-label={t('nav.settings')}>
+                <img src={avatarFor(user.id)} alt="" />
+                <span className="sr-only">{initials(user.fullName)}</span>
+              </a>
+            </>
+          ) : null}
         </div>
       </header>
       <nav className="primary-nav" data-tour="nav" aria-label={t('nav.primary')}>
@@ -189,7 +191,7 @@ export function App() {
         {klass && klass.status === 'archived' ? <p className="banner" role="status"><span className="status status-archived">{t('status.archived')}</span> {t('state.archived')}</p> : null}
         {expired && parts[0] !== 'registry' ? <Expired user={user} /> : page}
       </main>
-      <nav className="bottom-nav" data-tour="nav" aria-label={t('nav.primary')}>
+      <nav className={`bottom-nav${session ? ' hide-session' : ''}`} data-tour="nav" aria-label={t('nav.primary')}>
         {links.map(([href, label, Icon, id]) => (
           <a key={href} href={href} data-tour={id} aria-current={current(href, parts) ? 'page' : undefined} onClick={go(href)}>
             <span className="tab-ind" />
@@ -272,7 +274,7 @@ function renderPage({ parts, user, zone, expired, setUser, setUnread, klass }) {
   if (head === 'registry' && id) return <RegistryEntry id={id} user={user} zone={zone} />
   if (head === 'registry') return <Registry zone={zone} />
   if (head === 'admin' && id === 'feedback') return user.admin ? <AdminFeedback /> : <Denied />
-  if (head === 'admin') return user.admin ? <Admin zone={zone} /> : <Denied />
+  if (head === 'admin') return user.admin ? <Admin zone={zone} section={id || 'console'} /> : <Denied />
   if (head === 'settings') return <Settings user={user} onUser={setUser} />
   if (head === 'feedback' && id === 'mine') return <MyFeedback user={user} />
   if (head === 'feedback') return <FeedbackForm user={user} />
@@ -286,6 +288,59 @@ function Denied() {
 
 function Missing() {
   return <Empty />
+}
+
+function pageTitle(parts, t, user) {
+  const head = parts[0] || 'home'
+  const sub = parts[1]
+  if (head === 'home' || !parts[0]) return t('home.hello', { name: String(user.fullName || '').split(/\s+/)[0] })
+  if (head === 'revise' && sub === 'practice') return t('revise.qcmTitle')
+  if (head === 'revise' && sub === 'errors') return t('revise.errorsTitle')
+  if (head === 'revise' && sub === 'short') return t('exercise.short.title')
+  if (head === 'revise') return t('nav.revise')
+  if (head === 'agenda') return t('agenda.mobileTitle')
+  if (head === 'inbox') return t('nav.alerts')
+  if (head === 'groups') return t('groups.promoTitle')
+  if (head === 'votes') return t('votes.pageTitle')
+  if (head === 'admin' && sub === 'feedback') return t('feedback.inbox')
+  if (head === 'admin' && sub === 'places') return t('admin.placesTitle')
+  if (head === 'admin' && sub === 'import') return t('admin.importTitle')
+  if (head === 'admin' && sub === 'settings') return t('admin.settingsTitle')
+  if (head === 'admin' && sub === 'question') return t('admin.editorTitle')
+  if (head === 'admin') return t('admin.consoleTitle')
+  if (head === 'feedback') return t('feedback.title')
+  if (head === 'settings') return t('settings.title')
+  return t('app.name')
+}
+
+function pageSubtitle(parts, t, user) {
+  const head = parts[0] || 'home'
+  if (head === 'home' || !parts[0]) return t('home.classLine', { name: user.className || 'ENSPY 4GI' })
+  if (head === 'revise' && !parts[1]) return t('revise.hubLead')
+  if (head === 'revise' && parts[1] === 'practice') return t('revise.qcmMeta')
+  if (head === 'agenda') return t('agenda.mobileLead')
+  if (head === 'inbox') return t('inbox.pageLead')
+  if (head === 'groups') return t('groups.promoLead')
+  if (head === 'admin' && parts[1] === 'places') return t('admin.placesLead')
+  if (head === 'admin' && parts[1] === 'import') return t('admin.importLead')
+  if (head === 'admin' && parts[1] === 'settings') return t('admin.settingsLead')
+  if (head === 'admin' && parts[1] === 'question') return t('admin.editorLead')
+  if (head === 'admin' && parts[1] === 'feedback') return t('feedback.inboxLead')
+  if (head === 'admin') return t('admin.consoleLead')
+  return user.className || 'ENSPY 4GI'
+}
+
+function pageAction(parts, t, unread) {
+  const head = parts[0] || 'home'
+  if (head === 'revise' && !parts[1]) return <span className="chip">{t('revise.streakChip')}</span>
+  if (head === 'agenda') return <a className="button" href="/announce" onClick={go('/announce')}>{t('agenda.addMeeting')}</a>
+  if (head === 'inbox') return <button type="button" className="chip">{t('inbox.markAllShort')}</button>
+  if (head === 'groups') return <a className="button" href="/groups" onClick={go('/groups')}>{t('groups.invite')}</a>
+  if (head === 'admin' && parts[1] === 'settings') return <span className="chip dark-chip">{t('admin.adminChip')}</span>
+  if (head === 'admin' && (parts[1] === 'places' || parts[1] === 'import')) return <span className="chip">{t('admin.help')}</span>
+  if (head === 'admin' && !parts[1]) return <a className="button" href="/announce" onClick={go('/announce')}>{t('admin.publishAlert')}</a>
+  if (head === 'votes') return <span className="chip">{t('votes.openChip')}</span>
+  return null
 }
 
 function current(href, parts) {

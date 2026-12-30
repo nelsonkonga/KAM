@@ -45,36 +45,35 @@ export function Mascot({ state = 'idle', size = 72, title }) {
   const pose = reduced && (state === 'happy' || state === 'celebrate') ? 'happy' : state
   return (
     <span className={`mascot ${pose}${reduced ? ' still' : ''}`} style={{ width: size, height: size }} aria-hidden={title ? undefined : true} role={title ? 'img' : undefined} aria-label={title}>
-      <svg viewBox="0 0 120 120" focusable="false">
-        <ellipse cx="60" cy="110" rx="20" ry="4" fill="#1C1B19" opacity="0.08" />
-        <g className="wing-l" style={{ transformOrigin: '32px 74px' }}>
-          <ellipse cx="28" cy="74" rx="10" ry="16" fill="#F4F0E8" stroke="#1C1B19" strokeWidth="2.2" />
+      <svg viewBox="0 0 120 128" focusable="false">
+        <ellipse cx="60" cy="120" rx="22" ry="4.5" fill="#1C1B19" opacity="0.1" />
+        <g className="wing-l" style={{ transformOrigin: '28px 78px' }}>
+          <ellipse cx="26" cy="78" rx="11" ry="17" fill="#1C1B19" />
         </g>
-        <g className="wing-r" style={{ transformOrigin: '88px 74px' }}>
-          <ellipse cx="92" cy="74" rx="10" ry="16" fill="#F4F0E8" stroke="#1C1B19" strokeWidth="2.2" />
+        <g className="wing-r" style={{ transformOrigin: '92px 78px' }}>
+          <ellipse cx="94" cy="78" rx="11" ry="17" fill="#1C1B19" />
         </g>
         <g className="body">
-          <ellipse cx="60" cy="72" rx="28" ry="30" fill="#FFFcf7" stroke="#1C1B19" strokeWidth="2.4" />
-          <path className="crest" d="M60 18c2 8 8 10 8 10s-6-1-8 4c-2-5-8-4-8-4s6-2 8-10z" fill="#E07A2F" />
-          <g className="eye" style={{ transformOrigin: '49px 52px' }}>
-            <circle cx="49" cy="52" r="4.4" fill="#1C1B19" />
-            <circle cx="50.4" cy="50.6" r="1.3" fill="#fff" />
-            <rect className="lid" x="44" y="47" width="10" height="10" rx="5" fill="#FFFcf7" />
+          <ellipse cx="60" cy="74" rx="30" ry="32" fill="#1C1B19" stroke="#FFFcf7" strokeWidth="3" />
+          <ellipse cx="60" cy="58" rx="22" ry="20" fill="#FFFcf7" />
+          <path className="crest" d="M52 28c4-12 8-16 8-16s1 8 8 12c-6 1-8 6-8 6s-3-5-8-2z" fill="#E07A2F" />
+          <g className="eye">
+            <circle cx="50" cy="56" r="3.6" fill="#1C1B19" />
+            <circle cx="51.2" cy="54.8" r="1.1" fill="#fff" />
+            <rect className="lid" x="45.5" y="51.5" width="9" height="9" rx="4.5" fill="#FFFcf7" />
           </g>
-          <g className="eye" style={{ transformOrigin: '71px 52px' }}>
-            <circle cx="71" cy="52" r="4.4" fill="#1C1B19" />
-            <circle cx="72.4" cy="50.6" r="1.3" fill="#fff" />
-            <rect className="lid" x="66" y="47" width="10" height="10" rx="5" fill="#FFFcf7" />
+          <g className="eye">
+            <circle cx="70" cy="56" r="3.6" fill="#1C1B19" />
+            <circle cx="71.2" cy="54.8" r="1.1" fill="#fff" />
+            <rect className="lid" x="65.5" y="51.5" width="9" height="9" rx="4.5" fill="#FFFcf7" />
           </g>
-          <g className="glasses" fill="none" stroke="#1C1B19" strokeWidth="2.6">
-            <circle cx="49" cy="52" r="10" />
-            <circle cx="71" cy="52" r="10" />
-            <path d="M59 52h2" />
-            <path d="M39 52h-5" />
-            <path d="M81 52h5" />
+          <g className="glasses" fill="none" stroke="#1C1B19" strokeWidth="2.8">
+            <circle cx="50" cy="56" r="9.5" fill="#fff" fillOpacity="0.15" />
+            <circle cx="70" cy="56" r="9.5" fill="#fff" fillOpacity="0.15" />
+            <path d="M59.5 56h1" />
           </g>
-          <path className="beak" d="M60 60 l6 5 h-12 z" fill="#E07A2F" />
-          <path d="M50 100 v8 M46 108 h8 M70 100 v8 M66 108 h8" stroke="#E07A2F" strokeWidth="3.2" strokeLinecap="round" fill="none" />
+          <path className="beak" d="M60 64 l5.5 4.5 h-11 z" fill="#E07A2F" />
+          <path d="M50 104 v10 M45 114 h10 M70 104 v10 M65 114 h10" stroke="#E07A2F" strokeWidth="3.4" strokeLinecap="round" fill="none" />
         </g>
       </svg>
     </span>
