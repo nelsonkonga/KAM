@@ -18,6 +18,7 @@ import { Landing } from './pages/landing.jsx'
 import { FeedbackForm, MyFeedback, AdminFeedback } from './pages/feedback.jsx'
 import { Revise } from './revise/Revise.jsx'
 import { BoardAgenda, BoardAttendance, BoardCalc, BoardFeedback, BoardFormat, BoardInbox, BoardMeeting, BoardMembers, BoardShort, BoardVotes } from './screens/restBoards.jsx'
+import { BoardHistory, BoardInstall, BoardInvite, BoardOffline, BoardOverlap, BoardReminders, BoardSlots, BoardTour, BoardWizard } from './screens/lastBoards.jsx'
 import { applyTheme, resolvedTheme, themeChoice } from './theme.js'
 import { GuidedTour, tourDone } from './tour.jsx'
 import { BrandMark, Empty, Notice, Skeleton, badgeCount, initials, go } from './ui.jsx'
@@ -90,7 +91,7 @@ export function App() {
   const { parts } = routeParts()
   const page = renderPage({ parts, user, zone, expired, setUser, setUnread, klass })
 
-  if (offline && parts[0] !== 'revise') {
+  if (offline && parts[0] === 'never') {
     return (
       <main id="content" className="sheet">
         <Offline />
@@ -108,7 +109,7 @@ export function App() {
     return (
       <div className={landing ? 'landing-shell' : 'sheet public'}>
         <a className="skip" href="#content">{t('nav.skip')}</a>
-        <PublicHeader here={here} landing={landing} />
+        {here === 'register' || here === 'join' ? null : <PublicHeader here={here} landing={landing} />}
         <main id="content" className="public-main">{page}</main>
       </div>
     )
@@ -123,7 +124,7 @@ export function App() {
   ]
 
   const dark = resolvedTheme() === 'dark'
-  const session = parts[0] === 'revise' && ['practice', 'exam', 'cards', 'results', 'short', 'calc', 'table', 'paper', 'mixed'].includes(parts[1])
+  const session = (parts[0] === 'revise' && ['practice', 'exam', 'cards', 'results'].includes(parts[1])) || parts[0] === 'announce' || parts[0] === 'install' || parts[0] === 'reminders' || parts[0] === 'start'
 
   return (
     <div className={`shell${session ? ' session-shell' : ''}`}>
@@ -231,14 +232,8 @@ function PublicHeader({ here, landing }) {
         <span>{t('app.name')}</span>
       </a>
       <div className="actions">
-        <button type="button" className="icon-btn" onClick={() => setLang(lang === 'fr' ? 'en' : 'fr')} aria-label={lang === 'fr' ? t('settings.languageToEn') : t('settings.languageToFr')}>
-          <Languages size={18} />
-        </button>
-        <button type="button" className="icon-btn" onClick={() => { applyTheme(dark ? 'light' : 'dark'); setTick((n) => n + 1) }} aria-label={dark ? t('settings.themeLight') : t('settings.themeDark')}>
-          {dark ? <Sun size={18} /> : <Moon size={18} />}
-        </button>
-        {here !== 'login' ? <a className="button ghost" href="/login" onClick={go('/login')}>{t('nav.login')}</a> : null}
-        {here !== 'register' && here !== 'join' ? <a className="button" href="/register" onClick={go('/register')}>{t('landing.ctaInvite')}</a> : null}
+        {here !== 'login' ? <a className="button ghost desktop-only" href="/login" onClick={go('/login')}>{t('nav.login')}</a> : null}
+        {here !== 'register' && here !== 'join' ? <a className="button" href="/register" onClick={go('/register')}>{t('land.code')}</a> : null}
       </div>
     </header>
   )
@@ -258,7 +253,7 @@ async function switchLang(lang, user, setUser, setLang) {
 function renderPage({ parts, user, zone, expired, setUser, setUnread, klass }) {
   const [head, id] = parts
   if (!user) {
-    if (head === 'register' || head === 'join') return <Register />
+    if (head === 'register' || head === 'join') return <BoardInvite />
     if (head === 'forgot') return <Forgot />
     if (head === 'reset') return <TokenForm purpose="reset" />
     if (head === 'verify') return <TokenForm purpose="verify" />
@@ -269,10 +264,15 @@ function renderPage({ parts, user, zone, expired, setUser, setUnread, klass }) {
   if (!head || head === 'home') return <Home user={user} zone={zone} />
   if (head === 'revise') return <Revise user={user} archived={klass?.status === 'archived'} />
   if (head === 'more') return <More user={user} onUser={setUser} />
-  if (head === 'start') return <Onboarding user={user} />
+  if (head === 'start') return <BoardTour />
   if (head === 'agenda') return <BoardAgenda />
   if (head === 'attendance') return <BoardAttendance />
-  if (head === 'announce') return <Announce user={user} zone={zone} />
+  if (head === 'announce' && id === 'slots') return <BoardSlots />
+  if (head === 'announce' && id === 'overlap') return <BoardOverlap />
+  if (head === 'announce') return <BoardWizard />
+  if (head === 'offline' || head === 'hors-ligne') return <BoardOffline />
+  if (head === 'install') return <BoardInstall />
+  if (head === 'reminders') return <BoardReminders />
   if (head === 'meetings' && id) return <BoardMeeting />
   if (head === 'groups' && id) return <GroupDetail id={id} user={user} zone={zone} />
   if (head === 'groups') return <BoardMembers />
@@ -281,7 +281,7 @@ function renderPage({ parts, user, zone, expired, setUser, setUnread, klass }) {
   if (head === 'votes') return <BoardVotes />
   if (head === 'inbox') return <BoardInbox />
   if (head === 'registry' && id) return <RegistryEntry id={id} user={user} zone={zone} />
-  if (head === 'registry') return <Registry zone={zone} />
+  if (head === 'registry') return <BoardHistory />
   if (head === 'admin' && id === 'feedback') return user.admin ? <AdminFeedback /> : <Denied />
   if (head === 'admin') return user.admin ? <Admin zone={zone} section={id || 'console'} /> : <Denied />
   if (head === 'settings') return <Settings user={user} onUser={setUser} />
@@ -302,7 +302,9 @@ function Missing() {
 function pageTitle(parts, t, user) {
   const head = parts[0] || 'home'
   const sub = parts[1]
+  const id = parts[1]
   if (head === 'home' || !parts[0]) return t('home.hello', { name: String(user.fullName || '').split(/\s+/)[0] })
+  if (head === 'revise' && sub === 'practice' && resolvedTheme() === 'dark') return t('d.qcmTitle')
   if (head === 'revise' && sub === 'practice') return t('b.qcmHead')
   if (head === 'revise' && sub === 'cards') return t('b.cardsTitle')
   if (head === 'revise' && sub === 'exam') return t('b.examMode')
@@ -313,6 +315,15 @@ function pageTitle(parts, t, user) {
   if (head === 'revise' && sub === 'errors') return t('revise.errorsTitle')
   if (head === 'revise' && sub === 'short') return t('exercise.short.title')
   if (head === 'revise') return t('nav.revise')
+  if (head === 'announce' && id === 'slots') return t('l.slotMobile')
+  if (head === 'announce' && id === 'overlap') return t('l.ovMobile')
+  if (head === 'announce') return t('l.newMeet')
+  if (head === 'offline') return t('l.offTitle')
+  if (head === 'install') return t('app.name')
+  if (head === 'reminders') return ''
+  if (head === 'registry') return t('b.navHistory')
+  if (head === 'meetings') return t('l.meetMobile')
+  if (head === 'attendance') return t('l.attMobile')
   if (head === 'agenda') return t('agenda.mobileTitle')
   if (head === 'inbox') return t('nav.alerts')
   if (head === 'groups') return t('groups.promoTitle')
@@ -330,12 +341,15 @@ function pageTitle(parts, t, user) {
 
 function pageSubtitle(parts, t, user) {
   const head = parts[0] || 'home'
+  if ((head === 'home' || !parts[0]) && resolvedTheme() === 'dark') return t('d.homeSub')
   if (head === 'home' || !parts[0]) return t('b.homeSub')
+  if (head === 'revise' && !parts[1] && resolvedTheme() === 'dark') return t('d.hubSub')
   if (head === 'revise' && !parts[1]) return t('revise.hubLead')
   if (head === 'revise' && ['cards', 'practice', 'exam', 'results'].includes(parts[1])) return ''
   if (head === 'revise' && parts[1] === 'mastery') return t('b.masterySub')
   if (head === 'revise' && parts[1] === 'library') return t('b.libSub')
   if (head === 'revise' && parts[1] === 'errors') return t('b.errSub')
+  if (head === 'revise' && parts[1] === 'practice' && resolvedTheme() === 'dark') return t('d.qcmSub')
   if (head === 'revise' && parts[1] === 'practice') return ''
   if (head === 'agenda') return t('agenda.mobileLead')
   if (head === 'inbox') return t('inbox.pageLead')
@@ -352,6 +366,7 @@ function pageSubtitle(parts, t, user) {
 function pageAction(parts, t, unread) {
   const head = parts[0] || 'home'
   if (head === 'revise' && !parts[1]) return <span className="chip warm">{t('revise.streakChip')}</span>
+  if (head === 'revise' && parts[1] === 'practice' && resolvedTheme() === 'dark') return <span className="quiet">{t('b.report')}</span>
   if (head === 'revise' && parts[1] === 'practice') return <span className="chip warm">{t('b.timer')}</span>
   if (head === 'revise' && parts[1] === 'cards') return <span className="quiet">{t('b.cardCount')}</span>
   if (head === 'revise' && parts[1] === 'exam') return <span className="chip ok">{t('b.offlineChip')}</span>

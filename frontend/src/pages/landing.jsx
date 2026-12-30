@@ -1,169 +1,58 @@
-import { useEffect, useRef } from 'react'
+import { ArrowRight } from 'lucide-react'
 import { useI18n } from '../i18n.js'
-import { promptInstall } from '../install.js'
-import { MascotBubble } from '../mascot.jsx'
 import { go } from '../ui.jsx'
 
 export function Landing() {
   const { t } = useI18n()
-  const root = useRef(null)
-
-  useEffect(() => {
-    const nodes = root.current ? [...root.current.querySelectorAll('.reveal')] : []
-    if (!nodes.length) return undefined
-    const io = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) entry.target.classList.add('in')
-      }
-    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' })
-    nodes.forEach((node) => {
-      const rect = node.getBoundingClientRect()
-      if (rect.top < window.innerHeight * 0.95) node.classList.add('in')
-      io.observe(node)
-    })
-    return () => io.disconnect()
-  }, [])
-
   return (
-    <div className="landing" ref={root}>
-      <section className="landing-hero reveal in">
-        <div>
-          <p className="eyebrow">{t('landing.kicker')}</p>
-          <h1>{t('landing.title')}</h1>
-          <p className="lead">{t('landing.lead')}</p>
-          <div className="actions">
-            <a className="button" href="/register" onClick={go('/register')}>{t('landing.ctaInvite')}</a>
-            <a className="button ghost" href="/login" onClick={go('/login')}>{t('landing.ctaLogin')}</a>
+    <div className="landing board">
+      <div className="mobile-only">
+        <img className="meet-photo" src="/photos/landing-hero.webp" alt="" />
+        <span className="chip warm">{t('land.chip')}</span>
+        <h1>{t('land.mobileTitle')}</h1>
+        <p>{t('land.mobileLead')}</p>
+        <a className="button block" href="/register" onClick={go('/register')}>{t('land.invite')}</a>
+        <a className="button ghost block" href="/install" onClick={go('/install')}>{t('land.install')}</a>
+        <article className="card"><img className="meet-photo" src="/photos/library-hero.webp" alt="" /><strong>{t('land.rev')}</strong><p className="quiet">{t('land.revd')}</p></article>
+        <article className="card"><img className="meet-photo" src="/photos/landing-meet.webp" alt="" /><strong>{t('land.ag')}</strong><p className="quiet">{t('land.agd')}</p></article>
+        <article className="card"><img className="meet-photo" src="/photos/landing-study.webp" alt="" /><strong>{t('land.off')}</strong><p className="quiet">{t('land.offd')}</p></article>
+        <h2>{t('land.steps')}</h2>
+        <article className="card"><p>{t('land.st1')}</p><p>{t('land.st2')}</p><p>{t('land.st3')}</p></article>
+        <article className="card"><strong>{t('land.quoteWho')}</strong><p>{t('land.quote')}</p></article>
+        <article className="jhero"><strong>{t('land.ready')}</strong><p>{t('land.free')}</p><a className="button" href="/register" onClick={go('/register')}>{t('land.invite')}</a></article>
+        <p className="center quiet">{t('land.foot')}</p>
+      </div>
+      <div className="desktop-only">
+        <section className="landing-hero">
+          <div>
+            <span className="chip warm">{t('land.deskChip')}</span>
+            <h1>{t('land.deskTitle')}</h1>
+            <p>{t('land.deskLead')}</p>
+            <a className="button" href="/register" onClick={go('/register')}>{t('land.invite')}<ArrowRight size={16} /></a>
+            <p>{t('land.install')}</p>
+            <p className="quiet">{t('land.proof')}</p>
           </div>
-          <p>
-            <button type="button" className="text-button" onClick={() => promptInstall()}>{t('landing.ctaInstall')}</button>
-          </p>
-          <div className="proof-row">
-            <img src="/photos/avatar-01.webp" alt="" width="36" height="36" />
-            <img src="/photos/avatar-02.webp" alt="" width="36" height="36" />
-            <img src="/photos/avatar-03.webp" alt="" width="36" height="36" />
-            <span>{t('landing.proofStudents')}</span>
+          <div>
+            <img className="meet-photo" src="/photos/landing-hero.webp" alt="" />
+            <div className="home-pair">
+              <img className="meet-photo" src="/photos/landing-study.webp" alt="" />
+              <img className="meet-photo" src="/photos/yaounde.webp" alt="" />
+            </div>
           </div>
+        </section>
+        <p className="caps">{t('land.featKicker')}</p>
+        <h2>{t('land.featTitle')}</h2>
+        <div className="bento3">
+          <article className="card"><img className="meet-photo" src="/photos/admin-team.webp" alt="" /><strong>{t('land.f1')}</strong><p>{t('land.f1d')}</p></article>
+          <article className="card"><strong>{t('land.f2')}</strong><p>{t('land.f2d')}</p></article>
+          <article className="card"><img className="meet-photo" src="/photos/landing-meet.webp" alt="" /><strong>{t('land.f3')}</strong><p>{t('land.f3d')}</p></article>
+          <article className="card"><strong>{t('land.f4')}</strong><p>{t('land.f4d')}</p></article>
+          <article className="card"><strong>{t('land.f5')}</strong><p>{t('land.f5d')}</p></article>
+          <article className="card"><strong>{t('land.f6')}</strong><p>{t('land.f6d')}</p></article>
         </div>
-        <div>
-          <div className="hero-photo">
-            <img src="/photos/landing-hero.webp" alt={t('photo.landingHero')} width="1400" height="900" fetchPriority="high" decoding="async" />
-          </div>
-          <div className="hero-side">
-            <img src="/photos/landing-study.webp" alt={t('photo.landingStudy')} width="640" height="400" loading="lazy" decoding="async" />
-            <img src="/photos/yaounde.webp" alt={t('photo.yaounde')} width="640" height="400" loading="lazy" decoding="async" />
-          </div>
-          <MascotBubble state="happy" kind="landing" size={72} />
-        </div>
-      </section>
-
-      <section className="reveal">
-        <p className="eyebrow">{t('landing.sectionKicker')}</p>
-        <h2>{t('landing.rhythmTitle')}</h2>
-      </section>
-
-      <section className="feature-stack" aria-label={t('landing.featureLabel')}>
-        <article className="card feature-card reveal">
-          <img src="/photos/landing-study.webp" alt={t('photo.landingStudy')} width="900" height="560" loading="lazy" decoding="async" />
-          <div className="copy">
-            <h2>{t('landing.reviseTitle')}</h2>
-            <p>{t('landing.reviseBody')}</p>
-          </div>
-        </article>
-        <article className="card feature-card reveal">
-          <img src="/photos/revise-exam.webp" alt={t('photo.reviseExam')} width="900" height="560" loading="lazy" decoding="async" />
-          <div className="copy">
-            <h2>{t('landing.practiceTitle')}</h2>
-            <p>{t('landing.practiceBody')}</p>
-          </div>
-        </article>
-        <article className="card feature-card reveal">
-          <img src="/photos/landing-meet.webp" alt={t('photo.landingMeet')} width="900" height="560" loading="lazy" decoding="async" />
-          <div className="copy">
-            <h2>{t('landing.meetTitle')}</h2>
-            <p>{t('landing.meetBody')}</p>
-          </div>
-        </article>
-        <article className="card feature-card reveal">
-          <img src="/photos/group-hero.webp" alt={t('photo.group')} width="900" height="560" loading="lazy" decoding="async" />
-          <div className="copy">
-            <h2>{t('landing.groupsTitle')}</h2>
-            <p>{t('landing.groupsBody')}</p>
-          </div>
-        </article>
-        <article className="card feature-card reveal">
-          <img src="/photos/offline-hero.webp" alt={t('photo.offline')} width="900" height="560" loading="lazy" decoding="async" />
-          <div className="copy">
-            <h2>{t('landing.offlineTitle')}</h2>
-            <p>{t('landing.offlineBody')}</p>
-          </div>
-        </article>
-        <article className="card feature-card reveal">
-          <img src="/photos/onboarding.webp" alt={t('photo.onboarding')} width="900" height="560" loading="lazy" decoding="async" />
-          <div className="copy">
-            <h2>{t('landing.returnsTitle')}</h2>
-            <p>{t('landing.returnsBody')}</p>
-          </div>
-        </article>
-      </section>
-
-      <section className="card reveal">
-        <p className="eyebrow">{t('landing.mathKicker')}</p>
-        <h2>{t('landing.mathTitle')}</h2>
-        <p>{t('landing.mathBody')}</p>
-      </section>
-
-      <section className="reveal">
-        <p className="eyebrow">{t('landing.howKicker')}</p>
-        <h2>{t('landing.howTitle')}</h2>
-        <div className="steps">
-          <div className="step"><b>1</b><div><strong>{t('landing.how1Title')}</strong><p>{t('landing.how1')}</p></div></div>
-          <div className="step"><b>2</b><div><strong>{t('landing.how2Title')}</strong><p>{t('landing.how2')}</p></div></div>
-          <div className="step"><b>3</b><div><strong>{t('landing.how3Title')}</strong><p>{t('landing.how3')}</p></div></div>
-        </div>
-      </section>
-
-      <section className="reveal">
-        <h2>{t('landing.campusTitle')}</h2>
-        <div className="feature-stack">
-          {[
-            ['avatar-04.webp', 'landing.voice1Name', 'landing.voice1Role', 'landing.voice1'],
-            ['avatar-07.webp', 'landing.voice2Name', 'landing.voice2Role', 'landing.voice2'],
-            ['avatar-11.webp', 'landing.voice3Name', 'landing.voice3Role', 'landing.voice3'],
-          ].map(([photo, name, role, quote]) => (
-            <article key={name} className="card quote">
-              <div className="proof-row">
-                <img src={`/photos/${photo}`} alt="" width="44" height="44" />
-                <span><strong>{t(name)}</strong><small>{t(role)}</small></span>
-              </div>
-              <p>{t(quote)}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="reveal">
-        <h2>{t('landing.faqTitle')}</h2>
-        <div className="feature-stack">
-          <article className="card"><strong>{t('landing.faq1q')}</strong><p>{t('landing.faq1a')}</p></article>
-          <article className="card"><strong>{t('landing.faq2q')}</strong><p>{t('landing.faq2a')}</p></article>
-          <article className="card"><strong>{t('landing.faq3q')}</strong><p>{t('landing.faq3a')}</p></article>
-          <article className="card"><strong>{t('landing.faq4q')}</strong><p>{t('landing.faq4a')}</p></article>
-        </div>
-      </section>
-
-      <section className="cta-dark reveal">
-        <h2>{t('landing.bottomTitle')}</h2>
-        <p>{t('landing.bottomBody')}</p>
-        <div className="actions">
-          <a className="button" href="/register" onClick={go('/register')}>{t('landing.ctaInvite')}</a>
-          <a className="button ghost" href="/login" onClick={go('/login')}>{t('landing.ctaInstall')}</a>
-        </div>
-      </section>
-      <footer className="landing-foot quiet">
-        <span>{t('landing.foot')}</span>
-        <a href="/login" onClick={go('/login')}>{t('landing.ctaLogin')}</a>
-      </footer>
+        <article className="jhero"><strong>{t('land.readyDesk')}</strong><p>{t('land.readyBody')}</p><a className="button" href="/register" onClick={go('/register')}>{t('land.invite')}</a></article>
+        <p>{t('land.foot')}</p>
+      </div>
     </div>
   )
 }

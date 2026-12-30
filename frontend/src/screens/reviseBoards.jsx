@@ -2,6 +2,7 @@ import { ArrowLeft, ArrowRight, Check, X } from 'lucide-react'
 import { useI18n } from '../i18n.js'
 import { Mascot } from '../mascot.jsx'
 import { go } from '../ui.jsx'
+import { resolvedTheme } from '../theme.js'
 import { MathText } from './Math.jsx'
 
 function DeskHead({ title, sub, right }) {
@@ -27,6 +28,38 @@ function Bar({ label, pct, tone }) {
 
 export function BoardHome() {
   const { t } = useI18n()
+  if (resolvedTheme() === 'dark') {
+    return (
+      <section className="board home-board">
+        <div className="mobile-only">
+          <article className="card dark-card">
+            <strong className="jnum">{t('b.jminus')}</strong>
+            <p>{t('d.session')}</p>
+            <p className="quiet">{t('d.dueToday')}</p>
+            <div className="meter"><span style={{ width: '70%' }} /></div>
+          </article>
+          <article className="card dark-card">
+            <strong>{t('b.due')}</strong>
+            <p className="quiet">{t('b.dueSplitDesk')}</p>
+            <a className="button block" href="/revise" onClick={go('/revise')}>{t('d.start')}</a>
+          </article>
+          <article className="card dark-card">
+            <strong>{t('d.agenda')}</strong>
+            <p>{t('d.a1')}</p>
+            <p className="quiet">{t('d.a2')}</p>
+          </article>
+        </div>
+        <div className="desktop-only dark-home">
+          <header className="desk-head"><div><h1>{t('d.deskHello')}</h1><p className="quiet">{t('d.deskSub')}</p></div><a className="button" href="/revise" onClick={go('/revise')}>{t('d.revise24')}</a></header>
+          <div className="bento3">
+            <article className="card dark-card"><strong className="jnum">{t('b.jminus')}</strong><p>{t('d.exam')}</p><div className="meter"><span style={{ width: '70%' }} /></div></article>
+            <article className="card dark-card"><div className="ring" style={{ '--p': 72 }}><span>72%<small>{t('b.ringMin')}</small></span></div></article>
+            <article className="card dark-card hot"><strong>{t('d.dueToday')}</strong><a className="button" href="/revise" onClick={go('/revise')}>{t('d.go')}<ArrowRight size={16} /></a></article>
+          </div>
+        </div>
+      </section>
+    )
+  }
   return (
     <section className="board home-board">
       <div className="mobile-only">
@@ -157,6 +190,23 @@ export function BoardHome() {
 
 export function BoardHub() {
   const { t } = useI18n()
+  if (resolvedTheme() === 'dark') {
+    return (
+      <section className="board">
+        <article className="card dark-card hot">
+          <h2>{t('revise.dueCount', { n: '24' })}</h2>
+          <p className="quiet">{t('d.hubSplit')}</p>
+          <a className="button block" href="/revise/practice" onClick={go('/revise/practice')}>{t('d.hubCta')}<ArrowRight size={16} /></a>
+        </article>
+        <div className="hub-grid">
+          <a className="card hub-card" href="/revise/practice" onClick={go('/revise/practice')}><span className="chip">{t('revise.subjectsChip')}</span><strong>{t('revise.delayedShort')}</strong></a>
+          <a className="card hub-card" href="/revise/exam" onClick={go('/revise/exam')}><span className="chip">{t('revise.papersChip')}</span><strong>{t('revise.mocksTitle')}</strong></a>
+          <a className="card hub-card" href="/revise/cards" onClick={go('/revise/cards')}><span className="chip">{t('revise.cardsChip')}</span><strong>{t('revise.cardsTitle')}</strong></a>
+          <a className="card hub-card" href="/revise/errors" onClick={go('/revise/errors')}><span className="chip">{t('revise.errorsChip')}</span><strong>{t('revise.errorsTitle')}</strong></a>
+        </div>
+      </section>
+    )
+  }
   const tiles = [
     ['/revise/practice', 'revise.subjectsChip', 'revise.delayedShort', 'revise.delayedLead', true],
     ['/revise/exam', 'revise.papersChip', 'revise.mocksTitle', 'revise.examLead', false],
@@ -280,6 +330,18 @@ export function BoardCards() {
 
 export function BoardQcm() {
   const { t } = useI18n()
+  if (resolvedTheme() === 'dark') {
+    return (
+      <section className="board session-board">
+        <article className="card dark-card"><h2>{t('d.qcmQ')}</h2></article>
+        <button type="button" className="choice-card picked">{t('d.a')}</button>
+        <button type="button" className="choice-card">{t('d.b')}</button>
+        <button type="button" className="choice-card">{t('d.c')}</button>
+        <button type="button" className="choice-card">{t('d.d')}</button>
+        <button type="button" className="button block">{t('d.validate')}</button>
+      </section>
+    )
+  }
   const opts = [
     ['b.optA', 'bad'],
     ['b.optB', 'ok'],

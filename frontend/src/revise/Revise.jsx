@@ -18,6 +18,7 @@ import { ExerciseHub, FormatExam, GuidedCalc, GuidedTable, MixedMock, PaperExerc
 import { MascotBubble } from '../mascot.jsx'
 import { BoardCards, BoardErrors, BoardExam, BoardHub, BoardLibrary, BoardMastery, BoardQcm, BoardResults } from '../screens/reviseBoards.jsx'
 import { BoardCalc, BoardFormat, BoardShort } from '../screens/restBoards.jsx'
+import { BoardMixed, BoardPaper, BoardTable } from '../screens/lastBoards.jsx'
 import { playSound } from '../sound.js'
 
 export function Revise({ user, archived }) {
@@ -81,7 +82,7 @@ export function Revise({ user, archived }) {
   ]
   if (user.admin || subjects?.some((row) => row.manager)) links.push(['/revise/import', t('revise.nav.import')])
 
-  const boarded = ['today', 'cards', 'practice', 'exam', 'results', 'mastery', 'library', 'errors', 'format', 'short', 'calc'].includes(section)
+  const boarded = ['today', 'cards', 'practice', 'exam', 'results', 'mastery', 'library', 'errors', 'format', 'short', 'calc', 'table', 'paper', 'mixed'].includes(section)
   if (!boarded && !subjects) return <Skeleton lines={5} />
   if (!boarded && error) return <Notice error={error} />
 
@@ -127,6 +128,9 @@ function renderSection(section, props) {
   if (section === 'format') return <BoardFormat />
   if (section === 'short') return <BoardShort />
   if (section === 'calc') return <BoardCalc />
+  if (section === 'table') return <BoardTable />
+  if (section === 'paper') return <BoardPaper />
+  if (section === 'mixed') return <BoardMixed />
   if (section === 'import') return <ImportPack {...props} />
   if (section === 'format') return <FormatExam />
   if (section === 'short') return <ShortAnswer />

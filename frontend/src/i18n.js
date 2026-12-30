@@ -5,8 +5,10 @@ import { boardsEn } from './locales/boards-en.js'
 import { boardsFr } from './locales/boards-fr.js'
 import { restEn } from './locales/rest-en.js'
 import { restFr } from './locales/rest-fr.js'
+import { lastEn } from './locales/last-en.js'
+import { lastFr } from './locales/last-fr.js'
 
-const catalogs = { fr: { ...fr, ...boardsFr, ...restFr }, en: { ...en, ...boardsEn, ...restEn } }
+const catalogs = { fr: { ...fr, ...boardsFr, ...restFr, ...lastFr }, en: { ...en, ...boardsEn, ...restEn, ...lastEn } }
 const listeners = new Set()
 
 function initialLanguage() {
