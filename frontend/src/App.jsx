@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Home as HomeIcon, BookOpen, CalendarDays, Bell, Users, Moon, Sun, Languages } from 'lucide-react'
+import { Home as HomeIcon, BookOpen, CalendarDays, Bell, Users, Moon, Sun, Languages, Shield } from 'lucide-react'
 import { api, logout } from './api.js'
 import { setLanguage, useI18n } from './i18n.js'
 import { currentPath, navigate, routeParts } from './nav.js'
@@ -20,6 +20,7 @@ import { Revise } from './revise/Revise.jsx'
 import { applyTheme, resolvedTheme, themeChoice } from './theme.js'
 import { GuidedTour, tourDone } from './tour.jsx'
 import { BrandMark, Empty, Notice, Skeleton, badgeCount, initials, go } from './ui.jsx'
+import { Mascot } from './mascot.jsx'
 import { avatarFor } from './photos.js'
 
 export function App() {
@@ -129,7 +130,7 @@ export function App() {
         <a className="word lockup" href="/home" onClick={go('/home')}>
           <BrandMark size={36} />
           <span className="word-stack">
-            <span>{user.fullName || t('app.name')}</span>
+            <span>{t('home.hello', { name: String(user.fullName || '').split(/\s+/)[0] })}</span>
             <small>{t('home.classLine', { name: user.className || 'ENSPY 4GI' })}</small>
           </span>
         </a>
@@ -144,6 +145,7 @@ export function App() {
             <Bell size={18} />
             {unread > 0 ? <span className="count">{badgeCount(unread)}</span> : null}
           </a>
+          <span className="header-mascot"><Mascot state="idle" size={36} /></span>
           <a className="avatar" href="/settings" data-tour="profile" onClick={go('/settings')} aria-label={t('nav.settings')}>
             <img src={avatarFor(user.id)} alt="" />
             <span className="sr-only">{initials(user.fullName)}</span>
@@ -164,6 +166,7 @@ export function App() {
         ))}
         {user.admin ? (
           <a href="/admin" data-tour="admin" aria-current={parts[0] === 'admin' ? 'page' : undefined} onClick={go('/admin')}>
+            <Shield size={18} />
             <span>{t('nav.admin')}</span>
           </a>
         ) : null}

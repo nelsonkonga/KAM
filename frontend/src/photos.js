@@ -55,10 +55,11 @@ export function avatarFor(id) {
 }
 
 export const LANDING_GALLERY = [
-  '/photos/afrique/pexels_new_celebration_7972741.webp',
+  '/photos/afrique/campus_02.webp',
   '/photos/afrique/etudiants-numerique_02.webp',
   '/photos/afrique/yaounde-ville_02.webp',
   '/photos/afrique/developpeurs_01.webp',
-  '/photos/afrique/pexels_new_africa_city_39308541.webp',
   '/photos/afrique/bibliotheque_01.webp',
+  '/photos/afrique/etudiants-cours_01.webp',
 ]
+

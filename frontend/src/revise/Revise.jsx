@@ -178,7 +178,6 @@ function Today({ pack, t }) {
         <h2>{t('revise.dueCount', { n: String(due) })}</h2>
         <p>{pack.title}</p>
         <Button type="button" onClick={() => navigate('/revise/practice')}>{t('revise.cta.practice')}</Button>
-        <MascotBubble state={due ? 'encourage' : 'sleep'} kind={due ? 'streak' : 'sleep'} vars={{ n: '12' }} />
       </article>
       <div className="hub-grid stagger">
         <a className="card hub-card featured" data-tour="qcm" href="/revise/practice" onClick={(e) => { e.preventDefault(); navigate('/revise/practice') }}><strong>{t('revise.qcmTitle')}</strong><span className="quiet">{t('revise.qcmLead')}</span></a>
