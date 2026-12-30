@@ -1,8 +1,12 @@
 import { useEffect, useState } from 'react'
 import { en } from './locales/en.js'
 import { fr } from './locales/fr.js'
+import { boardsEn } from './locales/boards-en.js'
+import { boardsFr } from './locales/boards-fr.js'
+import { restEn } from './locales/rest-en.js'
+import { restFr } from './locales/rest-fr.js'
 
-const catalogs = { fr, en }
+const catalogs = { fr: { ...fr, ...boardsFr, ...restFr }, en: { ...en, ...boardsEn, ...restEn } }
 const listeners = new Set()
 
 function initialLanguage() {

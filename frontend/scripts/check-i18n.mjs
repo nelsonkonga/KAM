@@ -1,7 +1,14 @@
 import fs from 'node:fs'
 import path from 'node:path'
-import { en } from '../src/locales/en.js'
-import { fr } from '../src/locales/fr.js'
+import { en as enBase } from '../src/locales/en.js'
+import { fr as frBase } from '../src/locales/fr.js'
+import { boardsEn } from '../src/locales/boards-en.js'
+import { boardsFr } from '../src/locales/boards-fr.js'
+import { restEn } from '../src/locales/rest-en.js'
+import { restFr } from '../src/locales/rest-fr.js'
+
+const fr = { ...frBase, ...boardsFr, ...restFr }
+const en = { ...enBase, ...boardsEn, ...restEn }
 
 const frKeys = Object.keys(fr).sort()
 const enKeys = Object.keys(en).sort()

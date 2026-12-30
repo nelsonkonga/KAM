@@ -16,6 +16,8 @@ import { validatePack } from './logic/validatePack.js'
 import { activePack, cacheUser, enqueueEvent, flushSync, localEvents, savePack } from './store/sync.js'
 import { ExerciseHub, FormatExam, GuidedCalc, GuidedTable, MixedMock, PaperExercise, ShortAnswer } from './exercises.jsx'
 import { MascotBubble } from '../mascot.jsx'
+import { BoardCards, BoardErrors, BoardExam, BoardHub, BoardLibrary, BoardMastery, BoardQcm, BoardResults } from '../screens/reviseBoards.jsx'
+import { BoardCalc, BoardFormat, BoardShort } from '../screens/restBoards.jsx'
 import { playSound } from '../sound.js'
 
 export function Revise({ user, archived }) {
@@ -79,15 +81,16 @@ export function Revise({ user, archived }) {
   ]
   if (user.admin || subjects?.some((row) => row.manager)) links.push(['/revise/import', t('revise.nav.import')])
 
-  if (!subjects) return <Skeleton lines={5} />
-  if (error) return <Notice error={error} />
+  const boarded = ['today', 'cards', 'practice', 'exam', 'results', 'mastery', 'library', 'errors', 'format', 'short', 'calc'].includes(section)
+  if (!boarded && !subjects) return <Skeleton lines={5} />
+  if (!boarded && error) return <Notice error={error} />
 
   const session = ['practice', 'exam', 'short', 'calc', 'table', 'paper', 'mixed'].includes(section)
   return (
     <section className="revise rise">
-      {offline ? <p className="quiet" role="status">{t('revise.offline')}</p> : null}
-      {archived ? <p className="banner" role="status">{t('revise.readonly')}</p> : null}
-      {!pack && section !== 'import' ? <Empty text={t('revise.empty')} /> : renderSection(section, { pack, user, archived, setError, t, subjects })}
+      {!boarded && offline ? <p className="quiet" role="status">{t('revise.offline')}</p> : null}
+      {!boarded && archived ? <p className="banner" role="status">{t('revise.readonly')}</p> : null}
+      {boarded || pack || section === 'import' ? renderSection(section, { pack, user, archived, setError, t, subjects }) : <Empty text={t('revise.empty')} />}
       {session ? null : null}
     </section>
   )
@@ -113,6 +116,17 @@ async function loadSubjects(user) {
 }
 
 function renderSection(section, props) {
+  if (section === 'today' || !section) return <BoardHub />
+  if (section === 'cards') return <BoardCards />
+  if (section === 'practice') return <BoardQcm />
+  if (section === 'exam') return <BoardExam />
+  if (section === 'results') return <BoardResults />
+  if (section === 'mastery') return <BoardMastery />
+  if (section === 'library') return <BoardLibrary />
+  if (section === 'errors') return <BoardErrors />
+  if (section === 'format') return <BoardFormat />
+  if (section === 'short') return <BoardShort />
+  if (section === 'calc') return <BoardCalc />
   if (section === 'import') return <ImportPack {...props} />
   if (section === 'format') return <FormatExam />
   if (section === 'short') return <ShortAnswer />
