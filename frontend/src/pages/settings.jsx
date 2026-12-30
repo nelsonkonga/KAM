@@ -4,6 +4,9 @@ import { firstField, mergeServerErrors } from '../forms.js'
 import { reasonText, setLanguage, useI18n } from '../i18n.js'
 import { navigate } from '../nav.js'
 import { applyTheme, themeChoice } from '../theme.js'
+import { applyMotion, motionChoice, setSoundEnabled, soundEnabled } from '../motion.js'
+import { resetTour } from '../tour.jsx'
+import { MascotBubble } from '../mascot.jsx'
 import { Button, Field, InstallPanel, Notice, Ok, Photo } from '../ui.jsx'
 
 export function Settings({ user, onUser }) {
@@ -17,6 +20,8 @@ export function Settings({ user, onUser }) {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [theme, setTheme] = useState(themeChoice())
+  const [motion, setMotion] = useState(motionChoice())
+  const [sound, setSound] = useState(soundEnabled())
 
   async function saveProfile(event) {
     event.preventDefault()
@@ -182,12 +187,25 @@ export function Settings({ user, onUser }) {
         <label className="check"><input type="radio" name="lang" checked={lang === 'fr'} onChange={() => saveLanguage('fr')} /> {t('settings.french')}</label>
         <label className="check"><input type="radio" name="lang" checked={lang === 'en'} onChange={() => saveLanguage('en')} /> {t('settings.english')}</label>
       </fieldset>
-      <fieldset>
+      <fieldset data-tour="settings">
         <legend>{t('settings.theme')}</legend>
         <label className="check"><input type="radio" name="theme" checked={theme === 'light'} onChange={() => saveTheme('light')} /> {t('settings.themeLight')}</label>
         <label className="check"><input type="radio" name="theme" checked={theme === 'dark'} onChange={() => saveTheme('dark')} /> {t('settings.themeDark')}</label>
         <label className="check"><input type="radio" name="theme" checked={theme === 'system'} onChange={() => saveTheme('system')} /> {t('settings.themeSystem')}</label>
       </fieldset>
+      <fieldset>
+        <legend>{t('settings.motion')}</legend>
+        <label className="check"><input type="radio" name="motion" checked={motion === 'full'} onChange={() => { setMotion('full'); applyMotion('full') }} /> {t('settings.motionFull')}</label>
+        <label className="check"><input type="radio" name="motion" checked={motion === 'reduce'} onChange={() => { setMotion('reduce'); applyMotion('reduce') }} /> {t('settings.motionReduce')}</label>
+      </fieldset>
+      <label className="check">
+        <input type="checkbox" checked={sound} onChange={(event) => { setSound(event.target.checked); setSoundEnabled(event.target.checked) }} />
+        {t('settings.sound')}
+      </label>
+      <p data-tour="offline">{t('tour.offline.body')}</p>
+      <p data-tour="feedback"><a href="/feedback" onClick={(event) => { event.preventDefault(); navigate('/feedback') }}>{t('feedback.title')}</a></p>
+      <p><a href="/feedback/mine" onClick={(event) => { event.preventDefault(); navigate('/feedback/mine') }}>{t('feedback.mine')}</a></p>
+      <Button type="button" variant="ghost" onClick={() => { resetTour(user.id); navigate('/home'); window.location.reload() }}>{t('tour.replay')}</Button>
       <form onSubmit={savePassword}>
         <h2>{t('settings.password')}</h2>
         <Field id="current" label={t('settings.current')} error={fields.current ? reasonText(fields.current) : ''}>
@@ -221,19 +239,35 @@ export function Settings({ user, onUser }) {
   )
 }
 
-export function Onboarding() {
+export function Onboarding({ user }) {
   const { t } = useI18n()
+  const [step, setStep] = useState(1)
+  const slides = [
+    { title: 'onboard.s1.title', body: 'onboard.s1.body', photo: 'onboarding' },
+    { title: 'onboard.s2.title', body: 'onboard.s2.body', photo: 'landingStudy' },
+    { title: 'onboard.s3.title', body: 'onboard.s3.body', photo: 'offlineHero' },
+  ]
+  const slide = slides[step - 1]
+  function finish() {
+    if (user?.id) localStorage.setItem(`kam-onboard-${user.id}`, '1')
+    localStorage.setItem('kam-seen', '1')
+    navigate('/home')
+  }
   return (
     <section className="narrow rise">
-      <h1>{t('onboarding.title')}</h1>
-      <Photo name="homeRevise" caption={false} />
-      <p className="lead">{t('onboarding.lead')}</p>
-      <InstallPanel />
-      <h2>{t('settings.push')}</h2>
-      <p>{t('settings.ios')}</p>
-      <p>{t('settings.android')}</p>
-      <p>{t('settings.linux')}</p>
-      <Button type="button" onClick={() => { localStorage.setItem('kam-seen', '1'); navigate('/home') }}>{t('onboarding.continue')}</Button>
+      <div className="bar">
+        <p className="eyebrow">{t('onboard.step', { n: String(step) })}</p>
+        <button type="button" className="text-button" onClick={finish}>{t('tour.skip')}</button>
+      </div>
+      <Photo name={slide.photo} />
+      <MascotBubble state="encourage" kind="onboard" />
+      <h1>{t(slide.title)}</h1>
+      <p className="lead">{t(slide.body)}</p>
+      {step === 3 ? <InstallPanel /> : null}
+      <div className="actions">
+        {step > 1 ? <Button type="button" variant="ghost" onClick={() => setStep((n) => n - 1)}>{t('tour.prev')}</Button> : null}
+        {step < 3 ? <Button type="button" onClick={() => setStep((n) => n + 1)}>{t('onboard.next', { n: String(step + 1) })}</Button> : <Button type="button" onClick={finish}>{t('onboarding.continue')}</Button>}
+      </div>
     </section>
   )
 }
@@ -242,8 +276,10 @@ export function Offline() {
   const { t } = useI18n()
   return (
     <section className="narrow rise">
-      <h1>{t('app.name')}</h1>
-      <p>{t('state.offline')}</p>
+      <Photo name="offlineHero" />
+      <MascotBubble state="think" kind="offline" />
+      <h1>{t('offline.title')}</h1>
+      <p>{t('offline.body')}</p>
       <Button type="button" onClick={() => window.location.reload()}>{t('state.retry')}</Button>
     </section>
   )

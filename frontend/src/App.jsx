@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Home as HomeIcon, BookOpen, CalendarDays, Bell, Users, Moon, Sun, Languages } from 'lucide-react'
 import { api, logout } from './api.js'
 import { setLanguage, useI18n } from './i18n.js'
 import { currentPath, navigate, routeParts } from './nav.js'
@@ -14,13 +15,15 @@ import { Offline, Onboarding, Settings } from './pages/settings.jsx'
 import { VoteDetail, Votes } from './pages/votes.jsx'
 import { More } from './pages/more.jsx'
 import { Landing } from './pages/landing.jsx'
+import { FeedbackForm, MyFeedback, AdminFeedback } from './pages/feedback.jsx'
 import { Revise } from './revise/Revise.jsx'
-import { resolvedTheme, toggleTheme } from './theme.js'
+import { applyTheme, resolvedTheme, themeChoice } from './theme.js'
 import { GuidedTour, tourDone } from './tour.jsx'
-import { BrandMark, Empty, Notice, Skeleton, badgeCount, initials } from './ui.jsx'
+import { BrandMark, Empty, Notice, Skeleton, badgeCount, initials, go } from './ui.jsx'
+import { avatarFor } from './photos.js'
 
 export function App() {
-  const { t } = useI18n()
+  const { t, lang, setLanguage: setLang } = useI18n()
   const [user, setUser] = useState(undefined)
   const [path, setPath] = useState(currentPath)
   const [offline, setOffline] = useState(typeof navigator !== 'undefined' && navigator.onLine === false)
@@ -28,6 +31,7 @@ export function App() {
   const [expired, setExpired] = useState(false)
   const [unread, setUnread] = useState(0)
   const [tour, setTour] = useState(false)
+  const [themeTick, setThemeTick] = useState(0)
 
   useEffect(() => {
     const onPath = () => setPath(currentPath())
@@ -52,7 +56,7 @@ export function App() {
       .then((me) => {
         if (!live) return
         setUser(me)
-        if (me.language) setLanguage(me.language)
+        if (me.language && !localStorage.getItem('kam-lang')) setLanguage(me.language)
       })
       .catch(() => { if (live) setUser(null) })
     return () => { live = false }
@@ -72,10 +76,15 @@ export function App() {
 
   useEffect(() => {
     if (!user) return
-    if (!tourDone()) setTour(true)
-  }, [user])
+    const onboarded = localStorage.getItem(`kam-onboard-${user.id}`) === '1' || localStorage.getItem('kam-seen') === '1'
+    if (!onboarded && routeParts().parts[0] !== 'start') {
+      navigate('/start')
+      return
+    }
+    if (onboarded && !tourDone(user.id)) setTour(true)
+  }, [user, path])
 
-  const zone = klass?.timezone || 'UTC'
+  const zone = klass?.timezone || 'Africa/Douala'
   const { parts } = routeParts()
   const page = renderPage({ parts, user, zone, expired, setUser, setUnread, klass })
 
@@ -97,93 +106,140 @@ export function App() {
     return (
       <div className={landing ? 'landing-shell' : 'sheet public'}>
         <a className="skip" href="#content">{t('nav.skip')}</a>
-        <header className="top public-top">
-          <a className="word lockup" href="/" onClick={(event) => go(event, '/')}>
-            <BrandMark size={36} />
-            <span>{t('app.name')}</span>
-          </a>
-          <div className="actions">
-            <LanguageButton />
-            <ThemeButton t={t} />
-            {here !== 'login' ? (
-              <a className="button ghost" href="/login" onClick={(event) => go(event, '/login')}>{t('nav.login')}</a>
-            ) : null}
-            {here !== 'register' && here !== 'join' ? (
-              <a className="button" href="/register" onClick={(event) => go(event, '/register')}>{t('nav.register')}</a>
-            ) : null}
-          </div>
-        </header>
+        <PublicHeader here={here} landing={landing} />
         <main id="content" className="public-main">{page}</main>
       </div>
     )
   }
 
   const links = [
-    ['/home', t('nav.home'), 'home'],
-    ['/revise', t('nav.revise'), 'revise'],
-    ['/agenda', t('nav.agenda'), 'agenda'],
-    ['/inbox', t('nav.inbox'), 'inbox'],
-    ['/more', t('nav.more'), 'more'],
+    ['/home', t('nav.home'), HomeIcon, 'home'],
+    ['/revise', t('nav.revise'), BookOpen, 'revise'],
+    ['/agenda', t('nav.agenda'), CalendarDays, 'agenda'],
+    ['/inbox', t('nav.alerts'), Bell, 'inbox'],
+    ['/groups', t('nav.groups'), Users, 'groups'],
   ]
+
+  const dark = resolvedTheme() === 'dark'
 
   return (
     <div className="shell">
       <a className="skip" href="#content">{t('nav.skip')}</a>
       <header className="top">
-        <a className="word lockup" href="/home" onClick={(event) => go(event, '/home')}>
+        <a className="word lockup" href="/home" onClick={go('/home')}>
           <BrandMark size={36} />
           <span className="word-stack">
-            <small>{t('home.class', { name: user.className })}</small>
-            <span>{t('app.name')}</span>
+            <span>{user.fullName || t('app.name')}</span>
+            <small>{t('home.classLine', { name: user.className || 'ENSPY 4GI' })}</small>
           </span>
         </a>
         <div className="actions">
-          <LanguageButton user={user} onUser={setUser} />
-          <ThemeButton t={t} />
-          <a className="icon-btn" href="/inbox" onClick={(event) => go(event, '/inbox')} aria-label={t('nav.inbox')} title={t('nav.inbox')}>
-            <NavIcon name="inbox" />
+          <button type="button" className="icon-btn" data-tour="lang" onClick={() => switchLang(lang, user, setUser, setLang)} aria-label={lang === 'fr' ? t('settings.languageToEn') : t('settings.languageToFr')}>
+            <Languages size={18} />
+          </button>
+          <button type="button" className="icon-btn" data-tour="theme" onClick={() => { applyTheme(dark ? 'light' : 'dark'); setThemeTick((n) => n + 1) }} aria-label={dark ? t('settings.themeLight') : t('settings.themeDark')}>
+            {dark ? <Sun size={18} /> : <Moon size={18} />}
+          </button>
+          <a className="icon-btn" href="/inbox" onClick={go('/inbox')} aria-label={t('nav.alerts')}>
+            <Bell size={18} />
             {unread > 0 ? <span className="count">{badgeCount(unread)}</span> : null}
           </a>
-          <a className="avatar" href="/settings" data-tour="profile" onClick={(event) => go(event, '/settings')} aria-label={t('nav.settings')} title={t('nav.settings')}>
-            {initials(user.fullName)}
+          <a className="avatar" href="/settings" data-tour="profile" onClick={go('/settings')} aria-label={t('nav.settings')}>
+            <img src={avatarFor(user.id)} alt="" />
+            <span className="sr-only">{initials(user.fullName)}</span>
           </a>
-          <button
-            type="button"
-            className="button ghost logout-btn"
-            onClick={async () => {
-              try {
-                await logout()
-              } finally {
-                setUser(null)
-                navigate('/login')
-              }
-            }}
-          >
-            {t('nav.logout')}
-          </button>
         </div>
       </header>
       <nav className="primary-nav" data-tour="nav" aria-label={t('nav.primary')}>
         <div className="nav-brand">
           <BrandMark size={42} />
-          <span><strong>{t('app.name')}</strong><small>{t('home.class', { name: user.className })}</small></span>
+          <span><strong>{t('app.name')}</strong><small>{user.className || 'ENSPY 4GI'}</small></span>
         </div>
-        <p className="nav-caption">{t('nav.primary')}</p>
-        {links.map(([href, label, icon]) => (
-          <a key={href} href={href} data-tour={icon} aria-current={current(href, parts) ? 'page' : undefined} onClick={(event) => go(event, href)}>
-            <NavIcon name={icon} />
+        {links.map(([href, label, Icon, id]) => (
+          <a key={href} href={href} data-tour={id} aria-current={current(href, parts) ? 'page' : undefined} onClick={go(href)}>
+            <Icon size={18} />
             <span>{label}</span>
             {href === '/inbox' && unread > 0 ? <span className="count">{badgeCount(unread)}</span> : null}
           </a>
         ))}
+        {user.admin ? (
+          <a href="/admin" data-tour="admin" aria-current={parts[0] === 'admin' ? 'page' : undefined} onClick={go('/admin')}>
+            <span>{t('nav.admin')}</span>
+          </a>
+        ) : null}
+        <div className="nav-foot">
+          <div className="theme-row" data-tour="settings">
+            {['light', 'dark', 'system'].map((mode) => (
+              <button key={mode} type="button" className="seg" aria-pressed={themeChoice() === mode} onClick={() => { applyTheme(mode); setThemeTick((n) => n + 1) }}>
+                {t(`settings.theme${mode === 'light' ? 'Light' : mode === 'dark' ? 'Dark' : 'System'}`)}
+              </button>
+            ))}
+          </div>
+          <p className="sync-pill" data-tour="offline">
+            <span>{offline ? t('sync.offline') : t('sync.ok')}</span>
+            <small>{t('sync.recent')}</small>
+          </p>
+        </div>
       </nav>
-      <main id="content" className="app-main">
+      <main id="content" className="app-main page-enter">
+        {offline ? <p className="offline-banner" role="status">{t('sync.offlineBanner')}</p> : null}
         {klass && klass.status === 'archived' ? <p className="banner" role="status"><span className="status status-archived">{t('status.archived')}</span> {t('state.archived')}</p> : null}
         {expired && parts[0] !== 'registry' ? <Expired user={user} /> : page}
       </main>
-      <GuidedTour active={tour} onDone={() => setTour(false)} />
+      <nav className="bottom-nav" data-tour="nav" aria-label={t('nav.primary')}>
+        {links.map(([href, label, Icon, id]) => (
+          <a key={href} href={href} data-tour={id} aria-current={current(href, parts) ? 'page' : undefined} onClick={go(href)}>
+            <span className="tab-ind" />
+            <Icon size={20} />
+            <span className="label">{label}</span>
+          </a>
+        ))}
+      </nav>
+      <GuidedTour active={tour} user={user} onDone={() => setTour(false)} />
     </div>
   )
+}
+
+function PublicHeader({ here, landing }) {
+  const { t, lang, setLanguage: setLang } = useI18n()
+  const [shrunk, setShrunk] = useState(false)
+  const [tick, setTick] = useState(0)
+  const dark = resolvedTheme() === 'dark'
+  useEffect(() => {
+    if (!landing) return undefined
+    const onScroll = () => setShrunk(window.scrollY > 24)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [landing])
+  return (
+    <header className={`top public-top${shrunk ? ' is-shrunk' : ''}`}>
+      <a className="word lockup" href="/" onClick={go('/')}>
+        <BrandMark size={36} />
+        <span>{t('app.name')}</span>
+      </a>
+      <div className="actions">
+        <button type="button" className="icon-btn" onClick={() => setLang(lang === 'fr' ? 'en' : 'fr')} aria-label={lang === 'fr' ? t('settings.languageToEn') : t('settings.languageToFr')}>
+          <Languages size={18} />
+        </button>
+        <button type="button" className="icon-btn" onClick={() => { applyTheme(dark ? 'light' : 'dark'); setTick((n) => n + 1) }} aria-label={dark ? t('settings.themeLight') : t('settings.themeDark')}>
+          {dark ? <Sun size={18} /> : <Moon size={18} />}
+        </button>
+        {here !== 'login' ? <a className="button ghost" href="/login" onClick={go('/login')}>{t('nav.login')}</a> : null}
+        {here !== 'register' && here !== 'join' ? <a className="button" href="/register" onClick={go('/register')}>{t('landing.ctaInvite')}</a> : null}
+      </div>
+    </header>
+  )
+}
+
+async function switchLang(lang, user, setUser, setLang) {
+  const next = lang === 'fr' ? 'en' : 'fr'
+  setLang(next)
+  if (!user) return
+  try {
+    setUser(await api('/api/me', { method: 'PATCH', body: { language: next } }))
+  } catch {
+    /* local switch still applies */
+  }
 }
 
 function renderPage({ parts, user, zone, expired, setUser, setUnread, klass }) {
@@ -200,7 +256,7 @@ function renderPage({ parts, user, zone, expired, setUser, setUnread, klass }) {
   if (!head || head === 'home') return <Home user={user} zone={zone} />
   if (head === 'revise') return <Revise user={user} archived={klass?.status === 'archived'} />
   if (head === 'more') return <More user={user} onUser={setUser} />
-  if (head === 'start') return <Onboarding />
+  if (head === 'start') return <Onboarding user={user} />
   if (head === 'agenda') return <Agenda zone={zone} />
   if (head === 'announce') return <Announce user={user} zone={zone} />
   if (head === 'meetings' && id) return <MeetingDetail id={id} user={user} zone={zone} />
@@ -212,8 +268,11 @@ function renderPage({ parts, user, zone, expired, setUser, setUnread, klass }) {
   if (head === 'inbox') return <Inbox zone={zone} onRead={() => api('/api/inbox/unread-count').then((row) => setUnread(row.count || 0)).catch(() => {})} />
   if (head === 'registry' && id) return <RegistryEntry id={id} user={user} zone={zone} />
   if (head === 'registry') return <Registry zone={zone} />
+  if (head === 'admin' && id === 'feedback') return user.admin ? <AdminFeedback /> : <Denied />
   if (head === 'admin') return user.admin ? <Admin zone={zone} /> : <Denied />
   if (head === 'settings') return <Settings user={user} onUser={setUser} />
+  if (head === 'feedback' && id === 'mine') return <MyFeedback user={user} />
+  if (head === 'feedback') return <FeedbackForm user={user} />
   if (head === 'login') return <Home user={user} zone={zone} />
   return <Missing />
 }
@@ -229,65 +288,8 @@ function Missing() {
 function current(href, parts) {
   const name = href.slice(1)
   if (name === 'home') return parts.length === 0 || ['home', 'start'].includes(parts[0])
-  if (name === 'more') return ['more', 'groups', 'votes', 'registry', 'settings', 'admin', 'changes'].includes(parts[0])
+  if (name === 'groups') return ['groups', 'votes', 'registry', 'more', 'changes'].includes(parts[0])
   if (name === 'agenda') return ['agenda', 'announce', 'meetings'].includes(parts[0])
+  if (name === 'inbox') return parts[0] === 'inbox'
   return parts[0] === name
-}
-
-function go(event, path) {
-  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return
-  event.preventDefault()
-  navigate(path)
-}
-
-function LanguageButton({ user, onUser }) {
-  const { t, lang, setLanguage: setLang } = useI18n()
-  const next = lang === 'fr' ? 'en' : 'fr'
-  return (
-    <button
-      type="button"
-      className="icon-btn lang-btn"
-      onClick={async () => {
-        setLang(next)
-        if (!user || !onUser) return
-        try {
-          onUser(await api('/api/me', { method: 'PATCH', body: { language: next } }))
-        } catch {
-          /* local switch still applies */
-        }
-      }}
-      data-tour="lang"
-      aria-label={next === 'en' ? t('settings.languageToEn') : t('settings.languageToFr')}
-      title={next === 'en' ? t('settings.languageToEn') : t('settings.languageToFr')}
-    >
-      <span aria-hidden="true">{next.toUpperCase()}</span>
-    </button>
-  )
-}
-
-function ThemeButton({ t }) {
-  const [, setTick] = useState(0)
-  const dark = resolvedTheme() === 'dark'
-  return (
-    <button type="button" className="icon-btn" data-tour="theme" onClick={() => { toggleTheme(); setTick((n) => n + 1) }} aria-label={dark ? t('settings.themeLight') : t('settings.themeDark')} title={dark ? t('settings.themeLight') : t('settings.themeDark')}>
-      <NavIcon name={dark ? 'sun' : 'moon'} />
-    </button>
-  )
-}
-
-function NavIcon({ name }) {
-  const d = {
-    home: 'M4 11l8-7 8 7v9H4z',
-    revise: 'M6 4h9l5 5v11H6z M15 4v5h5',
-    agenda: 'M5 6h14v14H5z M5 10h14 M9 3v4 M15 3v4',
-    inbox: 'M4 6h16v12H4z M4 6l8 7 8-7',
-    more: 'M6 12h.01M12 12h.01M18 12h.01',
-    moon: 'M16 4a8 8 0 11-8 12 7 7 0 008-12z',
-    sun: 'M12 4v2 M12 18v2 M4 12h2 M18 12h2 M12 8a4 4 0 100 8 4 4 0 000-8z',
-  }[name]
-  return (
-    <svg className="glyph" viewBox="0 0 24 24" aria-hidden="true">
-      <path d={d} fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
-    </svg>
-  )
 }

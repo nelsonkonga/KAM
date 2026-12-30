@@ -9,6 +9,14 @@ export const PHOTOS = {
   libraryHero: { src: '/photos/library-hero.webp', alt: 'photo.library' },
   errorsHero: { src: '/photos/errors-hero.webp', alt: 'photo.errors' },
   inboxHero: { src: '/photos/inbox-hero.webp', alt: 'photo.inbox' },
+  offlineHero: { src: '/photos/offline-hero.webp', alt: 'photo.offline' },
+  agendaNext: { src: '/photos/agenda-next.webp', alt: 'photo.agendaNext' },
+  agendaSport: { src: '/photos/agenda-sport.webp', alt: 'photo.agendaSport' },
+  groupHero: { src: '/photos/group-hero.webp', alt: 'photo.group' },
+  adminTeam: { src: '/photos/admin-team.webp', alt: 'photo.admin' },
+  paperCopy: { src: '/photos/paper-copy.webp', alt: 'photo.paper' },
+  yaounde: { src: '/photos/yaounde.webp', alt: 'photo.yaounde' },
+  onboarding: { src: '/photos/onboarding.webp', alt: 'photo.onboarding' },
 }
 
 function exposeShot(file) {
@@ -38,3 +46,19 @@ export const EXPOSE_PHOTOS = Object.fromEntries(
 )
 
 export const MEETING_THUMBS = ['meetingGroup', 'meetingCall', 'landingMeet']
+
+export const AVATARS = Array.from({ length: 20 }, (_, i) => `/photos/avatar-${String(i + 1).padStart(2, '0')}.webp`)
+
+export function avatarFor(id) {
+  const n = Math.abs(Number(id) || 0)
+  return AVATARS[n % AVATARS.length]
+}
+
+export const LANDING_GALLERY = [
+  '/photos/afrique/pexels_new_celebration_7972741.webp',
+  '/photos/afrique/etudiants-numerique_02.webp',
+  '/photos/afrique/yaounde-ville_02.webp',
+  '/photos/afrique/developpeurs_01.webp',
+  '/photos/afrique/pexels_new_africa_city_39308541.webp',
+  '/photos/afrique/bibliotheque_01.webp',
+]

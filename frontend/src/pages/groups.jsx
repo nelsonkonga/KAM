@@ -52,8 +52,9 @@ export function Groups({ user }) {
   if (!groups && !error) return <Skeleton lines={4} />
 
   return (
-    <section className="rise">
+    <section className="rise" data-tour="groups">
       <h1>{t('groups.title')}</h1>
+      <p><a href="/votes">{t('nav.votes')}</a> · <a href="/registry">{t('nav.registry')}</a></p>
       <Notice error={error} />
       <Ok text={message} />
       {groups && groups.length === 0 ? <Empty text={t('groups.empty')} /> : (

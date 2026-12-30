@@ -14,6 +14,9 @@ import { copyReport, DEFAULT_SERIES, formatDuration, gradeReveal, hasAttempt, la
 import { renderMarkdown } from './logic/markdown.js'
 import { validatePack } from './logic/validatePack.js'
 import { activePack, cacheUser, enqueueEvent, flushSync, localEvents, savePack } from './store/sync.js'
+import { ExerciseHub, FormatExam, GuidedCalc, GuidedTable, MixedMock, PaperExercise, ShortAnswer } from './exercises.jsx'
+import { MascotBubble } from '../mascot.jsx'
+import { playSound } from '../sound.js'
 
 export function Revise({ user, archived }) {
   const { t } = useI18n()
@@ -120,6 +123,15 @@ async function loadSubjects(user) {
 
 function renderSection(section, props) {
   if (section === 'import') return <ImportPack {...props} />
+  if (section === 'format') return <FormatExam />
+  if (section === 'short') return <ShortAnswer />
+  if (section === 'calc') return <GuidedCalc />
+  if (section === 'table') return <GuidedTable />
+  if (section === 'paper') return <PaperExercise />
+  if (section === 'mixed') return <MixedMock />
+  if (section === 'exercises') return <ExerciseHub />
+  if (section === 'mastery') return <Mastery {...props} />
+  if (section === 'report') return <ReportQuestion {...props} />
   if (!props.pack) return <Empty text={props.t('revise.empty')} />
   if (section === 'practice') return <Practice {...props} />
   if (section === 'exam') return <Exam {...props} />
@@ -161,6 +173,21 @@ function Today({ pack, t }) {
   const barClass = (value) => (value >= 0.7 ? 'hi' : value >= 0.5 ? 'mid' : value >= 0.3 ? 'warn' : 'lo')
   return (
     <div className="revise-today">
+      <article className="jhero" data-tour="due">
+        <p className="chip">{t('revise.dueKicker')}</p>
+        <h2>{t('revise.dueCount', { n: String(due) })}</h2>
+        <p>{pack.title}</p>
+        <Button type="button" onClick={() => navigate('/revise/practice')}>{t('revise.cta.practice')}</Button>
+        <MascotBubble state={due ? 'encourage' : 'sleep'} kind={due ? 'streak' : 'sleep'} vars={{ n: '12' }} />
+      </article>
+      <div className="hub-grid stagger">
+        <a className="card hub-card featured" data-tour="qcm" href="/revise/practice" onClick={(e) => { e.preventDefault(); navigate('/revise/practice') }}><strong>{t('revise.qcmTitle')}</strong><span className="quiet">{t('revise.qcmLead')}</span></a>
+        <a className="card hub-card" href="/revise/exam" onClick={(e) => { e.preventDefault(); navigate('/revise/exam') }}><strong>{t('revise.cta.exam')}</strong><span className="quiet">{t('revise.examLead')}</span></a>
+        <a className="card hub-card" href="/revise/practice" onClick={(e) => { e.preventDefault(); navigate('/revise/practice') }}><strong>{t('revise.cardsTitle')}</strong><span className="quiet">{t('revise.cardsLead')}</span></a>
+        <a className="card hub-card" href="/revise/errors" onClick={(e) => { e.preventDefault(); navigate('/revise/errors') }}><strong>{t('revise.nav.errors')}</strong><span className="quiet">{t('revise.errorsLead')}</span></a>
+      </div>
+      <p><a href="/revise/exercises" onClick={(e) => { e.preventDefault(); navigate('/revise/exercises') }}>{t('exercise.hub')}</a></p>
+      <p><a href="/revise/mastery" onClick={(e) => { e.preventDefault(); navigate('/revise/mastery') }}>{t('revise.nav.mastery')}</a></p>
       <article className="exam-hero">
         <Photo name="reviseExam" caption={false} className="banner-photo" />
         <div className="exam-hero-copy">
@@ -364,6 +391,7 @@ function Practice({ pack, t, archived }) {
           setEvents((current) => [...current, stored])
           flushSync(pack.id)
           setDone((d) => [...d, { ...result, guess: meta.guess }])
+          playSound(result.correct ? 'ok' : 'bad')
           return result
         }}
         onNext={() => setIndex((i) => i + 1)}
@@ -555,7 +583,7 @@ function Errors({ pack, t }) {
   if (!items.length) {
     return (
       <div>
-        <Photo name="errorsHero" caption={false} className="page-hero-photo" />
+        <MascotBubble state="happy" kind="empty" />
         <Empty text={t('revise.errors.none')} />
       </div>
     )
@@ -1060,10 +1088,56 @@ function Question({ item, pack, progress, sessionPct, themePct, reveal, onAnswer
   )
 }
 
+function Mastery({ pack, t }) {
+  const [events, setEvents] = useState([])
+  useEffect(() => { localEvents(pack.id).then(setEvents) }, [pack.id])
+  const items = pack.pack.items || []
+  const themes = (pack.pack.themes || []).filter((theme) => theme.categorie !== 'famille')
+  return (
+    <section>
+      <h2>{t('revise.nav.mastery')}</h2>
+      <ul className="theme-bars">
+        {themes.map((theme) => {
+          const pool = items.filter((item) => item.theme === theme.id)
+          const seen = new Set(events.filter((e) => pool.some((item) => item.id === e.item_id)).map((e) => e.item_id))
+          const pct = pool.length ? Math.round((seen.size / pool.length) * 100) : 0
+          return (
+            <li key={theme.id}>
+              <span>{theme.titre}</span>
+              <div className="meter"><span style={{ width: `${pct}%` }} /></div>
+              <em>{pct} %</em>
+            </li>
+          )
+        })}
+      </ul>
+    </section>
+  )
+}
+
+function ReportQuestion({ pack, t }) {
+  const [message, setMessage] = useState('')
+  const [done, setDone] = useState(false)
+  const item = (pack.pack.items || [])[0]
+  return (
+    <form className="narrow" onSubmit={async (event) => {
+      event.preventDefault()
+      if (!item || !message.trim()) return
+      await api('/api/revise/reports', { method: 'POST', body: { subjectId: pack.id, itemId: item.id, message } })
+      setDone(true)
+    }}>
+      <h2>{t('revise.report')}</h2>
+      <Field id="report-msg" label={t('revise.report.prompt')}>
+        <textarea id="report-msg" value={message} onChange={(e) => setMessage(e.target.value)} />
+      </Field>
+      <Button type="submit">{t('revise.report')}</Button>
+      {done ? <p className="ok">{t('feedback.sent')}</p> : null}
+    </form>
+  )
+}
+
 function StatusWord({ ok, t }) {
   return (
     <span className="status">
-      <span aria-hidden="true">{ok ? '✓' : '×'}</span>
       {ok ? t('revise.correct') : t('revise.incorrect')}
     </span>
   )

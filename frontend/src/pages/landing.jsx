@@ -1,72 +1,103 @@
+import { useEffect, useRef } from 'react'
 import { useI18n } from '../i18n.js'
-import { navigate } from '../nav.js'
-import { Photo } from '../ui.jsx'
+import { promptInstall } from '../install.js'
+import { LANDING_GALLERY } from '../photos.js'
+import { MascotBubble } from '../mascot.jsx'
+import { go } from '../ui.jsx'
 
 export function Landing() {
   const { t } = useI18n()
+  const root = useRef(null)
+
+  useEffect(() => {
+    const nodes = root.current ? [...root.current.querySelectorAll('.reveal')] : []
+    if (!nodes.length) return undefined
+    const io = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) entry.target.classList.add('in')
+      }
+    }, { threshold: 0.16 })
+    nodes.forEach((node) => {
+      const rect = node.getBoundingClientRect()
+      if (rect.top < window.innerHeight * 0.92) node.classList.add('in')
+      io.observe(node)
+    })
+    return () => io.disconnect()
+  }, [])
+
   return (
-    <div className="landing rise">
-      <section className="landing-hero">
-        <div className="landing-copy">
-          <p className="eyebrow"><span className="eyebrow-dot" />{t('landing.kicker')}</p>
+    <div className="landing" ref={root}>
+      <section className="landing-hero reveal in">
+        <div>
+          <p className="eyebrow">{t('landing.kicker')}</p>
           <h1>{t('landing.title')}</h1>
           <p className="lead">{t('landing.lead')}</p>
-          <div className="actions landing-actions">
-            <a className="button" href="/register" onClick={go('/register')}>{t('landing.ctaRegister')} <span aria-hidden="true">→</span></a>
+          <div className="actions">
+            <a className="button" href="/register" onClick={go('/register')}>{t('landing.ctaInvite')}</a>
             <a className="button ghost" href="/login" onClick={go('/login')}>{t('landing.ctaLogin')}</a>
           </div>
-          <div className="landing-proof" aria-label={t('landing.proofLabel')}>
-            <span><b>✓</b> {t('landing.proofCoordination')}</span>
-            <span><b>✓</b> {t('landing.proofRevision')}</span>
-            <span><b>✓</b> {t('landing.proofOffline')}</span>
-          </div>
+          <p>
+            <button type="button" className="text-button" onClick={() => promptInstall()}>{t('landing.ctaInstall')}</button>
+          </p>
         </div>
-        <div className="landing-visual">
-          <Photo name="landingHero" caption={false} className="landing-main-photo" />
-          <div className="landing-image-note"><span className="note-icon">✦</span><span><strong>{t('landing.imageNoteTitle')}</strong><small>{t('landing.imageNoteBody')}</small></span></div>
-        </div>
-      </section>
-
-      <section className="landing-intro">
         <div>
-          <p className="eyebrow">{t('landing.sectionKicker')}</p>
-          <h2>{t('landing.sectionTitle1')}<br /><span>{t('landing.sectionTitle2')}</span></h2>
+          <div className="hero-photo">
+            <img src="/photos/landing-hero.webp" alt={t('photo.landingHero')} width="1400" height="900" fetchPriority="high" decoding="async" />
+          </div>
+          <MascotBubble state="happy" kind="landing" size={78} />
         </div>
-        <p>{t('landing.sectionBody')}</p>
       </section>
 
-      <section className="landing-features" aria-label={t('landing.featureLabel')}>
-        <article className="feature-card">
-          <div className="feature-icon feature-indigo" aria-hidden="true">◷</div>
-          <p className="eyebrow">{t('landing.feature1Kicker')}</p>
-          <h2>{t('landing.meetTitle')}</h2>
-          <p>{t('landing.meetBody')}</p>
-          <a href="/register" onClick={go('/register')}>{t('landing.feature1Cta')} <span aria-hidden="true">→</span></a>
-          <Photo name="landingMeet" caption={false} className="feature-photo" />
+      <section className="feature-stack" aria-label={t('landing.featureLabel')}>
+        <article className="card feature-card reveal">
+          <img src="/photos/landing-study.webp" alt={t('photo.landingStudy')} width="900" height="560" loading="lazy" decoding="async" />
+          <div className="copy">
+            <h2>{t('landing.reviseTitle')}</h2>
+            <p>{t('landing.reviseBody')}</p>
+          </div>
         </article>
-        <article className="feature-card">
-          <div className="feature-icon feature-teal" aria-hidden="true">✳</div>
-          <p className="eyebrow">{t('landing.feature2Kicker')}</p>
-          <h2>{t('landing.reviseTitle')}</h2>
-          <p>{t('landing.reviseBody')}</p>
-          <a href="/register" onClick={go('/register')}>{t('landing.feature2Cta')} <span aria-hidden="true">→</span></a>
-          <Photo name="landingStudy" caption={false} className="feature-photo" />
+        <article className="card feature-card reveal">
+          <img src="/photos/landing-meet.webp" alt={t('photo.landingMeet')} width="900" height="560" loading="lazy" decoding="async" />
+          <div className="copy">
+            <h2>{t('landing.meetTitle')}</h2>
+            <p>{t('landing.meetBody')}</p>
+          </div>
+        </article>
+        <article className="card feature-card reveal">
+          <img src="/photos/offline-hero.webp" alt={t('photo.offline')} width="900" height="560" loading="lazy" decoding="async" />
+          <div className="copy">
+            <h2>{t('landing.offlineTitle')}</h2>
+            <p>{t('landing.offlineBody')}</p>
+          </div>
         </article>
       </section>
 
-      <section className="landing-bottom-cta">
-        <div><p className="eyebrow">{t('landing.bottomKicker')}</p><h2>{t('landing.bottomTitle')}</h2><p>{t('landing.bottomBody')}</p></div>
-        <a className="button light-button" href="/register" onClick={go('/register')}>{t('landing.ctaRegister')} <span aria-hidden="true">→</span></a>
+      <section className="reveal">
+        <h2>{t('landing.howTitle')}</h2>
+        <div className="steps">
+          <div className="step"><b>1</b><p>{t('landing.how1')}</p></div>
+          <div className="step"><b>2</b><p>{t('landing.how2')}</p></div>
+          <div className="step"><b>3</b><p>{t('landing.how3')}</p></div>
+        </div>
       </section>
-      <p className="landing-foot quiet">{t('landing.foot')}</p>
+
+      <section className="quote reveal">
+        <p>{t('landing.quote')}</p>
+        <strong>{t('landing.quoteWho')}</strong>
+      </section>
+
+      <section className="gallery reveal" aria-hidden="true">
+        {LANDING_GALLERY.map((src) => (
+          <img key={src} src={src} alt="" width="400" height="400" loading="lazy" decoding="async" />
+        ))}
+      </section>
+
+      <section className="cta-dark reveal">
+        <h2>{t('landing.bottomTitle')}</h2>
+        <p>{t('landing.bottomBody')}</p>
+        <a className="button" href="/register" onClick={go('/register')}>{t('landing.ctaInvite')}</a>
+      </section>
+      <p className="quiet">{t('landing.foot')}</p>
     </div>
   )
-}
-
-function go(path) {
-  return (event) => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return
-    event.preventDefault()
-    navigate(path)
-  }
 }

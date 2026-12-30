@@ -71,7 +71,7 @@ export function Inbox({ zone, onRead }) {
   const visible = collapseInbox(rows || [], t)
   const unread = visible.filter((item) => !item.read).length
   return (
-    <section className="inbox-page rise">
+    <section className="inbox-page rise" data-tour="inbox">
       <Photo name="inboxHero" caption={false} className="page-hero-photo" />
       <header className="inbox-head">
         <div>

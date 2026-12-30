@@ -29,7 +29,7 @@ export function Agenda({ zone }) {
 
   const days = [1, 2, 3, 4, 5, 6, 7]
   return (
-    <section className="agenda-page rise">
+    <section className="agenda-page rise" data-tour="agenda">
       <div className="page-hero compact">
         <Photo name="meetingCall" caption={false} className="page-hero-photo" />
       </div>

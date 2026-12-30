@@ -134,8 +134,15 @@ export function Admin({ zone }) {
   }
 
   return (
-    <section className="rise">
+    <section className="rise" data-tour="admin">
       <h1>{t('admin.title')}</h1>
+      <p><a href="/admin/feedback">{t('feedback.inbox')}</a> · <a href="/revise/import">{t('revise.nav.import')}</a></p>
+      <div className="bento admin">
+        <article className="card"><strong>{students.length}</strong><p>{t('admin.students')}</p></article>
+        <article className="card"><strong>{groups.length}</strong><p>{t('admin.groups')}</p></article>
+        <article className="card"><strong>{blocks.length}</strong><p>{t('admin.timetable')}</p></article>
+        <article className="card" data-tour="admin-feedback"><a href="/admin/feedback">{t('feedback.inbox')}</a></article>
+      </div>
       <Notice error={error} zone={zone} />
       <Ok text={message} />
       {params ? (
