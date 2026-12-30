@@ -5,6 +5,7 @@ import { useI18n } from '../i18n.js'
 import { Mascot } from '../mascot.jsx'
 import { go } from '../ui.jsx'
 import { resolvedTheme } from '../theme.js'
+import { examBadge, examDateLabel } from '../format.js'
 import { MathText } from './Math.jsx'
 
 function DeskHead({ title, sub, right }) {
@@ -36,7 +37,7 @@ export function BoardHome() {
         <div className="mobile-only">
           <article className="card dark-card">
             <div className="jrow">
-              <strong className="jnum">{t('b.jminus')}</strong>
+              <strong className="jnum">{examBadge(t)}</strong>
               <div><p>{t('d.session')}</p><p className="quiet">{t('d.dueToday')}</p></div>
             </div>
             <div className="meter meter-end"><span /></div>
@@ -56,7 +57,7 @@ export function BoardHome() {
           <header className="desk-head"><div><h1>{t('d.deskHello')}</h1><p className="quiet">{t('d.deskSub')}</p></div><a className="button" href="/revise" onClick={go('/revise')}>{t('d.revise24')}</a></header>
           <div className="bento3">
             <article className="card dark-card jhero">
-              <div className="jrow"><strong className="jnum">{t('b.jminus')}</strong><p>{t('d.exam')}</p></div>
+              <div className="jrow"><strong className="jnum">{examBadge(t)}</strong><p>{examDateLabel(t)}</p></div>
               <div className="meter"><span style={{ width: '72%' }} /></div>
             </article>
             <article className="card dark-card"><div className="ring" style={{ '--p': 72 }}><span>72%<small>{t('d.ringMin')}</small></span></div></article>
@@ -103,9 +104,9 @@ export function BoardHome() {
     <section className="board home-board">
       <div className="mobile-only">
         <article className="jhero">
-          <div className="bar"><small>{t('b.session')}</small><small>{t('b.examDay')}</small></div>
+          <div className="bar"><small>{t('b.session')}</small><small>{examDateLabel(t)}</small></div>
           <div className="jrow">
-            <strong className="jnum">{t('b.jminus')}</strong>
+            <strong className="jnum">{examBadge(t)}</strong>
             <div><p>{t('b.daysBefore')}</p><small>{t('b.priority')}</small></div>
           </div>
           <div className="meter"><span style={{ width: '78%' }} /></div>
@@ -164,8 +165,8 @@ export function BoardHome() {
           <article className="jhero">
             <span className="jhero-kicker">{t('b.sessionChip')}</span>
             <div className="jrow">
-              <strong className="jnum">{t('b.jminus')}</strong>
-              <div><p>{t('b.examStart')}</p><small>{t('b.masteryGoal')}</small></div>
+              <strong className="jnum">{examBadge(t)}</strong>
+              <div><p>{examDateLabel(t)}</p><small>{t('b.masteryGoal')}</small></div>
             </div>
             <div className="meter"><span style={{ width: '80%' }} /></div>
           </article>
@@ -248,6 +249,7 @@ export function BoardHub() {
           <a className="card hub-card" href="/revise/cards" onClick={go('/revise/cards')}><span className="chip">{t('revise.cardsChip')}</span><strong>{t('revise.cardsTitle')}</strong></a>
           <a className="card hub-card" href="/revise/errors" onClick={go('/revise/errors')}><span className="chip">{t('revise.errorsChip')}</span><strong>{t('revise.errorsTitle')}</strong></a>
         </div>
+        <p className="quiet">{examBadge(t)} · {examDateLabel(t)}</p>
         <h2>{t('revise.subjectsTitle')}</h2>
         <Bar label={t('revise.sub1')} pct={85} tone="hi" />
         <Bar label={t('revise.sub2')} pct={64} tone="ink" />

@@ -24,10 +24,14 @@ function readCookie(name) {
 async function ensureCsrf() {
   if (csrfToken) return
   let response
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(), 8000)
   try {
-    response = await fetch(url('/api/auth/csrf'), { credentials: 'include' })
+    response = await fetch(url('/api/auth/csrf'), { credentials: 'include', signal: controller.signal })
   } catch {
     throw new ApiError('NETWORK', 0, null)
+  } finally {
+    clearTimeout(timer)
   }
   const text = await response.text()
   let data = null
@@ -56,10 +60,14 @@ export async function api(path, options = {}) {
   }
   if (csrfToken && method !== 'GET' && method !== 'HEAD') headers['X-XSRF-TOKEN'] = csrfToken
   let response
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(), options.timeout || 8000)
   try {
-    response = await fetch(url(path), { method, headers, body, credentials: 'include' })
+    response = await fetch(url(path), { method, headers, body, credentials: 'include', signal: controller.signal })
   } catch {
     throw new ApiError('NETWORK', 0, null)
+  } finally {
+    clearTimeout(timer)
   }
   const fresh = readCookie('XSRF-TOKEN')
   if (fresh) csrfToken = fresh

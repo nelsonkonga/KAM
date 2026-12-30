@@ -78,6 +78,10 @@ export function Login({ onUser }) {
     try {
       const user = await api('/api/auth/login', { method: 'POST', body: { email, password } })
       onUser(user)
+      if (user?.language === 'fr' || user?.language === 'en') {
+        const { setLanguage } = await import('../i18n.js')
+        setLanguage(user.language)
+      }
       navigate('/home')
     } catch (caught) {
       const mapped = mergeServerErrors({}, caught)
@@ -112,10 +116,10 @@ export function Login({ onUser }) {
   )
 }
 
-export function Register() {
+export function Register({ presetInvite = '' }) {
   const { t } = useI18n()
   const { parts, query } = routeParts()
-  const preset = (query.get('invite') || (parts[0] === 'join' ? parts[1] : '') || '').toUpperCase()
+  const preset = (presetInvite || query.get('invite') || (parts[0] === 'join' ? parts[1] : '') || '').toUpperCase()
   const bootstrap = useChannels()
   const [error, setError] = useState(null)
   const [fields, setFields] = useState({})

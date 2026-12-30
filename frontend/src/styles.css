@@ -258,8 +258,20 @@ small { font-size: 0.84em; }
   transition: min-height var(--motion) var(--ease), padding var(--motion) var(--ease), box-shadow var(--motion) var(--ease);
 }
 .public-top.is-shrunk { min-height: 3.1rem; box-shadow: var(--shadow-soft); }
+html { scroll-behavior: smooth; }
+.land-img { background: #efe8df; object-fit: cover; }
+.tour-board .tour-photo { width: 100%; height: auto; aspect-ratio: 4 / 3; max-height: none; object-fit: cover; object-position: 50% 18%; }
+.tour-board .tour-skip { display: inline-flex; margin-top: 0.6rem; }
+.help-sheet { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; background: rgba(28, 27, 25, 0.45); padding: 1rem; }
+.help-sheet .card { max-width: 28rem; }
+.sync-pill small, .sync-pill .shortcut { font-size: 12px; }
+.land-foot-links { display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: center; }
+.land-foot-links a { color: inherit; }
+@media (min-width: 960px) {
+  .tour-board .tour-photo { aspect-ratio: 16 / 10; max-height: 22rem; object-position: 50% 16%; }
+}
 @media (max-width: 720px) {
-  .public-top .button.ghost { display: none; }
+  .public-top .button.ghost:not(.land-login) { display: none; }
   .landing-shell .public-top .icon-btn { display: none; }
   .public-top .actions { gap: 0.3rem; }
   .public-top .button { padding: 0.5rem 0.75rem; font-size: 0.82rem; }

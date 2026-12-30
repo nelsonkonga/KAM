@@ -592,17 +592,26 @@ function Library({ pack, t }) {
 }
 
 function ReviseSettings({ pack, t, archived, user }) {
-  const [form, setForm] = useState({ examAt: '', examLabel: '', scoreCorrect: 0.5, scoreWrong: -1, scoreBlank: 0, dailyGoal: 20, remind: false, remindHour: 19, remindMinute: 0, classDailyGoal: pack.classDailyGoal || 20 })
+  const [form, setForm] = useState({ examAt: '', examLabel: '', scoreCorrect: 0.5, scoreWrong: -1, scoreBlank: 0, dailyGoal: 20, remind: false, remindHour: 19, remindMinute: 0, classDailyGoal: pack.classDailyGoal || 20, timezone: 'Africa/Douala' })
+  const [storedZone, setStoredZone] = useState('')
   const [message, setMessage] = useState('')
   useEffect(() => {
-    api(`/api/revise/settings?subjectId=${pack.id}`).then((row) => setForm((f) => ({ ...f, ...row, classDailyGoal: pack.classDailyGoal || f.classDailyGoal }))).catch(() => {})
+    api(`/api/revise/settings?subjectId=${pack.id}`).then((row) => {
+      setStoredZone(row.timezone || '')
+      setForm((f) => ({ ...f, ...row, timezone: row.timezone || 'Africa/Douala', classDailyGoal: pack.classDailyGoal || f.classDailyGoal }))
+    }).catch(() => {})
   }, [pack.id])
   return (
     <form className="narrow" onSubmit={async (event) => {
       event.preventDefault()
-      await api(`/api/revise/settings?subjectId=${pack.id}`, { method: 'PUT', body: form })
+      const body = { ...form }
+      if (!storedZone && body.timezone === 'Africa/Douala') delete body.timezone
+      await api(`/api/revise/settings?subjectId=${pack.id}`, { method: 'PUT', body })
       setMessage(t('settings.saved'))
     }}>
+      <Field id="timezone" label={t('admin.timezone')}>
+        <input id="timezone" value={form.timezone || 'Africa/Douala'} onChange={(e) => setForm({ ...form, timezone: e.target.value })} />
+      </Field>
       <Field id="examAt" label={t('revise.settings.examAt')}>
         <input id="examAt" type="date" value={form.examAt || ''} onChange={(e) => setForm({ ...form, examAt: e.target.value })} />
       </Field>

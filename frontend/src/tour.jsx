@@ -9,11 +9,34 @@ export function tourKey(userId) {
 }
 
 export function tourDone(userId) {
-  return localStorage.getItem(tourKey(userId)) === '1'
+  try {
+    return localStorage.getItem(tourKey(userId)) === '1'
+  } catch {
+    return true
+  }
 }
 
 export function markTourDone(userId) {
-  localStorage.setItem(tourKey(userId), '1')
+  try {
+    localStorage.setItem(tourKey(userId), '1')
+    localStorage.setItem(`kam-onboard-${userId || 'anon'}`, '1')
+    localStorage.setItem('kam-seen', '1')
+  } catch {
+    /* storage unavailable: do not block the app */
+  }
+}
+
+export function tourState(userId) {
+  try {
+    const onboard = localStorage.getItem(`kam-onboard-${userId}`)
+    const seen = localStorage.getItem('kam-seen')
+    const tour = localStorage.getItem(tourKey(userId))
+    if (onboard === '1' || seen === '1' || tour === '1') return 'done'
+    if (onboard == null && seen == null && tour == null) return 'fresh'
+    return 'unknown'
+  } catch {
+    return 'unknown'
+  }
 }
 
 export function resetTour(userId) {

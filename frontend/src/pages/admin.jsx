@@ -265,6 +265,7 @@ function AdminSettingsList({ t, params }) {
     [t('admin.voteThreshold'), t('admin.voteMajority'), '50%'],
     [t('admin.baremeTitle'), t('admin.baremeLead'), '+0,5 / -1'],
     [t('admin.inviteCode'), t('admin.inviteRenew'), params?.inviteCode || '4GI-27'],
+    [t('admin.timezone'), t('admin.timezone'), params?.timezone || 'Africa/Douala'],
     [t('admin.archiveHistory'), t('admin.proofOk'), t('admin.export')],
   ]
   return (

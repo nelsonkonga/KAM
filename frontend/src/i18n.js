@@ -12,10 +12,13 @@ const catalogs = { fr: { ...fr, ...boardsFr, ...restFr, ...lastFr }, en: { ...en
 const listeners = new Set()
 
 function initialLanguage() {
-  const saved = localStorage.getItem('kam-lang')
-  if (saved === 'fr' || saved === 'en') return saved
-  const browser = (navigator.language || '').toLowerCase()
-  return browser.startsWith('en') ? 'en' : 'fr'
+  try {
+    const saved = localStorage.getItem('kam-lang')
+    if (saved === 'fr' || saved === 'en') return saved
+  } catch {
+    /* storage unavailable */
+  }
+  return 'fr'
 }
 
 let lang = initialLanguage()

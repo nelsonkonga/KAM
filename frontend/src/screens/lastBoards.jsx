@@ -1,7 +1,13 @@
 import { AlertTriangle, ArrowLeft, ArrowRight, Check, CircleHelp, Clock, Flag, Square, SquareCheck, X } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { api } from '../api.js'
 import { useI18n } from '../i18n.js'
+import { installState, promptInstall, watchInstall } from '../install.js'
 import { Mascot } from '../mascot.jsx'
+import { navigate } from '../nav.js'
+import { Register } from '../pages/auth.jsx'
 import { resolvedTheme } from '../theme.js'
+import { markTourDone } from '../tour.jsx'
 import { BrandMark, go } from '../ui.jsx'
 import { MathText } from './Math.jsx'
 
@@ -147,6 +153,18 @@ export function BoardOffline() {
 
 export function BoardInstall() {
   const { t } = useI18n()
+  const [state, setState] = useState(() => installState())
+  const [note, setNote] = useState('')
+  useEffect(() => watchInstall(() => setState(installState())), [])
+  async function install() {
+    const result = await promptInstall()
+    setState(installState())
+    if (result === 'unavailable') setNote(t('install.manual'))
+    if (result === 'installed') setNote(t('install.done'))
+  }
+  function later() {
+    navigate('/')
+  }
   return (
     <section className="board install-board">
       <Head title={t('l.instDesk')} sub={t('l.instDeskSub')} />
@@ -158,18 +176,20 @@ export function BoardInstall() {
         {['l.s1', 'l.s2', 'l.s3'].map((k, i) => (
           <article key={k} className="card att-row"><span className="chip warm">{i + 1}</span><div><strong>{t(k)}</strong><p className="quiet">{t(`${k}d`)}</p></div></article>
         ))}
-        <button type="button" className="button block">{t('l.instNow')}</button>
-        <p>{t('l.later')}</p>
+        <button type="button" className="button block" onClick={install}>{state === 'ready' ? t('l.instNow') : t('install.manualAction')}</button>
+        {note ? <p className="quiet">{note}</p> : null}
+        <button type="button" className="text-button" onClick={later}>{t('l.later')}</button>
       </div>
       <article className="card desktop-only lib-banner">
-        <img className="install-photo" src="/photos/afrique/etudiant-etude_01.webp" alt="" />
+        <img className="install-photo" src="/photos/afrique/etudiant-etude_01.webp" alt="" width="640" height="800" />
         <div>
           <Mascot size={48} />
           <h2>{t('l.reviseAnywhere')}</h2>
           <p>{t('l.d1')}</p><p>{t('l.d2')}</p><p>{t('l.d3')}</p>
+          {note ? <p className="quiet">{note}</p> : null}
           <div className="remind-actions">
-            <button type="button" className="button">{t('l.instDevice')}<ArrowRight size={16} /></button>
-            <button type="button" className="button ghost">{t('l.laterShort')}</button>
+            <button type="button" className="button" onClick={install}>{t('l.instDevice')}<ArrowRight size={16} /></button>
+            <button type="button" className="button ghost" onClick={later}>{t('l.laterShort')}</button>
           </div>
         </div>
       </article>
@@ -239,6 +259,29 @@ export function BoardHistory() {
 
 export function BoardInvite() {
   const { t } = useI18n()
+  const [code, setCode] = useState('')
+  const [error, setError] = useState('')
+  const [accepted, setAccepted] = useState('')
+  const [busy, setBusy] = useState(false)
+  if (accepted) return <Register presetInvite={accepted} />
+  async function validate(event) {
+    event.preventDefault()
+    const value = code.trim().toUpperCase()
+    if (!value) {
+      setError(t('l.codeEmpty'))
+      return
+    }
+    setBusy(true)
+    setError('')
+    try {
+      await api(`/api/auth/invite/${encodeURIComponent(value)}`)
+      setAccepted(value)
+    } catch {
+      setError(t('l.codeMiss'))
+    } finally {
+      setBusy(false)
+    }
+  }
   return (
     <section className="board invite-board">
       <h1>{t('l.join')}</h1>
@@ -246,24 +289,52 @@ export function BoardInvite() {
       <BrandMark size={56} />
       <h2>{t('l.enterCode')}</h2>
       <p className="quiet">{t('l.askCode')}</p>
-      <input className="code-field" defaultValue={t('l.codeShow')} />
-      <div className="bad-row invite-error"><AlertTriangle size={16} /><div><strong>{t('l.codeMiss')}</strong><p>{t('l.codeHint')}</p></div></div>
-      <button type="button" className="button block">{t('l.validate')}</button>
+      <form onSubmit={validate}>
+        <input className="code-field" value={code} onChange={(event) => { setCode(event.target.value); setError('') }} autoCapitalize="characters" autoComplete="off" aria-label={t('l.enterCode')} />
+        {error ? <div className="bad-row invite-error"><AlertTriangle size={16} /><div><strong>{error}</strong><p>{t('l.codeHint')}</p></div></div> : null}
+        <button type="submit" className="button block" disabled={busy}>{t('l.validate')}</button>
+      </form>
       <a className="button ghost block" href="/" onClick={go('/')}>{t('l.cancelBack')}</a>
     </section>
   )
 }
 
+const TOUR_STEPS = [
+  { title: 'onboard.s1.title', body: 'onboard.s1.body', photo: '/photos/afrique/campus_02.webp' },
+  { title: 'l.tourTitle', body: 'l.tourBody', photo: '/photos/afrique/etudiant-etude_03.webp' },
+  { title: 'onboard.s3.title', body: 'onboard.s3.body', photo: '/photos/afrique/bibliotheque_01.webp' },
+]
+
 export function BoardTour() {
   const { t } = useI18n()
+  const [step, setStep] = useState(1)
+  const slide = TOUR_STEPS[step - 1]
+  useEffect(() => {
+    document.documentElement.dataset.tourStep = String(step)
+    window.dispatchEvent(new Event('kam-tour-step'))
+    return () => { delete document.documentElement.dataset.tourStep }
+  }, [step])
+  function finish() {
+    let id = 'anon'
+    try { id = localStorage.getItem('kam-user-id') || 'anon' } catch { /* ignore */ }
+    markTourDone(id)
+    navigate('/home')
+  }
   return (
-    <section className="board">
-      <img className="meet-photo" src="/photos/afrique/etudiant-etude_03.webp" alt="" />
-      <h1>{t('l.tourTitle')}</h1>
-      <p>{t('l.tourBody')}</p>
-      <div className="day-dots"><span /><span className="on" /><span /></div>
-      <button type="button" className="button block">{t('l.next33')}</button>
-      <button type="button" className="button ghost block">{t('l.prev')}</button>
+    <section className="board tour-board">
+      <p className="eyebrow">{t('onboard.step', { n: String(step) })}</p>
+      <Mascot state="point" size={56} />
+      <img className="meet-photo tour-photo" src={slide.photo} srcSet={`${slide.photo.replace('.webp', '-480.webp')} 480w, ${slide.photo} 960w`} sizes="(max-width: 720px) 92vw, 420px" alt="" width="960" height="720" />
+      <h1>{t(slide.title)}</h1>
+      <p>{t(slide.body)}</p>
+      <div className="day-dots" aria-hidden="true">
+        {[1, 2, 3].map((n) => <span key={n} className={n === step ? 'on' : ''} />)}
+      </div>
+      <button type="button" className="button block" onClick={() => (step === 3 ? finish() : setStep(step + 1))}>
+        {step === 3 ? t('tour.done') : t('onboard.next', { n: String(step) })}
+      </button>
+      {step === 1 ? null : <button type="button" className="button ghost block" onClick={() => setStep(step - 1)}>{t('l.prev')}</button>}
+      <button type="button" className="text-button tour-skip" onClick={finish}>{t('l.skipTour')}</button>
     </section>
   )
 }

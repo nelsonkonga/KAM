@@ -20,7 +20,8 @@ import { Revise } from './revise/Revise.jsx'
 import { BoardAgenda, BoardAttendance, BoardCalc, BoardFeedback, BoardFormat, BoardInbox, BoardMeeting, BoardMembers, BoardMine, BoardShort, BoardVoteResults, BoardVotes } from './screens/restBoards.jsx'
 import { BoardHistory, BoardInstall, BoardInvite, BoardOffline, BoardOverlap, BoardReminders, BoardSlots, BoardTour, BoardWizard } from './screens/lastBoards.jsx'
 import { resolvedTheme } from './theme.js'
-import { GuidedTour, tourDone } from './tour.jsx'
+import { GuidedTour, markTourDone, tourDone, tourState } from './tour.jsx'
+import { examBadge, syncLabel } from './format.js'
 import { BrandMark, Empty, Notice, Skeleton, badgeCount, initials, go } from './ui.jsx'
 import { Mascot } from './mascot.jsx'
 
@@ -33,11 +34,21 @@ export function App() {
   const [expired, setExpired] = useState(false)
   const [unread, setUnread] = useState(0)
   const [tour, setTour] = useState(false)
+  const [syncedAt, setSyncedAt] = useState(() => {
+    try { return Number(localStorage.getItem('kam-sync-at')) || 0 } catch { return 0 }
+  })
+  const [help, setHelp] = useState(false)
+  const [tourTick, setTourTick] = useState(0)
 
   useEffect(() => {
     const onPath = () => setPath(currentPath())
+    const onTour = () => setTourTick((n) => n + 1)
     window.addEventListener('popstate', onPath)
-    return () => window.removeEventListener('popstate', onPath)
+    window.addEventListener('kam-tour-step', onTour)
+    return () => {
+      window.removeEventListener('popstate', onPath)
+      window.removeEventListener('kam-tour-step', onTour)
+    }
   }, [])
 
   useEffect(() => {
@@ -53,21 +64,31 @@ export function App() {
 
   useEffect(() => {
     let live = true
+    const timer = window.setTimeout(() => { if (live) setUser((current) => (current === undefined ? null : current)) }, 8000)
     api('/api/me')
       .then((me) => {
         if (!live) return
         setUser(me)
-        if (me.language && !localStorage.getItem('kam-lang')) setLanguage(me.language)
+        rememberUser(me)
+        applyUserLanguage(me)
       })
       .catch(() => { if (live) setUser(null) })
-    return () => { live = false }
+      .finally(() => window.clearTimeout(timer))
+    return () => { live = false; window.clearTimeout(timer) }
   }, [])
 
   useEffect(() => {
     if (!user) return undefined
     let live = true
     api('/api/class')
-      .then((row) => { if (live) { setKlass(row); setExpired(false) } })
+      .then((row) => {
+        if (!live) return
+        setKlass(row)
+        setExpired(false)
+        const now = Date.now()
+        setSyncedAt(now)
+        try { localStorage.setItem('kam-sync-at', String(now)) } catch { /* ignore */ }
+      })
       .catch((error) => { if (live && error.code === 'ACCESS_EXPIRED') setExpired(true) })
     api('/api/inbox/unread-count')
       .then((row) => { if (live) setUnread(row.count || 0) })
@@ -77,13 +98,16 @@ export function App() {
 
   useEffect(() => {
     if (!user) return
-    const onboarded = localStorage.getItem(`kam-onboard-${user.id}`) === '1' || localStorage.getItem('kam-seen') === '1'
-    if (!onboarded && routeParts().parts[0] !== 'start') {
-      navigate('/start')
-      return
-    }
-    if (onboarded && !tourDone(user.id)) setTour(true)
-  }, [user, path])
+    rememberUser(user)
+    applyUserLanguage(user)
+    const state = tourState(user.id)
+    if (state !== 'fresh') return
+    let offered = ''
+    try { offered = sessionStorage.getItem('kam-tour-offered') || '' } catch { offered = '' }
+    if (offered === String(user.id)) return
+    try { sessionStorage.setItem('kam-tour-offered', String(user.id)) } catch { /* ignore */ }
+    if (routeParts().parts[0] !== 'start') navigate('/start')
+  }, [user])
 
   const zone = klass?.timezone || 'Africa/Douala'
   const { parts } = routeParts()
@@ -97,18 +121,21 @@ export function App() {
     )
   }
 
-  if (user === undefined) {
+  const publicRoute = !parts[0] || ['home', 'login', 'register', 'join', 'forgot', 'reset', 'verify', 'install'].includes(parts[0])
+
+  if (user === undefined && !publicRoute) {
     return <main id="content" className="sheet"><Skeleton lines={4} /></main>
   }
 
   if (!user) {
     const landing = !parts[0] || parts[0] === 'home'
     const here = parts[0] || ''
+    const publicPage = user === undefined && parts[0] === 'start' ? <Landing /> : page
     return (
-      <div className={landing ? 'landing-shell' : 'sheet public'}>
+      <div className={landing || parts[0] === 'start' ? 'landing-shell' : 'sheet public'}>
         <a className="skip" href="#content">{t('nav.skip')}</a>
-        {here === 'register' || here === 'join' ? null : <PublicHeader here={here} landing={landing} />}
-        <main id="content" className="public-main">{page}</main>
+        {here === 'register' || here === 'join' ? null : <PublicHeader here={here} landing={landing || parts[0] === 'start'} />}
+        <main id="content" className="public-main">{publicPage}</main>
       </div>
     )
   }
@@ -145,7 +172,7 @@ export function App() {
               {unread > 0 ? <span className="count">{badgeCount(unread)}</span> : null}
             </a>
           </span>
-          {pageAction(parts, t, unread)}
+          {pageAction(parts, t, unread, user)}
           {(!parts[0] || parts[0] === 'home') ? (
             <>
               {dark ? null : <span className="header-mascot"><Mascot state="idle" size={32} /></span>}
@@ -185,8 +212,8 @@ export function App() {
         <div className="nav-foot">
           <p className="sync-pill" data-tour="offline">
             <span>{homeChrome ? t('b.offlineOk') : t('b.synced')}</span>
-            <small>{t('b.syncRecent')}</small>
-            {(!parts[0] || parts[0] === 'home') ? null : <small>{t('b.shortcut')}</small>}
+            <small>{syncLabel(t, syncedAt)}</small>
+            {(!parts[0] || parts[0] === 'home') ? null : <button type="button" className="text-button shortcut" onClick={() => setHelp(true)}>{t('b.shortcut')}</button>}
           </p>
         </div>
       </nav>
@@ -205,8 +232,33 @@ export function App() {
         ))}
       </nav>
       <GuidedTour active={tour} user={user} onDone={() => setTour(false)} />
+      {help ? (
+        <div className="help-sheet" role="dialog" aria-modal="true" aria-labelledby="help-title">
+          <div className="card">
+            <h2 id="help-title">{t('help.title')}</h2>
+            <p>{t('help.body')}</p>
+            <button type="button" className="button" onClick={() => setHelp(false)}>{t('help.close')}</button>
+          </div>
+        </div>
+      ) : null}
     </div>
   )
+}
+
+function rememberUser(user) {
+  if (!user?.id) return
+  try { localStorage.setItem('kam-user-id', String(user.id)) } catch { /* ignore */ }
+}
+
+function applyUserLanguage(user) {
+  if (user?.language !== 'fr' && user?.language !== 'en') return
+  try {
+    if (sessionStorage.getItem('kam-lang-applied') === String(user.id)) return
+    sessionStorage.setItem('kam-lang-applied', String(user.id))
+  } catch {
+    /* apply anyway */
+  }
+  setLanguage(user.language)
 }
 
 function PublicHeader({ here, landing }) {
@@ -237,7 +289,7 @@ function PublicHeader({ here, landing }) {
       ) : null}
       <div className="actions">
         {here !== 'login' && !landing ? <a className="button ghost" href="/login" onClick={go('/login')}>{t('nav.login')}</a> : null}
-        {landing ? <a className="button ghost desktop-only" href="/login" onClick={go('/login')}>{t('land.login')}</a> : null}
+        {landing ? <a className="button ghost land-login" href="/login" onClick={go('/login')}>{t('land.login')}</a> : null}
         {here !== 'register' && here !== 'join' ? <a className="button" href="/register" onClick={go('/register')}>{t('land.code')}</a> : null}
       </div>
     </header>
@@ -259,6 +311,7 @@ function renderPage({ parts, user, zone, expired, setUser, setUnread, klass }) {
   const [head, id] = parts
   if (!user) {
     if (head === 'register' || head === 'join') return <BoardInvite />
+    if (head === 'install') return <BoardInstall />
     if (head === 'forgot') return <Forgot />
     if (head === 'reset') return <TokenForm purpose="reset" />
     if (head === 'verify') return <TokenForm purpose="verify" />
@@ -297,6 +350,11 @@ function renderPage({ parts, user, zone, expired, setUser, setUnread, klass }) {
   return <Missing />
 }
 
+function tourStep() {
+  const n = Number(document.documentElement.dataset.tourStep || '1')
+  return n === 2 || n === 3 ? n : 1
+}
+
 function Denied() {
   return <Notice error={{ code: 'DROITS' }} />
 }
@@ -332,7 +390,7 @@ function pageTitle(parts, t, user) {
   if (head === 'announce') return t('l.newMeet')
   if (head === 'hors-ligne' || head === 'offline') return t('l.offTitle')
   if (head === 'install') return t('app.name')
-  if (head === 'start') return t('l.tourStep')
+  if (head === 'start') return t('onboard.step', { n: String(tourStep()) })
   if (head === 'reminders') return ''
   if (head === 'registry') return t('l.histMobile')
   if (head === 'meetings') return t('l.meetMobile')
@@ -398,7 +456,7 @@ function pageSubtitle(parts, t, user) {
   return user.className || 'ENSPY 4GI'
 }
 
-function pageAction(parts, t, unread) {
+function pageAction(parts, t, unread, user) {
   const head = parts[0] || 'home'
   if (head === 'revise' && !parts[1]) return <span className="chip warm">{t('revise.streakChip')}</span>
   if (head === 'revise' && parts[1] === 'practice' && new URLSearchParams(window.location.search).get('signaler') === '1') return <a className="accent" href="/revise/practice?signaler=1" onClick={go('/revise/practice?signaler=1')}>{t('b.report')}</a>
@@ -406,7 +464,7 @@ function pageAction(parts, t, unread) {
   if (head === 'revise' && ['short', 'calc', 'table', 'paper'].includes(parts[1])) return <span className="quiet">{t('b.report')}</span>
   if (head === 'revise' && parts[1] === 'practice') return <span className="chip warm">{t('b.timer')}</span>
   if (head === 'reminders') return <span className="quiet">{t('l.skipTour')}</span>
-  if (head === 'start') return <span className="quiet">{t('l.skipTour')}</span>
+  if (head === 'start') return <button type="button" className="text-button" onClick={() => { markTourDone(user.id); navigate('/home') }}>{t('l.skipTour')}</button>
   if (head === 'meetings') return <span className="chip">{t('b.officiel')}</span>
   if (head === 'announce' && !parts[1]) return <span className="chip warm">{t('l.stepChip')}</span>
   if (head === 'announce' && parts[1] === 'slots') return <span className="chip">{t('l.slotChip')}</span>
