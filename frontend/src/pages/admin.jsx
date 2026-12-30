@@ -2,7 +2,9 @@ import { useEffect, useState } from 'react'
 import { api } from '../api.js'
 import { blockClock, formatWhen, weekdayName } from '../format.js'
 import { kindText, useI18n } from '../i18n.js'
-import { Button, Field, Notice, Ok, Skeleton, Status } from '../ui.jsx'
+import { AlertTriangle, ArrowRight, Check, CircleHelp, X } from 'lucide-react'
+import { MathText } from '../screens/Math.jsx'
+import { Button, Field, Notice, Ok, Skeleton, Status, go } from '../ui.jsx'
 
 export function Admin({ zone, section = 'console' }) {
   const { t } = useI18n()
@@ -150,27 +152,37 @@ export function Admin({ zone, section = 'console' }) {
     <section className="rise admin-console" data-tour="admin">
       <Notice error={error} zone={zone} />
       <Ok text={message} />
+      <header className="desk-head desktop-only">
+        <div>
+          <h1>{t('admin.consoleTitle')}</h1>
+          <p className="quiet">{t('admin.consoleSub')}</p>
+        </div>
+        <div className="desk-actions">
+          <span className="quiet help-chip"><CircleHelp size={14} /> {t('admin.help')}</span>
+          <a className="button" href="/announce" onClick={go('/announce')}>{t('admin.publishAlert')}</a>
+        </div>
+      </header>
       <div className="admin-bento">
         <article className="card place-card">
           <h2>{t('admin.placesWeek')}</h2>
           <div className="ring big" style={{ '--p': 78 }}><span>78%<small>{t('admin.charge')}</small></span></div>
-          <p className="warn-line">{t('admin.thresholdHit')}</p>
+          <p className="warn-line"><AlertTriangle size={14} /> {t('admin.thresholdHit')}</p>
         </article>
         <article className="card">
           <span className="chip">{t('admin.voteChip')}</span>
           <h2>{t('home.voteSample')}</h2>
           <div className="meter"><span style={{ width: '72%' }} /></div>
           <div className="meter ink"><span style={{ width: '40%' }} /></div>
-          <a className="button dark" href="/votes">{t('admin.closeVote')}</a>
+          <a className="button dark" href="/votes">{t('admin.closeVote')}<ArrowRight size={14} /></a>
         </article>
         <article className="jhero">
           <p>{t('admin.rule72')}</p>
           <strong className="jnum">{t('admin.twoSheets')}</strong>
           <p>{t('admin.sheetsHint')}</p>
-          <p>{t('admin.inviteShown')}</p>
+          <p className="invite-pill">{t('admin.inviteShown')}</p>
         </article>
         <article className="card history-card">
-          <div className="bar"><h2>{t('admin.historyTitle')}</h2><span className="chip ok">{t('admin.verified')}</span></div>
+          <div className="bar"><h2>{t('admin.historyTitle')}</h2><span className="chip ok"><Check size={12} /> {t('admin.verified')}</span></div>
           {[
             ['admin.hist1Kind', 'admin.hist1', 'admin.hist1Meta', 'admin.hist1Hash'],
             ['admin.hist2Kind', 'admin.hist2', 'admin.hist2Meta', 'admin.hist2Hash'],
@@ -187,11 +199,11 @@ export function Admin({ zone, section = 'console' }) {
         <article className="card import-card">
           <h2>{t('admin.quickImport')}</h2>
           <p>{t('admin.quickImportLead')}</p>
-          <a className="button ghost" href="/admin/import">{t('admin.dropFile')}</a>
+          <a className="button ghost drop-zone" href="/admin/import">{t('admin.dropFile')}</a>
           <a className="button" href="/revise/import">{t('admin.openMatch')}</a>
         </article>
         <article className="card team-card">
-          <img src="/photos/admin-team.webp" alt={t('photo.admin')} width="640" height="360" loading="lazy" />
+          <img src="/photos/afrique/developpeurs_01.webp" alt={t('photo.admin')} width="640" height="360" loading="lazy" />
           <strong>{t('admin.teamTitle')}</strong>
           <p className="quiet">{t('admin.teamLead')}</p>
         </article>
@@ -202,21 +214,21 @@ export function Admin({ zone, section = 'console' }) {
 
 function AdminPlaces({ t }) {
   const rows = [
-    [t('admin.rowCourses'), '18 h', 70],
-    [t('admin.rowRevise'), '11 h', 45],
-    [t('admin.rowProjects'), '6 h', 28],
-    [t('admin.rowPrivate'), '6 h', 28],
+    [t('admin.rowCourses'), '18 h', 35, 'ink'],
+    [t('admin.rowRevise'), '11 h', 20, ''],
+    [t('admin.rowProjects'), '6 h', 12, 'grey'],
+    [t('admin.rowPrivate'), '6 h', 12, 'grey'],
   ]
   return (
-    <section className="rise">
+    <section className="rise places-board">
       <article className="card place-card">
         <div className="ring big" style={{ '--p': 78 }}><span>78%</span></div>
         <p>{t('admin.almostFull')}</p>
       </article>
-      {rows.map(([label, hours, pct]) => (
+      {rows.map(([label, hours, pct, tone]) => (
         <article key={label} className="card subject-row">
-          <div className="bar"><strong>{label}</strong><span>{hours}</span></div>
-          <div className="meter"><span style={{ width: `${pct}%` }} /></div>
+          <div className="bar"><strong>{label}</strong><span className={tone === '' ? 'accent' : ''}>{hours}</span></div>
+          <div className={`meter${tone ? ` ${tone}` : ''}`}><span style={{ width: `${pct}%` }} /></div>
         </article>
       ))}
     </section>
@@ -225,7 +237,7 @@ function AdminPlaces({ t }) {
 
 function AdminImport({ t }) {
   return (
-    <section className="rise">
+    <section className="rise admin-import">
       <article className="card import-drop">
         <strong>{t('admin.importFile')}</strong>
         <p className="quiet">{t('admin.importMeta')}</p>
@@ -238,11 +250,11 @@ function AdminImport({ t }) {
       ].map(([col, map, tone]) => (
         <article key={col} className={`card map-row ${tone}`}>
           <span>{col}</span>
-          <span className="chip">{map}</span>
+          <span className={`chip ${tone === 'ok' ? 'ok' : 'bad-soft'}`}>{tone === 'ok' ? <ArrowRight size={12} /> : <X size={12} />}{map.replace(/^→\s*/, '')}</span>
         </article>
       ))}
-      <p className="notice">{t('admin.importWarn')}</p>
-      <a className="button block" href="/revise/import">{t('admin.importCta')}</a>
+      <p className="bad-row"><X size={14} /> {t('admin.importWarn')}</p>
+      <a className="button block" href="/revise/import">{t('admin.importCta')}<ArrowRight size={16} /></a>
     </section>
   )
 }
@@ -269,23 +281,58 @@ function AdminSettingsList({ t, params }) {
 }
 
 function AdminEditor({ t }) {
-  const types = [t('exercise.calc.title'), t('revise.qcmTitle'), t('admin.guided'), t('exercise.paper.title')]
+  const mobileTypes = [t('admin.typeCalc'), t('admin.typeQcm'), t('admin.guided'), t('admin.typePaperShort')]
+  const deskTypes = [t('admin.typeQcm'), t('admin.typeShort'), t('admin.typeCalc'), t('admin.typeTable'), t('admin.typeTf'), t('admin.typeOrder'), t('admin.typePaper'), t('admin.typeMatch')]
   return (
-    <section className="rise">
-      <p><strong>{t('admin.exerciseType')}</strong></p>
-      <div className="theme-row">
-        {types.map((label, i) => <button key={label} type="button" className="seg" aria-pressed={i === 0}>{label}</button>)}
+    <section className="rise editor-board">
+      <header className="desk-head desktop-only">
+        <div>
+          <h1>{t('admin.editorTitle')}</h1>
+          <p className="quiet">{t('admin.editorDeskSub')}</p>
+        </div>
+      </header>
+      <p className="mobile-only"><strong>{t('admin.exerciseType')}</strong></p>
+      <p className="desktop-only"><strong>{t('admin.pickType')}</strong></p>
+      <div className="editor-types mobile-only">
+        {mobileTypes.map((label, i) => <button key={label} type="button" className="seg" aria-pressed={i === 0}>{label}</button>)}
       </div>
-      <label>{t('admin.statement')}</label>
-      <textarea defaultValue={t('admin.statementSample')} />
-      <label>{t('admin.correction')}</label>
-      <textarea defaultValue={t('admin.correctionSample')} />
-      <article className="card">
+      <div className="editor-types desktop-only">
+        {deskTypes.map((label) => <button key={label} type="button" className="seg" aria-pressed={label === t('admin.typeCalc')}>{label}</button>)}
+      </div>
+      <div className="editor-split">
+        <div>
+          <label className="mobile-only">{t('admin.statement')}</label>
+          <label className="desktop-only">{t('admin.statementDesk')}</label>
+          <p className="note mobile-only statement-preview"><MathText text={t('admin.statementFormula')} /></p>
+          <p className="note desktop-only statement-preview statement-desk"><MathText text={t('admin.statementLeadDesk')} /><br /><MathText text={t('admin.statementVarsDesk')} /><br /><span className="formula-line"><MathText text={t('admin.statementCalcDesk')} /></span></p>
+        </div>
+        <div className="desktop-only">
+          <label>{t('admin.modelDesk')}</label>
+          <textarea defaultValue={t('admin.correctionDesk')} />
+        </div>
+      </div>
+      <label className="mobile-only">{t('admin.correction')}</label>
+      <textarea className="mobile-only" defaultValue={t('admin.correctionSample')} />
+      <p className="desktop-only"><strong>{t('admin.gridDesk')}</strong></p>
+      <article className="card mobile-only">
         <strong>{t('admin.gridTitle')}</strong>
-        <p>{t('admin.gridBody')}</p>
+        <p><Check size={14} /> <MathText text={t('admin.gridLine1')} /></p>
+        <p>{t('admin.gridLine2')}</p>
+        <p>{t('admin.gridLine3')}</p>
       </article>
-      <button type="button" className="button block">{t('admin.saveQuestion')}</button>
-      <button type="button" className="button ghost block">{t('common.cancel')}</button>
+      <div className="desktop-only">
+        {[t('admin.g1'), t('admin.g2'), t('admin.g3')].map((line) => (
+          <p key={line} className="grade-row"><span><Check size={14} /> <MathText text={line} /></span><span className="chip ok">{t('admin.plus1')}</span></p>
+        ))}
+        <p className="quiet">{t('admin.gridTotal')}</p>
+      </div>
+      <div className="editor-actions desktop-only">
+        <button type="button" className="button ghost">{t('common.cancel')}</button>
+        <button type="button" className="button ghost">{t('admin.preview')}</button>
+        <button type="button" className="button">{t('admin.saveQuestion')}</button>
+      </div>
+      <button type="button" className="button block mobile-only">{t('admin.saveQuestion')}</button>
+      <button type="button" className="button ghost block mobile-only">{t('common.cancel')}</button>
     </section>
   )
 }

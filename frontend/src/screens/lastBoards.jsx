@@ -1,4 +1,4 @@
-import { AlertTriangle, ArrowRight, Check, Flag } from 'lucide-react'
+import { AlertTriangle, ArrowLeft, ArrowRight, Check, CircleHelp, Clock, Flag, Square, SquareCheck, X } from 'lucide-react'
 import { useI18n } from '../i18n.js'
 import { Mascot } from '../mascot.jsx'
 import { resolvedTheme } from '../theme.js'
@@ -21,15 +21,15 @@ export function BoardWizard() {
   const { t } = useI18n()
   const steps = ['l.sujet', 'l.groupe', 'l.creneau', 'l.lieu', 'l.valider']
   return (
-    <section className="board">
-      <Head title={t('l.planTitle')} sub={t('l.planSub')} right={<><span>{t('b.help')}</span><button type="button" className="button ghost">{t('l.cancelEsc')}</button></>} />
+    <section className="board wizard-board">
+      <Head title={t('l.planTitle')} sub={t('l.planSub')} right={<><span className="help-chip"><CircleHelp size={14} /> {t('b.help')}</span><button type="button" className="button ghost">{t('l.cancelEsc')}</button></>} />
       <div className="stepper mobile-only">
         {steps.map((key, i) => (
-          <span key={key} className={i === 1 ? 'now' : i === 0 ? 'done' : ''}>{i === 0 ? <Check size={14} /> : t(`l.n${i + 1}`)}<small>{t(key)}</small></span>
+          <span key={key} className={i === 1 ? 'now' : i === 0 ? 'done' : ''}>{i === 0 ? <i className="step-done"><Check size={12} /></i> : t(`l.n${i + 1}`)}<small>{t(key)}</small></span>
         ))}
       </div>
-      <div className="theme-row desktop-only">
-        <span className="chip ok">{t('l.stepSujet')}</span>
+      <div className="wizard-steps desktop-only">
+        <span className="chip ok"><Check size={14} /> {t('l.stepSujet')}</span>
         <span className="chip warm">{t('l.stepGroupe')}</span>
         <span className="chip">{t('l.step3')}</span>
         <span className="chip">{t('l.step4')}</span>
@@ -37,20 +37,25 @@ export function BoardWizard() {
       </div>
       <div className="bento2">
         <article className="card">
-          <h2>{t('l.who')}</h2>
-          <button type="button" className="choice-card picked"><Check size={14} /> <span><strong>{t('l.allPromo')}</strong><small>{t('l.allLead')}</small></span></button>
-          <button type="button" className="choice-card"><span><strong>{t('l.proj')}</strong><small>{t('l.projLead')}</small></span></button>
-          <button type="button" className="choice-card"><span><strong>{t('l.subg')}</strong><small>{t('l.subgLead')}</small></span></button>
-          <div className="actions">
-            <button type="button" className="button ghost">{t('l.cancel')}</button>
+          <h2 className="mobile-only">{t('l.who')}</h2>
+          <h2 className="desktop-only">{t('l.pickGroup')}</h2>
+          <button type="button" className="choice-card picked"><i className="radio on"><Check size={14} /></i> <span><strong>{t('l.allPromo')}</strong><small>{t('l.allLead')}</small></span></button>
+          <button type="button" className="choice-card"><i className="radio" /> <span><strong>{t('l.proj')}</strong><small>{t('l.projLead')}</small></span></button>
+          <button type="button" className="choice-card"><i className="radio" /> <span><strong>{t('l.subg')}</strong><small>{t('l.subgLead')}</small></span></button>
+          <div className="actions desktop-only">
+            <button type="button" className="button ghost"><ArrowLeft size={16} /> {t('l.backSujet')}</button>
             <a className="button" href="/announce/slots" onClick={go('/announce/slots')}>{t('l.toSlot')}</a>
           </div>
         </article>
         <article className="card desktop-only">
-          <img className="meet-photo" src="/photos/meeting-group.webp" alt="" />
+          <img className="meet-photo" src="/photos/afrique/reunions_01.webp" alt="" />
           <h2>{t('l.recap')}</h2>
           <div className="ok-row"><strong>{t('l.step5ok')}</strong><p>{t('l.step5body')}</p></div>
         </article>
+      </div>
+      <div className="actions wizard-actions mobile-only">
+        <button type="button" className="button ghost">{t('l.cancel')}</button>
+        <a className="button" href="/announce/slots" onClick={go('/announce/slots')}>{t('l.toSlot')}</a>
       </div>
     </section>
   )
@@ -67,7 +72,7 @@ export function BoardSlots() {
     ['19:00-20:00', 'l.online', ''],
   ]
   return (
-    <section className="board">
+    <section className="board slots-board">
       <Head title={t('l.slotDesk')} sub={t('l.slotDeskSub')} right={<a className="button" href="/announce/overlap" onClick={go('/announce/overlap')}>{t('l.confirm13')}<ArrowRight size={16} /></a>} />
       <div className="slot-grid">
         {slots.map(([time, state, tone]) => (
@@ -82,22 +87,26 @@ export function BoardSlots() {
 export function BoardOverlap() {
   const { t } = useI18n()
   return (
-    <section className="board">
+    <section className="board overlap-board">
       <Head title={t('l.ovDesk')} sub={t('l.ovDeskSub')} />
       <article className="card hot">
-        <span className="chip warm"><AlertTriangle size={14} /> {t('l.overlap')}</span>
+        <span className="chip hot-chip mobile-only"><AlertTriangle size={14} /> {t('l.overlap')}</span>
+        <span className="chip hot-chip desktop-only"><AlertTriangle size={14} /> {t('l.overlapDesk')}</span>
         <h2 className="mobile-only">{t('l.mlTd')}</h2>
         <h2 className="desktop-only">{t('l.ovDeskTitle')}</h2>
-        <p className="mobile-only">{t('l.ovBody')}</p>
-        <div className="actions">
-          <button type="button" className="button ghost">{t('l.changeTime')}</button>
+        <p className="mobile-only ov-body">{t('l.ovBody')}</p>
+        <div className="actions overlap-actions">
+          <button type="button" className="button ghost mobile-only">{t('l.changeTime')}</button>
+          <button type="button" className="button ghost desktop-only"><ArrowLeft size={16} /> {t('l.otherSlot')}</button>
           <button type="button" className="button">{t('l.acceptOv')}</button>
         </div>
       </article>
       <article className="card">
-        <strong>{t('l.justify')}</strong>
+        <strong className="mobile-only">{t('l.justify')}</strong>
+        <strong className="desktop-only">{t('l.justifyDesk')}</strong>
         <textarea className="bad-field" />
-        <p className="bad-row">{t('l.required')}</p>
+        <p className="bad-row mobile-only"><X size={14} /> {t('l.required')}</p>
+        <p className="bad-row desktop-only"><X size={14} /> {t('l.requiredDesk')}</p>
       </article>
     </section>
   )
@@ -106,21 +115,27 @@ export function BoardOverlap() {
 export function BoardOffline() {
   const { t } = useI18n()
   return (
-    <section className="board">
-      <div className="offline-banner mobile-only"><span>{t('l.offBanner')}</span><button type="button" className="button">{t('l.retry')}</button></div>
+    <section className="board offline-board">
+      <div className="off-banner mobile-only"><BrandMark size={28} /><span>{t('l.offBanner')}</span><button type="button" className="button">{t('l.retry')}</button></div>
       <Head title={t('l.offDesk')} sub={t('l.offDeskSub')} right={<button type="button" className="button">{t('l.retrySave')}</button>} />
-      <p className="hot desktop-only">{t('l.offWide')}</p>
+      <p className="off-banner desktop-only"><AlertTriangle size={16} /><span>{t('l.offWide')}</span></p>
       <h1 className="mobile-only">{t('l.offTitle')}</h1>
       <div className="bento2">
         <article className="card">
-          <img className="meet-photo" src="/photos/library-hero.webp" alt="" />
-          <h2>{t('l.noNet')}</h2>
-          <p>{t('l.coursesStay')}</p>
-          <button type="button" className="button">{t('l.checkNet')}</button>
+          <img className="meet-photo offline-photo mobile-only" src="/photos/afrique/bibliotheque_01.webp" alt="" />
+          <img className="meet-photo offline-photo desktop-only" src="/photos/afrique/bibliotheque_01.webp" alt="" />
+          <h2 className="desktop-only">{t('l.localMode')}</h2>
+          <h2 className="mobile-only">{t('l.noNet')}</h2>
+          <p className="desktop-only">{t('l.localLead')}</p>
+          <p className="mobile-only">{t('l.coursesStay')}</p>
+          <button type="button" className="button desktop-only">{t('l.openLocal')}<ArrowRight size={16} /></button>
+          <button type="button" className="button mobile-only">{t('l.checkNet')}</button>
         </article>
-        <article className="card desktop-only">
+        <article className="card desktop-only off-cache">
           <h2>{t('l.cache')}</h2>
-          <p>{t('l.cache1')}</p><p>{t('l.cache2')}</p><p>{t('l.cache3')}</p>
+          <article><strong>{t('l.cache1t')}</strong><p className="ok">{t('l.cache1s')}</p></article>
+          <article><strong>{t('l.cache2t')}</strong><p className="ok">{t('l.cache2s')}</p></article>
+          <article><strong>{t('l.cache3t')}</strong><p className="accent">{t('l.cache3s')}</p></article>
         </article>
       </div>
       <article className="card mobile-only"><strong>{t('l.c1')}</strong><p className="ok">{t('l.c1s')}</p></article>
@@ -137,7 +152,7 @@ export function BoardInstall() {
       <Head title={t('l.instDesk')} sub={t('l.instDeskSub')} />
       <div className="mobile-only center">
         <span className="chip warm">{t('l.webApp')}</span>
-        <Mascot size={88} />
+        <Mascot size={72} />
         <h1>{t('l.instTitle')}</h1>
         <p className="quiet">{t('l.instLead')}</p>
         {['l.s1', 'l.s2', 'l.s3'].map((k, i) => (
@@ -147,13 +162,15 @@ export function BoardInstall() {
         <p>{t('l.later')}</p>
       </div>
       <article className="card desktop-only lib-banner">
-        <img src="/photos/paper-copy.webp" alt="" />
+        <img className="install-photo" src="/photos/afrique/etudiant-etude_01.webp" alt="" />
         <div>
-          <Mascot size={64} />
+          <Mascot size={48} />
           <h2>{t('l.reviseAnywhere')}</h2>
           <p>{t('l.d1')}</p><p>{t('l.d2')}</p><p>{t('l.d3')}</p>
-          <button type="button" className="button">{t('l.instDevice')}<ArrowRight size={16} /></button>
-          <button type="button" className="button ghost">{t('l.laterShort')}</button>
+          <div className="remind-actions">
+            <button type="button" className="button">{t('l.instDevice')}<ArrowRight size={16} /></button>
+            <button type="button" className="button ghost">{t('l.laterShort')}</button>
+          </div>
         </div>
       </article>
     </section>
@@ -167,16 +184,19 @@ export function BoardReminders() {
     <section className="board">
       <Head title={t('l.remDesk')} sub={t('l.remDeskSub')} />
       <div className="center mobile-only">
-        <Mascot size={88} />
+        <Mascot size={72} />
         <h1>{t('l.missTitle')}</h1>
       </div>
-      <article className="card center-card">
-        <div className="desktop-only center"><Mascot size={64} /><h2>{t('l.chooseAttn')}</h2></div>
+      <article className="card center-card remind-card">
+        <div className="desktop-only remind-title"><Mascot size={48} /><h2>{t('l.chooseAttn')}</h2></div>
         {rows.map(([a, b]) => (
-          <div key={a} className="bar card"><div><strong>{t(a)}</strong><p className="quiet">{t(b)}</p></div><span className="switch" aria-checked="true"><i /></span></div>
+          <div key={a} className="remind-row card"><div><strong className="desktop-only">{t(a)}</strong><strong className="mobile-only">{t(`${a}m`)}</strong><p className="quiet desktop-only">{t(b)}</p><p className="quiet mobile-only">{t(`${b}m`)}</p></div><span className="switch" aria-checked="true"><i /></span></div>
         ))}
-        <button type="button" className="button block">{t('l.enable')}<ArrowRight size={16} /></button>
-        <button type="button" className="button ghost block desktop-only">{t('l.skipNow')}</button>
+        <div className="remind-actions">
+          <button type="button" className="button desktop-only">{t('l.enable')}<ArrowRight size={16} /></button>
+          <button type="button" className="button ghost desktop-only">{t('l.skipNow')}</button>
+        </div>
+        <button type="button" className="button block mobile-only">{t('l.enableMobile')}<ArrowRight size={16} /></button>
       </article>
     </section>
   )
@@ -188,7 +208,7 @@ export function BoardHistory() {
     ['l.crea', 'l.h1', 'l.h1t', 'l.h1m', 'ok'],
     ['l.lock', 'l.h2', 'l.h2t', 'l.h2m', ''],
     ['l.mod', 'l.h3', 'l.h3t', 'l.h3m', 'warm'],
-    ['l.del', 'l.h4', 'l.h4t', 'l.h4m', 'bad'],
+    ['l.del', 'l.h4', 'l.h4t', 'l.h4m', 'bad-soft'],
   ]
   return (
     <section className="board">
@@ -196,21 +216,21 @@ export function BoardHistory() {
       <div className="bento2">
         <div>
           {rows.map(([kind, hash, title, meta, tone]) => (
-            <article key={hash} className={`card${hash === 'l.h3' ? ' hot' : ''}`}>
+            <article key={hash} className={`card${tone === 'warm' ? ' selected-hist desktop-selected' : ''}`}>
               <div className="bar"><span className={`chip ${tone}`}>{t(kind)}</span><span className="quiet">{t(hash)}</span></div>
               <strong>{t(title)}</strong>
               <p className="quiet">{t(meta)}</p>
             </article>
           ))}
         </div>
-        <article className="card desktop-only lock-card">
+        <article className="card desktop-only lock-card history-diff">
           <span className="chip warm">{t('l.diff')}</span>
           <h2>{t('l.roomChange')}</h2>
           <p className="bad-row">{t('l.diffMinus')}</p>
           <p className="ok-row">{t('l.diffPlus')}</p>
           <p>{t('l.print')}</p>
-          <span className="chip ok">{t('l.chain')}</span>
-          <button type="button" className="button ghost">{t('l.close')}</button>
+          <span className="chip chain-chip"><Check size={14} /> {t('l.chain')}</span>
+          <button type="button" className="button soft">{t('l.close')}</button>
         </article>
       </div>
     </section>
@@ -227,7 +247,7 @@ export function BoardInvite() {
       <h2>{t('l.enterCode')}</h2>
       <p className="quiet">{t('l.askCode')}</p>
       <input className="code-field" defaultValue={t('l.codeShow')} />
-      <div className="bad-row"><AlertTriangle size={16} /><strong>{t('l.codeMiss')}</strong><p>{t('l.codeHint')}</p></div>
+      <div className="bad-row invite-error"><AlertTriangle size={16} /><div><strong>{t('l.codeMiss')}</strong><p>{t('l.codeHint')}</p></div></div>
       <button type="button" className="button block">{t('l.validate')}</button>
       <a className="button ghost block" href="/" onClick={go('/')}>{t('l.cancelBack')}</a>
     </section>
@@ -238,7 +258,7 @@ export function BoardTour() {
   const { t } = useI18n()
   return (
     <section className="board">
-      <img className="meet-photo" src="/photos/onboarding.webp" alt="" />
+      <img className="meet-photo" src="/photos/afrique/etudiant-etude_03.webp" alt="" />
       <h1>{t('l.tourTitle')}</h1>
       <p>{t('l.tourBody')}</p>
       <div className="day-dots"><span /><span className="on" /><span /></div>
@@ -251,21 +271,36 @@ export function BoardTour() {
 export function BoardTable() {
   const { t } = useI18n()
   return (
-    <section className="board">
+    <section className="board table-board">
       <Head title={t('l.tableDesk')} sub={t('l.tableDeskSub')} right={<span><Flag size={14} /> {t('r.reportQ')}</span>} />
       <article className="card">
-        <h2>{t('l.fillTable')}</h2>
-        <p className="accent"><MathText text={t('l.grammar')} /></p>
+        <div className="theme-row desktop-only">
+          <span className="chip ok">{t('l.step1ok')}</span>
+          <span className="chip dark-chip">{t('l.step2now')}</span>
+          <span className="chip">{t('l.tblStep3')}</span>
+          <span className="chip">{t('l.tblStep4')}</span>
+        </div>
+        <h2 className="mobile-only">{t('l.fillTable')}</h2>
+        <p className="accent mobile-only">{t('l.grammar')}</p>
+        <p className="accent desktop-only">{t('l.grammarDesk')}</p>
       </article>
+      <article className="card table-card">
       <table className="ll-table">
-        <thead><tr><th>{t('l.nt')}</th><th>{t('l.id')}</th><th>{t('l.plus')}</th><th>{t('l.dollar')}</th></tr></thead>
+        <thead><tr><th className="mobile-only">{t('l.nt')}</th><th className="desktop-only">{t('l.ntDesk')}</th><th>{t('l.id')}</th><th>{t('l.plus')}</th><th>{t('l.dollar')}</th></tr></thead>
         <tbody>
-          <tr><td>{t('l.rowE')}</td><td className="ok-row">{t('l.cellE')}</td><td>{t('l.dot')}</td><td>{t('l.dot')}</td></tr>
-          <tr><td>{t('l.rowEp')}</td><td>{t('l.dot')}</td><td className="hot">{t('l.cellEp')}</td><td className="ok-row">{t('l.cellEps')}</td></tr>
+          <tr><td>{t('l.rowE')}</td><td className="ok-row"><Check size={14} /> {t('l.cellE')}</td><td className="mobile-only">{t('l.dot')}</td><td className="desktop-only">{t('l.empty')}</td><td className="mobile-only">{t('l.dot')}</td><td className="desktop-only">{t('l.empty')}</td></tr>
+          <tr><td>{t('l.rowEp')}</td><td className="mobile-only">{t('l.dot')}</td><td className="desktop-only">{t('l.empty')}</td><td className="hot">{t('l.cellEp')}</td><td className="ok-row">{t('l.cellEps')}</td></tr>
+          <tr className="desktop-only"><td>{t('l.rowT')}</td><td className="ok-row"><Check size={14} /> {t('l.cellT')}</td><td>{t('l.empty')}</td><td>{t('l.empty')}</td></tr>
         </tbody>
       </table>
-      <p className="ok-row">{t('l.stepOk')}</p>
-      <button type="button" className="button block">{t('l.check2')}</button>
+      </article>
+      <p className="ok-row mobile-only step-ok"><Check size={14} /> {t('l.stepOk')}</p>
+      <p className="quiet desktop-only">{t('l.kmeansNote')}</p>
+      <button type="button" className="button block mobile-only">{t('l.check2')}</button>
+      <div className="actions desktop-only">
+        <button type="button" className="button">{t('l.check2Desk')}<ArrowRight size={16} /></button>
+        <button type="button" className="button ghost">{t('l.seeIndex')}</button>
+      </div>
     </section>
   )
 }
@@ -273,22 +308,31 @@ export function BoardTable() {
 export function BoardPaper() {
   const { t } = useI18n()
   return (
-    <section className="board">
+    <section className="board paper-board">
       <Head title={t('l.paperDesk')} sub={t('l.paperDeskSub')} right={<span>{t('r.reportQ')}</span>} />
       <div className="bento2">
         <article className="card">
-          <p className="accent">{t('l.solve')}</p>
-          <p>{t('l.paperQ')}</p>
-          <img className="meet-photo" src="/photos/paper-copy.webp" alt="" />
-          <span className="chip dark-chip">{t('l.photoJoined')}</span>
+          <p className="accent mobile-only">{t('l.solve')}</p>
+          <p className="accent desktop-only">{t('l.paperCopy')}</p>
+          <p className="mobile-only paper-q">{t('l.paperQ')}</p>
+          <p className="desktop-only">{t('l.paperEnonce')}</p>
+          <div className="paper-shot">
+            <img className="meet-photo" src="/photos/afrique/etudiant-etude_01.webp" alt="" />
+            <span className="chip dark-chip mobile-only">{t('l.photoJoined')}</span>
+          </div>
+          <button type="button" className="button ghost desktop-only">{t('l.changePhoto')}</button>
         </article>
         <article className="card">
-          <p>{t('l.compare')}</p>
-          <label className="ok-row"><input type="checkbox" defaultChecked /> {t('l.g1')} <strong>{t('l.pts')}</strong></label>
-          <label className="ok-row"><input type="checkbox" defaultChecked /> {t('l.g2')} <strong>{t('l.pts')}</strong></label>
-          <label className="card"><input type="checkbox" /> {t('l.g3')} <strong>{t('l.pts')}</strong></label>
-          <p className="accent">{t('l.score')}</p>
-          <button type="button" className="button block">{t('l.validateSelf')}</button>
+          <p className="mobile-only">{t('l.compare')}</p>
+          <p className="desktop-only">{t('l.corrGrid')}</p>
+          <p className="note desktop-only">{t('l.corrText')}</p>
+          <label className="ok-row paper-row"><SquareCheck size={16} /> <span>{t('l.g1')}</span> <strong>{t('l.pts')}</strong></label>
+          <label className="ok-row paper-row"><SquareCheck size={16} /> <span>{t('l.g2')}</span> <strong>{t('l.pts')}</strong></label>
+          <label className="card paper-row"><Square size={16} /> <span>{t('l.g3')}</span> <strong>{t('l.pts')}</strong></label>
+          <p className="accent mobile-only score-note">{t('l.score')}</p>
+          <p className="accent desktop-only">{t('l.scoreDesk')}</p>
+          <button type="button" className="button block mobile-only">{t('l.validateSelf')}</button>
+          <button type="button" className="button block desktop-only">{t('l.validateSelfDesk')}<ArrowRight size={16} /></button>
         </article>
       </div>
     </section>
@@ -298,17 +342,38 @@ export function BoardPaper() {
 export function BoardMixed() {
   const { t } = useI18n()
   return (
-    <section className="board">
-      <Head title={t('l.mixDesk')} sub={t('l.mixDeskSub')} right={<span className="chip warm">{t('l.clock')}</span>} />
-      <article className="jhero">
-        <strong className="jnum">{t('l.scoreMix')}</strong>
-        <p>{t('l.mixParts')}</p>
-        <div className="meter"><span style={{ width: '78%' }} /></div>
+    <section className="board mix-board">
+      <Head title={t('l.mixDesk')} sub={t('l.mixDeskSub')} right={<span className="chip warm"><Clock size={14} /> {t('l.clock')}</span>} />
+      <article className="jhero mix-hero">
+        <div className="mix-copy">
+          <strong className="jnum mobile-only">{t('l.mixResult')} {t('l.mixScore')}</strong>
+          <div className="desktop-only mix-desk-line"><strong className="jnum">{t('l.scoreMix')}</strong><span>{t('l.mixDone')}</span></div>
+          <p className="mobile-only accent">{t('l.mixParts')}</p>
+          <p className="desktop-only">{t('l.mixPartsDesk')}</p>
+          <div className="meter"><span style={{ width: '78%' }} /></div>
+        </div>
       </article>
-      <article className="card"><strong>{t('l.partA')}</strong><p className="quiet">{t('l.partAd')}</p><span className="chip ok">{t('l.partAs')}</span></article>
-      <article className="card"><strong>{t('l.partB')}</strong><p className="quiet"><MathText text={t('l.partBd')} /></p><span className="chip warm">{t('l.partBs')}</span></article>
-      <article className="card"><strong>{t('l.partP')}</strong><p className="quiet">{t('l.partPd')}</p><span className="chip warm">{t('l.partPs')}</span></article>
-      <button type="button" className="button block">{t('l.reviewMix')}<ArrowRight size={16} /></button>
+      <div className="mobile-only">
+        <article className="card mix-part"><div><strong>{t('l.partA')}</strong><p className="quiet">{t('l.partAd')}</p></div><span className="chip ok">{t('l.partAs')}</span></article>
+        <article className="card mix-part"><div><strong>{t('l.partB')}</strong><p className="quiet"><MathText text={t('l.partBd')} /></p></div><span className="chip warm">{t('l.partBs')}</span></article>
+        <article className="card mix-part"><div><strong>{t('l.partP')}</strong><p className="quiet">{t('l.partPd')}</p></div><span className="chip warm">{t('l.partPs')}</span></article>
+        <button type="button" className="button block">{t('l.reviewMix')}<ArrowRight size={16} /></button>
+      </div>
+      <div className="desktop-only">
+        <div className="bento3">
+          <article className="card mix-desk-part"><span className="chip ok">{t('l.partAPts')}</span><strong>{t('l.partADesk')}</strong><p className="quiet">{t('l.partAdDesk')}</p></article>
+          <article className="card mix-desk-part"><span className="chip warm">{t('l.partBs')}</span><strong>{t('l.partB1')}</strong><p className="quiet"><MathText text={t('l.partB1d')} /></p></article>
+          <article className="card mix-desk-part"><span className="chip warm">{t('l.partPs')}</span><strong>{t('l.partB2')}</strong><p className="quiet">{t('l.partB2d')}</p></article>
+        </div>
+        <article className="card">
+          <strong>{t('l.mixNotebook')}</strong>
+          <p className="quiet">{t('l.mixNotebookBody')}</p>
+          <div className="actions">
+            <button type="button" className="button">{t('l.fixMix')}<ArrowRight size={16} /></button>
+            <button type="button" className="button ghost">{t('l.redoMix')}</button>
+          </div>
+        </article>
+      </div>
     </section>
   )
 }

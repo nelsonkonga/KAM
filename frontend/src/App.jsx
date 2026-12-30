@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Home as HomeIcon, BookOpen, CalendarDays, Bell, Users, Moon, Sun, Languages, Shield } from 'lucide-react'
+import { Home as HomeIcon, BookOpen, CalendarDays, Bell, Users, Shield, History, Flag, CircleHelp } from 'lucide-react'
 import { api, logout } from './api.js'
 import { setLanguage, useI18n } from './i18n.js'
 import { currentPath, navigate, routeParts } from './nav.js'
@@ -15,15 +15,14 @@ import { Offline, Onboarding, Settings } from './pages/settings.jsx'
 import { VoteDetail, Votes } from './pages/votes.jsx'
 import { More } from './pages/more.jsx'
 import { Landing } from './pages/landing.jsx'
-import { FeedbackForm, MyFeedback, AdminFeedback } from './pages/feedback.jsx'
+import { AdminFeedback } from './pages/feedback.jsx'
 import { Revise } from './revise/Revise.jsx'
-import { BoardAgenda, BoardAttendance, BoardCalc, BoardFeedback, BoardFormat, BoardInbox, BoardMeeting, BoardMembers, BoardShort, BoardVotes } from './screens/restBoards.jsx'
+import { BoardAgenda, BoardAttendance, BoardCalc, BoardFeedback, BoardFormat, BoardInbox, BoardMeeting, BoardMembers, BoardMine, BoardShort, BoardVoteResults, BoardVotes } from './screens/restBoards.jsx'
 import { BoardHistory, BoardInstall, BoardInvite, BoardOffline, BoardOverlap, BoardReminders, BoardSlots, BoardTour, BoardWizard } from './screens/lastBoards.jsx'
-import { applyTheme, resolvedTheme, themeChoice } from './theme.js'
+import { resolvedTheme } from './theme.js'
 import { GuidedTour, tourDone } from './tour.jsx'
 import { BrandMark, Empty, Notice, Skeleton, badgeCount, initials, go } from './ui.jsx'
 import { Mascot } from './mascot.jsx'
-import { avatarFor } from './photos.js'
 
 export function App() {
   const { t, lang, setLanguage: setLang } = useI18n()
@@ -34,7 +33,6 @@ export function App() {
   const [expired, setExpired] = useState(false)
   const [unread, setUnread] = useState(0)
   const [tour, setTour] = useState(false)
-  const [themeTick, setThemeTick] = useState(0)
 
   useEffect(() => {
     const onPath = () => setPath(currentPath())
@@ -125,11 +123,14 @@ export function App() {
 
   const dark = resolvedTheme() === 'dark'
   const session = (parts[0] === 'revise' && ['practice', 'exam', 'cards', 'results'].includes(parts[1])) || parts[0] === 'announce' || parts[0] === 'install' || parts[0] === 'reminders' || parts[0] === 'start'
+  const bare = parts[0] === 'hors-ligne'
+  const logoOnly = ['install', 'reminders'].includes(parts[0])
+  const homeChrome = (!parts[0] || parts[0] === 'home') && !dark
 
   return (
-    <div className={`shell${session ? ' session-shell' : ''}`}>
+    <div className={`shell${session ? ' session-shell' : ''}${homeChrome ? ' home-chrome' : ''}`}>
       <a className="skip" href="#content">{t('nav.skip')}</a>
-      <header className={`top${session ? ' session-top' : ''}`}>
+      <header className={`top${session ? ' session-top' : ''}${bare ? ' hide-session' : ''}${logoOnly ? ' logo-only' : ''}${(!parts[0] || parts[0] === 'home') ? ' home-top' : ''}${parts[0] === 'admin' && parts[1] === 'places' ? ' places-top' : ''}${(parts[0] === 'revise' && (parts[1] === 'table' || parts[1] === 'paper' || (parts[1] === 'practice' && dark))) ? ' report-under' : ''}${parts[0] === 'votes' ? ' vote-top' : ''}${parts[0] === 'revise' && parts[1] === 'results' ? ' results-top' : ''}${parts[0] === 'revise' && parts[1] === 'practice' && new URLSearchParams(window.location.search).get('signaler') === '1' ? ' signaler-top' : ''}${parts[0] === 'start' ? ' tour-top' : ''}${parts[0] === 'revise' && !parts[1] ? ' hub-lead' : ''}`}>
         <a className="word lockup" href="/home" onClick={go('/home')}>
           <BrandMark size={36} />
           <span className="word-stack">
@@ -147,9 +148,9 @@ export function App() {
           {pageAction(parts, t, unread)}
           {(!parts[0] || parts[0] === 'home') ? (
             <>
-              <span className="header-mascot"><Mascot state="idle" size={32} /></span>
+              {dark ? null : <span className="header-mascot"><Mascot state="idle" size={32} /></span>}
               <a className="avatar" href="/settings" data-tour="profile" onClick={go('/settings')} aria-label={t('nav.settings')}>
-                <img src={avatarFor(user.id)} alt="" />
+                <img src="/photos/afrique/developpeurs_04.webp" alt="" />
                 <span className="sr-only">{initials(user.fullName)}</span>
               </a>
             </>
@@ -164,34 +165,28 @@ export function App() {
         {links.map(([href, label, Icon, id]) => (
           <a key={href} href={href} data-tour={id} aria-current={current(href, parts) ? 'page' : undefined} onClick={go(href)}>
             <Icon size={18} />
-            <span>{(!parts[0] || parts[0] === 'home') && href === '/inbox' ? t('b.navAlerts3') : (!parts[0] || parts[0] === 'home') && href === '/groups' ? t('b.navGroupsVotes') : label}</span>
+            <span>{homeChrome && href === '/inbox' ? t('b.navAlerts3') : homeChrome && href === '/groups' ? t('b.navGroupsVotes') : label}</span>
             {href === '/inbox' && unread > 0 ? <span className="count">{badgeCount(unread)}</span> : null}
           </a>
         ))}
-        {(!parts[0] || parts[0] === 'home') ? (
+        {homeChrome ? (
           <a href="/registry" aria-current={parts[0] === 'registry' ? 'page' : undefined} onClick={go('/registry')}>
-            <Shield size={18} />
+            <History size={18} />
             <span>{t('b.navHistory')}</span>
           </a>
         ) : null}
-        {user.admin ? (
+        {user.admin && homeChrome ? (
           <a href="/admin" data-tour="admin" aria-current={parts[0] === 'admin' ? 'page' : undefined} onClick={go('/admin')}>
             <Shield size={18} />
             <span>{t('nav.admin')}</span>
           </a>
         ) : null}
+        {user.admin && parts[0] === 'admin' && parts[1] === 'feedback' ? <span className="nav-pill">{t('feedback.navNew')}</span> : null}
         <div className="nav-foot">
-          <div className="theme-row" data-tour="settings">
-            {['light', 'dark', 'system'].map((mode) => (
-              <button key={mode} type="button" className="seg" aria-pressed={themeChoice() === mode} onClick={() => { applyTheme(mode); setThemeTick((n) => n + 1) }}>
-                {t(`settings.theme${mode === 'light' ? 'Light' : mode === 'dark' ? 'Dark' : 'System'}`)}
-              </button>
-            ))}
-          </div>
           <p className="sync-pill" data-tour="offline">
-            <span>{(!parts[0] || parts[0] === 'home') ? t('b.offlineOk') : t('b.synced')}</span>
+            <span>{homeChrome ? t('b.offlineOk') : t('b.synced')}</span>
             <small>{t('b.syncRecent')}</small>
-            {parts[0] === 'home' || !parts[0] ? null : <small>{t('b.shortcut')}</small>}
+            {(!parts[0] || parts[0] === 'home') ? null : <small>{t('b.shortcut')}</small>}
           </p>
         </div>
       </nav>
@@ -231,8 +226,18 @@ function PublicHeader({ here, landing }) {
         <BrandMark size={36} />
         <span>{t('app.name')}</span>
       </a>
+      {landing ? (
+        <nav className="land-nav desktop-only" aria-label={t('app.name')}>
+          <a href="#reviser">{t('land.navRev')}</a>
+          <a href="#exercices">{t('land.navEx')}</a>
+          <a href="#agenda">{t('land.navAg')}</a>
+          <a href="#groupes">{t('land.navGr')}</a>
+          <a href="#questions">{t('land.navQ')}</a>
+        </nav>
+      ) : null}
       <div className="actions">
-        {here !== 'login' ? <a className="button ghost desktop-only" href="/login" onClick={go('/login')}>{t('nav.login')}</a> : null}
+        {here !== 'login' && !landing ? <a className="button ghost" href="/login" onClick={go('/login')}>{t('nav.login')}</a> : null}
+        {landing ? <a className="button ghost desktop-only" href="/login" onClick={go('/login')}>{t('land.login')}</a> : null}
         {here !== 'register' && here !== 'join' ? <a className="button" href="/register" onClick={go('/register')}>{t('land.code')}</a> : null}
       </div>
     </header>
@@ -277,6 +282,7 @@ function renderPage({ parts, user, zone, expired, setUser, setUnread, klass }) {
   if (head === 'groups' && id) return <GroupDetail id={id} user={user} zone={zone} />
   if (head === 'groups') return <BoardMembers />
   if (head === 'changes' && id) return <ChangeDetail id={id} user={user} zone={zone} />
+  if (head === 'votes' && id === 'demo') return <BoardVoteResults />
   if (head === 'votes' && id) return <VoteDetail id={id} zone={zone} />
   if (head === 'votes') return <BoardVotes />
   if (head === 'inbox') return <BoardInbox />
@@ -285,7 +291,7 @@ function renderPage({ parts, user, zone, expired, setUser, setUnread, klass }) {
   if (head === 'admin' && id === 'feedback') return user.admin ? <AdminFeedback /> : <Denied />
   if (head === 'admin') return user.admin ? <Admin zone={zone} section={id || 'console'} /> : <Denied />
   if (head === 'settings') return <Settings user={user} onUser={setUser} />
-  if (head === 'feedback' && id === 'mine') return <MyFeedback user={user} />
+  if (head === 'feedback' && id === 'mine') return <BoardMine />
   if (head === 'feedback') return <BoardFeedback />
   if (head === 'login') return <Home user={user} zone={zone} />
   return <Missing />
@@ -305,6 +311,7 @@ function pageTitle(parts, t, user) {
   const id = parts[1]
   if (head === 'home' || !parts[0]) return t('home.hello', { name: String(user.fullName || '').split(/\s+/)[0] })
   if (head === 'revise' && sub === 'practice' && resolvedTheme() === 'dark') return t('d.qcmTitle')
+  if (head === 'revise' && sub === 'practice' && new URLSearchParams(window.location.search).get('signaler') === '1') return t('d.qcmTitle')
   if (head === 'revise' && sub === 'practice') return t('b.qcmHead')
   if (head === 'revise' && sub === 'cards') return t('b.cardsTitle')
   if (head === 'revise' && sub === 'exam') return t('b.examMode')
@@ -314,21 +321,29 @@ function pageTitle(parts, t, user) {
   if (head === 'revise' && sub === 'errors') return t('b.errTitle')
   if (head === 'revise' && sub === 'errors') return t('revise.errorsTitle')
   if (head === 'revise' && sub === 'short') return t('exercise.short.title')
+  if (head === 'revise' && sub === 'table') return t('l.tableMobile')
+  if (head === 'revise' && sub === 'paper') return t('l.paperMobile')
+  if (head === 'revise' && sub === 'mixed') return t('l.mixMobile')
+  if (head === 'revise' && sub === 'format') return t('l.fmtMobile')
+  if (head === 'revise' && sub === 'calc') return t('l.calcMobile')
   if (head === 'revise') return t('nav.revise')
   if (head === 'announce' && id === 'slots') return t('l.slotMobile')
   if (head === 'announce' && id === 'overlap') return t('l.ovMobile')
   if (head === 'announce') return t('l.newMeet')
-  if (head === 'offline') return t('l.offTitle')
+  if (head === 'hors-ligne' || head === 'offline') return t('l.offTitle')
   if (head === 'install') return t('app.name')
+  if (head === 'start') return t('l.tourStep')
   if (head === 'reminders') return ''
-  if (head === 'registry') return t('b.navHistory')
+  if (head === 'registry') return t('l.histMobile')
   if (head === 'meetings') return t('l.meetMobile')
   if (head === 'attendance') return t('l.attMobile')
   if (head === 'agenda') return t('agenda.mobileTitle')
   if (head === 'inbox') return t('nav.alerts')
   if (head === 'groups') return t('groups.promoTitle')
-  if (head === 'votes') return t('votes.pageTitle')
-  if (head === 'admin' && sub === 'feedback') return t('feedback.inbox')
+  if (head === 'votes' && parts[1]) return t('r.resultsTitle')
+  if (head === 'votes') return t('r.voteMobile')
+  if (head === 'feedback' && parts[1] === 'mine') return t('r.mineTitle')
+  if (head === 'admin' && sub === 'feedback') return t('feedback.inboxMobile')
   if (head === 'admin' && sub === 'places') return t('admin.placesTitle')
   if (head === 'admin' && sub === 'import') return t('admin.importTitle')
   if (head === 'admin' && sub === 'settings') return t('admin.settingsTitle')
@@ -345,39 +360,70 @@ function pageSubtitle(parts, t, user) {
   if (head === 'home' || !parts[0]) return t('b.homeSub')
   if (head === 'revise' && !parts[1] && resolvedTheme() === 'dark') return t('d.hubSub')
   if (head === 'revise' && !parts[1]) return t('revise.hubLead')
+  if (head === 'revise' && parts[1] === 'practice' && resolvedTheme() === 'dark') return t('d.qcmSub')
+  if (head === 'revise' && parts[1] === 'practice' && new URLSearchParams(window.location.search).get('signaler') === '1') return t('b.qcmPracticeSub')
   if (head === 'revise' && ['cards', 'practice', 'exam', 'results'].includes(parts[1])) return ''
   if (head === 'revise' && parts[1] === 'mastery') return t('b.masterySub')
   if (head === 'revise' && parts[1] === 'library') return t('b.libSub')
   if (head === 'revise' && parts[1] === 'errors') return t('b.errSub')
+  if (head === 'revise' && parts[1] === 'table') return t('l.tableMobileSub')
+  if (head === 'revise' && parts[1] === 'paper') return t('l.paperMobileSub')
+  if (head === 'revise' && parts[1] === 'calc') return t('l.calcMobileSub')
+  if (head === 'revise' && parts[1] === 'short') return t('r.shortMobileSub')
+  if (head === 'revise' && parts[1] === 'format') return t('l.fmtMobileSub')
+  if (head === 'revise' && parts[1] === 'mixed') return t('l.mixMobileSub')
+  if (head === 'announce' && !parts[1]) return t('l.wizardSub')
+  if (head === 'announce' && parts[1] === 'slots') return t('l.slotMobileSub')
+  if (head === 'announce' && parts[1] === 'overlap') return t('l.ovMobileSub')
+  if (head === 'meetings') return t('l.meetMobileSub')
+  if (head === 'attendance') return t('l.attMobileSub')
+  if (head === 'hors-ligne') return ''
   if (head === 'revise' && parts[1] === 'practice' && resolvedTheme() === 'dark') return t('d.qcmSub')
-  if (head === 'revise' && parts[1] === 'practice') return ''
+  if (head === 'revise' && parts[1] === 'practice') return t('b.qcmPracticeSub')
   if (head === 'agenda') return t('agenda.mobileLead')
   if (head === 'inbox') return t('inbox.pageLead')
   if (head === 'groups') return t('groups.promoLead')
+  if (head === 'votes' && parts[1]) return t('r.resultsSub')
+  if (head === 'votes') return t('r.voteMobileSub')
+  if (head === 'feedback' && parts[1] === 'mine') return t('r.mineSub')
+  if (head === 'feedback') return t('r.fbLead')
   if (head === 'admin' && parts[1] === 'places') return t('admin.placesLead')
   if (head === 'admin' && parts[1] === 'import') return t('admin.importLead')
   if (head === 'admin' && parts[1] === 'settings') return t('admin.settingsLead')
   if (head === 'admin' && parts[1] === 'question') return t('admin.editorLead')
   if (head === 'admin' && parts[1] === 'feedback') return t('feedback.inboxLead')
   if (head === 'admin') return t('admin.consoleLead')
+  if (head === 'registry') return t('l.histMobileSub')
+  if (head === 'start') return ''
   return user.className || 'ENSPY 4GI'
 }
 
 function pageAction(parts, t, unread) {
   const head = parts[0] || 'home'
   if (head === 'revise' && !parts[1]) return <span className="chip warm">{t('revise.streakChip')}</span>
-  if (head === 'revise' && parts[1] === 'practice' && resolvedTheme() === 'dark') return <span className="quiet">{t('b.report')}</span>
+  if (head === 'revise' && parts[1] === 'practice' && new URLSearchParams(window.location.search).get('signaler') === '1') return <a className="accent" href="/revise/practice?signaler=1" onClick={go('/revise/practice?signaler=1')}>{t('b.report')}</a>
+  if (head === 'revise' && parts[1] === 'practice' && resolvedTheme() === 'dark') return <span className="quiet report-flag"><Flag size={14} /> {t('b.report')}</span>
+  if (head === 'revise' && ['short', 'calc', 'table', 'paper'].includes(parts[1])) return <span className="quiet">{t('b.report')}</span>
   if (head === 'revise' && parts[1] === 'practice') return <span className="chip warm">{t('b.timer')}</span>
+  if (head === 'reminders') return <span className="quiet">{t('l.skipTour')}</span>
+  if (head === 'start') return <span className="quiet">{t('l.skipTour')}</span>
+  if (head === 'meetings') return <span className="chip">{t('b.officiel')}</span>
+  if (head === 'announce' && !parts[1]) return <span className="chip warm">{t('l.stepChip')}</span>
+  if (head === 'announce' && parts[1] === 'slots') return <span className="chip">{t('l.slotChip')}</span>
+  if (head === 'announce' && parts[1] === 'overlap') return <span className="chip warm">{t('l.conflict')}</span>
+  if (head === 'attendance') return <span className="chip dark-chip">{t('r.lock72Chip')}</span>
+  if (head === 'registry') return <span className="chip ok">{t('admin.verified')}</span>
   if (head === 'revise' && parts[1] === 'cards') return <span className="quiet">{t('b.cardCount')}</span>
   if (head === 'revise' && parts[1] === 'exam') return <span className="chip ok">{t('b.offlineChip')}</span>
   if (head === 'revise' && parts[1] === 'results') return <span className="chip ok">{t('b.passed')}</span>
   if (head === 'revise' && parts[1] === 'errors') return <span className="chip ok">{t('b.autosync')}</span>
   if (head === 'agenda') return <a className="button" href="/announce" onClick={go('/announce')}>{t('agenda.addMeeting')}</a>
-  if (head === 'inbox') return <button type="button" className="chip">{t('inbox.markAllShort')}</button>
+  if (head === 'inbox') return <button type="button" className="chip mark-all">{t('inbox.markAllShort')}</button>
   if (head === 'groups') return <a className="button" href="/groups" onClick={go('/groups')}>{t('groups.invite')}</a>
   if (head === 'admin' && parts[1] === 'settings') return <span className="chip dark-chip">{t('admin.adminChip')}</span>
-  if (head === 'admin' && (parts[1] === 'places' || parts[1] === 'import')) return <span className="chip">{t('admin.help')}</span>
+  if (head === 'admin' && (parts[1] === 'places' || parts[1] === 'import')) return <span className="chip help-chip"><CircleHelp size={14} /> {t('admin.help')}</span>
   if (head === 'admin' && !parts[1]) return <a className="button" href="/announce" onClick={go('/announce')}>{t('admin.publishAlert')}</a>
+  if (head === 'votes' && parts[1]) return <span className="chip">{t('r.settled')}</span>
   if (head === 'votes') return <span className="chip">{t('votes.openChip')}</span>
   return null
 }
@@ -385,8 +431,8 @@ function pageAction(parts, t, unread) {
 function current(href, parts) {
   const name = href.slice(1)
   if (name === 'home') return parts.length === 0 || ['home', 'start'].includes(parts[0])
-  if (name === 'groups') return ['groups', 'votes', 'registry', 'more', 'changes'].includes(parts[0])
-  if (name === 'agenda') return ['agenda', 'announce', 'meetings'].includes(parts[0])
-  if (name === 'inbox') return parts[0] === 'inbox'
+  if (name === 'groups') return ['groups', 'votes', 'registry', 'more', 'changes', 'admin'].includes(parts[0])
+  if (name === 'agenda') return ['agenda', 'announce', 'meetings', 'attendance'].includes(parts[0])
+  if (name === 'inbox') return ['inbox', 'hors-ligne', 'offline', 'install', 'reminders', 'feedback'].includes(parts[0])
   return parts[0] === name
 }

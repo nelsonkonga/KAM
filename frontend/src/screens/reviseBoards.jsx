@@ -1,4 +1,6 @@
-import { ArrowLeft, ArrowRight, Check, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Check, CircleHelp, X } from 'lucide-react'
+import { useState } from 'react'
+import { createPortal } from 'react-dom'
 import { useI18n } from '../i18n.js'
 import { Mascot } from '../mascot.jsx'
 import { go } from '../ui.jsx'
@@ -20,7 +22,7 @@ function DeskHead({ title, sub, right }) {
 function Bar({ label, pct, tone }) {
   return (
     <div className="subj">
-      <div className="bar"><span>{label}</span><strong className={tone === 'hi' ? 'pct-hi' : ''}>{pct}%</strong></div>
+      <div className="bar"><span>{label}</span><strong className={tone === 'hi' ? 'pct-hi' : tone === 'grey' ? 'pct-grey' : ''}>{pct}%</strong></div>
       <div className={`meter${tone === 'ink' ? ' ink' : ''}${tone === 'grey' ? ' grey' : ''}`}><span style={{ width: `${pct}%` }} /></div>
     </div>
   )
@@ -33,10 +35,11 @@ export function BoardHome() {
       <section className="board home-board">
         <div className="mobile-only">
           <article className="card dark-card">
-            <strong className="jnum">{t('b.jminus')}</strong>
-            <p>{t('d.session')}</p>
-            <p className="quiet">{t('d.dueToday')}</p>
-            <div className="meter"><span style={{ width: '70%' }} /></div>
+            <div className="jrow">
+              <strong className="jnum">{t('b.jminus')}</strong>
+              <div><p>{t('d.session')}</p><p className="quiet">{t('d.dueToday')}</p></div>
+            </div>
+            <div className="meter meter-end"><span /></div>
           </article>
           <article className="card dark-card">
             <strong>{t('b.due')}</strong>
@@ -52,9 +55,45 @@ export function BoardHome() {
         <div className="desktop-only dark-home">
           <header className="desk-head"><div><h1>{t('d.deskHello')}</h1><p className="quiet">{t('d.deskSub')}</p></div><a className="button" href="/revise" onClick={go('/revise')}>{t('d.revise24')}</a></header>
           <div className="bento3">
-            <article className="card dark-card"><strong className="jnum">{t('b.jminus')}</strong><p>{t('d.exam')}</p><div className="meter"><span style={{ width: '70%' }} /></div></article>
-            <article className="card dark-card"><div className="ring" style={{ '--p': 72 }}><span>72%<small>{t('b.ringMin')}</small></span></div></article>
-            <article className="card dark-card hot"><strong>{t('d.dueToday')}</strong><a className="button" href="/revise" onClick={go('/revise')}>{t('d.go')}<ArrowRight size={16} /></a></article>
+            <article className="card dark-card jhero">
+              <div className="jrow"><strong className="jnum">{t('b.jminus')}</strong><p>{t('d.exam')}</p></div>
+              <div className="meter"><span style={{ width: '72%' }} /></div>
+            </article>
+            <article className="card dark-card"><div className="ring" style={{ '--p': 72 }}><span>72%<small>{t('d.ringMin')}</small></span></div></article>
+            <article className="card dark-card hot"><strong>{t('d.cards24')}</strong><a className="button" href="/revise" onClick={go('/revise')}>{t('d.go')}<ArrowRight size={16} /></a></article>
+          </div>
+          <div className="bento2">
+            <div className="dark-agenda-col">
+              <h2>{t('d.agendaTitle')}</h2>
+              <p className="quiet">{t('d.agendaDay')}</p>
+              {[
+                ['d.t1', 'd.s1', 'd.s1d', 'd.done', 'ok'],
+                ['d.t2', 'd.s2', 'd.s2d', 'd.doing', 'warm'],
+                ['d.t3', 'd.s3', 'd.s3d', 'd.soon', ''],
+                ['d.t4', 'd.s4', 'd.s4d', 'd.soon', ''],
+              ].map(([time, title, detail, badge, tone]) => (
+                <article key={time} className="card dark-card dark-agenda">
+                  <div className="bar"><span className="accent">{t(time)}</span><span className={`chip ${tone}`}>{t(badge)}</span></div>
+                  <strong>{t(title)}</strong>
+                  <p className="quiet">{t(detail)}</p>
+                </article>
+              ))}
+            </div>
+            <div>
+              <article className="card dark-card">
+                <h2>{t('d.mastery')}</h2>
+                <p className="quiet">{t('d.masteryGoal')}</p>
+                <Bar label={t('d.m1')} pct={74} tone="hi" />
+                <Bar label={t('d.m2')} pct={68} tone="hi" />
+                <Bar label={t('d.m3')} pct={62} tone="hi" />
+                <Bar label={t('d.m4')} pct={55} tone="grey" />
+              </article>
+              <article className="card dark-card">
+                <h2>{t('d.promo')}</h2>
+                <div className="bar"><div><strong>{t('d.poll')}</strong><p className="quiet">{t('d.pollMeta')}</p></div><a className="button" href="/votes" onClick={go('/votes')}>{t('d.vote')}</a></div>
+                <div className="bar"><div><strong>{t('d.err6')}</strong><p className="quiet">{t('d.errMeta')}</p></div><a className="button ghost" href="/revise/errors" onClick={go('/revise/errors')}>{t('b.open')}</a></div>
+              </article>
+            </div>
           </div>
         </div>
       </section>
@@ -69,7 +108,7 @@ export function BoardHome() {
             <strong className="jnum">{t('b.jminus')}</strong>
             <div><p>{t('b.daysBefore')}</p><small>{t('b.priority')}</small></div>
           </div>
-          <div className="meter"><span style={{ width: '60%' }} /></div>
+          <div className="meter"><span style={{ width: '78%' }} /></div>
         </article>
         <div className="home-pair">
           <article className="card goal-tile">
@@ -88,15 +127,20 @@ export function BoardHome() {
           <a className="accent" href="/agenda" onClick={go('/agenda')}>{t('b.seeAgenda')}<ArrowRight size={14} /></a>
         </div>
         {[
-          ['10:00', 'b.ev1t', 'b.ev1d', 'b.officiel', 'orange'],
-          ['13:00', 'b.ev2t', 'b.ev2d', 'b.etabli', 'ink'],
-          ['16:30', 'b.ev3t', 'b.ev3d', 'b.overlap', 'orange'],
-        ].map(([time, title, detail, badge, tone]) => (
-          <article key={time} className="agenda-row">
+          ['10:00', 'b.ev1t', 'b.ev1d', 'b.officiel', 'orange', 'ev-first chip-under'],
+          ['13:00', 'b.ev2t', 'b.ev2d', 'b.etabli', 'ink', 'chip-under'],
+          ['16:30', 'b.ev3t', 'b.ev3d', 'b.overlap', 'orange', 'chip-under'],
+        ].map(([time, title, detail, badge, tone, extra]) => (
+          <article key={time} className={`agenda-row${extra ? ` ${extra}` : ''}`}>
             <i className={`vbar ${tone}`} />
             <time>{time}</time>
-            <div><strong>{t(title)}</strong><p className="quiet">{t(detail)}</p></div>
-            <span className={`chip${badge === 'b.overlap' ? ' warm' : ''}`}>{t(badge)}</span>
+            <div>
+              <strong>{t(title)}</strong>
+              {extra.includes('chip-under') ? (
+                <div className="agenda-meta"><p className="quiet">{t(detail)}</p><span className={`chip${badge === 'b.overlap' ? ' warm' : ''}`}>{t(badge)}</span></div>
+              ) : <p className="quiet">{t(detail)}</p>}
+            </div>
+            {extra.includes('chip-under') ? null : <span className={`chip${badge === 'b.overlap' ? ' warm' : ''}`}>{t(badge)}</span>}
           </article>
         ))}
         <article className="card errors-row">
@@ -110,7 +154,7 @@ export function BoardHome() {
           sub={t('b.deskDate')}
           right={(
             <>
-              <img className="avatar-img" src="/photos/avatar-01.webp" alt="" />
+              <span className="desk-mascot"><Mascot state="idle" size={34} /></span>
               <input className="search" defaultValue="" placeholder={t('b.search')} />
               <a className="button" href="/announce" onClick={go('/announce')}>{t('b.newSession')}</a>
             </>
@@ -118,7 +162,7 @@ export function BoardHome() {
         />
         <div className="bento3">
           <article className="jhero">
-            <span className="chip">{t('b.sessionChip')}</span>
+            <span className="jhero-kicker">{t('b.sessionChip')}</span>
             <div className="jrow">
               <strong className="jnum">{t('b.jminus')}</strong>
               <div><p>{t('b.examStart')}</p><small>{t('b.masteryGoal')}</small></div>
@@ -192,7 +236,7 @@ export function BoardHub() {
   const { t } = useI18n()
   if (resolvedTheme() === 'dark') {
     return (
-      <section className="board">
+      <section className="board hub-board">
         <article className="card dark-card hot">
           <h2>{t('revise.dueCount', { n: '24' })}</h2>
           <p className="quiet">{t('d.hubSplit')}</p>
@@ -204,6 +248,10 @@ export function BoardHub() {
           <a className="card hub-card" href="/revise/cards" onClick={go('/revise/cards')}><span className="chip">{t('revise.cardsChip')}</span><strong>{t('revise.cardsTitle')}</strong></a>
           <a className="card hub-card" href="/revise/errors" onClick={go('/revise/errors')}><span className="chip">{t('revise.errorsChip')}</span><strong>{t('revise.errorsTitle')}</strong></a>
         </div>
+        <h2>{t('revise.subjectsTitle')}</h2>
+        <Bar label={t('revise.sub1')} pct={85} tone="hi" />
+        <Bar label={t('revise.sub2')} pct={64} tone="ink" />
+        <Bar label={t('revise.sub3')} pct={72} tone="grey" />
       </section>
     )
   }
@@ -220,7 +268,7 @@ export function BoardHub() {
     ['/revise/errors', 'revise.errorsChip', 'revise.errorsTitle', 'b.errorsDeskLead', false],
   ]
   return (
-    <section className="board">
+    <section className="board hub-board">
       <div className="mobile-only">
         <article className="jhero hub-hero">
           <div>
@@ -239,12 +287,12 @@ export function BoardHub() {
           ))}
         </div>
         <h2>{t('revise.subjectsTitle')}</h2>
-        <Bar label={t('revise.sub1')} pct={85} tone="hi" />
-        <Bar label={t('revise.sub2')} pct={64} tone="ink" />
-        <Bar label={t('revise.sub3')} pct={72} tone="grey" />
+        <article className="card"><Bar label={t('revise.sub1')} pct={85} tone="hi" /></article>
+        <article className="card"><Bar label={t('revise.sub2')} pct={64} tone="ink" /></article>
+        <article className="card"><Bar label={t('revise.sub3')} pct={72} tone="grey" /></article>
       </div>
       <div className="desktop-only">
-        <DeskHead title={t('nav.revise')} sub={t('b.hubDeskSub')} right={<><span className="quiet">{t('b.help')}</span><a className="button" href="/revise/practice" onClick={go('/revise/practice')}>{t('b.revise24')}</a></>} />
+        <DeskHead title={t('nav.revise')} sub={t('b.hubDeskSub')} right={<><span className="quiet help-chip"><CircleHelp size={14} /> {t('b.help')}</span><a className="button" href="/revise/practice" onClick={go('/revise/practice')}>{t('b.revise24')}</a></>} />
         <div className="hub-top">
           <article className="jhero hub-hero">
             <div>
@@ -253,7 +301,7 @@ export function BoardHub() {
               <p>{t('b.dueSplitDeskHub')}</p>
               <a className="button" href="/revise/practice" onClick={go('/revise/practice')}>{t('b.startReviews')}<ArrowRight size={16} /></a>
             </div>
-            <Mascot size={84} />
+            <Mascot size={64} />
           </article>
           <article className="card streak-card">
             <h2>{t('b.streakCard')}</h2>
@@ -308,23 +356,57 @@ export function BoardCards() {
         <button type="button" className="button ghost block">{t('b.addComment')}</button>
       </div>
       <div className="desktop-only">
-        <DeskHead title={t('b.cardsDeskTitle')} sub={t('b.cardsDeskSub')} right={<><span className="quiet">{t('b.report')}</span><span className="quiet">{t('b.help')}</span><a className="button ghost" href="/revise" onClick={go('/revise')}><ArrowLeft size={16} />{t('b.quit')}</a></>} />
+        <DeskHead title={t('b.cardsDeskTitle')} sub={t('b.cardsDeskSub')} right={<div className="stack-actions"><span className="quiet">{t('b.report')}</span><div className="stack-row"><span className="quiet help-chip"><CircleHelp size={14} /> {t('b.help')}</span><a className="button ghost" href="/revise" onClick={go('/revise')}><ArrowLeft size={16} />{t('b.quit')}</a></div></div>} />
         <div className="meter"><span style={{ width: '30%' }} /></div>
-        <article className="card flash center-card">
+        <article className="card flash flash-desk">
           <span className="chip warm">{t('b.snmpChip')}</span>
           <h2>{t('b.flashQ')}</h2>
           <span className="chip ok"><Check size={14} /> {t('b.revealed')}</span>
           <p>{t('b.flashADesk')}</p>
-          <div className="note"><strong>{t('b.analogyDesk')}</strong><p>{t('b.trapDesk')}</p><p>{t('b.informDesk')}</p></div>
+          <div className="note"><strong>{t('b.analogyDesk')}</strong><p>{t('b.trapDesk')} {t('b.informDesk')}</p></div>
         </article>
-        <div className="conf-row">
+        <div className="conf-row flash-desk">
           <button type="button" className="conf bad"><X size={14} />{t('b.weakDesk')}</button>
           <button type="button" className="conf mid">{t('b.midDesk')}</button>
           <button type="button" className="conf good"><Check size={14} />{t('b.strongDesk')}</button>
         </div>
-        <input className="search block" placeholder={t('b.commentDesk')} />
+        <input className="search block flash-desk" placeholder={t('b.commentDesk')} />
       </div>
     </section>
+  )
+}
+
+function ReportSheet({ t }) {
+  const [open, setOpen] = useState(() => new URLSearchParams(window.location.search).get('signaler') === '1')
+  if (!open) return null
+  const desk = typeof window !== 'undefined' && window.matchMedia('(min-width: 960px)').matches
+  return createPortal(
+    <div className="report-scrim">
+      <div className="report-sheet">
+        <i className="report-handle" />
+        <h2>{t('b.reportTitle')}</h2>
+        <p className="quiet">{desk ? t('b.reportLeadDesk') : t('b.reportLead')}</p>
+        <p className="chip warm">{desk ? t('b.reportJoinedDesk') : t('b.reportJoined')}</p>
+        <button type="button" className="choice-card picked"><i className="radio on" /> {t('b.reportWrong')}</button>
+        <button type="button" className="choice-card"><i className="radio" /> {t('b.reportUnclear')}</button>
+        <button type="button" className="choice-card"><i className="radio" /> {t('b.reportOther')}</button>
+        <label>{t('b.reportNote')}</label>
+        <textarea defaultValue={desk ? t('b.reportSampleDesk') : t('b.reportSample')} />
+        <p className="quiet">{desk ? t('b.reportLaterDesk') : t('b.reportLater')}</p>
+        {desk ? (
+          <div className="report-actions">
+            <button type="button" className="button ghost" onClick={() => setOpen(false)}>{t('r.cancel')}</button>
+            <button type="button" className="button">{t('b.reportSend')}</button>
+          </div>
+        ) : (
+          <>
+            <button type="button" className="button block">{t('b.reportSend')}</button>
+            <button type="button" className="button ghost block" onClick={() => setOpen(false)}>{t('r.cancel')}</button>
+          </>
+        )}
+      </div>
+    </div>,
+    document.body,
   )
 }
 
@@ -339,6 +421,7 @@ export function BoardQcm() {
         <button type="button" className="choice-card">{t('d.c')}</button>
         <button type="button" className="choice-card">{t('d.d')}</button>
         <button type="button" className="button block">{t('d.validate')}</button>
+        <ReportSheet t={t} />
       </section>
     )
   }
@@ -349,13 +432,13 @@ export function BoardQcm() {
     ['b.optD', ''],
   ]
   return (
-    <section className="board session-board">
+    <section className="board session-board qcm-board">
       <div className="mobile-only">
         <div className="meter"><span style={{ width: '20%' }} /></div>
-        <p className="report-line">{t('b.report')}</p>
+        {new URLSearchParams(window.location.search).get('signaler') === '1' ? null : <p className="report-line">{t('b.report')}</p>}
         <article className="card">
           <span className="chip">{t('b.delayed')}</span>
-          <h2>{t('b.qcmQ')}</h2>
+          <h2>{new URLSearchParams(window.location.search).get('signaler') === '1' ? t('b.qcmBehind') : t('b.qcmQ')}</h2>
           {opts.map(([key, tone]) => (
             <div key={key} className={`choice-card ${tone}`}>
               <span>{t(key)}</span>
@@ -366,12 +449,13 @@ export function BoardQcm() {
           <p className="reveal-box">{t('b.revealBox')}</p>
         </article>
         <label>{t('b.commentLabel')}</label>
-        <textarea placeholder={t('b.commentPh')} />
+        <input placeholder={t('b.commentPh')} />
         <button type="button" className="button block">{t('b.nextQ')}<ArrowRight size={16} /></button>
-        <p className="center quiet">{t('b.shuffle')}</p>
+        <p className="center quiet shuffle-line">{t('b.shuffle')}</p>
+        <ReportSheet t={t} />
       </div>
       <div className="desktop-only">
-        <DeskHead title={t('b.qcmDeskTitle')} sub={t('b.qcmDeskSub')} right={<><span>{t('b.help')}</span><span>{t('b.report')}</span><span className="chip warm">{t('b.timer')}</span></>} />
+        <DeskHead title={t('b.qcmDeskTitle')} sub={t('b.qcmDeskSub')} right={<><span className="help-chip"><CircleHelp size={14} /> {t('b.help')}</span><span>{t('b.report')}</span><span className="chip warm">{t('b.timer')}</span></>} />
         <div className="meter"><span style={{ width: '20%' }} /></div>
         <div className="qcm-split">
           <article className="card">
@@ -394,14 +478,15 @@ export function BoardQcm() {
               <button type="button" className="button dark block">{t('b.saveNote')}</button>
             </article>
             <article className="card">
-              <h2>{t('b.quickNav')}</h2>
+              <h2 className="nav-title">{t('b.quickNav')}</h2>
               <div className="q-grid">
                 {Array.from({ length: 15 }, (_, i) => <span key={i} className={`q-dot${i < 3 ? ' done' : ''}${i === 3 ? ' now' : ''}`}>{i + 1}</span>)}
               </div>
-              <p className="quiet">{t('b.keys')}</p>
+              <p className="quiet keys-line">{t('b.keys')}</p>
             </article>
           </div>
         </div>
+        <ReportSheet t={t} />
       </div>
     </section>
   )
@@ -412,8 +497,8 @@ export function BoardExam() {
   return (
     <section className="board session-board">
       <div className="mobile-only">
-        <article className="card"><strong>{t('b.examPaper')}</strong><p className="quiet">{t('b.examBareme')}</p></article>
-        <div className="ring xl" style={{ '--p': 75 }}><span>25:00<small>{t('b.timeLeft')}</small></span></div>
+        <article className="card"><strong>{t('b.examPaper')}</strong><p className="quiet exam-bareme">{t('b.examBareme')}</p></article>
+        <div className="ring-block"><div className="ring xl thin" style={{ '--p': 75 }}><span>25:00</span></div><small>{t('b.timeLeft')}</small></div>
         <div className="stat3">
           <article className="card"><strong>14 / 20</strong><span>{t('b.answered')}</span></article>
           <article className="card"><strong className="accent">4</strong><span>{t('b.skipped')}</span></article>
@@ -425,7 +510,7 @@ export function BoardExam() {
       <div className="desktop-only">
         <DeskHead title={t('b.examDeskTitle')} sub={t('b.examDeskSub')} right={<button type="button" className="button dark">{t('b.endExam')}</button>} />
         <article className="card center-card exam-card">
-          <div className="ring xl" style={{ '--p': 75 }}><span>25:00<small>{t('b.timeLeft')}</small></span></div>
+          <div className="ring-block"><div className="ring xl thin" style={{ '--p': 75 }}><span>25:00<small>{t('b.timeLeft')}</small></span></div></div>
           <div className="stat3">
             <article className="card"><strong>14 / 20</strong><span>{t('b.answeredLong')}</span></article>
             <article className="card"><strong className="accent">4</strong><span>{t('b.skippedLong')}</span></article>
@@ -445,7 +530,7 @@ export function BoardResults() {
   const { t } = useI18n()
   const rows = [['b.c1', '5/5', 100, 'hi'], ['b.c2', '4/5', 80, 'ink'], ['b.c3', '3/5', 60, 'grey'], ['b.c4', '5/5', 100, 'hi']]
   return (
-    <section className="board session-board">
+    <section className="board session-board result-board">
       <div className="mobile-only">
         <article className="card result-card">
           <div className="ring" style={{ '--p': 85 }}><span>17/20<small>85%</small></span></div>
@@ -454,9 +539,9 @@ export function BoardResults() {
             <p>{t('b.duration')}</p>
             <p className="accent">{t('b.errorsAdded')}</p>
           </div>
-          <Mascot size={56} />
+          <Mascot size={78} />
         </article>
-        <h2>{t('b.byChapter')}</h2>
+        <h2>{t('b.byChapterMobile')}</h2>
         {rows.map(([k, score, pct, tone]) => (
           <article key={k} className="card subj"><div className="bar"><span>{t(k)}</span><strong>{score}</strong></div><div className={`meter${tone === 'ink' ? ' ink' : ''}${tone === 'grey' ? ' grey' : ''}`}><span style={{ width: `${pct}%` }} /></div></article>
         ))}
@@ -468,11 +553,15 @@ export function BoardResults() {
         <div className="bento2">
           <article className="card">
             <span className="chip ok"><Check size={14} /> {t('b.validated')}</span>
-            <div className="ring" style={{ '--p': 85 }}><span>17/20<small>85%</small></span></div>
-            <strong>{t('b.solidName')}</strong>
-            <p>{t('b.duration')}</p>
-            <p>{t('b.baremeApplied')}</p>
-            <img className="result-photo" src="/photos/paper-copy.webp" alt="" />
+            <div className="result-hero">
+              <div className="ring" style={{ '--p': 85 }}><span>17/20<small>85%</small></span></div>
+              <div className="result-copy">
+                <strong>{t('b.solidName')}</strong>
+                <p>{t('b.duration')}</p>
+                <p>{t('b.baremeApplied')}</p>
+                <img className="result-photo" src="/photos/afrique/etudiant-etude_01.webp" alt="" />
+              </div>
+            </div>
           </article>
           <article className="card">
             <h2>{t('b.scoreChapter')}</h2>
@@ -498,16 +587,16 @@ export function BoardMastery() {
   const { t } = useI18n()
   const days = ['L', 'M', 'M', 'J', 'V', 'S', 'D']
   return (
-    <section className="board">
+    <section className="board mastery-board">
       <div className="mobile-only">
         <article className="card due-tile">
           <strong>{t('b.streak12')}</strong>
-          <p className="accent">{t('b.record')}</p>
-          <div className="day-dots">{days.map((d, i) => <span key={d + i} className={i < 5 ? 'on' : ''}>{d}</span>)}</div>
+          <p className="accent record-line">{t('b.record')}</p>
+          <div className="day-dots days">{days.map((d, i) => <span key={d + i} className={i < 5 ? 'on' : ''}>{d}</span>)}</div>
         </article>
         <article className="card">
           <div className="bar"><span>{t('b.weekTime')}</span><strong className="accent">{t('b.weekHours')}</strong></div>
-          <div className="bars7">{[40, 55, 48, 90, 62, 30, 22].map((h, i) => <i key={i} className={i === 3 ? 'on' : ''} style={{ height: `${h}%` }} />)}</div>
+          <div className="bars7">{[48, 72, 42, 92, 58, 34, 22].map((h, i) => <i key={i} className={i === 3 ? 'on' : ''} style={{ height: `${h}%` }} />)}</div>
           <div className="bars7 labels">{days.map((d, i) => <span key={d + i}>{d}</span>)}</div>
         </article>
         <h2>{t('b.level')}</h2>
@@ -518,16 +607,17 @@ export function BoardMastery() {
         <Bar label={t('b.lv5')} pct={58} tone="grey" />
       </div>
       <div className="desktop-only">
-        <DeskHead title={t('b.masteryDeskTitle')} sub={t('b.masteryDeskSub')} right={<span>{t('b.help')}</span>} />
+        <DeskHead title={t('b.masteryDeskTitle')} sub={t('b.masteryDeskSub')} right={<span className="help-chip"><CircleHelp size={14} /> {t('b.help')}</span>} />
         <div className="bento2">
           <article className="card due-tile">
             <strong>{t('b.streak12')}</strong>
             <p className="accent">{t('b.recordDesk')}</p>
-            <div className="day-dots">{['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'].map((d, i) => <span key={d} className={i < 5 ? 'on' : ''}>{d}</span>)}</div>
+            <div className="day-dots days">{['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'].map((d, i) => <span key={d} className={i < 5 ? 'on' : ''}>{d}</span>)}</div>
           </article>
           <article className="card">
             <div className="bar"><span>{t('b.minutesWeek')}</span><strong className="accent">{t('b.weekHours')}</strong></div>
-            <div className="bars7">{[40, 55, 48, 90, 62, 30, 22].map((h, i) => <i key={i} className={i === 3 ? 'on' : ''} style={{ height: `${h}%` }} />)}</div>
+            <div className="bars7">{[34, 72, 30, 92, 52, 28, 16].map((h, i) => <i key={i} className={i === 3 ? 'on' : ''} style={{ height: `${h}%` }} />)}</div>
+            <div className="bars7 labels">{['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'].map((d) => <span key={d}>{d}</span>)}</div>
           </article>
         </div>
         <article className="card">
@@ -553,14 +643,14 @@ export function BoardLibrary() {
   ]
   return (
     <section className="board">
-      <div className="mobile-only">
+      <div className="mobile-only lib-mobile">
         <div className="search-wrap"><input defaultValue={t('b.libQuery')} /><X size={16} /></div>
         <div className="theme-row"><span className="chip dark-chip">{t('b.all12')}</span><span className="chip warm">{t('b.chipAdmin')}</span><span className="chip">{t('b.chipPapers')}</span></div>
         {cards.map(([badge, title, mobile]) => (
           <article key={title} className="card"><span className="chip">{t(badge)}</span><strong>{t(title)}</strong><p className="quiet">{t(mobile)}</p></article>
         ))}
       </div>
-      <div className="desktop-only">
+      <div className="desktop-only lib-desk">
         <DeskHead title={t('b.libDeskTitle')} sub={t('b.libDeskSub')} />
         <div className="lib-row">
           <div className="search-wrap"><input defaultValue={t('b.libQuery')} /><X size={16} /></div>
@@ -572,7 +662,7 @@ export function BoardLibrary() {
           ))}
         </div>
         <article className="card lib-banner">
-          <img src="/photos/library-hero.webp" alt="" />
+          <img src="/photos/afrique/bibliotheque_01.webp" alt="" />
           <div><h2>{t('b.libBanner')}</h2><p>{t('b.libBannerBody')}</p><button type="button" className="button">{t('b.downloadQ')}</button></div>
         </article>
       </div>
@@ -588,7 +678,7 @@ export function BoardErrors() {
     ['b.gramChip', 'b.in4h', 'b.e3', 'b.e3', 'FIRST(a) ∩ FIRST(b) = ∅ seul', 'Si ε ∈ FIRST(a), vérifier FIRST(b) ∩ FOLLOW(A) = ∅'],
   ]
   return (
-    <section className="board">
+    <section className="board errors-board">
       <div className="mobile-only">
         <div className="theme-row"><span className="chip dark-chip">{t('b.all6')}</span><span className="chip warm">{t('b.admin3')}</span><span className="chip">{t('b.gram3')}</span></div>
         {rows.map(([chip, when, title, , ans, corr]) => (
@@ -602,14 +692,14 @@ export function BoardErrors() {
         <button type="button" className="button block">{t('b.review6')}<ArrowRight size={16} /></button>
       </div>
       <div className="desktop-only">
-        <DeskHead title={t('b.errDeskTitle')} sub={t('b.errDeskSub')} right={<><span>{t('b.help')}</span><button type="button" className="button">{t('b.review6short')}<ArrowRight size={16} /></button></>} />
+        <DeskHead title={t('b.errDeskTitle')} sub={t('b.errDeskSub')} right={<><span className="help-chip"><CircleHelp size={14} /> {t('b.help')}</span><button type="button" className="button">{t('b.review6short')}<ArrowRight size={16} /></button></>} />
         {rows.map(([chip, when, , title, ans, corr]) => (
           <article key={title} className="card">
             <div className="bar"><span><span className="chip">{t(chip)}</span> <span className="chip warm">{t(when)}</span></span><button type="button" className="button ghost">{t('b.markKnown')}</button></div>
             <strong>{t(title)}</strong>
             <div className="err-pair">
               <p className="bad-row"><X size={14} /> {t('b.myAnswer')} <MathText text={ans} /></p>
-              <p className="ok-row"><Check size={14} /> {t('b.correction')} <MathText text={corr} /></p>
+              <p className="ok-row"><Check size={14} /> {t('b.correction')} <MathText text={corr.replace('\n', ' ')} /></p>
             </div>
           </article>
         ))}

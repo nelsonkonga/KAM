@@ -46,28 +46,25 @@ export function Mascot({ state = 'idle', size = 72, title }) {
   return (
     <span className={`mascot ${pose}${reduced ? ' still' : ''}`} style={{ width: size, height: size }} aria-hidden={title ? undefined : true} role={title ? 'img' : undefined} aria-label={title}>
       <svg viewBox="0 0 120 128" focusable="false">
-        <ellipse cx="60" cy="120" rx="24" ry="5" fill="#C8C2B8" opacity="0.55" />
+        <ellipse cx="60" cy="122" rx="26" ry="5" fill="#d5cfc6" />
         <g className="body">
-          <rect x="28" y="30" width="64" height="72" rx="26" fill="#FFFcf7" stroke="#1C1B19" strokeWidth="4" />
-          <ellipse cx="78" cy="86" rx="7" ry="5" fill="#fff" opacity="0.9" />
-          <path className="crest" d="M54 28c1-10 6-16 8-16 1 6 6 10 10 12-6 2-8 6-9 8-3-3-6-4-9-4z" fill="#D9622B" />
+          <circle cx="60" cy="70" r="40" fill="#FFFcf7" stroke="#1C1B19" strokeWidth="5" />
+          <ellipse className="crest" cx="60" cy="26" rx="8" ry="9" fill="#D9622B" />
           <g className="eye">
-            <circle cx="48" cy="62" r="3.2" fill="#1C1B19" />
-            <circle cx="49.2" cy="60.8" r="1" fill="#fff" />
-            <rect className="lid" x="43.5" y="57.5" width="9" height="9" rx="4.5" fill="#FFFcf7" />
+            <circle cx="44" cy="62" r="5.4" fill="#1C1B19" />
+            <rect className="lid" x="37" y="55" width="14" height="14" rx="7" fill="#FFFcf7" />
           </g>
           <g className="eye">
-            <circle cx="72" cy="62" r="3.2" fill="#1C1B19" />
-            <circle cx="73.2" cy="60.8" r="1" fill="#fff" />
-            <rect className="lid" x="67.5" y="57.5" width="9" height="9" rx="4.5" fill="#FFFcf7" />
+            <circle cx="76" cy="62" r="5.4" fill="#1C1B19" />
+            <rect className="lid" x="69" y="55" width="14" height="14" rx="7" fill="#FFFcf7" />
           </g>
-          <g className="glasses" fill="none" stroke="#1C1B19" strokeWidth="3.2">
-            <circle cx="48" cy="62" r="11" />
-            <circle cx="72" cy="62" r="11" />
-            <path d="M59 62h2" />
+          <g className="glasses" fill="none" stroke="#1C1B19" strokeWidth="5.2">
+            <circle cx="44" cy="62" r="17.5" />
+            <circle cx="76" cy="62" r="17.5" />
+            <path d="M61.5 62h-3" />
           </g>
-          <path className="beak" d="M60 70 l5 4 h-10 z" fill="#D9622B" />
-          <path d="M48 102 v10 M43 112 h10 M72 102 v10 M67 112 h10" stroke="#D9622B" strokeWidth="3.6" strokeLinecap="round" fill="none" />
+          <ellipse className="beak" cx="60" cy="74" rx="5.2" ry="4.2" fill="#D9622B" />
+          <path d="M48 108 v10 M42 118 h12 M72 108 v10 M66 118 h12" stroke="#D9622B" strokeWidth="5.5" strokeLinecap="round" fill="none" />
         </g>
       </svg>
     </span>
