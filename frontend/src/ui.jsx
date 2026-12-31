@@ -54,9 +54,10 @@ export function Skeleton({ lines = 3 }) {
 export function Photo({ name = 'landingHero', photo: given, className = '', eager = false }) {
   const { t } = useI18n()
   const photo = given || PHOTOS[name] || PHOTOS.landingHero
+  const [ready, setReady] = useState(false)
   return (
-    <figure className={`photo ${className}`.trim()}>
-      <img src={photo.src} srcSet={photo.srcSet} sizes={photo.sizes} alt={t(photo.alt)} width="1400" height="933" loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : 'auto'} decoding="async" />
+    <figure className={`photo ${className}${ready ? ' is-ready' : ''}`.trim()}>
+      <img src={photo.src} srcSet={photo.srcSet} sizes={photo.sizes} alt={t(photo.alt)} width="1400" height="933" loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : 'auto'} decoding="async" onLoad={() => setReady(true)} />
     </figure>
   )
 }

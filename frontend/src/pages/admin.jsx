@@ -161,7 +161,7 @@ export function Admin({ zone }) {
 
   return (
     <section className="rise admin-page">
-      <h1>{t('admin.title')}</h1>
+      <h1 className="admin-title">{t('admin.title')}</h1>
       <Notice error={error} zone={zone} />
       <Ok text={message} />
       {params ? (

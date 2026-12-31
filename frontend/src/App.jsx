@@ -95,8 +95,8 @@ export function App() {
         try { localStorage.setItem('kam-sync-at', String(now)) } catch { /* ignore */ }
       })
       .catch((error) => { if (live && error.code === 'ACCESS_EXPIRED') setExpired(true) })
-    api('/api/inbox/unread-count')
-      .then((row) => { if (live) setUnread(row.count || 0) })
+    api('/api/inbox')
+      .then((rows) => { if (live) setUnread((rows || []).filter((row) => !row.read && row.type !== 'email_failed').length) })
       .catch(() => {})
     return () => { live = false }
   }, [user, path])
@@ -158,7 +158,7 @@ export function App() {
   ]
 
   const dark = resolvedTheme() === 'dark'
-  const session = (parts[0] === 'revise' && ['practice', 'exam', 'cards', 'results'].includes(parts[1])) || parts[0] === 'announce' || parts[0] === 'install' || parts[0] === 'reminders' || parts[0] === 'start'
+  const session = (parts[0] === 'revise' && ['practice', 'exam', 'cards', 'results'].includes(parts[1])) || ['announce', 'install', 'reminders', 'start', 'admin', 'votes', 'feedback'].includes(parts[0])
   const bare = parts[0] === 'hors-ligne'
   const logoOnly = ['install', 'reminders'].includes(parts[0])
   const homeChrome = (!parts[0] || parts[0] === 'home') && !dark
@@ -186,8 +186,7 @@ export function App() {
             <>
               {dark ? null : <span className="header-mascot desktop-only"><Mascot state="idle" size={32} /></span>}
               <a className="avatar" href="/settings" data-tour="profile" onClick={go('/settings')} aria-label={t('nav.settings')}>
-                <img src="/photos/afrique/developpeurs_04.webp" alt="" />
-                <span className="sr-only">{initials(user.fullName)}</span>
+                <span aria-hidden="true">{initials(user.fullName)}</span>
               </a>
             </>
           ) : null}
@@ -342,7 +341,7 @@ function renderPage({ parts, user, zone, expired, setUser, setUnread, klass }) {
   if (head === 'changes' && id) return <ChangeDetail id={id} user={user} zone={zone} />
   if (head === 'votes' && id) return <VoteDetail id={id} zone={zone} />
   if (head === 'votes') return <Votes user={user} zone={zone} />
-  if (head === 'inbox') return <Inbox zone={zone} onRead={() => api('/api/inbox/unread-count').then((row) => setUnread(row.count || 0)).catch(() => {})} />
+  if (head === 'inbox') return <Inbox zone={zone} onRead={() => api('/api/inbox').then((rows) => setUnread((rows || []).filter((row) => !row.read && row.type !== 'email_failed').length)).catch(() => {})} />
   if (head === 'registry' && id) return <RegistryEntry id={id} user={user} zone={zone} />
   if (head === 'registry') return <Registry zone={zone} />
   if (head === 'admin' && id === 'feedback') return user.admin ? <AdminFeedback /> : <Denied />
@@ -489,7 +488,7 @@ function pageAction(parts, t, unread, user) {
   if (head === 'groups') return <a className="button" href="/groups" onClick={go('/groups')}>{t('groups.invite')}</a>
   if (head === 'admin' && parts[1] === 'settings') return <span className="chip dark-chip">{t('admin.adminChip')}</span>
   if (head === 'admin' && (parts[1] === 'places' || parts[1] === 'import')) return <span className="chip help-chip"><CircleHelp size={14} /> {t('admin.help')}</span>
-  if (head === 'admin' && !parts[1]) return <a className="button" href="/announce" onClick={go('/announce')}>{t('admin.publishAlert')}</a>
+  if (head === 'admin' && !parts[1]) return <a className="button admin-publish" href="/announce" onClick={go('/announce')}>{t('admin.publishShort')}</a>
   if (head === 'votes' && parts[1]) return <span className="chip">{t('r.settled')}</span>
   return null
 }

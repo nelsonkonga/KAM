@@ -111,7 +111,7 @@ export function Login({ onUser }) {
 
   return (
     <section className="narrow rise">
-      <Photo name="landingStudy" />
+      <Photo name="landingStudy" eager />
       <h1>{t('auth.loginTitle')}</h1>
       <ChannelBanner data={channels} />
       <form onSubmit={submit} noValidate>

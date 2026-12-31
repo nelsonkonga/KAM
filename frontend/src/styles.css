@@ -140,6 +140,7 @@ small { font-size: 0.84em; }
   border-radius: 50%; overflow: hidden; border: 2px solid var(--paper-2);
   background: var(--accent-soft); color: var(--accent); font-weight: 800; text-decoration: none;
 }
+.avatar { background: var(--accent); color: var(--accent-ink); }
 .avatar img { width: 100%; height: 100%; object-fit: cover; object-position: 22% 16%; }
 
 .primary-nav { display: none; }
@@ -352,8 +353,12 @@ textarea { min-height: 7rem; resize: vertical; }
 .panel, .card { padding: 1rem; box-shadow: var(--shadow-soft); }
 .section-head { display: flex; justify-content: space-between; align-items: center; gap: 0.8rem; margin-bottom: 0.8rem; }
 .section-head h2 { margin: 0; }
-.photo { overflow: hidden; margin: 0 0 1rem; }
-.photo img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.photo { overflow: hidden; margin: 0 0 1rem; background: #FBEDE5; }
+.photo img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; opacity: 0; transition: opacity 280ms var(--ease); }
+.photo.is-ready img { opacity: 1; }
+[data-theme="dark"] .photo { background: var(--paper-2); }
+.agenda-photo { background: #FBEDE5; }
+[data-theme="dark"] .agenda-photo { background: var(--paper-2); }
 .skeleton { display: grid; gap: 0.7rem; }
 .bone { display: block; height: 0.9rem; border-radius: 999px; background: linear-gradient(90deg, var(--paper-3), var(--line), var(--paper-3)); background-size: 200% 100%; animation: shimmer 1.2s linear infinite; }
 @keyframes shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
@@ -1956,7 +1961,6 @@ label.file-button.button { display: inline-flex; width: fit-content; cursor: poi
 .agenda-side p { text-align: center; width: 100%; }
 .admin-page, .admin-page .row-line, .admin-page .inline { min-width: 0; max-width: 100%; }
 .admin-page .row-line { flex-wrap: wrap; }
-.shell, .app-main { overflow-x: hidden; }
 @media (max-width: 959px) {
   .top .word-stack span { white-space: normal; max-width: 11rem; line-height: 1.15; }
 }
@@ -1968,7 +1972,17 @@ label.file-button.button { display: inline-flex; width: fit-content; cursor: poi
 [data-theme="dark"] .revise-banner-shade { background: linear-gradient(180deg, transparent, rgba(28, 27, 25, 0.42)); }
 .nav-foot .shortcut { justify-self: start; }
 .agenda-side { justify-items: center; text-align: center; }
-.agenda-list > .quiet { text-align: center; width: 100%; }
+.agenda-list > .quiet { text-align: center; width: 100%; margin: 2.4rem 0; }
+.inbox-list { list-style: none; padding: 0; display: grid; gap: 0.7rem; }
+.inbox-list li { display: grid; gap: 0.55rem; padding: 0.9rem 1rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--paper-2); }
+.inbox-list li.unread { border-color: var(--accent); }
+.inbox-list p { margin: 0.25rem 0 0; }
+@media (max-width: 959px) {
+  .admin-title { display: none; }
+  .admin-publish { white-space: nowrap; }
+}
+.shell { overflow: visible; }
+.app-main { overflow-x: clip; }
 .errors-page .empty { min-height: 0; padding: 1rem; }
 .errors-page h1 { margin: 0 0 0.6rem; color: var(--ink); }
 .top .actions { min-width: 0; }

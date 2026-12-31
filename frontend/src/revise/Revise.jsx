@@ -87,6 +87,7 @@ export function Revise({ user, archived }) {
         setPack(hydrated)
         setPackLoading(false)
         await flushSync(row.id)
+        window.dispatchEvent(new Event('kam-revise-sync'))
         if (live) setSyncing(false)
       })
       .catch(async () => {
@@ -179,12 +180,15 @@ function Today({ pack, t }) {
   const [progress, setProgress] = useState({})
   const [showAll, setShowAll] = useState(false)
   useEffect(() => {
-    localEvents(pack.id).then((rows) => {
+    const load = () => localEvents(pack.id).then((rows) => {
       setEvents(rows)
       window.dispatchEvent(new Event('kam-revise-errors'))
     })
+    load()
+    window.addEventListener('kam-revise-sync', load)
     api(`/api/revise/settings?subjectId=${pack.id}`).then(setSettings).catch(() => {})
     api(`/api/revise/progress?subjectId=${pack.id}`).then(setProgress).catch(() => {})
+    return () => window.removeEventListener('kam-revise-sync', load)
   }, [pack.id])
   const items = pack.pack.items || []
   if (!events) return <Skeleton lines={5} />
@@ -206,8 +210,7 @@ function Today({ pack, t }) {
   const countFor = (id) => items.filter((item) => item.theme === id).length
   const barClass = (value) => (value >= 0.7 ? 'hi' : value >= 0.5 ? 'mid' : value >= 0.3 ? 'warn' : 'lo')
   const subjects = [...other, ...exposes].map((theme) => {
-    const ratio = mastery[theme.id] || 0
-    const themeItems = items.filter((item) => item.theme === theme.id)
+    const themeItems = itemsForTheme(items, themes, theme)
     const pct = masteryPercent(themeItems, events)
     return [theme.titre || theme.id, pct, pct >= 70 ? 'hi' : 'ink']
   })
@@ -227,7 +230,7 @@ function Today({ pack, t }) {
           <h2>{t('revise.streakTitle')}</h2>
           <div className="ring" style={{ '--p': classPct }}><span>{classPct}%</span></div>
           <p className="quiet">{t('revise.mastery', { value: String(classPct) })}</p>
-          <p><strong>{t('revise.todayProgress', { n: String(seen), total: String(items.length) })}</strong></p>
+          <p><strong>{seen === 1 ? t('revise.seenOne', { total: String(items.length) }) : t('revise.seen', { n: String(seen), total: String(items.length) })}</strong></p>
         </article>
       </div>
       <div className="hub-grid stagger">
@@ -255,6 +258,11 @@ function Today({ pack, t }) {
       </article>
     </div>
   )
+}
+
+function itemsForTheme(items, themes, theme) {
+  const children = new Set((themes || []).filter((row) => row.parent === theme.id).map((row) => row.id))
+  return (items || []).filter((item) => item.theme === theme.id || item.famille === theme.id || children.has(item.theme))
 }
 
 function seriesLabel(t, n, total) {

@@ -3,20 +3,24 @@ export function isBounce(item) {
   return item.type === 'email_failed' || title.includes('non remis') || title.includes('not delivered')
 }
 
+export function rewriteInboxText(text, t) {
+  const raw = String(text || '')
+  const fr = raw.match(/Vous avez (\d+) cartes? dues? pour (.+?)\.?$/i) || raw.match(/Vous avez (\d+) carte\(s\) due\(s\) pour (.+?)\.?$/i)
+  const en = raw.match(/You have (\d+) due cards? for (.+?)\.?$/i) || raw.match(/You have (\d+) due card\(s\) for (.+?)\.?$/i)
+  const match = fr || en
+  if (!match) return raw
+  const n = Number(match[1])
+  const subject = match[2].replace(/\.$/, '')
+  if (fr) return n === 1 ? t('inbox.dueOne', { subject }) : t('inbox.dueMany', { n: String(n), subject })
+  return n === 1 ? t('inbox.dueOne', { subject }) : t('inbox.dueMany', { n: String(n), subject })
+}
+
 export function collapseInbox(rows, t) {
-  const bounce = []
-  const rest = []
-  for (const row of rows || []) {
-    if (isBounce(row)) bounce.push(row)
-    else rest.push(row)
-  }
-  if (!bounce.length) return rows || []
-  const unreadN = bounce.filter((row) => !row.read).length
-  const newest = bounce[0]
-  return [{
-    ...newest,
-    ids: bounce.map((row) => row.id),
-    read: unreadN === 0,
-    body: bounce.length > 1 ? t('inbox.bounceMany', { n: String(bounce.length) }) : newest.body,
-  }, ...rest]
+  return (rows || [])
+    .filter((row) => !isBounce(row))
+    .map((row) => ({
+      ...row,
+      title: rewriteInboxText(row.title, t),
+      body: rewriteInboxText(row.body, t),
+    }))
 }

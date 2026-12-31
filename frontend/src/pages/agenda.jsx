@@ -60,7 +60,7 @@ export function Agenda({ zone }) {
           ))}
         </div>
         <aside className="agenda-side">
-          <img src="/photos/agenda-next.webp" alt={t('photo.agendaNext')} width="640" height="400" loading="lazy" />
+          <img className="agenda-photo" src="/photos/agenda-next.webp" alt={t('photo.agendaNext')} width="640" height="400" loading="eager" fetchPriority="high" />
           <p>{nextMeeting ? t('agenda.nextReal', { title: nextMeeting.title }) : t('agenda.noNext')}</p>
           {nextMeeting?.location ? <p className="quiet">{nextMeeting.location}</p> : null}
         </aside>

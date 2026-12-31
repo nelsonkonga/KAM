@@ -211,10 +211,12 @@ public class NotificationService implements MeetingNotifications, ClassAlerts, V
                         SELECT id, title, body, notification_type, send_at, read_at
                         FROM notification
                         WHERE student_id = :id AND channel = 'application' AND status = 'sent'
+                          AND (:admin OR notification_type IS DISTINCT FROM 'email_failed')
                         ORDER BY send_at DESC
                         LIMIT 100
                         """)
                 .param("id", actor.id())
+                .param("admin", gate.isAdmin(actor.classId(), actor.id()))
                 .query((rs, n) -> Map.<String, Object>of(
                         "id", rs.getLong("id"),
                         "title", rs.getString("title"),
@@ -240,6 +242,7 @@ public class NotificationService implements MeetingNotifications, ClassAlerts, V
                           AND notification_type IS DISTINCT FROM 'email_failed'
                         """)
                 .param("id", actor.id()).query(Integer.class).single();
+        if (!gate.isAdmin(actor.classId(), actor.id())) return other;
         return bounce + other;
     }
 
