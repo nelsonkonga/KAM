@@ -136,7 +136,7 @@ export function VoteDetail({ id, zone }) {
         setVote(detail)
         setNames(new Map(students.map((student) => [student.id, student.fullName])))
         const options = Array.isArray(detail.options) ? detail.options : []
-        setChoice(options[0] || '')
+        setChoice('')
       })
       .catch((caught) => { if (live) setError(caught) })
     return () => { live = false }

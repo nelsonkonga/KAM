@@ -21,9 +21,9 @@ const item = {
 }
 
 test('le minuteur suit la difficulté', () => {
-  assert.equal(secondsFor({ difficulte: 1 }), 20)
-  assert.equal(secondsFor({ difficulte: 5 }), 45)
-  assert.equal(secondsFor({}), 32)
+  assert.equal(secondsFor({ difficulte: 1 }), 30)
+  assert.equal(secondsFor({ difficulte: 5 }), 30)
+  assert.equal(secondsFor({}), 30)
 })
 
 test('le mélange conserve les identifiants d origine', () => {

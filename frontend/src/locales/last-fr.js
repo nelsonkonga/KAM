@@ -372,7 +372,7 @@ export const lastFr = {
   "land.faq2": "Combien coûte l'application ?",
   "land.faq2d": "0 FCFA pour tous les étudiants de la promo, sans publicité et sans compte bancaire.",
   "land.faq3": "Puis-je réviser des matières sans QCM ?",
-  "land.faq3d": "Oui. Calculs guidés, tables LL(1) ou K-means, copies sur papier avec exercices sur papier avec photo.",
+  "land.faq3d": "Oui. Calculs guidés, tables LL(1) ou K-means, et copies sur papier avec photo.",
   "land.faq4": "Comment signaler une erreur dans un corrigé ?",
   "land.faq4d": "Appuie sur « Signaler » depuis n'importe quelle question. Le délégué corrige et tu reçois un rappel.",
   "land.ctaInstall": "Installer KAM sur ton téléphone",

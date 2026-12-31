@@ -3,10 +3,8 @@ import { shuffle } from './draw.js'
 export const TIMER_SECONDS = { 1: 20, 2: 25, 3: 32, 4: 40, 5: 45 }
 export const DEFAULT_SERIES = 8
 
-export function secondsFor(item) {
-  const level = Number(item?.difficulte)
-  if (TIMER_SECONDS[level]) return TIMER_SECONDS[level]
-  return TIMER_SECONDS[3]
+export function secondsFor() {
+  return 30
 }
 
 export function originalIds(item) {

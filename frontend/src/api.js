@@ -25,7 +25,7 @@ async function ensureCsrf() {
   if (csrfToken) return
   let response
   const controller = new AbortController()
-  const timer = setTimeout(() => controller.abort(), 8000)
+  const timer = setTimeout(() => controller.abort(), 30000)
   try {
     response = await fetch(url('/api/auth/csrf'), { credentials: 'include', signal: controller.signal })
   } catch {
@@ -48,6 +48,16 @@ async function ensureCsrf() {
 }
 
 export async function api(path, options = {}) {
+  try {
+    return await apiOnce(path, options)
+  } catch (error) {
+    if (error.code !== 'NETWORK' || options.retried) throw error
+    await new Promise((resolve) => setTimeout(resolve, 1200))
+    return apiOnce(path, { ...options, retried: true })
+  }
+}
+
+async function apiOnce(path, options = {}) {
   const method = options.method || 'GET'
   if (method !== 'GET' && method !== 'HEAD') await ensureCsrf()
   const headers = { Accept: 'application/json' }
@@ -61,7 +71,8 @@ export async function api(path, options = {}) {
   if (csrfToken && method !== 'GET' && method !== 'HEAD') headers['X-XSRF-TOKEN'] = csrfToken
   let response
   const controller = new AbortController()
-  const timer = setTimeout(() => controller.abort(), options.timeout || 8000)
+  const authCall = path.startsWith('/api/auth/') || path === '/api/me'
+  const timer = setTimeout(() => controller.abort(), options.timeout || (authCall ? 30000 : 15000))
   try {
     response = await fetch(url(path), { method, headers, body, credentials: 'include', signal: controller.signal })
   } catch {

@@ -15,7 +15,7 @@ import { Offline, Onboarding, Settings } from './pages/settings.jsx'
 import { VoteDetail, Votes } from './pages/votes.jsx'
 import { More } from './pages/more.jsx'
 import { Landing } from './pages/landing.jsx'
-import { AdminFeedback } from './pages/feedback.jsx'
+import { AdminFeedback, FeedbackForm, MyFeedback } from './pages/feedback.jsx'
 import { Revise } from './revise/Revise.jsx'
 import { BoardAgenda, BoardAttendance, BoardCalc, BoardFeedback, BoardFormat, BoardInbox, BoardMeeting, BoardMembers, BoardMine, BoardShort, BoardVoteResults, BoardVotes } from './screens/restBoards.jsx'
 import { BoardHistory, BoardInstall, BoardInvite, BoardOffline, BoardOverlap, BoardReminders, BoardSlots, BoardTour, BoardWizard } from './screens/lastBoards.jsx'
@@ -192,17 +192,15 @@ export function App() {
         {links.map(([href, label, Icon, id]) => (
           <a key={href} href={href} data-tour={id} aria-current={current(href, parts) ? 'page' : undefined} onClick={go(href)}>
             <Icon size={18} />
-            <span>{homeChrome && href === '/inbox' ? t('b.navAlerts3') : homeChrome && href === '/groups' ? t('b.navGroupsVotes') : label}</span>
+            <span>{label}</span>
             {href === '/inbox' && unread > 0 ? <span className="count">{badgeCount(unread)}</span> : null}
           </a>
         ))}
-        {homeChrome ? (
-          <a href="/registry" aria-current={parts[0] === 'registry' ? 'page' : undefined} onClick={go('/registry')}>
-            <History size={18} />
-            <span>{t('b.navHistory')}</span>
-          </a>
-        ) : null}
-        {user.admin && homeChrome ? (
+        <a href="/registry" aria-current={parts[0] === 'registry' ? 'page' : undefined} onClick={go('/registry')}>
+          <History size={18} />
+          <span>{t('nav.registry')}</span>
+        </a>
+        {user.admin ? (
           <a href="/admin" data-tour="admin" aria-current={parts[0] === 'admin' ? 'page' : undefined} onClick={go('/admin')}>
             <Shield size={18} />
             <span>{t('nav.admin')}</span>
@@ -323,29 +321,26 @@ function renderPage({ parts, user, zone, expired, setUser, setUnread, klass }) {
   if (head === 'revise') return <Revise user={user} archived={klass?.status === 'archived'} />
   if (head === 'more') return <More user={user} onUser={setUser} />
   if (head === 'start') return <BoardTour />
-  if (head === 'agenda') return <BoardAgenda />
-  if (head === 'attendance') return <BoardAttendance />
-  if (head === 'announce' && id === 'slots') return <BoardSlots />
-  if (head === 'announce' && id === 'overlap') return <BoardOverlap />
-  if (head === 'announce') return <BoardWizard />
+  if (head === 'agenda') return <Agenda zone={zone} />
+  if (head === 'attendance') return <Agenda zone={zone} />
+  if (head === 'announce') return <Announce user={user} zone={zone} />
   if (head === 'offline' || head === 'hors-ligne') return <BoardOffline />
   if (head === 'install') return <BoardInstall />
   if (head === 'reminders') return <BoardReminders />
-  if (head === 'meetings' && id) return <BoardMeeting />
+  if (head === 'meetings' && id) return <MeetingDetail id={id} user={user} zone={zone} />
   if (head === 'groups' && id) return <GroupDetail id={id} user={user} zone={zone} />
-  if (head === 'groups') return <BoardMembers />
+  if (head === 'groups') return <Groups user={user} />
   if (head === 'changes' && id) return <ChangeDetail id={id} user={user} zone={zone} />
-  if (head === 'votes' && id === 'demo') return <BoardVoteResults />
   if (head === 'votes' && id) return <VoteDetail id={id} zone={zone} />
-  if (head === 'votes') return <BoardVotes />
-  if (head === 'inbox') return <BoardInbox />
+  if (head === 'votes') return <Votes user={user} zone={zone} />
+  if (head === 'inbox') return <Inbox zone={zone} onRead={() => api('/api/inbox/unread-count').then((row) => setUnread(row.count || 0)).catch(() => {})} />
   if (head === 'registry' && id) return <RegistryEntry id={id} user={user} zone={zone} />
-  if (head === 'registry') return <BoardHistory />
+  if (head === 'registry') return <Registry zone={zone} />
   if (head === 'admin' && id === 'feedback') return user.admin ? <AdminFeedback /> : <Denied />
-  if (head === 'admin') return user.admin ? <Admin zone={zone} section={id || 'console'} /> : <Denied />
+  if (head === 'admin') return user.admin ? <Admin zone={zone} /> : <Denied />
   if (head === 'settings') return <Settings user={user} onUser={setUser} />
-  if (head === 'feedback' && id === 'mine') return <BoardMine />
-  if (head === 'feedback') return <BoardFeedback />
+  if (head === 'feedback' && id === 'mine') return <MyFeedback user={user} />
+  if (head === 'feedback') return <FeedbackForm user={user} />
   if (head === 'login') return <Home user={user} zone={zone} />
   return <Missing />
 }
@@ -489,8 +484,8 @@ function pageAction(parts, t, unread, user) {
 function current(href, parts) {
   const name = href.slice(1)
   if (name === 'home') return parts.length === 0 || ['home', 'start'].includes(parts[0])
-  if (name === 'groups') return ['groups', 'votes', 'registry', 'more', 'changes', 'admin'].includes(parts[0])
+  if (name === 'groups') return ['groups', 'votes', 'more', 'changes'].includes(parts[0])
   if (name === 'agenda') return ['agenda', 'announce', 'meetings', 'attendance'].includes(parts[0])
-  if (name === 'inbox') return ['inbox', 'hors-ligne', 'offline', 'install', 'reminders', 'feedback'].includes(parts[0])
+  if (name === 'inbox') return ['inbox', 'hors-ligne', 'offline', 'install', 'reminders'].includes(parts[0])
   return parts[0] === name
 }

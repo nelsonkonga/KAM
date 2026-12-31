@@ -82,16 +82,15 @@ export function Revise({ user, archived }) {
   ]
   if (user.admin || subjects?.some((row) => row.manager)) links.push(['/revise/import', t('revise.nav.import')])
 
-  const boarded = ['today', 'cards', 'practice', 'exam', 'results', 'mastery', 'library', 'errors', 'format', 'short', 'calc', 'table', 'paper', 'mixed'].includes(section)
-  if (!boarded && !subjects) return <Skeleton lines={5} />
-  if (!boarded && error) return <Notice error={error} />
+  if (!subjects && section !== 'import') return <Skeleton lines={5} />
+  if (error && section !== 'import') return <Notice error={error} />
 
   const session = ['practice', 'exam', 'short', 'calc', 'table', 'paper', 'mixed'].includes(section)
   return (
     <section className="revise rise">
-      {!boarded && offline ? <p className="quiet" role="status">{t('revise.offline')}</p> : null}
-      {!boarded && archived ? <p className="banner" role="status">{t('revise.readonly')}</p> : null}
-      {boarded || pack || section === 'import' ? renderSection(section, { pack, user, archived, setError, t, subjects }) : <Empty text={t('revise.empty')} />}
+      {offline ? <p className="quiet" role="status">{t('revise.offline')}</p> : null}
+      {archived ? <p className="banner" role="status">{t('revise.readonly')}</p> : null}
+      {pack || section === 'import' ? renderSection(section, { pack, user, archived, setError, t, subjects }) : <Empty text={t('revise.empty')} />}
       {session ? null : null}
     </section>
   )
@@ -117,20 +116,15 @@ async function loadSubjects(user) {
 }
 
 function renderSection(section, props) {
-  if (section === 'today' || !section) return <BoardHub />
-  if (section === 'cards') return <BoardCards />
-  if (section === 'practice') return <BoardQcm />
-  if (section === 'exam') return <BoardExam />
-  if (section === 'results') return <BoardResults />
-  if (section === 'mastery') return <BoardMastery />
-  if (section === 'library') return <BoardLibrary />
-  if (section === 'errors') return <BoardErrors />
-  if (section === 'format') return <BoardFormat />
-  if (section === 'short') return <BoardShort />
-  if (section === 'calc') return <BoardCalc />
-  if (section === 'table') return <BoardTable />
-  if (section === 'paper') return <BoardPaper />
-  if (section === 'mixed') return <BoardMixed />
+  if (section === 'today' || !section) return <Today {...props} />
+  if (section === 'cards') return <Practice {...props} cardsOnly />
+  if (section === 'practice') return <Practice {...props} />
+  if (section === 'exam') return <Exam {...props} />
+  if (section === 'results') return <Exam {...props} />
+  if (section === 'mastery') return <Mastery {...props} />
+  if (section === 'library') return <Library {...props} />
+  if (section === 'errors') return <Errors {...props} />
+  if (['format', 'short', 'calc', 'table', 'paper', 'mixed'].includes(section)) return <EmptyFormat t={props.t} />
   if (section === 'import') return <ImportPack {...props} />
   if (section === 'format') return <FormatExam />
   if (section === 'short') return <ShortAnswer />
@@ -180,38 +174,39 @@ function Today({ pack, t }) {
   const visible = showAll ? other : other.slice(0, 4)
   const countFor = (id) => items.filter((item) => item.theme === id).length
   const barClass = (value) => (value >= 0.7 ? 'hi' : value >= 0.5 ? 'mid' : value >= 0.3 ? 'warn' : 'lo')
-  const subjects = [
-    [t('revise.sub1'), 85, 'hi'],
-    [t('revise.sub2'), 64, 'ink'],
-    [t('revise.sub3'), 72, 'ink'],
-    [t('revise.sub4'), 58, 'mid'],
-    [t('revise.sub5'), 78, 'hi'],
-  ]
+  const subjects = [...other, ...exposes].map((theme) => {
+    const ratio = mastery[theme.id] || 0
+    return [theme.titre || theme.id, Math.round(ratio * 100), ratio >= 0.7 ? 'hi' : 'ink']
+  })
   return (
     <div className="revise-today">
       <div className="hub-top">
         <article className="jhero hub-hero" data-tour="due">
           <div className="hub-hero-copy">
             <span className="chip">{t('revise.dueKicker')}</span>
-            <h2>{t('revise.dueCount', { n: String(due || 24) })}</h2>
-            <p>{t('revise.dueSplit')}</p>
+            <h2>{t('revise.dueCount', { n: String(due) })}</h2>
+            <p>{pack.title || t('revise.subjectsTitle')}</p>
             <Button type="button" onClick={() => navigate('/revise/practice')}>{t('revise.launchDay')}</Button>
           </div>
           <MascotBubble state="idle" speak={false} size={78} />
         </article>
         <article className="card streak-card">
           <h2>{t('revise.streakTitle')}</h2>
-          <div className="ring" style={{ '--p': 72 }}><span>72%<small>{t('revise.streakMinutes')}</small></span></div>
-          <p><strong>{t('revise.streakDays')}</strong></p>
-          <p className="quiet">{t('revise.streakFiles')}</p>
-          <p className="quiet">{t('revise.streakHow')}</p>
+          <div className="ring" style={{ '--p': classPct }}><span>{classPct}%<small>{t('revise.mastery')}</small></span></div>
+          <p><strong>{t('revise.todayProgress', { n: String(doneToday), total: String(due) })}</strong></p>
         </article>
       </div>
       <div className="hub-grid stagger">
         <a className="card hub-card featured" data-tour="qcm" href="/revise/practice" onClick={(e) => { e.preventDefault(); navigate('/revise/practice') }}><span className="chip">{t('revise.subjectsChip')}</span><strong>{t('revise.delayedShort')}</strong><span className="quiet">{t('revise.delayedLead')}</span></a>
         <a className="card hub-card" href="/revise/exam" onClick={(e) => { e.preventDefault(); navigate('/revise/exam') }}><span className="chip">{t('revise.papersChip')}</span><strong>{t('revise.mocksTitle')}</strong><span className="quiet">{t('revise.examLead')}</span></a>
-        <a className="card hub-card" href="/revise/practice?mode=cards" onClick={(e) => { e.preventDefault(); navigate('/revise/practice?mode=cards') }}><span className="chip">{t('revise.cardsChip')}</span><strong>{t('revise.cardsTitle')}</strong><span className="quiet">{t('revise.cardsLead')}</span></a>
+        <a className="card hub-card" href="/revise/cards" onClick={(e) => { e.preventDefault(); navigate('/revise/cards') }}><span className="chip">{t('revise.cardsChip')}</span><strong>{t('revise.cardsTitle')}</strong><span className="quiet">{t('revise.cardsLead')}</span></a>
         <a className="card hub-card" href="/revise/errors" onClick={(e) => { e.preventDefault(); navigate('/revise/errors') }}><span className="chip">{t('revise.errorsChip')}</span><strong>{t('revise.errorsTitle')}</strong><span className="quiet">{t('revise.errorsLead')}</span></a>
+        <a className="card hub-card" href="/revise/library" onClick={(e) => { e.preventDefault(); navigate('/revise/library') }}><span className="chip">{t('revise.nav.library')}</span><strong>{t('revise.nav.library')}</strong></a>
+        <a className="card hub-card" href="/revise/short" onClick={(e) => { e.preventDefault(); navigate('/revise/short') }}><span className="chip">{t('exercise.short.title')}</span><strong>{t('exercise.short.title')}</strong></a>
+        <a className="card hub-card" href="/revise/calc" onClick={(e) => { e.preventDefault(); navigate('/revise/calc') }}><span className="chip">{t('exercise.calc.title')}</span><strong>{t('exercise.calc.title')}</strong></a>
+        <a className="card hub-card" href="/revise/table" onClick={(e) => { e.preventDefault(); navigate('/revise/table') }}><span className="chip">{t('exercise.table.title')}</span><strong>{t('exercise.table.title')}</strong></a>
+        <a className="card hub-card" href="/revise/paper" onClick={(e) => { e.preventDefault(); navigate('/revise/paper') }}><span className="chip">{t('exercise.paper.title')}</span><strong>{t('exercise.paper.title')}</strong></a>
+        <a className="card hub-card" href="/revise/mixed" onClick={(e) => { e.preventDefault(); navigate('/revise/mixed') }}><span className="chip">{t('exercise.mixed.title')}</span><strong>{t('exercise.mixed.title')}</strong></a>
       </div>
       <article className="card subject-panel">
         <h2>{t('revise.subjectsTitle')}</h2>
@@ -228,7 +223,11 @@ function Today({ pack, t }) {
   )
 }
 
-function Practice({ pack, t, archived }) {
+function EmptyFormat({ t }) {
+  return <Empty text={t('revise.formatEmpty')} />
+}
+
+function Practice({ pack, t, archived, cardsOnly = false }) {
   const [events, setEvents] = useState([])
   const [theme, setTheme] = useState(() => {
     if (typeof location === 'undefined') return ''
@@ -245,15 +244,18 @@ function Practice({ pack, t, archived }) {
 
   useEffect(() => { localEvents(pack.id).then(setEvents) }, [pack.id])
 
-  useEffect(() => {
-    if (!queue && pack?.pack?.items?.length) start()
-  }, [pack?.id])
 
   function start() {
     const missed = new Set(events.filter((e) => missedResult(e.result)).map((e) => e.item_id))
     const seen = new Set(events.map((e) => e.item_id))
     const due = new Set(events.filter(function (row) { return Number(row.due || 0) <= Date.now() }).map((row) => row.item_id))
-    const picked = pickPractice(pack.pack.items, {
+    const dueNow = Date.now()
+    const source = cardsOnly
+      ? (pack.pack.items || []).filter(function (item) {
+        return events.some(function (row) { return row.item_id === item.id && Number(row.due || 0) - dueNow <= 0 })
+      })
+      : pack.pack.items
+    const picked = pickPractice(source, {
       theme: theme || undefined,
       family: theme ? undefined : (family || undefined),
       missedIds: missed,
@@ -269,7 +271,44 @@ function Practice({ pack, t, archived }) {
     setStartedAt(Date.now())
   }
 
-  if (!queue) return <p className="quiet">{t('state.loading')}</p>
+  if (!queue) {
+    const families = familyThemes(pack.pack)
+    const tools = toolThemes(pack.pack, family || undefined)
+    const pool = (pack.pack.items || []).filter((item) => {
+      if (theme) return item.theme === theme
+      if (family) return item.famille === family
+      return true
+    })
+    return (
+      <form className="narrow qcm-start" onSubmit={(event) => { event.preventDefault(); start() }}>
+        <h1>{t('revise.delayedShort')}</h1>
+        <p className="quiet">{t('revise.filter.pickOne')}</p>
+        <Field id="family" label={t('revise.filter.family')}>
+          <select id="family" value={family} onChange={(e) => { setFamily(e.target.value); setTheme('') }}>
+            <option value="">{t('revise.filter.allCount', { n: String((pack.pack.items || []).length) })}</option>
+            {families.map((row) => {
+              const n = (pack.pack.items || []).filter((item) => item.famille === row.id).length
+              return <option key={row.id} value={row.id}>{row.titre} ({n})</option>
+            })}
+          </select>
+        </Field>
+        <Field id="theme" label={t('revise.filter.theme')}>
+          <select id="theme" value={theme} onChange={(e) => setTheme(e.target.value)}>
+            <option value="">{family ? t('revise.filter.familyAll', { n: String(pool.length) }) : t('revise.filter.allCount', { n: String((pack.pack.items || []).length) })}</option>
+            {tools.map((row) => {
+              const n = (pack.pack.items || []).filter((item) => item.theme === row.id).length
+              return <option key={row.id} value={row.id}>{row.titre} ({n})</option>
+            })}
+          </select>
+        </Field>
+        <p className="hint">{t('revise.filter.series', { n: String(Math.min(Number(count) || DEFAULT_SERIES, pool.length)), total: String(pool.length) })}</p>
+        <Field id="count" label={t('revise.filter.count')}>
+          <input id="count" type="number" min="1" max={Math.max(1, pool.length)} value={count} onChange={(e) => setCount(e.target.value)} />
+        </Field>
+        <Button type="submit">{t('revise.cta.start')}</Button>
+      </form>
+    )
+  }
 
   if (index >= queue.length) {
     const results = queue.map((item, i) => ({ item, ...(done[i] || { status: 'blank', correct: false, given: [] }) }))
@@ -669,7 +708,8 @@ function ImportPack({ t, user, pack }) {
   return (
     <div className="narrow">
       <p>{t('revise.import.help')}</p>
-      <input type="file" accept=".json,.zip,.kam.json,.txt,.aiken,.gift,.md,.csv" onChange={async (event) => {
+      <label className="button file-pick">{t('revise.import.pick')}
+      <input className="sr-only" type="file" accept=".json,.zip,.kam.json,.txt,.aiken,.gift,.md,.csv" onChange={async (event) => {
         const file = event.target.files[0]
         if (!file) return
         const name = file.name.toLowerCase()
@@ -687,6 +727,7 @@ function ImportPack({ t, user, pack }) {
           if (caught.data?.report) setReport(caught.data.report)
         }
       }} />
+      </label>
       {error ? <Notice error={error} /> : null}
       {report ? (
         <div>

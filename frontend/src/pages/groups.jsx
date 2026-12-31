@@ -69,6 +69,14 @@ export function Groups({ user }) {
           ))}
         </ul>
       )}
+      <h2>{t('groups.members')}</h2>
+      {students.length === 0 ? <p>{t('state.empty')}</p> : (
+        <ul className="cards">
+          {students.map((person) => (
+            <li key={person.id} className="card"><strong>{person.fullName}</strong><span className="quiet">{person.matricule || ''}</span></li>
+          ))}
+        </ul>
+      )}
       <h2>{t('groups.changes')}</h2>
       {changes.length === 0 ? <p>{t('state.empty')}</p> : (
         <ul className="cards">

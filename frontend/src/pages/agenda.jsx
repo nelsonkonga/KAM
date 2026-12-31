@@ -1,13 +1,14 @@
 import { useEffect, useMemo, useState } from 'react'
 import { api } from '../api.js'
 import { useI18n, language } from '../i18n.js'
+import { weekdayIndex } from '../format.js'
 import { navigate } from '../nav.js'
 import { Notice, Skeleton } from '../ui.jsx'
 
 export function Agenda({ zone }) {
   const { t } = useI18n()
   const [state, setState] = useState({ loading: true, error: null, data: null })
-  const [day, setDay] = useState(2)
+  const [day, setDay] = useState(() => weekdayIndex(new Date().toISOString(), zone))
 
   useEffect(() => {
     let live = true
@@ -19,7 +20,7 @@ export function Agenda({ zone }) {
     return () => { live = false }
   }, [])
 
-  const chips = useMemo(() => weekChips(), [])
+  const chips = useMemo(() => weekChips(zone), [zone])
   const blocks = dayBlocks(state.data, day, zone, t)
 
   return (
@@ -40,6 +41,7 @@ export function Agenda({ zone }) {
       <Notice error={state.error} zone={zone} />
       <div className="agenda-layout">
         <div className="agenda-list">
+          {!state.loading && blocks.length === 0 ? <p className="quiet">{t('agenda.emptyDay')}</p> : null}
           {blocks.map((block) => (
             <article key={block.id} className="time-card">
               <div className={`time-box ${block.tone}`}>
@@ -65,12 +67,20 @@ export function Agenda({ zone }) {
   )
 }
 
-function weekChips() {
-  const fr = language() !== 'en'
-  const labels = fr
-    ? [['Lun', '28'], ['Mar', '29'], ['Mer', '30'], ['Jeu', '31'], ['Ven', '01'], ['Sam', '02'], ['Dim', '03']]
-    : [['Mon', '28'], ['Tue', '29'], ['Wed', '30'], ['Thu', '31'], ['Fri', '01'], ['Sat', '02'], ['Sun', '03']]
-  return labels.map(([wd, num], index) => ({ day: index + 1, wd, num }))
+function weekChips(zone) {
+  const locale = language() === 'en' ? 'en-GB' : 'fr-FR'
+  const today = new Date()
+  const parts = new Intl.DateTimeFormat('en-US', { timeZone: zone, weekday: 'short' }).format(today)
+  const index = { Mon: 0, Tue: 1, Wed: 2, Thu: 3, Fri: 4, Sat: 5, Sun: 6 }[parts] || 0
+  const monday = new Date(today.getTime() - index * 86400000)
+  return Array.from({ length: 7 }, (_, offset) => {
+    const date = new Date(monday.getTime() + offset * 86400000)
+    return {
+      day: offset + 1,
+      wd: new Intl.DateTimeFormat(locale, { weekday: 'short', timeZone: zone }).format(date),
+      num: new Intl.DateTimeFormat(locale, { day: '2-digit', timeZone: zone }).format(date),
+    }
+  })
 }
 
 function dayBlocks(data, day, zone, t) {
@@ -96,13 +106,7 @@ function dayBlocks(data, day, zone, t) {
       tone: 'accent',
     })),
   ]
-  if (rows.length) return rows
-  return [
-    { id: 'd1', start: '08:00', end: '10:00', title: t('agenda.demo1'), place: t('agenda.demo1Place'), badge: t('agenda.badgeOfficial'), tone: 'dark' },
-    { id: 'd2', start: '10:30', end: '12:30', title: t('agenda.demo2'), place: t('agenda.demo2Place'), badge: t('agenda.badgeEstablished'), tone: 'mid' },
-    { id: 'd3', start: '14:00', end: '16:00', title: t('agenda.demo3'), place: t('agenda.demo3Place'), badge: t('agenda.badgeNotes'), tone: 'soft' },
-    { id: 'd4', start: '16:30', end: '18:00', title: t('agenda.demo4'), place: t('agenda.demo4Place'), badge: t('agenda.overlapOk'), tone: 'accent' },
-  ]
+  return rows
 }
 
 function weekday(iso, zone) {

@@ -38,6 +38,9 @@ function useChannels() {
 function ChannelBanner({ data }) {
   const { t } = useI18n()
   if (!data?.channels) return null
+  const emailReady = data.channels.email?.available === true
+  const smsReady = data.channels.sms?.available === true
+  if (!emailReady && !smsReady) return null
   const email = data.channels.email || {}
   const sms = data.channels.sms || {}
   return (

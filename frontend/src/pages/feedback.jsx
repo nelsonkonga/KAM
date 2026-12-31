@@ -91,19 +91,13 @@ export function AdminFeedback() {
     setRows(listFeedback())
   }
 
-  const samples = [
-    { id: 's1', status: 'new', chip: t('feedback.sample1Chip'), title: t('feedback.sample1Title'), meta: t('feedback.sample1Meta') },
-    { id: 's2', status: 'doing', chip: t('feedback.sample2Chip'), title: t('feedback.sample2Title'), meta: t('feedback.sample2Meta') },
-    { id: 's3', status: 'new', chip: t('feedback.sample3Chip'), title: t('feedback.sample3Title'), meta: t('feedback.sample3Meta') },
-    { id: 's4', status: 'done', chip: t('feedback.sample4Chip'), title: t('feedback.sample4Title'), meta: t('feedback.sample4Meta') },
-  ]
-  const cards = visible.length ? visible.map((row) => ({
+  const cards = visible.map((row) => ({
     id: row.id,
     status: row.status,
     chip: t(`feedback.status.${row.status}`),
     title: row.message,
     meta: row.anonymous ? t('feedback.anonAuthor') : (row.author || t('feedback.anonAuthor')),
-  })) : samples
+  }))
 
   return (
     <section className="rise" data-tour="admin-feedback">
@@ -114,20 +108,20 @@ export function AdminFeedback() {
         </div>
       </header>
       <div className="feedback-stats desktop-only">
-        <article className="card due-tile"><strong className="accent">4</strong><span>{t('feedback.statNew')}</span></article>
-        <article className="card"><strong>2</strong><span>{t('feedback.statDoing')}</span></article>
-        <article className="card"><strong className="ok">9</strong><span>{t('feedback.statDone')}</span></article>
+        <article className="card due-tile"><strong className="accent">{stats.fresh || 0}</strong><span>{t('feedback.statNew')}</span></article>
+        <article className="card"><strong>{stats.doing || 0}</strong><span>{t('feedback.statDoing')}</span></article>
+        <article className="card"><strong className="ok">{stats.done || 0}</strong><span>{t('feedback.statDone')}</span></article>
       </div>
       <div className="theme-row desktop-only">
-        <span className="chip dark-chip">{t('feedback.all15')}</span>
+        <span className="chip dark-chip">{t('feedback.countAll', { n: String(rows.length) })}</span>
         <span className="chip">{t('feedback.wrongQ')}</span>
         <span className="chip">{t('feedback.adminNet')}</span>
         <span className="chip">{t('feedback.newOnly')}</span>
       </div>
       <div className="theme-row mobile-only">
-        <button type="button" className="seg" aria-pressed={filter === 'new'} onClick={() => setFilter('new')}>{t('feedback.countNew', { n: String(stats.fresh || 4) })}</button>
-        <button type="button" className="seg" aria-pressed={filter === 'doing'} onClick={() => setFilter('doing')}>{t('feedback.countDoing', { n: String(stats.doing || 2) })}</button>
-        <button type="button" className="seg" aria-pressed={filter === 'done'} onClick={() => setFilter('done')}>{t('feedback.countDone', { n: String(stats.done || 9) })}</button>
+        <button type="button" className="seg" aria-pressed={filter === 'new'} onClick={() => setFilter('new')}>{t('feedback.countNew', { n: String(stats.fresh || 0) })}</button>
+        <button type="button" className="seg" aria-pressed={filter === 'doing'} onClick={() => setFilter('doing')}>{t('feedback.countDoing', { n: String(stats.doing || 0) })}</button>
+        <button type="button" className="seg" aria-pressed={filter === 'done'} onClick={() => setFilter('done')}>{t('feedback.countDone', { n: String(stats.done || 0) })}</button>
       </div>
       <div className="feedback-split">
         <ul className="cards feedback-inbox">
@@ -143,9 +137,7 @@ export function AdminFeedback() {
         <article className="card feedback-detail">
           <span className="chip">{t('feedback.grouped')}</span>
           <h2>{t('feedback.detailTitle')}</h2>
-          <p>{t('feedback.detailQuote')}</p>
-          <p className="quiet linked-line"><Paperclip size={14} /> {t('feedback.linked')}</p>
-          <p>{t('feedback.linkedQuestion')}</p>
+          <p>{cards[0] ? cards[0].title : t('state.empty')}</p>
           <div className="edit-box"><a className="button dark" href="/admin/question">{t('feedback.editQuestion')}<ArrowRight size={14} /></a></div>
           <p className="quiet">{t('feedback.context')}</p>
           <div className="actions">

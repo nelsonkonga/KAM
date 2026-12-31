@@ -25,7 +25,8 @@ export function Landing() {
   useEffect(() => {
     const id = window.location.hash.slice(1)
     if (!id) return undefined
-    const node = document.getElementById(id)
+    const nodes = [document.getElementById(id), document.getElementById(`${id}-mobile`)].filter(Boolean)
+    const node = nodes.find((item) => item.offsetParent !== null) || nodes[0]
     if (node) node.scrollIntoView({ behavior: 'smooth', block: 'start' })
     return undefined
   }, [])
@@ -39,11 +40,11 @@ export function Landing() {
         <a className="button block" href="/register" onClick={go('/register')}>{t('land.invite')}</a>
         <a className="button ghost block" href="/login" onClick={go('/login')}>{t('land.login')}</a>
         <a className="button ghost block" href="/install" onClick={go('/install')}>{t('land.install')}</a>
-        <article className="card land-photo" id="reviser">
+        <article className="card land-photo" id="reviser-mobile">
           <LandImg src="/photos/afrique/bibliotheque_01.webp" width={640} height={420} />
           <div><strong>{t('land.rev')}</strong><p className="quiet">{t('land.revd')}</p></div>
         </article>
-        <article className="card land-photo" id="agenda">
+        <article className="card land-photo" id="agenda-mobile">
           <LandImg src="/photos/afrique/pexels_new_study_student_32719717.webp" width={640} height={420} />
           <div><strong>{t('land.ag')}</strong><p className="quiet">{t('land.agd')}</p></div>
         </article>
@@ -51,18 +52,18 @@ export function Landing() {
           <LandImg src="/photos/afrique/pexels_new_classroom_5311457.webp" width={640} height={420} />
           <div><strong>{t('land.off')}</strong><p className="quiet">{t('land.offd')}</p></div>
         </article>
-        <h2 id="exercices">{t('land.steps')}</h2>
+        <h2 id="exercices-mobile">{t('land.steps')}</h2>
         <p>{t('land.st1')}</p>
         <p>{t('land.st2')}</p>
         <p>{t('land.st3')}</p>
-        <article className="card quote-row" id="groupes">
+        <article className="card quote-row" id="groupes-mobile">
           <LandImg src="/photos/afrique/developpeurs_04.webp" width={160} height={160} />
           <div>
             <strong>{t('land.quoteWho')}</strong>
             <p>{t('land.quote')}</p>
           </div>
         </article>
-        <article className="card dark-card" id="questions">
+        <article className="card dark-card" id="questions-mobile">
           <h2><BrandMark size={22} /> {t('land.ready')}</h2>
           <p>{t('land.free')}</p>
           <a className="button block" href="/register" onClick={go('/register')}>{t('land.invite')}</a>
@@ -131,6 +132,7 @@ export function Landing() {
         </div>
         <p className="caps">{t('land.voiceKicker')}</p>
         <h2>{t('land.voiceTitle')}</h2>
+        <p className="quiet">{t('land.voiceNote')}</p>
         <div className="feat-grid three">
           {[
             ['land.v1', 'land.v1r', 'land.v1q', '/photos/afrique/developpeurs_04.webp'],

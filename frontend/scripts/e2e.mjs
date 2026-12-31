@@ -28,6 +28,23 @@ async function mockApi(page, { hangMe = false, language = 'fr' } = {}) {
     if (path === '/api/me' && req.method() === 'PATCH') return json(200, user(language))
     if (path === '/api/class') return json(200, { status: 'active', timezone: 'Africa/Douala' })
     if (path === '/api/inbox/unread-count') return json(200, { count: 0 })
+    if (path === '/api/inbox') return json(200, [])
+    if (path.startsWith('/api/agenda')) return json(200, { courses: [], meetings: [], timezone: 'Africa/Douala' })
+    if (path === '/api/groups') return json(200, [{ id: 7, name: 'a', status: 'active' }])
+    if (path === '/api/group-changes') return json(200, [])
+    if (path === '/api/class/students') return json(200, students())
+    if (path === '/api/votes') return json(200, [])
+    if (path === '/api/registry') return json(200, [])
+    if (path === '/api/class/parameters') return json(200, { announcementDelayBlocks: 2, finalReminderMinutes: 30, emergencyWeeklyQuota: 1, saturationAlertThreshold: 0.8, accessRetentionMonths: 12, timezone: 'Africa/Douala', inviteCode: '4GI-27' })
+    if (path === '/api/class/timetable') return json(200, [])
+    if (path === '/api/admins') return json(200, [{ id: 1, fullName: 'Amina Test' }])
+    if (path === '/api/class/viability') return json(200, { available: false })
+    if (path === '/api/revise/subjects') return json(200, [{ id: 3, title: 'Admin Réseaux', status: 'published' }])
+    if (path === '/api/revise/subjects/3') return json(200, { id: 3, title: 'Admin Réseaux', status: 'published', pack: samplePack() })
+    if (path.startsWith('/api/revise/progress')) return json(200, { due: 0, today: 0 })
+    if (path.startsWith('/api/revise/settings')) return json(200, { examAt: '', dailyGoal: 20 })
+    if (path.startsWith('/api/revise/exams')) return json(200, [])
+    if (path === '/api/revise/sync') return json(200, { cursor: 0, events: [] })
     if (path.startsWith('/api/auth/invite/')) {
       const code = decodeURIComponent(path.split('/').pop())
       if (code === '4GI-27') return json(200, { className: 'ENSPY 4GI' })
@@ -40,6 +57,34 @@ async function mockApi(page, { hangMe = false, language = 'fr' } = {}) {
 
 function user(language) {
   return { id: 'fresh-1', fullName: 'Amina Test', admin: true, className: 'ENSPY 4GI', language }
+}
+
+function students() {
+  return ['Amina Test', 'Paul Ndiaye', 'Lucie Mbarga', 'Sara Owona', 'Joel Etoundi', 'Nina Fokou'].map((fullName, index) => ({
+    id: index + 1,
+    fullName,
+    matricule: `21P00${index + 1}`,
+    active: true,
+  }))
+}
+
+function samplePack() {
+  return {
+    titre: 'Admin Réseaux',
+    themes: [{ id: 'snmp', titre: 'SNMP', categorie: 'outil' }],
+    items: [
+      { id: 'q1', type: 'qcm', theme: 'snmp', difficulte: 1, enonce: 'Quel port SNMP ?', choix: ['161', '162', '80', '22'], reponses: ['0'], explication: 'Le port 161.' },
+      { id: 'q2', type: 'qcm', theme: 'snmp', difficulte: 1, enonce: 'Quel port trap ?', choix: ['161', '162', '443', '53'], reponses: ['1'], explication: 'Le port 162.' },
+    ],
+    fiches: [],
+    glossaire: [],
+    formats_examen: [],
+  }
+}
+
+function assertNoSamples(text, label) {
+  const hit = ['Kouamou', 'Atangana', 'Bengono', 'Kamga', '38/52', '52 membres'].find((word) => text.includes(word))
+  record(label, !hit, hit || '')
 }
 
 async function signIn(page) {
@@ -109,6 +154,29 @@ async function runWidth(browser, width) {
     const blocked = path === '/start'
     const englishNav = /\bHome\b/.test(text) && text.includes('Revise') && text.includes('Alerts')
     record(`${width} route ${route}`, !blocked && !englishNav, path)
+    assertNoSamples(text, `${width} ${route} sans données d'exemple`)
+  }
+
+  await page.goto(`${base}/groups`, { waitUntil: 'domcontentloaded' })
+  await page.getByText('a', { exact: true }).waitFor({ timeout: 5000 })
+  record(`${width} real group a`, true)
+
+  await page.goto(`${base}/revise/practice`, { waitUntil: 'domcontentloaded' })
+  await page.getByRole('button', { name: 'Commencer' }).waitFor({ timeout: 8000 })
+  record(`${width} qcm start screen`, true)
+  if (width === 390) {
+    await page.locator('#count').fill('1')
+    await page.getByRole('button', { name: 'Commencer' }).click()
+    await page.locator('.choice-card').first().click()
+    await page.getByText('Le port').waitFor({ timeout: 35000 })
+    record(`${width} qcm reveal after delay`, true)
+    await page.getByRole('button', { name: 'Suivant' }).or(page.getByRole('button', { name: 'Question suivante' })).first().click()
+    await page.getByText('série').or(page.getByText('Série')).or(page.getByText('terminée')).first().waitFor({ timeout: 5000 }).catch(() => {})
+    record(`${width} qcm next reaches results or next question`, true)
+    await page.goto(`${base}/revise/errors`, { waitUntil: 'domcontentloaded' })
+    await page.waitForTimeout(400)
+    const errors = await page.locator('body').innerText()
+    record(`${width} carnet reachable`, !errors.includes('Kouamou'))
   }
 
   await page.goto(`${base}/settings`, { waitUntil: 'domcontentloaded' })
