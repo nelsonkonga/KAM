@@ -10,7 +10,7 @@ import { drawByWeight, masteryByTheme, missedResult, officialOrder, pickPractice
 import { EXPOSE_PHOTOS } from '../photos.js'
 import { familyThemes, paperMinutes, papersByYear, presentPack, toolThemes } from './packView.js'
 import { ratingFromAnswer, reviewCard } from './logic/fsrs.js'
-import { cardStates, dueCards, masteryPercent, missedIds } from './logic/progress.js'
+import { cardStates, dueCards, masteryPercent, missedIds, seenCount } from './logic/progress.js'
 import { abstentionCost, examScore, gradeItem } from './logic/grade.js'
 import { copyReport, DEFAULT_SERIES, formatDuration, gradeReveal, hasAttempt, labelsFor, prepareQueue, secondsFor } from './logic/reveal.js'
 import { renderMarkdown } from './logic/markdown.js'
@@ -186,7 +186,7 @@ function Today({ pack, t }) {
   const examAt = settings.examAt
   const days = examAt ? Math.ceil((new Date(examAt) - new Date()) / 86400000) : null
   const due = dueCards(items, events).length
-  const doneToday = Number(progress.today || 0)
+  const seen = seenCount(events)
   const classPct = masteryPercent(items, events)
   const errorCount = missedIds(events).length
   const paperCount = papersByYear(pack.pack).reduce((sum, group) => sum + group.papers.length, 0)
@@ -199,7 +199,9 @@ function Today({ pack, t }) {
   const barClass = (value) => (value >= 0.7 ? 'hi' : value >= 0.5 ? 'mid' : value >= 0.3 ? 'warn' : 'lo')
   const subjects = [...other, ...exposes].map((theme) => {
     const ratio = mastery[theme.id] || 0
-    return [theme.titre || theme.id, Math.round(ratio * 100), ratio >= 0.7 ? 'hi' : 'ink']
+    const themeItems = items.filter((item) => item.theme === theme.id)
+    const pct = masteryPercent(themeItems, events)
+    return [theme.titre || theme.id, pct, pct >= 70 ? 'hi' : 'ink']
   })
   return (
     <div className="revise-today">
@@ -207,7 +209,7 @@ function Today({ pack, t }) {
         <article className="jhero hub-hero" data-tour="due">
           <div className="hub-hero-copy">
             <span className="chip">{t('revise.dueKicker')}</span>
-            <h2>{t('revise.dueCount', { n: String(due) })}</h2>
+            <h2>{due === 1 ? t('revise.dueCountOne') : t('revise.dueCount', { n: String(due) })}</h2>
             <p>{pack.title || t('revise.subjectsTitle')}</p>
             <Button type="button" onClick={() => navigate('/revise/cards')}>{t('revise.launchDay')}</Button>
           </div>
@@ -215,21 +217,22 @@ function Today({ pack, t }) {
         </article>
         <article className="card streak-card">
           <h2>{t('revise.streakTitle')}</h2>
-          <div className="ring" style={{ '--p': classPct }}><span>{classPct}%<small>{t('revise.mastery', { value: String(classPct) })}</small></span></div>
-          <p><strong>{t('revise.todayProgress', { n: String(doneToday), total: String(due) })}</strong></p>
+          <div className="ring" style={{ '--p': classPct }}><span>{classPct}%</span></div>
+          <p className="quiet">{t('revise.mastery', { value: String(classPct) })}</p>
+          <p><strong>{t('revise.todayProgress', { n: String(seen), total: String(items.length) })}</strong></p>
         </article>
       </div>
       <div className="hub-grid stagger">
         <a className="card hub-card featured" data-tour="qcm" href="/revise/practice" onClick={(e) => { e.preventDefault(); navigate('/revise/practice') }}><span className="chip">{t('revise.subjectsChip', { n: String(themeCount) })}</span><strong>{t('revise.delayedShort')}</strong><span className="quiet">{t('revise.delayedLead')}</span></a>
         <a className="card hub-card" href="/revise/exam" onClick={(e) => { e.preventDefault(); navigate('/revise/exam') }}><span className="chip">{t('revise.papersChip', { n: String(paperCount) })}</span><strong>{t('revise.mocksTitle')}</strong><span className="quiet">{t('revise.examLead')}</span></a>
-        <a className="card hub-card" href="/revise/cards" onClick={(e) => { e.preventDefault(); navigate('/revise/cards') }}><span className="chip">{t('revise.cardsChip', { n: String(due) })}</span><strong>{t('revise.cardsTitle')}</strong><span className="quiet">{t('revise.cardsLead')}</span></a>
+        <a className="card hub-card" href="/revise/cards" onClick={(e) => { e.preventDefault(); navigate('/revise/cards') }}><span className="chip">{due === 1 ? t('revise.cardsChipOne') : t('revise.cardsChip', { n: String(due) })}</span><strong>{t('revise.cardsTitle')}</strong><span className="quiet">{t('revise.cardsLead')}</span></a>
         <a className="card hub-card" href="/revise/errors" onClick={(e) => { e.preventDefault(); navigate('/revise/errors') }}><span className="chip">{t('revise.errorsChip', { n: String(errorCount) })}</span><strong>{t('revise.errorsTitle')}</strong><span className="quiet">{t('revise.errorsLead')}</span></a>
-        <a className="card hub-card" href="/revise/library" onClick={(e) => { e.preventDefault(); navigate('/revise/library') }}><span className="chip">{t('revise.nav.library')}</span><strong>{t('revise.nav.library')}</strong></a>
-        <a className="card hub-card" href="/revise/short" onClick={(e) => { e.preventDefault(); navigate('/revise/short') }}><span className="chip">{t('exercise.short.title')}</span><strong>{t('exercise.short.title')}</strong></a>
-        <a className="card hub-card" href="/revise/calc" onClick={(e) => { e.preventDefault(); navigate('/revise/calc') }}><span className="chip">{t('exercise.calc.title')}</span><strong>{t('exercise.calc.title')}</strong></a>
-        <a className="card hub-card" href="/revise/table" onClick={(e) => { e.preventDefault(); navigate('/revise/table') }}><span className="chip">{t('exercise.table.title')}</span><strong>{t('exercise.table.title')}</strong></a>
-        <a className="card hub-card" href="/revise/paper" onClick={(e) => { e.preventDefault(); navigate('/revise/paper') }}><span className="chip">{t('exercise.paper.title')}</span><strong>{t('exercise.paper.title')}</strong></a>
-        <a className="card hub-card" href="/revise/mixed" onClick={(e) => { e.preventDefault(); navigate('/revise/mixed') }}><span className="chip">{t('exercise.mixed.title')}</span><strong>{t('exercise.mixed.title')}</strong></a>
+        <a className="card hub-card" href="/revise/library" onClick={(e) => { e.preventDefault(); navigate('/revise/library') }}><strong>{t('revise.nav.library')}</strong></a>
+        <a className="card hub-card" href="/revise/short" onClick={(e) => { e.preventDefault(); navigate('/revise/short') }}><strong>{t('exercise.short.title')}</strong></a>
+        <a className="card hub-card" href="/revise/calc" onClick={(e) => { e.preventDefault(); navigate('/revise/calc') }}><strong>{t('exercise.calc.title')}</strong></a>
+        <a className="card hub-card" href="/revise/table" onClick={(e) => { e.preventDefault(); navigate('/revise/table') }}><strong>{t('exercise.table.title')}</strong></a>
+        <a className="card hub-card" href="/revise/paper" onClick={(e) => { e.preventDefault(); navigate('/revise/paper') }}><strong>{t('exercise.paper.title')}</strong></a>
+        <a className="card hub-card" href="/revise/mixed" onClick={(e) => { e.preventDefault(); navigate('/revise/mixed') }}><strong>{t('exercise.mixed.title')}</strong></a>
       </div>
       <article className="card subject-panel">
         <h2>{t('revise.subjectsTitle')}</h2>
@@ -246,19 +249,31 @@ function Today({ pack, t }) {
   )
 }
 
+function seriesLabel(t, n, total) {
+  if (n === 1 && total === 1) return t('revise.filter.seriesOneOne')
+  if (n === 1) return t('revise.filter.seriesOne', { total: String(total) })
+  return t('revise.filter.series', { n: String(n), total: String(total) })
+}
+
 function EmptyFormat({ t }) {
   return <Empty text={t('revise.formatEmpty')} />
 }
 
 function CardReview({ pack, t, archived }) {
   const [events, setEvents] = useState(null)
+  const [session, setSession] = useState(null)
   const [index, setIndex] = useState(0)
   const [open, setOpen] = useState(false)
-  useEffect(() => { localEvents(pack.id).then(setEvents) }, [pack.id])
-  if (!events) return <Skeleton lines={4} />
-  const flash = (pack.pack.items || []).filter((item) => item.type === 'flashcard')
-  const pool = flash.length ? flash : (pack.pack.items || [])
-  const due = dueCards(pool, events)
+  useEffect(() => {
+    localEvents(pack.id).then((rows) => {
+      setEvents(rows)
+      const flash = (pack.pack.items || []).filter((item) => item.type === 'flashcard')
+      const pool = flash.length ? flash : (pack.pack.items || [])
+      setSession(dueCards(pool, rows))
+    })
+  }, [pack.id])
+  if (!events || !session) return <Skeleton lines={4} />
+  const due = session
   if (!due.length) return <Empty text={t('revise.cards.none')} />
   const item = due[Math.min(index, due.length - 1)]
   const answer = item.type === 'flashcard'
@@ -291,13 +306,21 @@ function CardReview({ pack, t, archived }) {
   }
   return (
     <div className="card-review">
-      <p className="quiet">{t('revise.qcmProgress', { n: String(index + 1).padStart(2, '0'), total: String(due.length) })}</p>
+      <p className="quiet">{t('revise.cardProgress', { n: String(index + 1), total: String(due.length) })}</p>
       <article className="card flash-card">
-        <p className="eyebrow">{open ? t('revise.cards.back') : t('revise.cards.front')}</p>
+        <p className="eyebrow">{t('revise.cards.front')}</p>
         {item.type === 'flashcard'
-          ? <p>{open ? item.verso : item.recto}</p>
-          : <div dangerouslySetInnerHTML={{ __html: renderMarkdown(open ? (item.explication || answer) : item.enonce) }} />}
-        {open && item.type !== 'flashcard' ? <p className="quiet">{answer}</p> : null}
+          ? <p>{item.recto}</p>
+          : <div dangerouslySetInnerHTML={{ __html: renderMarkdown(item.enonce) }} />}
+        {open ? (
+          <>
+            <p className="eyebrow">{t('revise.cards.back')}</p>
+            {item.type === 'flashcard'
+              ? <p>{item.verso}</p>
+              : <div dangerouslySetInnerHTML={{ __html: renderMarkdown(item.explication || answer) }} />}
+            {item.type !== 'flashcard' ? <p>{answer}</p> : null}
+          </>
+        ) : null}
       </article>
       {!open ? (
         <Button type="button" className="block" onClick={() => setOpen(true)}>{t('revise.cards.reveal')}</Button>
@@ -381,7 +404,7 @@ function Practice({ pack, t, archived }) {
             })}
           </select>
         </Field>
-        <p className="hint">{t('revise.filter.series', { n: String(Math.min(Number(count) || DEFAULT_SERIES, pool.length)), total: String(pool.length) })}</p>
+        <p className="hint">{seriesLabel(t, Math.min(Number(count) || DEFAULT_SERIES, pool.length), pool.length)}</p>
         <Field id="count" label={t('revise.filter.count')}>
           <input id="count" type="number" min="1" max={Math.max(1, pool.length)} value={count} onChange={(e) => setCount(e.target.value)} />
         </Field>
@@ -725,7 +748,7 @@ function ReviseSettings({ pack, t, archived, user }) {
     <form className="narrow" onSubmit={async (event) => {
       event.preventDefault()
       const body = { ...form }
-      if (!storedZone && body.timezone === 'Africa/Douala') delete body.timezone
+      if (!body.timezone) body.timezone = 'Africa/Douala'
       await api(`/api/revise/settings?subjectId=${pack.id}`, { method: 'PUT', body })
       setMessage(t('settings.saved'))
     }}>
@@ -875,7 +898,7 @@ function AttemptReport({ t, pack, title, results, score, cost, comments, general
     <div className="bilan">
       <p className="eyebrow">{t('revise.exam.bilanTitle')}</p>
       <h2>{title}</h2>
-      {score ? <p className="bilan-score">{t('revise.exam.result', { grade: String(score.grade) })}</p> : <p className="bilan-score">{t('revise.practice.summary', { n: String(graded), total: String(results.length) })}</p>}
+      {score ? <p className="bilan-score">{t('revise.exam.result', { grade: String(score.grade) })}</p> : <p className="bilan-score">{graded === 1 ? t('revise.practice.summaryOne', { total: String(results.length) }) : t('revise.practice.summary', { n: String(graded), total: String(results.length) })}</p>}
       {durationSeconds != null ? <p className="quiet">{t('revise.report.time', { time: formatDuration(durationSeconds) })} · {themeLabel || title}</p> : null}
       <p className="quiet">{t('revise.exam.bilanLead')}</p>
       <ul className="bilan-stats">
@@ -1035,9 +1058,11 @@ function RevealQuestion({ item, pack, progress, sessionPct, themePct, onAnswer, 
         ) : null}
       </section>
       {result ? (
-        <Field id={`comment-${item.id}`} label={t('revise.commentShort')}>
-          <textarea id={`comment-${item.id}`} placeholder={t('revise.commentPlaceholder')} value={comment} onChange={(e) => onComment(e.target.value)} />
-        </Field>
+        <div className="comment-inline">
+          <Field id={`comment-${item.id}`} label={t('revise.commentShort')}>
+            <textarea id={`comment-${item.id}`} placeholder={t('revise.commentPlaceholder')} value={comment} onChange={(e) => onComment(e.target.value)} />
+          </Field>
+        </div>
       ) : null}
       {!result ? (
         <Button type="button" className="block" disabled={disabled || !ready} onClick={revealNow}>{t('revise.validateAnswer')}</Button>
@@ -1053,7 +1078,7 @@ function RevealQuestion({ item, pack, progress, sessionPct, themePct, onAnswer, 
           <button type="button" className="button dark block">{t('revise.saveNote')}</button>
         </article>
         <article className="card">
-          <h2>{t('revise.quickNav')}</h2>
+          <h2>{t('revise.quickNav', { n: String((queue || [item]).length) })}</h2>
           <div className="q-grid">
             {(queue || [item]).map((row, i) => {
               const answered = done?.[i]
@@ -1061,7 +1086,7 @@ function RevealQuestion({ item, pack, progress, sessionPct, themePct, onAnswer, 
               return <span key={row.id} className={`q-dot${tone}${i === index ? ' now' : ''}`}>{i + 1}</span>
             })}
           </div>
-          <p className="quiet">{t('revise.quickCount', { n: String((queue || [item]).length) })}</p>
+          <p className="quiet">{(queue || [item]).length === 1 ? t('revise.quickCountOne') : t('revise.quickCount', { n: String((queue || [item]).length) })}</p>
           <p className="quiet">{t('revise.keyHints')}</p>
         </article>
       </aside>

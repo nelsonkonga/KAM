@@ -165,6 +165,10 @@ small { font-size: 0.84em; }
 .bottom-nav span.label { position: relative; z-index: 1; }
 
 .app-main { width: 100%; min-width: 0; padding: 0.7rem 1rem calc(9.8rem + env(safe-area-inset-bottom)); }
+@media (max-width: 959px) {
+  .app-main { padding-bottom: calc(10.5rem + env(safe-area-inset-bottom)); scroll-padding-bottom: 8rem; }
+  .app-main .button, .app-main button { scroll-margin-bottom: 7.5rem; }
+}
 .home-board .mobile-only { gap: 0.4rem; }
 .home-board .agenda-row { padding: 0.35rem 0.55rem; }
 .home-board .jhero { padding: 0.7rem 0.85rem; }
@@ -1477,7 +1481,7 @@ a.open-edit { color: var(--accent) !important; }
 .lib-desk .card .chip { display: inline-flex; margin-bottom: 0.3rem; }
 .lib-desk .card strong { display: block; }
 @media (max-width: 959px) {
-  .reveal-box { font-size: 0.68rem; white-space: nowrap; }
+  .reveal-box { font-size: 0.95rem; white-space: normal; }
   .home-board .due-tile .quiet { white-space: nowrap; }
   .lib-mobile .card p { font-size: 0.78rem; }
   .theme-row .seg[aria-pressed="true"] { background: #f8efe6; color: var(--accent); }
@@ -1922,6 +1926,23 @@ a.open-edit { color: var(--accent) !important; }
 .choice-mark { display: inline-flex; align-items: center; gap: 0.2rem; margin-left: auto; font-size: 0.78rem; font-weight: 800; white-space: nowrap; }
 .choice-mark.ok { color: var(--ok); }
 .choice-mark.bad { color: var(--danger); }
+.choice-card:disabled { opacity: 1; cursor: default; color: var(--ink); }
+.choice-card.ok, .choice-card.bad { color: var(--ink); }
+.reveal-box { color: var(--ink); font-size: 1rem; white-space: normal; }
+.comment-inline { display: block; }
+@media (min-width: 960px) { .comment-inline { display: none; } }
+.inbox-page .page-hero-photo img, .inbox-page .page-hero-photo { max-height: 7.5rem; object-fit: cover; }
+.registry-page { padding-top: 0.6rem; }
+.registry-page h1 { margin-top: 0.4rem; }
+.feedback-mine { margin-top: 1rem; }
+.top .actions { min-width: 0; }
+.top .button { max-width: 46vw; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 420px) {
+  .top { gap: 0.35rem; padding-inline: 0.6rem; }
+  .top .button { font-size: 0.72rem; padding: 0.3rem 0.55rem; max-width: 9.5rem; white-space: normal; line-height: 1.15; }
+  .admin-page, .admin-page form, .admin-page .card { max-width: 100%; overflow-x: hidden; }
+  .admin-page .inline, .admin-page .row-line { min-width: 0; }
+}
 .qcm-card textarea, .qcm-side textarea { background: var(--paper-2); color: var(--ink); }
 .q-dot.bad { background: color-mix(in srgb, var(--danger) 14%, var(--paper-2)); }
 .theme-bars { list-style: none; padding: 0; display: grid; gap: 0.55rem; }

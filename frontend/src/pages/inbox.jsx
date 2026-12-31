@@ -3,7 +3,7 @@ import { api } from '../api.js'
 import { formatWhen } from '../format.js'
 import { useI18n } from '../i18n.js'
 import { collapseInbox } from '../inboxView.js'
-import { Button, Empty, Notice, Photo, Skeleton } from '../ui.jsx'
+import { Button, Empty, Notice, Skeleton } from '../ui.jsx'
 
 export function Inbox({ zone, onRead }) {
   const { t } = useI18n()
@@ -17,7 +17,7 @@ export function Inbox({ zone, onRead }) {
 
   useEffect(() => {
     let live = true
-    reload().catch((caught) => { if (live) setError(caught) })
+    reload().then(() => { if (live && onRead) onRead() }).catch((caught) => { if (live) setError(caught) })
     return () => { live = false }
   }, [])
 
@@ -75,12 +75,11 @@ export function Inbox({ zone, onRead }) {
   const unread = visible.filter((item) => !item.read).length
   return (
     <section className="inbox-page rise" data-tour="inbox">
-      <Photo name="inboxHero" caption={false} className="page-hero-photo" />
       <header className="inbox-head">
         <div>
           <p className="eyebrow">{t('inbox.kicker')}</p>
           <h1>{t('inbox.title')}</h1>
-          <p className="quiet">{t('inbox.summary', { n: String(unread) })}</p>
+          <p className="quiet">{unread === 1 ? t('inbox.summaryOne') : t('inbox.summary', { n: String(unread) })}</p>
         </div>
         {unread > 0 ? (
           <Button type="button" onClick={markAll} disabled={busy}>{t('inbox.markAll')}</Button>

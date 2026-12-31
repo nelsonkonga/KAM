@@ -44,7 +44,11 @@ async function mockApi(page, { hangMe = false, language = 'fr' } = {}) {
     if (path.startsWith('/api/revise/progress')) return json(200, { due: 0, today: 0 })
     if (path.startsWith('/api/revise/settings')) return json(200, { examAt: '', dailyGoal: 20 })
     if (path.startsWith('/api/revise/exams')) return json(200, [])
-    if (path === '/api/revise/sync') return json(200, { cursor: 0, events: [] })
+    if (path === '/api/revise/sync') {
+      const body = JSON.parse(req.postData() || '{}')
+      const events = (body.events || []).map((event, index) => ({ ...event, id: index + 1, subject_id: body.subjectId }))
+      return json(200, { cursor: events.length, events })
+    }
     if (path.startsWith('/api/auth/invite/')) {
       const code = decodeURIComponent(path.split('/').pop())
       if (code === '4GI-27') return json(200, { className: 'ENSPY 4GI' })
@@ -196,6 +200,10 @@ async function runWidth(browser, width) {
     await page.goto(`${base}/revise/errors`, { waitUntil: 'domcontentloaded' })
     await page.getByText('Quel port').waitFor({ timeout: 5000 })
     record('carnet enregistre une mauvaise réponse', true)
+    await page.goto(`${base}/revise`, { waitUntil: 'domcontentloaded' })
+    await page.getByText('actives').waitFor({ timeout: 5000 })
+    const hubAfter = await page.locator('body').innerText()
+    record('hub compte les erreurs réelles', !hubAfter.includes('0 actives') && /[1-9]\d* actives/.test(hubAfter), hubAfter.match(/\d+ actives/)?.[0] || '')
     await page.goto(`${base}/revise/cards`, { waitUntil: 'domcontentloaded' })
     await page.getByRole('button', { name: 'Voir la réponse' }).waitFor({ timeout: 8000 })
     await page.getByRole('button', { name: 'Voir la réponse' }).click()

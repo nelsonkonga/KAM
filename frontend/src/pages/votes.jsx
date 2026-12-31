@@ -85,7 +85,7 @@ export function Votes({ user, zone }) {
       <h2>{t('votes.launch')}</h2>
       <form onSubmit={launch} className="narrow">
         <fieldset>
-          <legend>{t('votes.launch')}</legend>
+          <legend className="sr-only">{t('votes.launch')}</legend>
           <label className="check">
             <input type="radio" name="level" checked={level === 'group'} onChange={() => setLevel('group')} />
             {t('votes.levelGroup')}

@@ -52,7 +52,7 @@ export function FeedbackForm({ user }) {
         <Button type="submit">{t('feedback.send')}</Button>
       </form>
       <Ok text={done ? t('feedback.sent') : ''} />
-      <p><a href="/feedback/mine" onClick={go('/feedback/mine')}>{t('feedback.mine')}</a></p>
+      <p className="feedback-mine"><a href="/feedback/mine" onClick={go('/feedback/mine')}>{t('feedback.mine')}</a></p>
     </section>
   )
 }

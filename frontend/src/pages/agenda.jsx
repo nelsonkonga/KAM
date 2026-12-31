@@ -30,7 +30,7 @@ export function Agenda({ zone }) {
     <section className="agenda-page rise" data-tour="agenda">
       <header className="agenda-desktop-head">
         <h1>{t('agenda.pageTitle')}</h1>
-        <p className="quiet">{t('agenda.pageLead')}</p>
+        <p className="quiet">{weekLead(zone)}</p>
       </header>
       <div className="day-chips" role="tablist" aria-label={t('agenda.pageTitle')}>
         {chips.map((chip) => (
@@ -125,6 +125,17 @@ function clockBlock(block) {
   const h = Math.floor(minutes / 60)
   const m = minutes % 60
   return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`
+}
+
+function weekLead(zone) {
+  const locale = language() === 'en' ? 'en-GB' : 'fr-FR'
+  const today = new Date()
+  const weekday = new Intl.DateTimeFormat('en-US', { timeZone: zone, weekday: 'short' }).format(today)
+  const index = { Mon: 0, Tue: 1, Wed: 2, Thu: 3, Fri: 4, Sat: 5, Sun: 6 }[weekday] || 0
+  const monday = new Date(today.getTime() - index * 86400000)
+  const sunday = new Date(monday.getTime() + 6 * 86400000)
+  const fmt = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', timeZone: zone })
+  return `${fmt.format(monday)} – ${fmt.format(sunday)}`
 }
 
 export function openMeeting(id) {

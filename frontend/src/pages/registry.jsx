@@ -8,19 +8,24 @@ import { Button, Empty, Field, Notice, Ok, Skeleton } from '../ui.jsx'
 export function Registry({ zone }) {
   const { t } = useI18n()
   const [rows, setRows] = useState(null)
+  const [people, setPeople] = useState({})
   const [error, setError] = useState(null)
 
   useEffect(() => {
     let live = true
-    api('/api/registry')
-      .then((data) => { if (live) setRows(data) })
+    Promise.all([api('/api/registry'), api('/api/class/students').catch(() => [])])
+      .then(([data, students]) => {
+        if (!live) return
+        setRows(data)
+        setPeople(Object.fromEntries((students || []).map((student) => [String(student.id), student.fullName])))
+      })
       .catch((caught) => { if (live) setError(caught) })
     return () => { live = false }
   }, [])
 
   if (!rows && !error) return <Skeleton />
   return (
-    <section className="rise">
+    <section className="rise registry-page">
       <h1>{t('registry.title')}</h1>
       <Notice error={error} zone={zone} />
       {rows && rows.length === 0 ? <Empty text={t('registry.empty')} /> : (
@@ -30,6 +35,7 @@ export function Registry({ zone }) {
               <a href={`/registry/${row.id}`} onClick={(event) => open(event, `/registry/${row.id}`)}>
                 <strong>{eventText(row.eventType)}</strong>
                 <span>{t('registry.entry', { id: row.id })}</span>
+                <span>{people[String(row.actorId)] || t('registry.actor', { id: row.actorId })}</span>
                 <span>{formatWhen(row.occurredAt, zone)}</span>
               </a>
             </li>

@@ -31,7 +31,8 @@ export async function idbSet(store, key, value) {
   const db = await openDb()
   return new Promise((resolve, reject) => {
     const tx = db.transaction(store, 'readwrite')
-    const req = key == null ? tx.objectStore(store).put(value) : tx.objectStore(store).put(value, key)
+    const inline = store === 'queue' || store === 'events' || store === 'exams'
+    const req = key == null || inline ? tx.objectStore(store).put(value) : tx.objectStore(store).put(value, key)
     req.onsuccess = () => resolve()
     req.onerror = () => reject(req.error)
   })

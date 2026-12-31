@@ -73,7 +73,7 @@ test('le bilan copiable liste score, erreurs et commentaires', () => {
   assert.match(text, /Score : 1\/2/)
   assert.match(text, /Temps : 1:15/)
   assert.match(text, /Thème : Grafana/)
-  assert.match(text, /Votre réponse : 9090/)
+  assert.match(text, /Ta réponse : 9090/)
   assert.match(text, /Réponse attendue : 3000/)
   assert.match(text, /série courte/)
 })

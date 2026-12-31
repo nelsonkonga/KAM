@@ -74,7 +74,7 @@ export function copyReport({ score, total, durationSeconds, theme, rows, comment
       const given = labelsFor(row.item, row.given)
       const expected = labelsFor(row.item, expectedIds(row.item))
       lines.push(`${index + 1}. ${strip(row.item.enonce)}`)
-      lines.push(`   Votre réponse : ${given.length ? given.join(' ; ') : (row.guess ? row.guess : 'Sans réponse')}`)
+      lines.push(`   Ta réponse : ${given.length ? given.join(' ; ') : (row.guess ? row.guess : 'Sans réponse')}`)
       lines.push(`   Réponse attendue : ${expected.join(' ; ')}`)
       if (row.comment) lines.push(`   Commentaire : ${row.comment}`)
     })

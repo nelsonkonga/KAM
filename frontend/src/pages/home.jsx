@@ -50,7 +50,7 @@ export function Home({ user, zone }) {
         <div>
           <p className="eyebrow"><span className="eyebrow-dot" />{t('home.class', { name: user.className })}</p>
           <h1>{t('home.hello', { name: first })}</h1>
-          <p className="quiet">{t('home.todayLine', { date: todayLabel(zone), n: String(todayCount) })}</p>
+          <p className="quiet">{todayCount === 1 ? t('home.todayLineOne', { date: todayLabel(zone) }) : t('home.todayLine', { date: todayLabel(zone), n: String(todayCount) })}</p>
         </div>
         <a className="button" href="/announce" onClick={open('/announce')}>{t('home.announceCta')}</a>
       </div>

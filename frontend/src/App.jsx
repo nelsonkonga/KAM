@@ -162,7 +162,7 @@ export function App() {
           <BrandMark size={36} />
           <span className="word-stack">
             <span>{pageTitle(parts, t, user)}</span>
-            <small>{pageSubtitle(parts, t, user)}</small>
+            <small>{pageSubtitle(parts, t, user, unread)}</small>
           </span>
         </a>
         <div className="actions">
@@ -405,7 +405,7 @@ function pageTitle(parts, t, user) {
   return t('app.name')
 }
 
-function pageSubtitle(parts, t, user) {
+function pageSubtitle(parts, t, user, unread) {
   const head = parts[0] || 'home'
   if ((head === 'home' || !parts[0]) && resolvedTheme() === 'dark') return t('d.homeSub')
   if (head === 'home' || !parts[0]) return t('b.homeSub')
@@ -424,15 +424,15 @@ function pageSubtitle(parts, t, user) {
   if (head === 'announce' && !parts[1]) return t('l.wizardSub')
   if (head === 'announce' && parts[1] === 'slots') return t('l.slotMobileSub')
   if (head === 'announce' && parts[1] === 'overlap') return t('l.ovMobileSub')
-  if (head === 'meetings') return t('l.meetMobileSub')
-  if (head === 'attendance') return t('l.attMobileSub')
+  if (head === 'meetings') return user.className || ''
+  if (head === 'attendance') return t('l.attMobileSubReal')
   if (head === 'hors-ligne') return ''
   if (head === 'revise' && parts[1] === 'practice') return t('revise.delayedLead')
-  if (head === 'agenda') return t('agenda.mobileLead')
-  if (head === 'inbox') return t('inbox.pageLead')
+  if (head === 'agenda') return user.className || ''
+  if (head === 'inbox') return unread === 1 ? t('inbox.pageLeadOne') : t('inbox.pageLead', { n: String(unread || 0) })
   if (head === 'groups') return t('groups.promoLead')
   if (head === 'votes' && parts[1]) return t('r.resultsSub')
-  if (head === 'votes') return t('r.voteMobileSub')
+  if (head === 'votes') return t('votes.mobileLead')
   if (head === 'feedback' && parts[1] === 'mine') return t('r.mineSub')
   if (head === 'feedback') return t('r.fbLead')
   if (head === 'admin' && parts[1] === 'places') return t('admin.placesLead')
@@ -467,7 +467,6 @@ function pageAction(parts, t, unread, user) {
   if (head === 'admin' && (parts[1] === 'places' || parts[1] === 'import')) return <span className="chip help-chip"><CircleHelp size={14} /> {t('admin.help')}</span>
   if (head === 'admin' && !parts[1]) return <a className="button" href="/announce" onClick={go('/announce')}>{t('admin.publishAlert')}</a>
   if (head === 'votes' && parts[1]) return <span className="chip">{t('r.settled')}</span>
-  if (head === 'votes') return <span className="chip">{t('votes.openChip')}</span>
   return null
 }
 
