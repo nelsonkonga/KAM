@@ -1,4 +1,7 @@
 import { cloneElement, isValidElement, useEffect, useState } from 'react'
+import {
+  Check, Minus, AlertTriangle, Archive, Circle, Square,
+} from 'lucide-react'
 import { api } from './api.js'
 import { formatWhen } from './format.js'
 import { fieldErrorsFromApi, fieldKey } from './forms.js'
@@ -6,11 +9,12 @@ import { errorText, reasonText, useI18n } from './i18n.js'
 import { installKind, installState, promptInstall, watchInstall } from './install.js'
 import { navigate } from './nav.js'
 import { PHOTOS } from './photos.js'
+import { resolvedTheme } from './theme.js'
 
-export function Button({ variant, children, ...props }) {
+export function Button({ variant, children, className = '', ...props }) {
   const name = variant ? `button ${variant}` : 'button'
   return (
-    <button className={name} {...props}>
+    <button className={`${name}${className ? ` ${className}` : ''}`} {...props}>
       {children}
     </button>
   )
@@ -47,28 +51,31 @@ export function Skeleton({ lines = 3 }) {
   )
 }
 
-export function Photo({ name = 'landingHero', photo: given, className = '' }) {
+export function Photo({ name = 'landingHero', photo: given, className = '', eager = false }) {
   const { t } = useI18n()
   const photo = given || PHOTOS[name] || PHOTOS.landingHero
+  const [ready, setReady] = useState(false)
   return (
-    <figure className={`photo ${className}`.trim()}>
-      <img src={photo.src} alt={t(photo.alt)} width="1400" height="933" />
+    <figure className={`photo ${className}${ready ? ' is-ready' : ''}`.trim()}>
+      <img src={photo.src} srcSet={photo.srcSet} sizes={photo.sizes} alt={t(photo.alt)} width="1400" height="933" loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : 'auto'} decoding="async" onLoad={() => setReady(true)} />
     </figure>
   )
 }
 
 export function BrandMark({ size = 40 }) {
+  const dark = typeof document !== 'undefined' && resolvedTheme() === 'dark'
   return (
     <span className="brand-mark" aria-hidden="true">
-      <img src="/icons/icon-192.png" alt="" width={size} height={size} />
+      <img src={dark ? '/icons/kam-logo-dark.svg' : '/icons/kam-logo-light.svg'} alt="" width={size} height={size} />
     </span>
   )
 }
 
-export function Empty({ text }) {
+export function Empty({ text, mascot }) {
   const { t } = useI18n()
   return (
     <div className="empty">
+      {mascot || null}
       <p>{text || t('state.empty')}</p>
     </div>
   )
@@ -95,19 +102,15 @@ export function Status({ kind }) {
 }
 
 function Glyph({ kind }) {
-  const path = {
-    free: 'M4 12h16',
-    busy: 'M6 6h12v12H6z',
-    conflict: 'M12 3l9 18H3z',
-    present: 'M5 12l5 5 9-10',
-    absent: 'M6 12h12',
-    archived: 'M4 8h16v11H4zM8 8V5h8v3',
-  }[kind]
-  return (
-    <svg className="glyph" viewBox="0 0 24 24" aria-hidden="true">
-      <path d={path} fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
-    </svg>
-  )
+  const Icon = {
+    free: Minus,
+    busy: Square,
+    conflict: AlertTriangle,
+    present: Check,
+    absent: Minus,
+    archived: Archive,
+  }[kind] || Circle
+  return <Icon size={14} aria-hidden="true" />
 }
 
 export function Notice({ error, zone, fieldErrors }) {
@@ -204,4 +207,21 @@ export async function loadNames() {
   const names = new Map()
   for (const student of students) names.set(student.id, student.fullName)
   return names
+}
+
+export function Toast({ text }) {
+  if (!text) return null
+  return <div className="toast" role="status">{text}</div>
+}
+
+export function go(path) {
+  return (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return
+    event.preventDefault()
+    if (window.kamQuizActive) {
+      window.dispatchEvent(new CustomEvent('kam-quiz-leave', { detail: path }))
+      return
+    }
+    navigate(path)
+  }
 }

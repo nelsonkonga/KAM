@@ -52,8 +52,9 @@ export function Groups({ user }) {
   if (!groups && !error) return <Skeleton lines={4} />
 
   return (
-    <section className="rise">
+    <section className="rise" data-tour="groups">
       <h1>{t('groups.title')}</h1>
+      <p><a href="/votes">{t('nav.votes')}</a> · <a href="/registry">{t('nav.registry')}</a></p>
       <Notice error={error} />
       <Ok text={message} />
       {groups && groups.length === 0 ? <Empty text={t('groups.empty')} /> : (
@@ -65,6 +66,14 @@ export function Groups({ user }) {
                 <span>{kindText(group.status)}</span>
               </a>
             </li>
+          ))}
+        </ul>
+      )}
+      <h2>{t('groups.members')}</h2>
+      {students.length === 0 ? <p>{t('state.empty')}</p> : (
+        <ul className="cards">
+          {students.map((person) => (
+            <li key={person.id} className="card member-card"><strong>{person.fullName}</strong><span className="quiet">{person.matricule || ''}</span></li>
           ))}
         </ul>
       )}

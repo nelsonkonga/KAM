@@ -1,4 +1,4 @@
-const CACHE = 'kam-shell-v5'
+const CACHE = 'kam-shell-v6'
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

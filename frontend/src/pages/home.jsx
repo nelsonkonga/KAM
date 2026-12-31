@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { api } from '../api.js'
-import { countdown, formatWhen } from '../format.js'
+import { countdown, examBadge, formatWhen } from '../format.js'
 import { kindText, useI18n } from '../i18n.js'
 import { navigate } from '../nav.js'
 import { isStandalone, promptInstall } from '../install.js'
@@ -10,7 +10,13 @@ import { Empty, Notice, Photo, Skeleton } from '../ui.jsx'
 
 export function Home({ user, zone }) {
   const { t } = useI18n()
-  const [state, setState] = useState({ loading: true, error: null, data: null })
+  const [state, setState] = useState(() => {
+    try {
+      const cached = JSON.parse(localStorage.getItem('kam-home-cache') || 'null')
+      if (cached?.agenda && cached?.inbox) return { loading: false, error: null, data: cached }
+    } catch { /* ignore */ }
+    return { loading: true, error: null, data: null }
+  })
   const [, setTick] = useState(0)
 
   useEffect(() => {
@@ -20,10 +26,13 @@ export function Home({ user, zone }) {
     api(`/api/agenda?from=${encodeURIComponent(now.toISOString())}&to=${encodeURIComponent(to.toISOString())}`)
       .then(async (agenda) => {
         const inbox = await api('/api/inbox')
-        if (live) setState({ loading: false, error: null, data: { agenda, inbox } })
+        const data = { agenda, inbox }
+        try { localStorage.setItem('kam-home-cache', JSON.stringify(data)) } catch { /* ignore */ }
+        if (live) setState({ loading: false, error: null, data })
       })
       .catch((error) => {
-        if (live) setState({ loading: false, error, data: null })
+        if (!live) return
+        setState((current) => current.data ? { ...current, loading: false, error: null } : { loading: false, error, data: null })
       })
     return () => { live = false }
   }, [])
@@ -45,20 +54,20 @@ export function Home({ user, zone }) {
   const first = String(user.fullName || '').split(/\s+/)[0]
 
   return (
-    <section className="home rise">
+    <section className="home rise page-titled">
       <div className="home-heading">
         <div>
           <p className="eyebrow"><span className="eyebrow-dot" />{t('home.class', { name: user.className })}</p>
           <h1>{t('home.hello', { name: first })}</h1>
-          <p className="quiet">{t('home.todayLine', { date: todayLabel(zone), n: String(todayCount) })}</p>
+          <p className="quiet">{todayCount === 0 ? t('home.todayLineNone', { date: todayLabel(zone) }) : todayCount === 1 ? t('home.todayLineOne', { date: todayLabel(zone) }) : t('home.todayLine', { date: todayLabel(zone), n: String(todayCount) })}</p>
         </div>
-        <a className="button" href="/announce" onClick={open('/announce')}><span aria-hidden="true">＋</span>{t('home.announceCta')}</a>
+        <a className="button" href="/announce" onClick={open('/announce')}>{t('home.announceCta')}</a>
       </div>
 
       <div className="dashboard-stats">
         <article className="stat-card">
           <span className="stat-icon stat-indigo" aria-hidden="true">◷</span>
-          <div><span className="stat-label">{t('home.statToday')}</span><strong>{todayCount}</strong><small>{t('home.statWindow')}</small></div>
+          <div><span className="stat-label">{t('home.statToday')}</span><strong>{todayCount}</strong><small>{t('home.statTodayHint')}</small></div>
         </article>
         <article className="stat-card">
           <span className="stat-icon stat-teal" aria-hidden="true">▤</span>
@@ -73,11 +82,11 @@ export function Home({ user, zone }) {
       <div className="home-grid">
         <div className="home-main-column">
           <a className="revise-banner" href="/revise" onClick={open('/revise')}>
-            <Photo name="homeRevise" caption={false} className="banner-photo" />
+            <Photo name="homeRevise" caption={false} className="banner-photo" eager />
             <div className="revise-banner-shade" />
             <div className="revise-banner-copy">
               <p className="eyebrow light">{t('nav.revise')}</p>
-              <strong>{t('home.examSoon')}</strong>
+              <strong>{examBadge(t, zone)}</strong>
               <span>{t('home.reviseHint')}</span>
               <span className="chip">{t('home.continue')} <b aria-hidden="true">→</b></span>
             </div>
@@ -141,7 +150,8 @@ function sameDay(iso, zone) {
 }
 
 function todayLabel(zone) {
-  return new Intl.DateTimeFormat(undefined, { timeZone: zone, weekday: 'long', day: 'numeric', month: 'long' }).format(new Date())
+  const lang = typeof document !== 'undefined' && document.documentElement.lang === 'en' ? 'en-GB' : 'fr-FR'
+  return new Intl.DateTimeFormat(lang, { timeZone: zone, weekday: 'long', day: 'numeric', month: 'long' }).format(new Date())
 }
 
 function open(path) {

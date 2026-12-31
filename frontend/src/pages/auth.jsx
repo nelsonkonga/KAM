@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { api } from '../api.js'
 import { digitsPhone, firstField, looksLikeEmail, mergeServerErrors, validateLogin, validateRegister } from '../forms.js'
@@ -38,6 +38,9 @@ function useChannels() {
 function ChannelBanner({ data }) {
   const { t } = useI18n()
   if (!data?.channels) return null
+  const emailReady = data.channels.email?.available === true
+  const smsReady = data.channels.sms?.available === true
+  if (!emailReady && !smsReady) return null
   const email = data.channels.email || {}
   const sms = data.channels.sms || {}
   return (
@@ -61,9 +64,13 @@ export function Login({ onUser }) {
   const [fields, setFields] = useState({})
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [slow, setSlow] = useState(false)
+  const lock = useRef(false)
 
   async function submit(event) {
     event.preventDefault()
+    if (lock.current) return
     setError(null)
     const local = validateLogin({ email, password })
     if (Object.keys(local).length) {
@@ -75,23 +82,36 @@ export function Login({ onUser }) {
       return
     }
     setFields({})
+    lock.current = true
+    setBusy(true)
+    setSlow(false)
+    const wake = window.setTimeout(() => setSlow(true), 5000)
     try {
       const user = await api('/api/auth/login', { method: 'POST', body: { email, password } })
       onUser(user)
+      if (user?.language === 'fr' || user?.language === 'en') {
+        const { setLanguage } = await import('../i18n.js')
+        setLanguage(user.language)
+      }
       navigate('/home')
     } catch (caught) {
       const mapped = mergeServerErrors({}, caught)
       flushSync(() => {
         setFields(mapped)
-        setError(caught)
+        setError(caught?.code === 'NETWORK' ? { code: 'NETWORK' } : caught)
       })
       focusField(firstField(mapped) || 'email')
+    } finally {
+      window.clearTimeout(wake)
+      lock.current = false
+      setBusy(false)
+      setSlow(false)
     }
   }
 
   return (
     <section className="narrow rise">
-      <Photo name="landingStudy" />
+      <Photo name="landingStudy" eager />
       <h1>{t('auth.loginTitle')}</h1>
       <ChannelBanner data={channels} />
       <form onSubmit={submit} noValidate>
@@ -102,9 +122,10 @@ export function Login({ onUser }) {
         <Field id="password" label={t('auth.password')} error={err(fields.password)}>
           <input id="password" type="password" autoComplete="current-password" value={password} onChange={(event) => { setPassword(event.target.value); setFields((row) => ({ ...row, password: undefined })) }} required />
         </Field>
-        <Button type="submit">{t('auth.submitLogin')}</Button>
+        {slow ? <p className="quiet" role="status">{t('auth.waking')}</p> : null}
+        <Button type="submit" disabled={busy}>{busy ? t('auth.connecting') : t('auth.submitLogin')}</Button>
       </form>
-      <p className="links">
+      <p className="links login-links">
         <a href="/forgot" onClick={go('/forgot')}>{t('auth.forgot')}</a>
         <a href="/register" onClick={go('/register')}>{t('auth.noAccount')}</a>
       </p>
@@ -112,10 +133,10 @@ export function Login({ onUser }) {
   )
 }
 
-export function Register() {
+export function Register({ presetInvite = '' }) {
   const { t } = useI18n()
   const { parts, query } = routeParts()
-  const preset = (query.get('invite') || (parts[0] === 'join' ? parts[1] : '') || '').toUpperCase()
+  const preset = (presetInvite || query.get('invite') || (parts[0] === 'join' ? parts[1] : '') || '').toUpperCase()
   const bootstrap = useChannels()
   const [error, setError] = useState(null)
   const [fields, setFields] = useState({})

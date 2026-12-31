@@ -3,7 +3,7 @@ import { api } from '../api.js'
 import { formatWhen } from '../format.js'
 import { useI18n } from '../i18n.js'
 import { collapseInbox } from '../inboxView.js'
-import { Button, Empty, Notice, Photo, Skeleton } from '../ui.jsx'
+import { Button, Empty, Notice, Skeleton } from '../ui.jsx'
 
 export function Inbox({ zone, onRead }) {
   const { t } = useI18n()
@@ -17,7 +17,7 @@ export function Inbox({ zone, onRead }) {
 
   useEffect(() => {
     let live = true
-    reload().catch((caught) => { if (live) setError(caught) })
+    reload().then(() => { if (live && onRead) onRead() }).catch((caught) => { if (live) setError(caught) })
     return () => { live = false }
   }, [])
 
@@ -68,16 +68,18 @@ export function Inbox({ zone, onRead }) {
   }
 
   if (!rows && !error) return <Skeleton />
-  const visible = collapseInbox(rows || [], t)
+  const visible = collapseInbox(rows || [], t).slice().sort((a, b) => {
+    if (Boolean(a.pinned) !== Boolean(b.pinned)) return a.pinned ? -1 : 1
+    return String(b.sentAt || '').localeCompare(String(a.sentAt || ''))
+  })
   const unread = visible.filter((item) => !item.read).length
   return (
-    <section className="inbox-page rise">
-      <Photo name="inboxHero" caption={false} className="page-hero-photo" />
+    <section className="inbox-page rise" data-tour="inbox">
       <header className="inbox-head">
         <div>
           <p className="eyebrow">{t('inbox.kicker')}</p>
           <h1>{t('inbox.title')}</h1>
-          <p className="quiet">{t('inbox.summary', { n: String(unread) })}</p>
+          <p className="quiet">{unread === 1 ? t('inbox.summaryOne') : t('inbox.summary', { n: String(unread) })}</p>
         </div>
         {unread > 0 ? (
           <Button type="button" onClick={markAll} disabled={busy}>{t('inbox.markAll')}</Button>
@@ -95,6 +97,7 @@ export function Inbox({ zone, onRead }) {
                 <p>{item.body}</p>
                 <div className="inbox-meta">
                   <time dateTime={item.sentAt}>{formatWhen(item.sentAt, zone)}</time>
+                  {item.pinned ? <span className="chip">{t('inbox.pinned')}</span> : null}
                   <span className={item.read ? 'tag-read' : 'tag-unread'}>{item.read ? t('inbox.read') : t('inbox.unread')}</span>
                 </div>
               </div>

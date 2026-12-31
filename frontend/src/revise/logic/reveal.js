@@ -3,10 +3,8 @@ import { shuffle } from './draw.js'
 export const TIMER_SECONDS = { 1: 20, 2: 25, 3: 32, 4: 40, 5: 45 }
 export const DEFAULT_SERIES = 8
 
-export function secondsFor(item) {
-  const level = Number(item?.difficulte)
-  if (TIMER_SECONDS[level]) return TIMER_SECONDS[level]
-  return TIMER_SECONDS[3]
+export function secondsFor() {
+  return 30
 }
 
 export function originalIds(item) {
@@ -76,7 +74,7 @@ export function copyReport({ score, total, durationSeconds, theme, rows, comment
       const given = labelsFor(row.item, row.given)
       const expected = labelsFor(row.item, expectedIds(row.item))
       lines.push(`${index + 1}. ${strip(row.item.enonce)}`)
-      lines.push(`   Votre réponse : ${given.length ? given.join(' ; ') : (row.guess ? row.guess : 'Sans réponse')}`)
+      lines.push(`   Ta réponse : ${given.length ? given.join(' ; ') : (row.guess ? row.guess : 'Sans réponse')}`)
       lines.push(`   Réponse attendue : ${expected.join(' ; ')}`)
       if (row.comment) lines.push(`   Commentaire : ${row.comment}`)
     })

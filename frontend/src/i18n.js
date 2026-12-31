@@ -1,15 +1,24 @@
 import { useEffect, useState } from 'react'
 import { en } from './locales/en.js'
 import { fr } from './locales/fr.js'
+import { boardsEn } from './locales/boards-en.js'
+import { boardsFr } from './locales/boards-fr.js'
+import { restEn } from './locales/rest-en.js'
+import { restFr } from './locales/rest-fr.js'
+import { lastEn } from './locales/last-en.js'
+import { lastFr } from './locales/last-fr.js'
 
-const catalogs = { fr, en }
+const catalogs = { fr: { ...fr, ...boardsFr, ...restFr, ...lastFr }, en: { ...en, ...boardsEn, ...restEn, ...lastEn } }
 const listeners = new Set()
 
 function initialLanguage() {
-  const saved = localStorage.getItem('kam-lang')
-  if (saved === 'fr' || saved === 'en') return saved
-  const browser = (navigator.language || '').toLowerCase()
-  return browser.startsWith('en') ? 'en' : 'fr'
+  try {
+    const saved = localStorage.getItem('kam-lang')
+    if (saved === 'fr' || saved === 'en') return saved
+  } catch {
+    /* storage unavailable */
+  }
+  return 'fr'
 }
 
 let lang = initialLanguage()

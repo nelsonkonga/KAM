@@ -3,13 +3,31 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#5143FB" />
-    <meta name="description" content="KAM réunit l’organisation de votre promotion, les réunions, les décisions et les révisions dans un espace commun." />
+    <meta name="theme-color" content="#B4501F" />
+    <meta name="description" content="KAM réunit l’organisation de ta promotion, les réunions, les décisions et les révisions dans un espace commun." />
     <link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/icons/icon-192.png" sizes="192x192" type="image/png" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
-    <link rel="manifest" href="/manifest.webmanifest" />
-    <title>KAM : Votre espace de promotion</title>
+    <link rel="manifest" href="/manifest.webmanifest" crossorigin="use-credentials" />
+    <title>KAM : Ton espace de promotion</title>
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem('kam-theme') || 'system';
+          var dark = theme === 'dark' || (theme !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+          var motion = localStorage.getItem('kam-motion') === 'reduce' || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          document.documentElement.dataset.motion = motion ? 'reduce' : 'full';
+          var lang = localStorage.getItem('kam-lang');
+          if (lang === 'en' || lang === 'fr') document.documentElement.lang = lang;
+        } catch (e) {}
+      })();
+    </script>
+    <style>
+      html, body { background: #FAF8F5; color: #1C1B19; }
+      html[data-theme="dark"], html[data-theme="dark"] body { background: #151412; color: #F2EFEA; }
+    </style>
   </head>
   <body>
     <div id="root"></div>

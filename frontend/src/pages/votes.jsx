@@ -66,7 +66,7 @@ export function Votes({ user, zone }) {
   if (!votes && !error) return <Skeleton />
 
   return (
-    <section className="rise">
+    <section className="rise votes-page">
       <h1>{t('votes.title')}</h1>
       <Notice error={error} zone={zone} fieldErrors={fields} />
       {votes && votes.length === 0 ? <Empty text={t('votes.empty')} /> : (
@@ -82,10 +82,9 @@ export function Votes({ user, zone }) {
           ))}
         </ul>
       )}
-      <h2>{t('votes.launch')}</h2>
       <form onSubmit={launch} className="narrow">
         <fieldset>
-          <legend>{t('votes.launch')}</legend>
+          <legend className="sr-only">{t('votes.launch')}</legend>
           <label className="check">
             <input type="radio" name="level" checked={level === 'group'} onChange={() => setLevel('group')} />
             {t('votes.levelGroup')}
@@ -100,7 +99,7 @@ export function Votes({ user, zone }) {
         {level === 'group' ? (
           <Field id="vgroup" label={t('votes.group')} error={fields.vgroup ? reasonText(fields.vgroup) : ''}>
             <select id="vgroup" value={groupId} onChange={(event) => setGroupId(event.target.value)} required>
-              <option value="" />
+              <option value="">{t('votes.pickGroup')}</option>
               {groups.map((group) => <option key={group.id} value={group.id}>{group.name}</option>)}
             </select>
           </Field>
@@ -136,7 +135,7 @@ export function VoteDetail({ id, zone }) {
         setVote(detail)
         setNames(new Map(students.map((student) => [student.id, student.fullName])))
         const options = Array.isArray(detail.options) ? detail.options : []
-        setChoice(options[0] || '')
+        setChoice('')
       })
       .catch((caught) => { if (live) setError(caught) })
     return () => { live = false }
