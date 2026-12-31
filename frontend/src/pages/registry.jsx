@@ -35,7 +35,7 @@ export function Registry({ zone }) {
               <a href={`/registry/${row.id}`} onClick={(event) => open(event, `/registry/${row.id}`)}>
                 <strong>{eventText(row.eventType)}</strong>
                 <span>{t('registry.entry', { id: row.id })}</span>
-                <span>{people[String(row.actorId)] || t('registry.actor', { id: row.actorId })}</span>
+                <span>{Number(row.actorId) === 0 ? t('registry.system') : (people[String(row.actorId)] || t('registry.actor', { id: row.actorId }))}</span>
                 <span>{formatWhen(row.occurredAt, zone)}</span>
               </a>
             </li>
@@ -92,7 +92,7 @@ export function RegistryEntry({ id, user, zone }) {
       {row ? (
         <>
           <p>{eventText(row.eventType)}</p>
-          <p>{t('registry.actor', { id: row.actorId })}</p>
+          <p>{Number(row.actorId) === 0 ? t('registry.system') : t('registry.actor', { id: row.actorId })}</p>
           <p>{formatWhen(row.occurredAt, zone)}</p>
           <h2>{t('registry.payload')}</h2>
           <pre className="record">{payload}</pre>

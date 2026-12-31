@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { api } from '../api.js'
 import { digitsPhone, firstField, looksLikeEmail, mergeServerErrors, validateLogin, validateRegister } from '../forms.js'
@@ -64,9 +64,13 @@ export function Login({ onUser }) {
   const [fields, setFields] = useState({})
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [slow, setSlow] = useState(false)
+  const lock = useRef(false)
 
   async function submit(event) {
     event.preventDefault()
+    if (lock.current) return
     setError(null)
     const local = validateLogin({ email, password })
     if (Object.keys(local).length) {
@@ -78,6 +82,10 @@ export function Login({ onUser }) {
       return
     }
     setFields({})
+    lock.current = true
+    setBusy(true)
+    setSlow(false)
+    const wake = window.setTimeout(() => setSlow(true), 5000)
     try {
       const user = await api('/api/auth/login', { method: 'POST', body: { email, password } })
       onUser(user)
@@ -90,9 +98,14 @@ export function Login({ onUser }) {
       const mapped = mergeServerErrors({}, caught)
       flushSync(() => {
         setFields(mapped)
-        setError(caught)
+        setError(caught?.code === 'NETWORK' ? { code: 'NETWORK' } : caught)
       })
       focusField(firstField(mapped) || 'email')
+    } finally {
+      window.clearTimeout(wake)
+      lock.current = false
+      setBusy(false)
+      setSlow(false)
     }
   }
 
@@ -109,9 +122,10 @@ export function Login({ onUser }) {
         <Field id="password" label={t('auth.password')} error={err(fields.password)}>
           <input id="password" type="password" autoComplete="current-password" value={password} onChange={(event) => { setPassword(event.target.value); setFields((row) => ({ ...row, password: undefined })) }} required />
         </Field>
-        <Button type="submit">{t('auth.submitLogin')}</Button>
+        {slow ? <p className="quiet" role="status">{t('auth.waking')}</p> : null}
+        <Button type="submit" disabled={busy}>{busy ? t('auth.connecting') : t('auth.submitLogin')}</Button>
       </form>
-      <p className="links">
+      <p className="links login-links">
         <a href="/forgot" onClick={go('/forgot')}>{t('auth.forgot')}</a>
         <a href="/register" onClick={go('/register')}>{t('auth.noAccount')}</a>
       </p>

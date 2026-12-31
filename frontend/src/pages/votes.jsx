@@ -100,7 +100,7 @@ export function Votes({ user, zone }) {
         {level === 'group' ? (
           <Field id="vgroup" label={t('votes.group')} error={fields.vgroup ? reasonText(fields.vgroup) : ''}>
             <select id="vgroup" value={groupId} onChange={(event) => setGroupId(event.target.value)} required>
-              <option value="" />
+              <option value="">{t('votes.pickGroup')}</option>
               {groups.map((group) => <option key={group.id} value={group.id}>{group.name}</option>)}
             </select>
           </Field>

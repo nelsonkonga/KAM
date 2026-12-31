@@ -18,6 +18,7 @@ export function Admin({ zone }) {
   const [studentId, setStudentId] = useState('')
   const [confirmArchive, setConfirmArchive] = useState(false)
   const [departAt, setDepartAt] = useState('')
+  const [fileName, setFileName] = useState('')
 
   async function reload() {
     const [parameters, timetable, adminRows, people, groupRows, board] = await Promise.all([
@@ -186,7 +187,8 @@ export function Admin({ zone }) {
       <h2>{t('admin.timetable')}</h2>
       <p className="hint">{t('admin.importHint')}</p>
       <Field id="file" label={t('admin.import')}>
-        <input id="file" type="file" accept=".csv,.xlsx,text/csv" onChange={importFile} />
+        <label className="button file-button" htmlFor="file">{fileName || t('admin.chooseFile')}</label>
+        <input id="file" className="sr-only" type="file" accept=".csv,.xlsx,text/csv" onChange={(event) => { setFileName(event.target.files?.[0]?.name || ''); importFile(event) }} />
       </Field>
       <ul className="plain">
         {blocks.map((item) => (

@@ -150,6 +150,14 @@ small { font-size: 0.84em; }
   background: var(--paper-2); border: 1px solid var(--line); border-radius: 32px;
   box-shadow: var(--shadow-soft);
 }
+@media (max-width: 959px) {
+  .bottom-nav { background: var(--paper-2); }
+  .shell::after {
+    content: ""; position: fixed; left: 0; right: 0; bottom: 0; z-index: 35;
+    height: calc(5.6rem + env(safe-area-inset-bottom));
+    background: var(--paper); pointer-events: none;
+  }
+}
 .bottom-nav a {
   position: relative; display: grid; justify-items: center; gap: 0.15rem;
   min-height: var(--tap); padding: 0.35rem 0.2rem;
@@ -166,7 +174,7 @@ small { font-size: 0.84em; }
 
 .app-main { width: 100%; min-width: 0; padding: 0.7rem 1rem calc(9.8rem + env(safe-area-inset-bottom)); }
 @media (max-width: 959px) {
-  .app-main { padding-bottom: calc(10.5rem + env(safe-area-inset-bottom)); scroll-padding-bottom: 8rem; }
+  .app-main { padding-bottom: calc(6.8rem + env(safe-area-inset-bottom)); scroll-padding-bottom: 7rem; }
   .app-main .button, .app-main button { scroll-margin-bottom: 7.5rem; }
 }
 .home-board .mobile-only { gap: 0.4rem; }
@@ -1923,7 +1931,7 @@ a.open-edit { color: var(--accent) !important; }
 .qcm-screen, .qcm-main, .qcm-card, .choice-card, .reveal-box { min-width: 0; max-width: 100%; }
 .choice-card, .choice-card.ok, .choice-card.bad { display: flex; justify-content: flex-start; align-items: flex-start; gap: 0.45rem; }
 .choice-label { flex: 1; text-align: left; }
-.choice-mark { display: inline-flex; align-items: center; gap: 0.2rem; margin-left: auto; font-size: 0.78rem; font-weight: 800; white-space: nowrap; }
+.choice-mark { display: inline-flex; align-items: center; gap: 0.2rem; margin-left: 0.75rem; font-size: 0.78rem; font-weight: 800; white-space: nowrap; flex: 0 0 auto; }
 .choice-mark.ok { color: var(--ok); }
 .choice-mark.bad { color: var(--danger); }
 .choice-card:disabled { opacity: 1; cursor: default; color: var(--ink); }
@@ -1934,7 +1942,14 @@ a.open-edit { color: var(--accent) !important; }
 .inbox-page .page-hero-photo img, .inbox-page .page-hero-photo { max-height: 7.5rem; object-fit: cover; }
 .registry-page { padding-top: 0.6rem; }
 .registry-page h1 { margin-top: 0.4rem; }
-.feedback-mine { margin-top: 1rem; }
+.feedback-mine { margin-top: 1.6rem; }
+.narrow .mascot-wrap { margin: 0.9rem 0 1.1rem; }
+.login-links { margin-top: 1.1rem; }
+.file-button { display: inline-flex; width: fit-content; cursor: pointer; }
+.agenda-side { justify-items: center; text-align: center; }
+.agenda-list > .quiet { text-align: center; width: 100%; }
+.errors-page .empty { min-height: 0; padding: 1rem; }
+.errors-page h1 { margin: 0 0 0.6rem; color: var(--ink); }
 .top .actions { min-width: 0; }
 .top .button { max-width: 46vw; overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 420px) {

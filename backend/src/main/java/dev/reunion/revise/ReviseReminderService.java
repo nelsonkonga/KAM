@@ -104,7 +104,7 @@ public class ReviseReminderService {
 
     private static String body(String language, String subject, int n) {
         return "en".equals(language)
-                ? "You have " + n + " due card(s) for " + subject + "."
+                ? "You have " + n + (n == 1 ? " due card" : " due cards") + " for " + subject + "."
                 : "Tu as " + n + (n > 1 ? " cartes à revoir" : " carte à revoir") + " pour " + subject + ".";
     }
 

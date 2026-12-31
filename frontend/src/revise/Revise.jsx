@@ -32,6 +32,7 @@ export function Revise({ user, archived }) {
   })
   const [pack, setPack] = useState(null)
   const [packLoading, setPackLoading] = useState(true)
+  const [syncing, setSyncing] = useState(true)
   const [error, setError] = useState(null)
   const [offline, setOffline] = useState(typeof navigator !== 'undefined' && navigator.onLine === false)
 
@@ -57,13 +58,13 @@ export function Revise({ user, archived }) {
         if (!live) return
         setSubjects(rows)
         try { localStorage.setItem('kam-revise-subjects', JSON.stringify(rows)) } catch { /* ignore */ }
-        if (!rows.length) setPackLoading(false)
+        if (!rows.length) { setPackLoading(false); setSyncing(false) }
       })
       .catch(async () => {
         const local = await activePack()
         if (!live) return
         setSubjects(local ? [{ id: local.id, title: local.title, status: 'published' }] : [])
-        if (!local) setPackLoading(false)
+        if (!local) { setPackLoading(false); setSyncing(false) }
       })
     return () => { live = false }
   }, [user])
@@ -72,6 +73,7 @@ export function Revise({ user, archived }) {
     if (!subjects) return undefined
     if (subjects.length === 0) {
       setPackLoading(false)
+      setSyncing(false)
       return undefined
     }
     const chosen = subjects.find((row) => row.status === 'published') || subjects[0]
@@ -85,12 +87,14 @@ export function Revise({ user, archived }) {
         setPack(hydrated)
         setPackLoading(false)
         await flushSync(row.id)
+        if (live) setSyncing(false)
       })
       .catch(async () => {
         const local = await activePack()
         if (!live) return
         if (local) setPack({ ...local, pack: presentPack(local.pack) })
         setPackLoading(false)
+        setSyncing(false)
       })
     return () => { live = false }
   }, [subjects])
@@ -105,7 +109,7 @@ export function Revise({ user, archived }) {
   ]
   if (user.admin || subjects?.some((row) => row.manager)) links.push(['/revise/import', t('revise.nav.import')])
 
-  if ((!subjects || (packLoading && !pack)) && section !== 'import') return <Skeleton lines={5} />
+  if ((!subjects || (packLoading && !pack) || (syncing && section !== 'import')) && section !== 'import') return <Skeleton lines={5} />
   if (error && section !== 'import') return <Notice error={error} />
 
   const session = ['practice', 'exam', 'short', 'calc', 'table', 'paper', 'mixed', 'cards'].includes(section)
@@ -657,15 +661,15 @@ function Errors({ pack, t }) {
   const items = (pack.pack.items || []).filter((item) => missed.has(String(item.id)))
   if (!items.length) {
     return (
-      <div>
-        <MascotBubble state="happy" kind="empty" />
+      <div className="errors-page">
+        <h1>{t('revise.errorsTitle')}</h1>
         <Empty text={t('revise.errors.none')} />
       </div>
     )
   }
   return (
-    <div>
-      <Photo name="errorsHero" caption={false} className="page-hero-photo" />
+    <div className="errors-page">
+      <h1>{t('revise.errorsTitle')}</h1>
       <ul className="cards">
       {items.map((item) => (
         <li key={item.id}>
@@ -902,8 +906,8 @@ function AttemptReport({ t, pack, title, results, score, cost, comments, general
       {durationSeconds != null ? <p className="quiet">{t('revise.report.time', { time: formatDuration(durationSeconds) })} · {themeLabel || title}</p> : null}
       <p className="quiet">{t('revise.exam.bilanLead')}</p>
       <ul className="bilan-stats">
-        <li><strong>{graded}</strong><span>{t('revise.exam.ok')}</span></li>
-        <li><strong>{wrong}</strong><span>{t('revise.exam.wrong')}</span></li>
+        <li><strong>{graded}</strong><span>{graded === 1 ? t('revise.exam.okOne') : t('revise.exam.ok')}</span></li>
+        <li><strong>{wrong}</strong><span>{wrong === 1 ? t('revise.exam.wrongOne') : t('revise.exam.wrong')}</span></li>
         <li><strong>{blank}</strong><span>{t('revise.exam.blank')}</span></li>
       </ul>
       {cost != null ? <p>{t('revise.exam.cost', { cost: String(cost) })}</p> : null}

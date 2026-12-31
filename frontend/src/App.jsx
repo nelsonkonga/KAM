@@ -209,7 +209,7 @@ export function App() {
         {user.admin && parts[0] === 'admin' && parts[1] === 'feedback' ? <span className="nav-pill">{t('feedback.navNew')}</span> : null}
         <div className="nav-foot">
           <p className="sync-pill" data-tour="offline">
-            <span>{homeChrome ? t('b.offlineOk') : t('b.synced')}</span>
+            <span>{offline ? t('sync.offlineBanner') : t('b.synced')}</span>
             <small>{syncLabel(t, syncedAt)}</small>
             {(!parts[0] || parts[0] === 'home') ? null : <button type="button" className="text-button shortcut" onClick={() => setHelp(true)}>{t('b.shortcut')}</button>}
           </p>
