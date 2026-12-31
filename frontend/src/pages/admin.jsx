@@ -134,12 +134,12 @@ export function Admin({ zone }) {
   }
 
   return (
-    <section className="rise">
+    <section className="rise admin-page">
       <h1>{t('admin.title')}</h1>
       <Notice error={error} zone={zone} />
       <Ok text={message} />
       {params ? (
-        <form onSubmit={saveParams} className="narrow">
+        <form onSubmit={saveParams} className="narrow card">
           <h2>{t('admin.parameters')}</h2>
           <Field id="delay" label={t('admin.delay')}>
             <input id="delay" type="number" value={params.announcementDelayBlocks} onChange={(event) => update('announcementDelayBlocks', event.target.value)} />
@@ -182,6 +182,7 @@ export function Admin({ zone }) {
         </article>
       ) : null}
 
+      <section className="card admin-block">
       <h2>{t('admin.timetable')}</h2>
       <p className="hint">{t('admin.importHint')}</p>
       <Field id="file" label={t('admin.import')}>
@@ -215,7 +216,9 @@ export function Admin({ zone }) {
         </Field>
         <Button type="submit">{t('admin.addBlock')}</Button>
       </form>
+      </section>
 
+      <section className="card admin-block">
       <h2>{t('admin.groups')}</h2>
       <ul className="plain">
         {groups.map((group) => (
@@ -227,7 +230,9 @@ export function Admin({ zone }) {
           </li>
         ))}
       </ul>
+      </section>
 
+      <section className="card admin-block">
       <h2>{t('admin.admins')}</h2>
       <ul className="plain">
         {admins.map((admin) => (
@@ -249,7 +254,9 @@ export function Admin({ zone }) {
         </Field>
         <Button type="submit">{t('admin.grant')}</Button>
       </form>
+      </section>
 
+      <section className="card admin-block">
       <h2>{t('admin.students')}</h2>
       <ul className="plain">
         {students.map((student) => (
@@ -265,7 +272,9 @@ export function Admin({ zone }) {
       <Field id="depart" label={t('admin.depart')}>
         <input id="depart" type="datetime-local" value={departAt} onChange={(event) => setDepartAt(event.target.value)} />
       </Field>
+      </section>
 
+      <section className="card admin-block">
       <h2>{t('admin.viability')}</h2>
       {!viability || viability.available === false ? (
         <p><Status kind="absent" /> {t('error.CALCULATION_UNAVAILABLE')}</p>
@@ -276,7 +285,9 @@ export function Admin({ zone }) {
           {parsed && parsed.maxMeetings !== undefined ? <p>{t('admin.max', { n: parsed.maxMeetings })}</p> : null}
         </div>
       )}
+      </section>
 
+      <section className="card admin-block">
       <h2>{t('admin.archive')}</h2>
       <p>{t('admin.archiveHelp')}</p>
       {confirmArchive ? (
@@ -284,6 +295,7 @@ export function Admin({ zone }) {
       ) : (
         <Button type="button" variant="danger" onClick={() => setConfirmArchive(true)}>{t('admin.archive')}</Button>
       )}
+      </section>
     </section>
   )
 }

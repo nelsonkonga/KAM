@@ -2,7 +2,7 @@ export const PHOTOS = {
   landingHero: { src: '/photos/landing-hero.webp', alt: 'photo.landingHero' },
   landingStudy: { src: '/photos/landing-study.webp', alt: 'photo.landingStudy' },
   landingMeet: { src: '/photos/landing-meet.webp', alt: 'photo.landingMeet' },
-  homeRevise: { src: '/photos/home-campus.webp', alt: 'photo.homeRevise' },
+  homeRevise: { src: '/photos/home-campus-sm.webp', srcSet: '/photos/home-campus-sm.webp 720w, /photos/home-campus.webp 1400w', sizes: '(max-width: 720px) 100vw, 720px', alt: 'photo.homeRevise' },
   reviseExam: { src: '/photos/revise-exam.webp', alt: 'photo.reviseExam' },
   meetingGroup: { src: '/photos/meeting-group.webp', alt: 'photo.meetingGroup' },
   meetingCall: { src: '/photos/meeting-call.webp', alt: 'photo.meetingCall' },

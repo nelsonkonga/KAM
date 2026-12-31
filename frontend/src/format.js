@@ -57,7 +57,8 @@ export function examBadge(t, timeZone = 'Africa/Douala') {
   if (days == null) return t('exam.unknown')
   if (days < 0) return t('exam.passed')
   if (days === 0) return t('exam.today')
-  return t('exam.jminus', { n: String(days) })
+  if (days === 1) return t('exam.inDay')
+  return t('exam.inDays', { n: String(days) })
 }
 
 export function examDateLabel(t, timeZone = 'Africa/Douala') {

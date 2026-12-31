@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Home as HomeIcon, BookOpen, CalendarDays, Bell, Users, Shield, History, Flag, CircleHelp } from 'lucide-react'
+import { Home as HomeIcon, BookOpen, CalendarDays, Bell, Users, Shield, History, CircleHelp } from 'lucide-react'
 import { api, logout } from './api.js'
 import { setLanguage, useI18n } from './i18n.js'
 import { currentPath, navigate, routeParts } from './nav.js'
@@ -175,7 +175,7 @@ export function App() {
           {pageAction(parts, t, unread, user)}
           {(!parts[0] || parts[0] === 'home') ? (
             <>
-              {dark ? null : <span className="header-mascot"><Mascot state="idle" size={32} /></span>}
+              {dark ? null : <span className="header-mascot desktop-only"><Mascot state="idle" size={32} /></span>}
               <a className="avatar" href="/settings" data-tour="profile" onClick={go('/settings')} aria-label={t('nav.settings')}>
                 <img src="/photos/afrique/developpeurs_04.webp" alt="" />
                 <span className="sr-only">{initials(user.fullName)}</span>
@@ -363,10 +363,8 @@ function pageTitle(parts, t, user) {
   const sub = parts[1]
   const id = parts[1]
   if (head === 'home' || !parts[0]) return t('home.hello', { name: String(user.fullName || '').split(/\s+/)[0] })
-  if (head === 'revise' && sub === 'practice' && resolvedTheme() === 'dark') return t('d.qcmTitle')
-  if (head === 'revise' && sub === 'practice' && new URLSearchParams(window.location.search).get('signaler') === '1') return t('d.qcmTitle')
-  if (head === 'revise' && sub === 'practice') return t('b.qcmHead')
-  if (head === 'revise' && sub === 'cards') return t('b.cardsTitle')
+  if (head === 'revise' && sub === 'practice') return t('revise.delayedShort')
+  if (head === 'revise' && sub === 'cards') return t('revise.cardsTitle')
   if (head === 'revise' && sub === 'exam') return t('b.examMode')
   if (head === 'revise' && sub === 'results') return t('b.resultsTitle')
   if (head === 'revise' && sub === 'mastery') return t('b.masteryHead')
@@ -413,8 +411,6 @@ function pageSubtitle(parts, t, user) {
   if (head === 'home' || !parts[0]) return t('b.homeSub')
   if (head === 'revise' && !parts[1] && resolvedTheme() === 'dark') return t('d.hubSub')
   if (head === 'revise' && !parts[1]) return t('revise.hubLead')
-  if (head === 'revise' && parts[1] === 'practice' && resolvedTheme() === 'dark') return t('d.qcmSub')
-  if (head === 'revise' && parts[1] === 'practice' && new URLSearchParams(window.location.search).get('signaler') === '1') return t('b.qcmPracticeSub')
   if (head === 'revise' && ['cards', 'practice', 'exam', 'results'].includes(parts[1])) return ''
   if (head === 'revise' && parts[1] === 'mastery') return t('b.masterySub')
   if (head === 'revise' && parts[1] === 'library') return t('b.libSub')
@@ -431,8 +427,7 @@ function pageSubtitle(parts, t, user) {
   if (head === 'meetings') return t('l.meetMobileSub')
   if (head === 'attendance') return t('l.attMobileSub')
   if (head === 'hors-ligne') return ''
-  if (head === 'revise' && parts[1] === 'practice' && resolvedTheme() === 'dark') return t('d.qcmSub')
-  if (head === 'revise' && parts[1] === 'practice') return t('b.qcmPracticeSub')
+  if (head === 'revise' && parts[1] === 'practice') return t('revise.delayedLead')
   if (head === 'agenda') return t('agenda.mobileLead')
   if (head === 'inbox') return t('inbox.pageLead')
   if (head === 'groups') return t('groups.promoLead')
@@ -453,11 +448,7 @@ function pageSubtitle(parts, t, user) {
 
 function pageAction(parts, t, unread, user) {
   const head = parts[0] || 'home'
-  if (head === 'revise' && !parts[1]) return <span className="chip warm">{t('revise.streakChip')}</span>
-  if (head === 'revise' && parts[1] === 'practice' && new URLSearchParams(window.location.search).get('signaler') === '1') return <a className="accent" href="/revise/practice?signaler=1" onClick={go('/revise/practice?signaler=1')}>{t('b.report')}</a>
-  if (head === 'revise' && parts[1] === 'practice' && resolvedTheme() === 'dark') return <span className="quiet report-flag"><Flag size={14} /> {t('b.report')}</span>
   if (head === 'revise' && ['short', 'calc', 'table', 'paper'].includes(parts[1])) return <span className="quiet">{t('b.report')}</span>
-  if (head === 'revise' && parts[1] === 'practice') return <span className="chip warm">{t('b.timer')}</span>
   if (head === 'reminders') return <span className="quiet">{t('l.skipTour')}</span>
   if (head === 'start') return <button type="button" className="text-button" onClick={() => { markTourDone(user.id); navigate('/home') }}>{t('l.skipTour')}</button>
   if (head === 'meetings') return <span className="chip">{t('b.officiel')}</span>
@@ -466,7 +457,6 @@ function pageAction(parts, t, unread, user) {
   if (head === 'announce' && parts[1] === 'overlap') return <span className="chip warm">{t('l.conflict')}</span>
   if (head === 'attendance') return <span className="chip dark-chip">{t('r.lock72Chip')}</span>
   if (head === 'registry') return <span className="chip ok">{t('admin.verified')}</span>
-  if (head === 'revise' && parts[1] === 'cards') return <span className="quiet">{t('b.cardCount')}</span>
   if (head === 'revise' && parts[1] === 'exam') return <span className="chip ok">{t('b.offlineChip')}</span>
   if (head === 'revise' && parts[1] === 'results') return <span className="chip ok">{t('b.passed')}</span>
   if (head === 'revise' && parts[1] === 'errors') return <span className="chip ok">{t('b.autosync')}</span>

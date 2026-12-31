@@ -56,7 +56,7 @@ export function Photo({ name = 'landingHero', photo: given, className = '', eage
   const photo = given || PHOTOS[name] || PHOTOS.landingHero
   return (
     <figure className={`photo ${className}`.trim()}>
-      <img src={photo.src} alt={t(photo.alt)} width="1400" height="933" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+      <img src={photo.src} srcSet={photo.srcSet} sizes={photo.sizes} alt={t(photo.alt)} width="1400" height="933" loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : 'auto'} decoding="async" />
     </figure>
   )
 }

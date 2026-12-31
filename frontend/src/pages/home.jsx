@@ -73,7 +73,7 @@ export function Home({ user, zone }) {
       <div className="home-grid">
         <div className="home-main-column">
           <a className="revise-banner" href="/revise" onClick={open('/revise')}>
-            <Photo name="homeRevise" caption={false} className="banner-photo" />
+            <Photo name="homeRevise" caption={false} className="banner-photo" eager />
             <div className="revise-banner-shade" />
             <div className="revise-banner-copy">
               <p className="eyebrow light">{t('nav.revise')}</p>

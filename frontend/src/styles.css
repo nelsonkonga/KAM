@@ -1886,4 +1886,64 @@ a.open-edit { color: var(--accent) !important; }
 @media (max-width: 959px) {
   .hub-board .mobile-only .hub-hero .mascot { width: 2.85rem; height: 2.85rem; }
   .result-board .mobile-only .result-card .mascot { width: 3.15rem; height: 3.15rem; }
+  .header-mascot { display: none; }
+}
+
+.dashboard-stats { display: grid; grid-template-columns: 1fr; gap: 0.7rem; margin: 0.9rem 0 1rem; }
+.stat-card { display: flex; gap: 0.75rem; align-items: center; padding: 0.9rem 1rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper-2); box-shadow: var(--shadow-soft); }
+.stat-card div { display: grid; gap: 0.1rem; min-width: 0; }
+.stat-card .stat-label, .stat-card small { color: var(--ink-soft); font-size: 0.78rem; }
+.stat-card strong { font-size: 1.55rem; line-height: 1; }
+.stat-icon { width: 2.4rem; height: 2.4rem; border-radius: 0.8rem; display: grid; place-items: center; background: var(--accent-soft); }
+.home-grid { display: grid; gap: 0.9rem; }
+.revise-banner { position: relative; display: block; min-height: 11rem; overflow: hidden; border-radius: 1.2rem; color: #fff; text-decoration: none; }
+.revise-banner .banner-photo, .revise-banner img { width: 100%; height: 12rem; object-fit: cover; }
+.revise-banner-shade { position: absolute; inset: 0; background: linear-gradient(180deg, transparent, rgba(28, 27, 25, 0.72)); }
+.revise-banner-copy { position: absolute; left: 1rem; right: 1rem; bottom: 0.9rem; display: grid; gap: 0.25rem; }
+.dashboard-panel { padding: 0.95rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper-2); }
+.shortcut-row { display: grid; gap: 0.6rem; }
+.shortcut-row a, .shortcut-link { display: grid; grid-template-columns: auto 1fr; gap: 0.15rem 0.6rem; text-align: left; padding: 0.7rem; border: 1px solid var(--line); border-radius: 0.9rem; background: var(--paper); color: inherit; }
+.shortcut-row span:last-child { grid-column: 2; color: var(--ink-soft); font-size: 0.78rem; }
+@media (min-width: 720px) {
+  .dashboard-stats { grid-template-columns: repeat(3, 1fr); }
+}
+@media (min-width: 960px) {
+  .home-grid { grid-template-columns: 1.4fr 0.8fr; align-items: start; }
+}
+
+.revise { padding-inline: 0.15rem; }
+.member-card { display: flex; justify-content: space-between; gap: 0.8rem; align-items: baseline; }
+.chip, .pill { background: var(--paper-3); color: var(--ink-soft); }
+.chip.timer { background: var(--paper-2); color: var(--ink); border: 1px solid var(--line); }
+.qcm-top { margin-bottom: 0.45rem; }
+.qcm-screen, .qcm-main, .qcm-card, .choice-card, .reveal-box { min-width: 0; max-width: 100%; }
+.choice-card, .choice-card.ok, .choice-card.bad { display: flex; justify-content: flex-start; align-items: flex-start; gap: 0.45rem; }
+.choice-label { flex: 1; text-align: left; }
+.choice-mark { display: inline-flex; align-items: center; gap: 0.2rem; margin-left: auto; font-size: 0.78rem; font-weight: 800; white-space: nowrap; }
+.choice-mark.ok { color: var(--ok); }
+.choice-mark.bad { color: var(--danger); }
+.qcm-card textarea, .qcm-side textarea { background: var(--paper-2); color: var(--ink); }
+.q-dot.bad { background: color-mix(in srgb, var(--danger) 14%, var(--paper-2)); }
+.theme-bars { list-style: none; padding: 0; display: grid; gap: 0.55rem; }
+.bilan { display: grid; gap: 0.8rem; }
+.bilan-stats { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
+.bilan-stats li { display: grid; gap: 0.15rem; padding: 0.8rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--paper-2); text-align: center; }
+.bilan-stats strong { font-size: 1.6rem; }
+.bilan-items { list-style: none; padding: 0; display: grid; gap: 0.7rem; }
+.bilan-items li { padding: 0.8rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--paper-2); }
+.card-review, .rate-row { display: grid; gap: 0.7rem; }
+.rate-row { grid-template-columns: repeat(2, 1fr); }
+.inbox-meta { display: flex; flex-wrap: wrap; gap: 0.45rem 0.7rem; align-items: center; }
+.admin-page { display: grid; gap: 0.9rem; }
+@media (min-width: 960px) {
+  .admin-page { grid-template-columns: 1fr 1fr; align-items: start; }
+  .admin-page > h1, .admin-page > .notice { grid-column: 1 / -1; }
+}
+.admin-page form, .admin-page .panel { padding: 1rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper-2); }
+.admin-page .plain { display: grid; gap: 0.45rem; }
+.streak-card { display: grid; gap: 0.45rem; justify-items: start; }
+.ring small { max-width: 4.4rem; text-align: center; line-height: 1.15; }
+@media (max-width: 420px) {
+  .qcm-screen { overflow-x: hidden; }
+  .choice-mark { margin-left: 0; }
 }

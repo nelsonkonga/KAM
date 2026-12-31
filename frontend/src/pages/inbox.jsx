@@ -68,7 +68,10 @@ export function Inbox({ zone, onRead }) {
   }
 
   if (!rows && !error) return <Skeleton />
-  const visible = collapseInbox(rows || [], t)
+  const visible = collapseInbox(rows || [], t).slice().sort((a, b) => {
+    if (Boolean(a.pinned) !== Boolean(b.pinned)) return a.pinned ? -1 : 1
+    return String(b.sentAt || '').localeCompare(String(a.sentAt || ''))
+  })
   const unread = visible.filter((item) => !item.read).length
   return (
     <section className="inbox-page rise" data-tour="inbox">
@@ -95,6 +98,7 @@ export function Inbox({ zone, onRead }) {
                 <p>{item.body}</p>
                 <div className="inbox-meta">
                   <time dateTime={item.sentAt}>{formatWhen(item.sentAt, zone)}</time>
+                  {item.pinned ? <span className="chip">{t('inbox.pinned')}</span> : null}
                   <span className={item.read ? 'tag-read' : 'tag-unread'}>{item.read ? t('inbox.read') : t('inbox.unread')}</span>
                 </div>
               </div>

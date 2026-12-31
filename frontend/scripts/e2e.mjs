@@ -179,6 +179,35 @@ async function runWidth(browser, width) {
     record(`${width} carnet reachable`, !errors.includes('Kouamou'))
   }
 
+  if (width === 390) {
+    await page.setViewportSize({ width: 400, height: 844 })
+    await page.goto(`${base}/revise/practice`, { waitUntil: 'domcontentloaded' })
+    await page.getByRole('button', { name: 'Commencer' }).waitFor({ timeout: 8000 })
+    await page.locator('#count').fill('1')
+    await page.getByRole('button', { name: 'Commencer' }).click()
+    const prompt = await page.locator('.qcm-enonce').innerText()
+    const wrong = prompt.includes('trap') ? '161' : '162'
+    await page.locator('.choice-card').filter({ hasText: wrong }).first().click()
+    await page.getByText('Le port').waitFor({ timeout: 35000 })
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
+    record('400 qcm sans débordement', overflow <= 1, String(overflow))
+    const header = await page.locator('header.top').innerText()
+    record('400 en-tête sans QCM 04 / 20', !header.includes('04 / 20') && !header.includes('00:18'), header.replace(/\s+/g, ' ').slice(0, 80))
+    await page.goto(`${base}/revise/errors`, { waitUntil: 'domcontentloaded' })
+    await page.getByText('Quel port').waitFor({ timeout: 5000 })
+    record('carnet enregistre une mauvaise réponse', true)
+    await page.goto(`${base}/revise/cards`, { waitUntil: 'domcontentloaded' })
+    await page.getByRole('button', { name: 'Voir la réponse' }).waitFor({ timeout: 8000 })
+    await page.getByRole('button', { name: 'Voir la réponse' }).click()
+    await page.getByRole('button', { name: 'Correct' }).click()
+    record('cartes révision du jour', true)
+    await page.goto(`${base}/revise`, { waitUntil: 'domcontentloaded' })
+    await page.waitForTimeout(500)
+    const hub = await page.locator('body').innerText()
+    record('aucun {value} brut', !hub.includes('{value}') && !hub.includes('142 cartes') && !hub.includes('6 actives'))
+    await page.setViewportSize({ width: 390, height: 844 })
+  }
+
   await page.goto(`${base}/settings`, { waitUntil: 'domcontentloaded' })
   await page.locator('input[name="lang"]').nth(1).click()
   await page.waitForTimeout(300)

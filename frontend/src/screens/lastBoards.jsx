@@ -120,33 +120,38 @@ export function BoardOverlap() {
 
 export function BoardOffline() {
   const { t } = useI18n()
+  const [cached, setCached] = useState(null)
+  const [online, setOnline] = useState(() => (typeof navigator === 'undefined' ? true : navigator.onLine))
+  useEffect(() => {
+    const sync = () => setOnline(navigator.onLine)
+    window.addEventListener('online', sync)
+    window.addEventListener('offline', sync)
+    import('../revise/store/sync.js').then(({ activePack }) => activePack().then(setCached).catch(() => setCached(null)))
+    return () => {
+      window.removeEventListener('online', sync)
+      window.removeEventListener('offline', sync)
+    }
+  }, [])
+  const count = cached?.pack?.items?.length || 0
   return (
     <section className="board offline-board">
-      <div className="off-banner mobile-only"><BrandMark size={28} /><span>{t('l.offBanner')}</span><button type="button" className="button">{t('l.retry')}</button></div>
-      <Head title={t('l.offDesk')} sub={t('l.offDeskSub')} right={<button type="button" className="button">{t('l.retrySave')}</button>} />
-      <p className="off-banner desktop-only"><AlertTriangle size={16} /><span>{t('l.offWide')}</span></p>
-      <h1 className="mobile-only">{t('l.offTitle')}</h1>
+      <div className="off-banner mobile-only"><BrandMark size={28} /><span>{online ? t('b.synced') : t('l.offBanner')}</span><button type="button" className="button" onClick={() => window.location.reload()}>{t('l.retry')}</button></div>
+      <Head title={t('l.offDesk')} sub={t('l.offDeskSub')} right={<button type="button" className="button" onClick={() => window.location.reload()}>{t('l.retrySave')}</button>} />
+      <p className="off-banner desktop-only"><AlertTriangle size={16} /><span>{online ? t('b.synced') : t('l.offWide')}</span></p>
+      <h1 className="mobile-only">{online ? t('l.localMode') : t('l.offTitle')}</h1>
       <div className="bento2">
         <article className="card">
-          <img className="meet-photo offline-photo mobile-only" src="/photos/afrique/bibliotheque_01.webp" alt="" />
-          <img className="meet-photo offline-photo desktop-only" src="/photos/afrique/bibliotheque_01.webp" alt="" />
-          <h2 className="desktop-only">{t('l.localMode')}</h2>
-          <h2 className="mobile-only">{t('l.noNet')}</h2>
-          <p className="desktop-only">{t('l.localLead')}</p>
-          <p className="mobile-only">{t('l.coursesStay')}</p>
-          <button type="button" className="button desktop-only">{t('l.openLocal')}<ArrowRight size={16} /></button>
-          <button type="button" className="button mobile-only">{t('l.checkNet')}</button>
+          <img className="meet-photo offline-photo" src="/photos/afrique/bibliotheque_01.webp" alt="" />
+          <h2>{online ? t('l.localMode') : t('l.noNet')}</h2>
+          <p>{cached ? t('offline.cached', { title: cached.title || cached.pack?.titre || '', n: String(count) }) : t('offline.none')}</p>
+          <button type="button" className="button" onClick={() => navigate('/revise')}>{t('l.openLocal')}<ArrowRight size={16} /></button>
+          <button type="button" className="button ghost" onClick={() => window.location.reload()}>{t('l.checkNet')}</button>
         </article>
-        <article className="card desktop-only off-cache">
+        <article className="card off-cache">
           <h2>{t('l.cache')}</h2>
-          <article><strong>{t('l.cache1t')}</strong><p className="ok">{t('l.cache1s')}</p></article>
-          <article><strong>{t('l.cache2t')}</strong><p className="ok">{t('l.cache2s')}</p></article>
-          <article><strong>{t('l.cache3t')}</strong><p className="accent">{t('l.cache3s')}</p></article>
+          <article><strong>{cached?.title || t('offline.none')}</strong><p className={cached ? 'ok' : 'quiet'}>{cached ? t('offline.cached', { title: cached.title || '', n: String(count) }) : t('offline.none')}</p></article>
         </article>
       </div>
-      <article className="card mobile-only"><strong>{t('l.c1')}</strong><p className="ok">{t('l.c1s')}</p></article>
-      <article className="card mobile-only"><strong>{t('l.c2')}</strong><p className="ok">{t('l.c2s')}</p></article>
-      <article className="card mobile-only"><strong>{t('l.c3')}</strong><p className="accent">{t('l.c3s')}</p></article>
     </section>
   )
 }
@@ -199,7 +204,26 @@ export function BoardInstall() {
 
 export function BoardReminders() {
   const { t } = useI18n()
-  const rows = [['l.r1', 'l.r1d'], ['l.r2', 'l.r2d'], ['l.r3', 'l.r3d']]
+  const rows = [['meetings', 'l.r1', 'l.r1d'], ['revise', 'l.r2', 'l.r2d'], ['inbox', 'l.r3', 'l.r3d']]
+  const [prefs, setPrefs] = useState(() => {
+    try { return JSON.parse(localStorage.getItem('kam-reminders') || '{"meetings":true,"revise":true,"inbox":true}') } catch { return { meetings: true, revise: true, inbox: true } }
+  })
+  const [note, setNote] = useState('')
+  function toggle(key) {
+    setPrefs((current) => {
+      const next = { ...current, [key]: !current[key] }
+      try { localStorage.setItem('kam-reminders', JSON.stringify(next)) } catch { /* ignore */ }
+      return next
+    })
+  }
+  async function enable() {
+    try { localStorage.setItem('kam-reminders', JSON.stringify(prefs)) } catch { /* ignore */ }
+    if (typeof Notification !== 'undefined' && Notification.permission !== 'granted') {
+      await Notification.requestPermission()
+    }
+    setNote(t('reminders.saved'))
+    navigate('/settings')
+  }
   return (
     <section className="board">
       <Head title={t('l.remDesk')} sub={t('l.remDeskSub')} />
@@ -209,14 +233,18 @@ export function BoardReminders() {
       </div>
       <article className="card center-card remind-card">
         <div className="desktop-only remind-title"><Mascot size={48} /><h2>{t('l.chooseAttn')}</h2></div>
-        {rows.map(([a, b]) => (
-          <div key={a} className="remind-row card"><div><strong className="desktop-only">{t(a)}</strong><strong className="mobile-only">{t(`${a}m`)}</strong><p className="quiet desktop-only">{t(b)}</p><p className="quiet mobile-only">{t(`${b}m`)}</p></div><span className="switch" aria-checked="true"><i /></span></div>
+        {rows.map(([key, a, b]) => (
+          <button key={key} type="button" className="remind-row card" aria-pressed={Boolean(prefs[key])} onClick={() => toggle(key)}>
+            <div><strong className="desktop-only">{t(a)}</strong><strong className="mobile-only">{t(`${a}m`)}</strong><p className="quiet desktop-only">{t(b)}</p><p className="quiet mobile-only">{t(`${b}m`)}</p></div>
+            <span className="switch" aria-checked={Boolean(prefs[key])}><i /></span>
+          </button>
         ))}
+        {note ? <p className="quiet">{note}</p> : null}
         <div className="remind-actions">
-          <button type="button" className="button desktop-only">{t('l.enable')}<ArrowRight size={16} /></button>
-          <button type="button" className="button ghost desktop-only">{t('l.skipNow')}</button>
+          <button type="button" className="button desktop-only" onClick={enable}>{t('l.enable')}<ArrowRight size={16} /></button>
+          <button type="button" className="button ghost desktop-only" onClick={() => navigate('/home')}>{t('l.skipNow')}</button>
         </div>
-        <button type="button" className="button block mobile-only">{t('l.enableMobile')}<ArrowRight size={16} /></button>
+        <button type="button" className="button block mobile-only" onClick={enable}>{t('l.enableMobile')}<ArrowRight size={16} /></button>
       </article>
     </section>
   )

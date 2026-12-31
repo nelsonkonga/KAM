@@ -8,6 +8,7 @@ export async function enqueueEvent(event) {
     client_at: event.client_at || new Date().toISOString(),
   }
   await idbSet('queue', null, row)
+  await idbSet('events', null, { ...row, id: `local-${row.client_event_id}` })
   return row
 }
 
@@ -23,7 +24,14 @@ export async function flushSync(subjectId) {
     for (const row of queued) await idbDelete('queue', row.client_event_id)
     const existing = await idbAll('events')
     const byId = new Map(existing.filter((e) => e.subject_id === subjectId).map((e) => [e.id, e]))
-    for (const event of reply.events || []) byId.set(event.id, event)
+    for (const event of reply.events || []) {
+      byId.set(event.id, event)
+      if (event.client_event_id) byId.delete(`local-${event.client_event_id}`)
+    }
+    const kept = new Set([...byId.values()].map((event) => event.id))
+    for (const event of existing.filter((e) => e.subject_id === subjectId)) {
+      if (!kept.has(event.id)) await idbDelete('events', event.id)
+    }
     for (const event of byId.values()) await idbSet('events', event.id, event)
     await idbSet('meta', `cursor-${subjectId}`, reply.cursor)
     return { sent: queued.length, received: (reply.events || []).length }
@@ -34,7 +42,8 @@ export async function flushSync(subjectId) {
 
 export async function localEvents(subjectId) {
   const stored = (await idbAll('events')).filter((e) => e.subject_id === subjectId)
-  const queued = (await idbAll('queue')).filter((e) => e.subject_id === subjectId)
+  const seen = new Set(stored.map((event) => event.client_event_id).filter(Boolean))
+  const queued = (await idbAll('queue')).filter((e) => e.subject_id === subjectId && !seen.has(e.client_event_id))
   return [...stored, ...queued].sort((a, b) => String(a.client_at).localeCompare(String(b.client_at)))
 }
 

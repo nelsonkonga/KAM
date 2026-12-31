@@ -1,3 +1,4 @@
+import { Check, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import 'katex/dist/katex.min.css'
 import { api } from '../api.js'
@@ -8,7 +9,8 @@ import { textToPack } from './logic/convert.js'
 import { drawByWeight, masteryByTheme, missedResult, officialOrder, pickPractice, suggestedTheme, themeProgress } from './logic/draw.js'
 import { EXPOSE_PHOTOS } from '../photos.js'
 import { familyThemes, paperMinutes, papersByYear, presentPack, toolThemes } from './packView.js'
-import { ratingFromAnswer } from './logic/fsrs.js'
+import { ratingFromAnswer, reviewCard } from './logic/fsrs.js'
+import { cardStates, dueCards, masteryPercent, missedIds } from './logic/progress.js'
 import { abstentionCost, examScore, gradeItem } from './logic/grade.js'
 import { copyReport, DEFAULT_SERIES, formatDuration, gradeReveal, hasAttempt, labelsFor, prepareQueue, secondsFor } from './logic/reveal.js'
 import { renderMarkdown } from './logic/markdown.js'
@@ -25,8 +27,11 @@ export function Revise({ user, archived }) {
   const { t } = useI18n()
   const { parts } = routeParts()
   const section = parts[1] || 'today'
-  const [subjects, setSubjects] = useState(null)
+  const [subjects, setSubjects] = useState(() => {
+    try { return JSON.parse(localStorage.getItem('kam-revise-subjects') || 'null') } catch { return null }
+  })
   const [pack, setPack] = useState(null)
+  const [packLoading, setPackLoading] = useState(true)
   const [error, setError] = useState(null)
   const [offline, setOffline] = useState(typeof navigator !== 'undefined' && navigator.onLine === false)
 
@@ -44,30 +49,48 @@ export function Revise({ user, archived }) {
 
   useEffect(() => {
     let live = true
+    activePack().then((local) => {
+      if (live && local) setPack({ ...local, pack: presentPack(local.pack) })
+    }).catch(() => {})
     loadSubjects(user)
-      .then((rows) => { if (live) setSubjects(rows) })
+      .then((rows) => {
+        if (!live) return
+        setSubjects(rows)
+        try { localStorage.setItem('kam-revise-subjects', JSON.stringify(rows)) } catch { /* ignore */ }
+        if (!rows.length) setPackLoading(false)
+      })
       .catch(async () => {
         const local = await activePack()
-        if (live) setSubjects(local ? [{ id: local.id, title: local.title, status: 'published' }] : [])
+        if (!live) return
+        setSubjects(local ? [{ id: local.id, title: local.title, status: 'published' }] : [])
+        if (!local) setPackLoading(false)
       })
     return () => { live = false }
   }, [user])
 
   useEffect(() => {
-    if (!subjects || subjects.length === 0) return undefined
+    if (!subjects) return undefined
+    if (subjects.length === 0) {
+      setPackLoading(false)
+      return undefined
+    }
     const chosen = subjects.find((row) => row.status === 'published') || subjects[0]
     let live = true
+    setPackLoading(true)
     api(`/api/revise/subjects/${chosen.id}`)
       .then(async (row) => {
         if (!live) return
         const hydrated = { ...row, manager: chosen.manager, classDailyGoal: row.classDailyGoal ?? chosen.classDailyGoal, pack: presentPack(row.pack) }
         await savePack(hydrated)
         setPack(hydrated)
+        setPackLoading(false)
         await flushSync(row.id)
       })
       .catch(async () => {
         const local = await activePack()
-        if (live && local) setPack({ ...local, pack: presentPack(local.pack) })
+        if (!live) return
+        if (local) setPack({ ...local, pack: presentPack(local.pack) })
+        setPackLoading(false)
       })
     return () => { live = false }
   }, [subjects])
@@ -82,15 +105,15 @@ export function Revise({ user, archived }) {
   ]
   if (user.admin || subjects?.some((row) => row.manager)) links.push(['/revise/import', t('revise.nav.import')])
 
-  if (!subjects && section !== 'import') return <Skeleton lines={5} />
+  if ((!subjects || (packLoading && !pack)) && section !== 'import') return <Skeleton lines={5} />
   if (error && section !== 'import') return <Notice error={error} />
 
-  const session = ['practice', 'exam', 'short', 'calc', 'table', 'paper', 'mixed'].includes(section)
+  const session = ['practice', 'exam', 'short', 'calc', 'table', 'paper', 'mixed', 'cards'].includes(section)
   return (
     <section className="revise rise">
       {offline ? <p className="quiet" role="status">{t('revise.offline')}</p> : null}
       {archived ? <p className="banner" role="status">{t('revise.readonly')}</p> : null}
-      {pack || section === 'import' ? renderSection(section, { pack, user, archived, setError, t, subjects }) : <Empty text={t('revise.empty')} />}
+      {pack || section === 'import' ? renderSection(section, { pack, user, archived, setError, t, subjects }) : (packLoading ? <Skeleton lines={5} /> : <Empty text={t('revise.empty')} />)}
       {session ? null : null}
     </section>
   )
@@ -117,7 +140,7 @@ async function loadSubjects(user) {
 
 function renderSection(section, props) {
   if (section === 'today' || !section) return <Today {...props} />
-  if (section === 'cards') return <Practice {...props} cardsOnly />
+  if (section === 'cards') return <CardReview {...props} />
   if (section === 'practice') return <Practice {...props} />
   if (section === 'exam') return <Exam {...props} />
   if (section === 'results') return <Exam {...props} />
@@ -146,7 +169,7 @@ function renderSection(section, props) {
 }
 
 function Today({ pack, t }) {
-  const [events, setEvents] = useState([])
+  const [events, setEvents] = useState(null)
   const [settings, setSettings] = useState({})
   const [progress, setProgress] = useState({})
   const [showAll, setShowAll] = useState(false)
@@ -156,18 +179,18 @@ function Today({ pack, t }) {
     api(`/api/revise/progress?subjectId=${pack.id}`).then(setProgress).catch(() => {})
   }, [pack.id])
   const items = pack.pack.items || []
+  if (!events) return <Skeleton lines={5} />
   const mastery = masteryByTheme(items, events)
   const progressByTheme = themeProgress(items, events)
   const sug = suggestedTheme(pack.pack.themes, mastery)
   const examAt = settings.examAt
   const days = examAt ? Math.ceil((new Date(examAt) - new Date()) / 86400000) : null
-  const due = Number(progress.due || 0)
+  const due = dueCards(items, events).length
   const doneToday = Number(progress.today || 0)
-  const mastered = items.filter((item) => {
-    const last = [...events].reverse().find((e) => e.item_id === item.id)
-    return last && (last.result === 'correct' || last.result === 'good' || last.result === 'easy')
-  }).length
-  const classPct = items.length ? Math.round((mastered / items.length) * 100) : 0
+  const classPct = masteryPercent(items, events)
+  const errorCount = missedIds(events).length
+  const paperCount = papersByYear(pack.pack).reduce((sum, group) => sum + group.papers.length, 0)
+  const themeCount = (pack.pack.themes || []).filter((theme) => theme.categorie !== 'famille').length
   const themes = pack.pack.themes || []
   const exposes = themes.filter((theme) => theme.categorie === 'expose')
   const other = themes.filter((theme) => theme.categorie !== 'expose')
@@ -186,21 +209,21 @@ function Today({ pack, t }) {
             <span className="chip">{t('revise.dueKicker')}</span>
             <h2>{t('revise.dueCount', { n: String(due) })}</h2>
             <p>{pack.title || t('revise.subjectsTitle')}</p>
-            <Button type="button" onClick={() => navigate('/revise/practice')}>{t('revise.launchDay')}</Button>
+            <Button type="button" onClick={() => navigate('/revise/cards')}>{t('revise.launchDay')}</Button>
           </div>
           <MascotBubble state="idle" speak={false} size={78} />
         </article>
         <article className="card streak-card">
           <h2>{t('revise.streakTitle')}</h2>
-          <div className="ring" style={{ '--p': classPct }}><span>{classPct}%<small>{t('revise.mastery')}</small></span></div>
+          <div className="ring" style={{ '--p': classPct }}><span>{classPct}%<small>{t('revise.mastery', { value: String(classPct) })}</small></span></div>
           <p><strong>{t('revise.todayProgress', { n: String(doneToday), total: String(due) })}</strong></p>
         </article>
       </div>
       <div className="hub-grid stagger">
-        <a className="card hub-card featured" data-tour="qcm" href="/revise/practice" onClick={(e) => { e.preventDefault(); navigate('/revise/practice') }}><span className="chip">{t('revise.subjectsChip')}</span><strong>{t('revise.delayedShort')}</strong><span className="quiet">{t('revise.delayedLead')}</span></a>
-        <a className="card hub-card" href="/revise/exam" onClick={(e) => { e.preventDefault(); navigate('/revise/exam') }}><span className="chip">{t('revise.papersChip')}</span><strong>{t('revise.mocksTitle')}</strong><span className="quiet">{t('revise.examLead')}</span></a>
-        <a className="card hub-card" href="/revise/cards" onClick={(e) => { e.preventDefault(); navigate('/revise/cards') }}><span className="chip">{t('revise.cardsChip')}</span><strong>{t('revise.cardsTitle')}</strong><span className="quiet">{t('revise.cardsLead')}</span></a>
-        <a className="card hub-card" href="/revise/errors" onClick={(e) => { e.preventDefault(); navigate('/revise/errors') }}><span className="chip">{t('revise.errorsChip')}</span><strong>{t('revise.errorsTitle')}</strong><span className="quiet">{t('revise.errorsLead')}</span></a>
+        <a className="card hub-card featured" data-tour="qcm" href="/revise/practice" onClick={(e) => { e.preventDefault(); navigate('/revise/practice') }}><span className="chip">{t('revise.subjectsChip', { n: String(themeCount) })}</span><strong>{t('revise.delayedShort')}</strong><span className="quiet">{t('revise.delayedLead')}</span></a>
+        <a className="card hub-card" href="/revise/exam" onClick={(e) => { e.preventDefault(); navigate('/revise/exam') }}><span className="chip">{t('revise.papersChip', { n: String(paperCount) })}</span><strong>{t('revise.mocksTitle')}</strong><span className="quiet">{t('revise.examLead')}</span></a>
+        <a className="card hub-card" href="/revise/cards" onClick={(e) => { e.preventDefault(); navigate('/revise/cards') }}><span className="chip">{t('revise.cardsChip', { n: String(due) })}</span><strong>{t('revise.cardsTitle')}</strong><span className="quiet">{t('revise.cardsLead')}</span></a>
+        <a className="card hub-card" href="/revise/errors" onClick={(e) => { e.preventDefault(); navigate('/revise/errors') }}><span className="chip">{t('revise.errorsChip', { n: String(errorCount) })}</span><strong>{t('revise.errorsTitle')}</strong><span className="quiet">{t('revise.errorsLead')}</span></a>
         <a className="card hub-card" href="/revise/library" onClick={(e) => { e.preventDefault(); navigate('/revise/library') }}><span className="chip">{t('revise.nav.library')}</span><strong>{t('revise.nav.library')}</strong></a>
         <a className="card hub-card" href="/revise/short" onClick={(e) => { e.preventDefault(); navigate('/revise/short') }}><span className="chip">{t('exercise.short.title')}</span><strong>{t('exercise.short.title')}</strong></a>
         <a className="card hub-card" href="/revise/calc" onClick={(e) => { e.preventDefault(); navigate('/revise/calc') }}><span className="chip">{t('exercise.calc.title')}</span><strong>{t('exercise.calc.title')}</strong></a>
@@ -227,14 +250,77 @@ function EmptyFormat({ t }) {
   return <Empty text={t('revise.formatEmpty')} />
 }
 
-function Practice({ pack, t, archived, cardsOnly = false }) {
+function CardReview({ pack, t, archived }) {
+  const [events, setEvents] = useState(null)
+  const [index, setIndex] = useState(0)
+  const [open, setOpen] = useState(false)
+  useEffect(() => { localEvents(pack.id).then(setEvents) }, [pack.id])
+  if (!events) return <Skeleton lines={4} />
+  const flash = (pack.pack.items || []).filter((item) => item.type === 'flashcard')
+  const pool = flash.length ? flash : (pack.pack.items || [])
+  const due = dueCards(pool, events)
+  if (!due.length) return <Empty text={t('revise.cards.none')} />
+  const item = due[Math.min(index, due.length - 1)]
+  const answer = item.type === 'flashcard'
+    ? item.verso
+    : labelsFor(item, (item.reponses || []).map(String)).join(' · ')
+  async function rate(rating) {
+    if (archived) return
+    const previous = cardStates(events)[item.id]
+    const next = reviewCard(previous, rating)
+    const stored = await enqueueEvent({
+      subject_id: pack.id,
+      item_id: item.id,
+      result: rating,
+      mode: 'fsrs',
+      payload: { rating, due: next.due, correct: rating === 'good' || rating === 'easy' || rating === 'hard' },
+    })
+    setEvents((current) => [...current, stored])
+    flushSync(pack.id)
+    setOpen(false)
+    setIndex((value) => value + 1)
+  }
+  if (index >= due.length) {
+    return (
+      <div className="card-review">
+        <h1>{t('revise.cards.done')}</h1>
+        <p>{t('revise.dueCount', { n: '0' })}</p>
+        <Button type="button" onClick={() => navigate('/revise')}>{t('revise.exam.back')}</Button>
+      </div>
+    )
+  }
+  return (
+    <div className="card-review">
+      <p className="quiet">{t('revise.qcmProgress', { n: String(index + 1).padStart(2, '0'), total: String(due.length) })}</p>
+      <article className="card flash-card">
+        <p className="eyebrow">{open ? t('revise.cards.back') : t('revise.cards.front')}</p>
+        {item.type === 'flashcard'
+          ? <p>{open ? item.verso : item.recto}</p>
+          : <div dangerouslySetInnerHTML={{ __html: renderMarkdown(open ? (item.explication || answer) : item.enonce) }} />}
+        {open && item.type !== 'flashcard' ? <p className="quiet">{answer}</p> : null}
+      </article>
+      {!open ? (
+        <Button type="button" className="block" onClick={() => setOpen(true)}>{t('revise.cards.reveal')}</Button>
+      ) : (
+        <div className="rate-row">
+          <Button type="button" variant="ghost" disabled={archived} onClick={() => rate('again')}>{t('revise.rate.again')}</Button>
+          <Button type="button" variant="ghost" disabled={archived} onClick={() => rate('hard')}>{t('revise.rate.hard')}</Button>
+          <Button type="button" disabled={archived} onClick={() => rate('good')}>{t('revise.rate.good')}</Button>
+          <Button type="button" disabled={archived} onClick={() => rate('easy')}>{t('revise.rate.easy')}</Button>
+        </div>
+      )}
+    </div>
+  )
+}
+
+function Practice({ pack, t, archived }) {
   const [events, setEvents] = useState([])
   const [theme, setTheme] = useState(() => {
     if (typeof location === 'undefined') return ''
     return (new URLSearchParams(location.search).get('theme') || '').replace(/^expose-/, '')
   })
   const [family, setFamily] = useState('')
-  const [count, setCount] = useState(20)
+  const [count, setCount] = useState(() => Math.min(20, Math.max(1, (pack.pack.items || []).length)))
   const [queue, setQueue] = useState(null)
   const [index, setIndex] = useState(0)
   const [done, setDone] = useState([])
@@ -249,13 +335,7 @@ function Practice({ pack, t, archived, cardsOnly = false }) {
     const missed = new Set(events.filter((e) => missedResult(e.result)).map((e) => e.item_id))
     const seen = new Set(events.map((e) => e.item_id))
     const due = new Set(events.filter(function (row) { return Number(row.due || 0) <= Date.now() }).map((row) => row.item_id))
-    const dueNow = Date.now()
-    const source = cardsOnly
-      ? (pack.pack.items || []).filter(function (item) {
-        return events.some(function (row) { return row.item_id === item.id && Number(row.due || 0) - dueNow <= 0 })
-      })
-      : pack.pack.items
-    const picked = pickPractice(source, {
+    const picked = pickPractice(pack.pack.items, {
       theme: theme || undefined,
       family: theme ? undefined : (family || undefined),
       missedIds: missed,
@@ -334,7 +414,6 @@ function Practice({ pack, t, archived, cardsOnly = false }) {
   const item = queue[index]
   const answered = done.length
   const themeItems = (pack.pack.items || []).filter((row) => row.theme === item.theme)
-  const themeRow = themeProgress(themeItems, events)[item.theme] || { ratio: 0, seen: 0, total: themeItems.length }
   return (
       <RevealQuestion
         key={item.id}
@@ -342,7 +421,10 @@ function Practice({ pack, t, archived, cardsOnly = false }) {
         pack={pack}
         progress={t('revise.qcmProgress', { n: String(index + 1).padStart(2, '0'), total: String(queue.length) })}
         sessionPct={Math.round((answered / queue.length) * 100)}
-        themePct={Math.round((themeRow.ratio || 0) * 100)}
+        themePct={masteryPercent(themeItems, events)}
+        queue={queue}
+        index={index}
+        done={done}
         disabled={archived}
         comment={comments[item.id] || ''}
         onComment={(value) => setComments((current) => ({ ...current, [item.id]: value }))}
@@ -354,7 +436,7 @@ function Practice({ pack, t, archived, cardsOnly = false }) {
             item_id: item.id,
             result: result.status === 'blank' ? 'skipped' : rating,
             mode: 'fsrs',
-            payload: { answer, guess: meta.guess, rating },
+            payload: { answer, guess: meta.guess, rating, correct: result.correct },
             confidence: meta.confidence,
             duration_ms: meta.durationMs,
           }
@@ -545,12 +627,11 @@ function Exam({ pack, t, archived, user }) {
 }
 
 function Errors({ pack, t }) {
-  const [events, setEvents] = useState([])
+  const [events, setEvents] = useState(null)
   useEffect(() => { localEvents(pack.id).then(setEvents) }, [pack.id])
-  const last = new Map()
-  for (const event of events) last.set(event.item_id, event)
-  const missed = [...last.values()].filter((e) => missedResult(e.result)).map((e) => e.item_id)
-  const items = (pack.pack.items || []).filter((item) => missed.includes(item.id))
+  if (!events) return <Skeleton lines={4} />
+  const missed = new Set(missedIds(events))
+  const items = (pack.pack.items || []).filter((item) => missed.has(String(item.id)))
   if (!items.length) {
     return (
       <div>
@@ -862,7 +943,7 @@ function originalId(item, displayIndex) {
   return item.choixIds ? item.choixIds[displayIndex] : String(displayIndex)
 }
 
-function RevealQuestion({ item, pack, progress, sessionPct, themePct, onAnswer, onNext, t, disabled, comment, onComment }) {
+function RevealQuestion({ item, pack, progress, sessionPct, themePct, onAnswer, onNext, t, disabled, comment, onComment, queue, index, done }) {
   const total = secondsFor(item)
   const [choice, setChoice] = useState([])
   const [guess, setGuess] = useState('')
@@ -912,7 +993,7 @@ function RevealQuestion({ item, pack, progress, sessionPct, themePct, onAnswer, 
         <strong>{progress || t('revise.qcmTitle')}</strong>
         <span className="chip timer" role="timer">{clock}</span>
       </div>
-      <div className="meter"><span style={{ width: `${sessionPct || 20}%` }} /></div>
+      <div className="meter"><span style={{ width: `${sessionPct || 0}%` }} /></div>
       <div className="bar">
         <span />
         <button type="button" className="text-button" onClick={async () => {
@@ -942,7 +1023,9 @@ function RevealQuestion({ item, pack, progress, sessionPct, themePct, onAnswer, 
                 }}
               >
                 <span>{letters[i]}. </span>
-                <span dangerouslySetInnerHTML={{ __html: renderMarkdown(label) }} />
+                <span className="choice-label" dangerouslySetInnerHTML={{ __html: renderMarkdown(label) }} />
+                {result && expected ? <span className="choice-mark ok"><Check size={16} /> {t('revise.correct')}</span> : null}
+                {result && checked && !expected ? <span className="choice-mark bad"><X size={16} /> {t('revise.incorrect')}</span> : null}
               </button>
             )
           })}
@@ -972,8 +1055,13 @@ function RevealQuestion({ item, pack, progress, sessionPct, themePct, onAnswer, 
         <article className="card">
           <h2>{t('revise.quickNav')}</h2>
           <div className="q-grid">
-            {Array.from({ length: 20 }, (_, i) => <span key={i} className={`q-dot${i < 3 ? ' done' : ''}${i === 3 ? ' now' : ''}`}>{i + 1}</span>)}
+            {(queue || [item]).map((row, i) => {
+              const answered = done?.[i]
+              const tone = answered ? (answered.correct ? ' done' : ' bad') : ''
+              return <span key={row.id} className={`q-dot${tone}${i === index ? ' now' : ''}`}>{i + 1}</span>
+            })}
           </div>
+          <p className="quiet">{t('revise.quickCount', { n: String((queue || [item]).length) })}</p>
           <p className="quiet">{t('revise.keyHints')}</p>
         </article>
       </aside>
