@@ -66,7 +66,7 @@ export function Votes({ user, zone }) {
   if (!votes && !error) return <Skeleton />
 
   return (
-    <section className="rise">
+    <section className="rise votes-page">
       <h1>{t('votes.title')}</h1>
       <Notice error={error} zone={zone} fieldErrors={fields} />
       {votes && votes.length === 0 ? <Empty text={t('votes.empty')} /> : (
@@ -82,7 +82,6 @@ export function Votes({ user, zone }) {
           ))}
         </ul>
       )}
-      <h2>{t('votes.launch')}</h2>
       <form onSubmit={launch} className="narrow">
         <fieldset>
           <legend className="sr-only">{t('votes.launch')}</legend>

@@ -78,7 +78,7 @@ export function Revise({ user, archived }) {
     }
     const chosen = subjects.find((row) => row.status === 'published') || subjects[0]
     let live = true
-    setPackLoading(true)
+    if (!pack) setPackLoading(true)
     api(`/api/revise/subjects/${chosen.id}`)
       .then(async (row) => {
         if (!live) return
@@ -109,7 +109,8 @@ export function Revise({ user, archived }) {
   ]
   if (user.admin || subjects?.some((row) => row.manager)) links.push(['/revise/import', t('revise.nav.import')])
 
-  if ((!subjects || (packLoading && !pack) || (syncing && section !== 'import')) && section !== 'import') return <Skeleton lines={5} />
+  if ((!subjects || (packLoading && !pack)) && section !== 'import') return <Skeleton lines={5} />
+  if (syncing && !pack && section !== 'import') return <Skeleton lines={5} />
   if (error && section !== 'import') return <Notice error={error} />
 
   const session = ['practice', 'exam', 'short', 'calc', 'table', 'paper', 'mixed', 'cards'].includes(section)
@@ -178,7 +179,10 @@ function Today({ pack, t }) {
   const [progress, setProgress] = useState({})
   const [showAll, setShowAll] = useState(false)
   useEffect(() => {
-    localEvents(pack.id).then(setEvents)
+    localEvents(pack.id).then((rows) => {
+      setEvents(rows)
+      window.dispatchEvent(new Event('kam-revise-errors'))
+    })
     api(`/api/revise/settings?subjectId=${pack.id}`).then(setSettings).catch(() => {})
     api(`/api/revise/progress?subjectId=${pack.id}`).then(setProgress).catch(() => {})
   }, [pack.id])
@@ -190,7 +194,7 @@ function Today({ pack, t }) {
   const examAt = settings.examAt
   const days = examAt ? Math.ceil((new Date(examAt) - new Date()) / 86400000) : null
   const due = dueCards(items, events).length
-  const seen = seenCount(events)
+  const seen = seenCount(events, items)
   const classPct = masteryPercent(items, events)
   const errorCount = missedIds(events).length
   const paperCount = papersByYear(pack.pack).reduce((sum, group) => sum + group.papers.length, 0)
@@ -355,7 +359,12 @@ function Practice({ pack, t, archived }) {
   const [generalComment, setGeneralComment] = useState('')
   const [startedAt, setStartedAt] = useState(0)
 
-  useEffect(() => { localEvents(pack.id).then(setEvents) }, [pack.id])
+  useEffect(() => {
+    localEvents(pack.id).then((rows) => {
+      setEvents(rows)
+      window.dispatchEvent(new Event('kam-revise-errors'))
+    })
+  }, [pack.id])
 
 
   function start() {
@@ -655,7 +664,12 @@ function Exam({ pack, t, archived, user }) {
 
 function Errors({ pack, t }) {
   const [events, setEvents] = useState(null)
-  useEffect(() => { localEvents(pack.id).then(setEvents) }, [pack.id])
+  useEffect(() => {
+    localEvents(pack.id).then((rows) => {
+      setEvents(rows)
+      window.dispatchEvent(new Event('kam-revise-errors'))
+    })
+  }, [pack.id])
   if (!events) return <Skeleton lines={4} />
   const missed = new Set(missedIds(events))
   const items = (pack.pack.items || []).filter((item) => missed.has(String(item.id)))
@@ -1021,7 +1035,7 @@ function RevealQuestion({ item, pack, progress, sessionPct, themePct, onAnswer, 
         <span className="chip timer" role="timer">{clock}</span>
       </div>
       <div className="meter"><span style={{ width: `${sessionPct || 0}%` }} /></div>
-      <div className="bar">
+      <div className="bar qcm-report">
         <span />
         <button type="button" className="text-button" onClick={async () => {
           const message = window.prompt(t('revise.report.prompt'), '')
@@ -1197,7 +1211,12 @@ function Question({ item, pack, progress, sessionPct, themePct, reveal, onAnswer
 
 function Mastery({ pack, t }) {
   const [events, setEvents] = useState([])
-  useEffect(() => { localEvents(pack.id).then(setEvents) }, [pack.id])
+  useEffect(() => {
+    localEvents(pack.id).then((rows) => {
+      setEvents(rows)
+      window.dispatchEvent(new Event('kam-revise-errors'))
+    })
+  }, [pack.id])
   const items = pack.pack.items || []
   const themes = (pack.pack.themes || []).filter((theme) => theme.categorie !== 'famille')
   return (

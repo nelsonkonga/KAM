@@ -96,7 +96,7 @@ h2 { margin: 1.4rem 0 0.7rem; font-size: clamp(1.12rem, 1.8vw, 1.4rem); font-wei
 h3 { margin: 1rem 0 0.5rem; font-size: 1.02rem; font-weight: 750; }
 p { margin: 0 0 0.75rem; }
 small { font-size: 0.84em; }
-.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.sr-only { position: absolute; left: 0; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
 .skip {
   position: fixed; z-index: 100; left: 1rem; top: -5rem;
@@ -174,8 +174,9 @@ small { font-size: 0.84em; }
 
 .app-main { width: 100%; min-width: 0; padding: 0.7rem 1rem calc(9.8rem + env(safe-area-inset-bottom)); }
 @media (max-width: 959px) {
-  .app-main { padding-bottom: calc(6.8rem + env(safe-area-inset-bottom)); scroll-padding-bottom: 7rem; }
-  .app-main .button, .app-main button { scroll-margin-bottom: 7.5rem; }
+  .app-main { padding-bottom: calc(8.4rem + env(safe-area-inset-bottom)); scroll-padding-bottom: 8.5rem; }
+  .app-main .button, .app-main button, .app-main input, .app-main textarea, .app-main select { scroll-margin-bottom: 8.5rem; }
+  .admin-page, .votes-page, .qcm-screen { padding-bottom: 1.5rem; }
 }
 .home-board .mobile-only { gap: 0.4rem; }
 .home-board .agenda-row { padding: 0.35rem 0.55rem; }
@@ -1492,7 +1493,7 @@ a.open-edit { color: var(--accent) !important; }
   .reveal-box { font-size: 0.95rem; white-space: normal; }
   .home-board .due-tile .quiet { white-space: nowrap; }
   .lib-mobile .card p { font-size: 0.78rem; }
-  .theme-row .seg[aria-pressed="true"] { background: #f8efe6; color: var(--accent); }
+  .theme-row .seg[aria-pressed="true"] { background: var(--accent-soft); color: var(--ink); }
 }
 @media (min-width: 960px) {
   .home-board .due-tile .quiet { white-space: nowrap; font-size: 0.62rem; }
@@ -1535,7 +1536,7 @@ a.open-edit { color: var(--accent) !important; }
   .errors-board .ok-row.wrap-corr .katex, .errors-board .wrap-corr span { white-space: pre-line; }
   .overlap-board .bad-row { font-size: 0.72rem; }
   .short-board .conf { display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 0.3rem; }
-  .theme-row .seg:first-child { background: #F8E6DC; }
+  .theme-row .seg:first-child { background: var(--paper-3); color: var(--ink); }
   .land-photo:first-of-type img { object-position: 50% 18%; }
 }
 @media (min-width: 960px) {
@@ -1576,7 +1577,7 @@ a.open-edit { color: var(--accent) !important; }
 .theme-row.mobile-only .seg:last-child { background: #e7f6ec; color: #1c8a52; border-color: transparent; }
 .landing-mobile .dark-card h2 { display: flex; align-items: center; gap: 0.4rem; }
 .pct-grey { color: var(--ink-soft); font-weight: 700; }
-.chip.mark-all { background: #efeae3; color: var(--ink); border-color: transparent; }
+.chip.mark-all { background: var(--paper-3); color: var(--ink); border-color: var(--line); }
 .chip.chain-chip { display: inline-flex; align-items: center; gap: 0.3rem; width: 100%; justify-content: flex-start; background: #efeae3; color: var(--ink-soft); }
 .button.soft { background: #efeae3; color: var(--ink); border-color: transparent; }
 .ring.xl.thin {
@@ -1945,7 +1946,27 @@ a.open-edit { color: var(--accent) !important; }
 .feedback-mine { margin-top: 1.6rem; }
 .narrow .mascot-wrap { margin: 0.9rem 0 1.1rem; }
 .login-links { margin-top: 1.1rem; }
-.file-button { display: inline-flex; width: fit-content; cursor: pointer; }
+label.file-button.button { display: inline-flex; width: fit-content; cursor: pointer; background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.seg { color: var(--ink); }
+.seg[aria-pressed="true"] { background: var(--accent-soft); color: var(--ink); }
+.qcm-report { margin-top: 0.7rem; }
+.french-when { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.45rem; }
+.french-when label { display: grid; gap: 0.2rem; font-size: 0.78rem; color: var(--ink-soft); }
+.french-when input { width: 100%; min-width: 0; }
+.agenda-side p { text-align: center; width: 100%; }
+.admin-page, .admin-page .row-line, .admin-page .inline { min-width: 0; max-width: 100%; }
+.admin-page .row-line { flex-wrap: wrap; }
+.shell, .app-main { overflow-x: hidden; }
+@media (max-width: 959px) {
+  .top .word-stack span { white-space: normal; max-width: 11rem; line-height: 1.15; }
+}
+[data-theme="dark"] .day-chip.on,
+[data-theme="dark"] .chip.hot-chip,
+[data-theme="dark"] .slot.picked,
+[data-theme="dark"] .editor-types .seg[aria-pressed="true"],
+[data-theme="dark"] .time-box.accent { color: var(--accent-ink); }
+[data-theme="dark"] .revise-banner-shade { background: linear-gradient(180deg, transparent, rgba(28, 27, 25, 0.42)); }
+.nav-foot .shortcut { justify-self: start; }
 .agenda-side { justify-items: center; text-align: center; }
 .agenda-list > .quiet { text-align: center; width: 100%; }
 .errors-page .empty { min-height: 0; padding: 1rem; }

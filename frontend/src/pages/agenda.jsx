@@ -42,7 +42,7 @@ export function Agenda({ zone }) {
       </div>
       {state.loading ? <Skeleton lines={4} /> : null}
       <Notice error={state.error} zone={zone} />
-      <div className="agenda-layout">
+      {state.loading ? null : <div className="agenda-layout">
         <div className="agenda-list">
           {!state.loading && blocks.length === 0 ? <p className="quiet">{t('agenda.emptyDay')}</p> : null}
           {blocks.map((block) => (
@@ -64,7 +64,7 @@ export function Agenda({ zone }) {
           <p>{nextMeeting ? t('agenda.nextReal', { title: nextMeeting.title }) : t('agenda.noNext')}</p>
           {nextMeeting?.location ? <p className="quiet">{nextMeeting.location}</p> : null}
         </aside>
-      </div>
+      </div>}
     </section>
   )
 }

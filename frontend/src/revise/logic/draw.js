@@ -99,14 +99,15 @@ export function themeProgress(items, events) {
   }
   const last = new Map()
   for (const event of events || []) {
-    last.set(event.item_id, event)
+    last.set(String(event.item_id ?? event.itemId), event)
   }
-  for (const event of last.values()) {
-    const theme = themeOf(items, event.item_id)
-    if (!stats[theme]) continue
-    const row = stats[theme]
+  for (const item of items) {
+    const event = last.get(String(item.id))
+    if (!event) continue
+    const row = stats[item.theme]
     row.seen += 1
-    if (event.result === 'correct' || event.result === 'good' || event.result === 'easy') row.correct += 1
+    const rating = event.result
+    if (rating === 'correct' || rating === 'good' || rating === 'easy' || rating === 'hard') row.correct += 1
   }
   const result = {}
   for (const [theme, row] of Object.entries(stats)) {

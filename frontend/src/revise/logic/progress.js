@@ -32,23 +32,40 @@ export function missedIds(events) {
     .map((event) => String(event.item_id))
 }
 
-export function seenCount(events) {
-  return new Set((events || []).map((event) => String(event.item_id ?? event.itemId)).filter((id) => id && id !== 'undefined')).size
+export function seenCount(events, items) {
+  const allowed = items ? new Set(items.map((item) => String(item.id))) : null
+  const seen = new Set()
+  for (const event of events || []) {
+    const id = String(event.item_id ?? event.itemId)
+    if (!id || id === 'undefined') continue
+    if (allowed && !allowed.has(id)) continue
+    seen.add(id)
+  }
+  return seen.size
+}
+
+function mastered(event) {
+  const rating = ratingOf(event?.result)
+  return rating === 'good' || rating === 'easy' || rating === 'hard'
+}
+
+function lastByItem(events) {
+  const last = new Map()
+  for (const event of events || []) last.set(String(event.item_id ?? event.itemId), event)
+  return last
+}
+
+// Maîtrise d'un ensemble = cartes dont la dernière réponse est juste, divisé par le nombre de cartes.
+// Une carte non vue compte 0. La maîtrise globale est la même formule sur tout le pack,
+// donc la moyenne des maîtrises par matière, pondérée par le nombre de cartes.
+export function masteryRatio(items, events) {
+  const list = items || []
+  if (!list.length) return 0
+  const last = lastByItem(events)
+  const ok = list.filter((item) => mastered(last.get(String(item.id)))).length
+  return ok / list.length
 }
 
 export function masteryPercent(items, events) {
-  const allowed = items ? new Set(items.map((item) => String(item.id))) : null
-  const last = new Map()
-  for (const event of events || []) {
-    const id = String(event.item_id ?? event.itemId)
-    if (allowed && !allowed.has(id)) continue
-    last.set(id, event)
-  }
-  const answered = [...last.values()].filter((event) => ratingOf(event.result))
-  if (!answered.length) return 0
-  const correct = answered.filter((event) => {
-    const rating = ratingOf(event.result)
-    return rating === 'good' || rating === 'easy' || rating === 'hard'
-  }).length
-  return Math.round((correct / answered.length) * 100)
+  return Math.round(masteryRatio(items, events) * 100)
 }

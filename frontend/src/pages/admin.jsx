@@ -4,6 +4,31 @@ import { blockClock, formatWhen, weekdayName } from '../format.js'
 import { kindText, useI18n } from '../i18n.js'
 import { Button, Field, Notice, Ok, Skeleton, Status } from '../ui.jsx'
 
+function FrenchWhen({ value, onChange, t }) {
+  const [day, month, year, hour] = splitWhen(value)
+  const set = (next) => onChange(joinWhen(next))
+  return (
+    <div className="french-when">
+      <label>{t('admin.departDay')}<input inputMode="numeric" maxLength={2} value={day} onChange={(event) => set({ day: event.target.value, month, year, hour })} placeholder="jj" /></label>
+      <label>{t('admin.departMonth')}<input inputMode="numeric" maxLength={2} value={month} onChange={(event) => set({ day, month: event.target.value, year, hour })} placeholder="mm" /></label>
+      <label>{t('admin.departYear')}<input inputMode="numeric" maxLength={4} value={year} onChange={(event) => set({ day, month, year: event.target.value, hour })} placeholder="aaaa" /></label>
+      <label>{t('admin.departHour')}<input value={hour} onChange={(event) => set({ day, month, year, hour: event.target.value })} placeholder="hh:mm" /></label>
+    </div>
+  )
+}
+
+function splitWhen(value) {
+  const match = String(value || '').match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}:\d{2})/)
+  if (!match) return ['', '', '', '']
+  return [match[3], match[2], match[1], match[4]]
+}
+
+function joinWhen({ day, month, year, hour }) {
+  if (!day || !month || year.length !== 4) return ''
+  const clock = /^\d{2}:\d{2}$/.test(hour) ? hour : '00:00'
+  return `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}T${clock}`
+}
+
 export function Admin({ zone }) {
   const { t } = useI18n()
   const [params, setParams] = useState(null)
@@ -272,7 +297,7 @@ export function Admin({ zone }) {
         ))}
       </ul>
       <Field id="depart" label={t('admin.depart')}>
-        <input id="depart" type="datetime-local" value={departAt} onChange={(event) => setDepartAt(event.target.value)} />
+        <FrenchWhen value={departAt} onChange={setDepartAt} t={t} />
       </Field>
       </section>
 

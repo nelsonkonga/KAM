@@ -23,6 +23,7 @@ import { resolvedTheme } from './theme.js'
 import { GuidedTour, markTourDone, tourDone, tourState } from './tour.jsx'
 import { examBadge, syncLabel } from './format.js'
 import { BrandMark, Empty, Notice, Skeleton, badgeCount, initials, go } from './ui.jsx'
+import { missedIds } from './revise/logic/progress.js'
 import { Mascot } from './mascot.jsx'
 
 export function App() {
@@ -39,15 +40,19 @@ export function App() {
   })
   const [help, setHelp] = useState(false)
   const [tourTick, setTourTick] = useState(0)
+  const [errorTick, setErrorTick] = useState(0)
 
   useEffect(() => {
     const onPath = () => setPath(currentPath())
     const onTour = () => setTourTick((n) => n + 1)
     window.addEventListener('popstate', onPath)
     window.addEventListener('kam-tour-step', onTour)
+    const onErrors = () => setErrorTick((n) => n + 1)
+    window.addEventListener('kam-revise-errors', onErrors)
     return () => {
       window.removeEventListener('popstate', onPath)
       window.removeEventListener('kam-tour-step', onTour)
+      window.removeEventListener('kam-revise-errors', onErrors)
     }
   }, [])
 
@@ -111,6 +116,10 @@ export function App() {
 
   const zone = klass?.timezone || 'Africa/Douala'
   const { parts } = routeParts()
+
+  useEffect(() => {
+    if (user && parts[0] === 'login') navigate('/home')
+  }, [user, path])
   const page = renderPage({ parts, user, zone, expired, setUser, setUnread, klass })
 
   if (offline && parts[0] === 'never') {
@@ -123,8 +132,8 @@ export function App() {
 
   const publicRoute = !parts[0] || ['home', 'login', 'register', 'join', 'forgot', 'reset', 'verify', 'install'].includes(parts[0])
 
-  if (user === undefined && !publicRoute) {
-    return <main id="content" className="sheet"><Skeleton lines={4} /></main>
+  if (user === undefined && (!publicRoute || parts[0] === 'home' || parts[0] === 'login')) {
+    return <main id="content" className="sheet session-wait"><Skeleton lines={4} /></main>
   }
 
   if (!user) {
@@ -162,7 +171,7 @@ export function App() {
           <BrandMark size={36} />
           <span className="word-stack">
             <span>{pageTitle(parts, t, user)}</span>
-            <small>{pageSubtitle(parts, t, user, unread)}</small>
+            <small>{pageSubtitle(parts, t, user, unread, errorTick)}</small>
           </span>
         </a>
         <div className="actions">
@@ -211,8 +220,8 @@ export function App() {
           <p className="sync-pill" data-tour="offline">
             <span>{offline ? t('sync.offlineBanner') : t('b.synced')}</span>
             <small>{syncLabel(t, syncedAt)}</small>
-            {(!parts[0] || parts[0] === 'home') ? null : <button type="button" className="text-button shortcut" onClick={() => setHelp(true)}>{t('b.shortcut')}</button>}
           </p>
+          {(!parts[0] || parts[0] === 'home') ? null : <button type="button" className="text-button shortcut" onClick={() => setHelp(true)}>{t('b.shortcut')}</button>}
         </div>
       </nav>
       <main id="content" className="app-main page-enter">
@@ -345,6 +354,18 @@ function renderPage({ parts, user, zone, expired, setUser, setUnread, klass }) {
   return <Missing />
 }
 
+function reviseErrorCount() {
+  try {
+    const subjects = JSON.parse(localStorage.getItem('kam-revise-subjects') || '[]')
+    const chosen = subjects.find((row) => row.status === 'published') || subjects[0]
+    if (!chosen) return 0
+    const events = JSON.parse(localStorage.getItem(`kam-revise-events-${chosen.id}`) || '[]')
+    return missedIds(events).length
+  } catch {
+    return 0
+  }
+}
+
 function tourStep() {
   const n = Number(document.documentElement.dataset.tourStep || '1')
   return n === 2 || n === 3 ? n : 1
@@ -399,13 +420,13 @@ function pageTitle(parts, t, user) {
   if (head === 'admin' && sub === 'import') return t('admin.importTitle')
   if (head === 'admin' && sub === 'settings') return t('admin.settingsTitle')
   if (head === 'admin' && sub === 'question') return t('admin.editorTitle')
-  if (head === 'admin') return t('admin.consoleTitle')
+  if (head === 'admin') return t('admin.title')
   if (head === 'feedback') return t('feedback.title')
   if (head === 'settings') return t('settings.title')
   return t('app.name')
 }
 
-function pageSubtitle(parts, t, user, unread) {
+function pageSubtitle(parts, t, user, unread, errorTick) {
   const head = parts[0] || 'home'
   if ((head === 'home' || !parts[0]) && resolvedTheme() === 'dark') return t('d.homeSub')
   if (head === 'home' || !parts[0]) return t('b.homeSub')
@@ -414,7 +435,10 @@ function pageSubtitle(parts, t, user, unread) {
   if (head === 'revise' && ['cards', 'practice', 'exam', 'results'].includes(parts[1])) return ''
   if (head === 'revise' && parts[1] === 'mastery') return t('b.masterySub')
   if (head === 'revise' && parts[1] === 'library') return t('b.libSub')
-  if (head === 'revise' && parts[1] === 'errors') return t('b.errSub')
+  if (head === 'revise' && parts[1] === 'errors') {
+    const n = reviseErrorCount()
+    return n === 1 ? t('revise.errorsSubOne') : t('revise.errorsSub', { n: String(n) })
+  }
   if (head === 'revise' && parts[1] === 'table') return t('l.tableMobileSub')
   if (head === 'revise' && parts[1] === 'paper') return t('l.paperMobileSub')
   if (head === 'revise' && parts[1] === 'calc') return t('l.calcMobileSub')
