@@ -158,7 +158,7 @@ export function App() {
   ]
 
   const dark = resolvedTheme() === 'dark'
-  const session = (parts[0] === 'revise' && ['practice', 'exam', 'cards', 'results'].includes(parts[1])) || ['announce', 'install', 'reminders', 'start', 'admin', 'votes', 'feedback'].includes(parts[0])
+  const session = (parts[0] === 'revise' && ['practice', 'exam'].includes(parts[1])) || ['announce', 'install', 'reminders', 'start'].includes(parts[0])
   const bare = parts[0] === 'hors-ligne'
   const logoOnly = ['install', 'reminders'].includes(parts[0])
   const homeChrome = (!parts[0] || parts[0] === 'home') && !dark
@@ -471,6 +471,9 @@ function pageSubtitle(parts, t, user, unread, errorTick) {
 
 function pageAction(parts, t, unread, user) {
   const head = parts[0] || 'home'
+  if (head === 'revise' && ['practice', 'exam'].includes(parts[1])) {
+    return <button type="button" className="text-button" onClick={() => { if (window.confirm(t('revise.quitConfirm'))) navigate('/revise') }}>{t('revise.quit')}</button>
+  }
   if (head === 'revise' && ['short', 'calc', 'table', 'paper'].includes(parts[1])) return <span className="quiet">{t('b.report')}</span>
   if (head === 'reminders') return <span className="quiet">{t('l.skipTour')}</span>
   if (head === 'start') return <button type="button" className="text-button" onClick={() => { markTourDone(user.id); navigate('/home') }}>{t('l.skipTour')}</button>

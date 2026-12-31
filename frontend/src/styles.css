@@ -153,7 +153,7 @@ small { font-size: 0.84em; }
 }
 @media (max-width: 959px) {
   .bottom-nav { background: var(--paper-2); }
-  .shell::after {
+  .shell:not(.session-shell)::after {
     content: ""; position: fixed; left: 0; right: 0; bottom: 0; z-index: 35;
     height: calc(5.6rem + env(safe-area-inset-bottom));
     background: var(--paper); pointer-events: none;
@@ -1972,7 +1972,11 @@ label.file-button.button { display: inline-flex; width: fit-content; cursor: poi
 [data-theme="dark"] .revise-banner-shade { background: linear-gradient(180deg, transparent, rgba(28, 27, 25, 0.42)); }
 .nav-foot .shortcut { justify-self: start; }
 .agenda-side { justify-items: center; text-align: center; }
-.agenda-list > .quiet { text-align: center; width: 100%; margin: 2.4rem 0; }
+.agenda-list.is-empty { min-height: calc(100dvh - 16rem); display: flex; align-items: center; justify-content: center; }
+.agenda-empty { display: grid; justify-items: center; gap: 0.7rem; text-align: center; width: 100%; }
+.agenda-empty img { width: min(100%, 18rem); height: 8.5rem; object-fit: cover; border-radius: 1rem; background: #FBEDE5; }
+[data-theme="dark"] .agenda-empty img { background: var(--paper-2); }
+.agenda-list > .quiet { text-align: center; width: 100%; }
 .inbox-list { list-style: none; padding: 0; display: grid; gap: 0.7rem; }
 .inbox-list li { display: grid; gap: 0.55rem; padding: 0.9rem 1rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--paper-2); }
 .inbox-list li.unread { border-color: var(--accent); }

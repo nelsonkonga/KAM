@@ -43,8 +43,13 @@ export function Agenda({ zone }) {
       {state.loading ? <Skeleton lines={4} /> : null}
       <Notice error={state.error} zone={zone} />
       {state.loading ? null : <div className="agenda-layout">
-        <div className="agenda-list">
-          {!state.loading && blocks.length === 0 ? <p className="quiet">{t('agenda.emptyDay')}</p> : null}
+        <div className={`agenda-list${blocks.length === 0 ? ' is-empty' : ''}`}>
+          {!state.loading && blocks.length === 0 ? (
+            <div className="agenda-empty">
+              <img src="/photos/agenda-next.webp" alt={t('photo.agendaNext')} width="640" height="400" />
+              <p className="quiet">{t('agenda.emptyDay')}</p>
+            </div>
+          ) : null}
           {blocks.map((block) => (
             <article key={block.id} className="time-card">
               <div className={`time-box ${block.tone}`}>

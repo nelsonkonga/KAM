@@ -1175,6 +1175,8 @@ export const en = {
   "revise.cards.front": "Question",
   "revise.cards.back": "Answer",
   "revise.cards.reveal": "Show the answer",
+  "revise.quit": "Leave",
+  "revise.quitConfirm": "Leave this session? Answers already marked stay saved.",
   "revise.rate.again": "Review again",
   "revise.rate.hard": "Hard",
   "revise.rate.good": "Good",

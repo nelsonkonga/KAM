@@ -1175,6 +1175,8 @@ export const fr = {
   "revise.cards.front": "Question",
   "revise.cards.back": "Réponse",
   "revise.cards.reveal": "Voir la réponse",
+  "revise.quit": "Quitter",
+  "revise.quitConfirm": "Quitter la session ? Les réponses déjà notées restent enregistrées.",
   "revise.rate.again": "À revoir",
   "revise.rate.hard": "Difficile",
   "revise.rate.good": "Correct",
