@@ -22,6 +22,7 @@ import { BoardCards, BoardErrors, BoardExam, BoardHub, BoardLibrary, BoardMaster
 import { BoardCalc, BoardFormat, BoardShort } from '../screens/restBoards.jsx'
 import { BoardMixed, BoardPaper, BoardTable } from '../screens/lastBoards.jsx'
 import { playSound } from '../sound.js'
+import { publicExplanation } from './explain.js'
 
 export function Revise({ user, archived }) {
   const { t } = useI18n()
@@ -333,7 +334,7 @@ function CardReview({ pack, t, archived }) {
             <p className="eyebrow">{t('revise.cards.back')}</p>
             {item.type === 'flashcard'
               ? <p>{item.verso}</p>
-              : <div dangerouslySetInnerHTML={{ __html: renderMarkdown(item.explication || answer) }} />}
+              : <div dangerouslySetInnerHTML={{ __html: renderMarkdown(publicExplanation(item.explication) || answer) }} />}
             {item.type !== 'flashcard' ? <p>{answer}</p> : null}
           </>
         ) : null}
@@ -515,8 +516,9 @@ function Exam({ pack, t, archived, user }) {
 
   useEffect(() => {
     if (!running) return undefined
+    window.kamQuizActive = true
     const tick = setInterval(() => setLeft((v) => Math.max(0, v - 1)), 1000)
-    return () => clearInterval(tick)
+    return () => { window.kamQuizActive = false; clearInterval(tick) }
   }, [running])
 
   function begin(items, format, official) {
@@ -697,7 +699,7 @@ function Errors({ pack, t }) {
         <li key={item.id}>
           <strong>{item.id}</strong>
           <p dangerouslySetInnerHTML={{ __html: renderMarkdown(item.enonce) }} />
-          <p>{item.explication}</p>
+          <p>{publicExplanation(item.explication)}</p>
         </li>
       ))}
     </ul>
@@ -956,7 +958,7 @@ function AttemptReport({ t, pack, title, results, score, cost, comments, general
                 {t('revise.report.expected', { answer: labelsFor(row.item, (row.item.reponses || []).map(String)).join(' ; ') })}
               </p>
             ) : null}
-            {row.item.explication ? <p dangerouslySetInnerHTML={{ __html: renderMarkdown(row.item.explication) }} /> : null}
+            {publicExplanation(row.item.explication) ? <p dangerouslySetInnerHTML={{ __html: renderMarkdown(publicExplanation(row.item.explication)) }} /> : null}
             {comments?.[row.item.id] ? <p className="quiet">{comments[row.item.id]}</p> : null}
           </li>
         ))}
@@ -1007,6 +1009,11 @@ function RevealQuestion({ item, pack, progress, sessionPct, themePct, onAnswer, 
   guessRef.current = guess
 
   useEffect(() => {
+    window.kamQuizActive = true
+    return () => { window.kamQuizActive = false }
+  }, [])
+
+  useEffect(() => {
     setChoice([])
     setGuess('')
     setLeft(secondsFor(item))
@@ -1041,6 +1048,7 @@ function RevealQuestion({ item, pack, progress, sessionPct, themePct, onAnswer, 
       <div className="qcm-top">
         <strong>{progress || t('revise.qcmTitle')}</strong>
         <span className="chip timer" role="timer">{clock}</span>
+        <button type="button" className="text-button qcm-quit" onClick={() => window.dispatchEvent(new CustomEvent('kam-quiz-leave', { detail: '/revise' }))}>{t('revise.quit')}</button>
       </div>
       <div className="meter"><span style={{ width: `${sessionPct || 0}%` }} /></div>
       <div className="bar qcm-report">
@@ -1080,7 +1088,7 @@ function RevealQuestion({ item, pack, progress, sessionPct, themePct, onAnswer, 
           })}
         </div>
         {result ? (
-          <p className="reveal-box">{item.explication || t('revise.corrige.' + (item.corrige?.statut || 'officiel'))}</p>
+          <p className="reveal-box">{publicExplanation(item.explication) || t('revise.corrige.' + (item.corrige?.statut || 'officiel'))}</p>
         ) : null}
       </section>
       {result ? (
@@ -1189,7 +1197,7 @@ function Question({ item, pack, progress, sessionPct, themePct, reveal, onAnswer
           <p><StatusWord ok={result.correct} t={t} /></p>
           {item.corrige?.statut === 'discute' ? <p>{t('revise.discussed')}</p> : null}
           <p>{t('revise.corrige.' + (item.corrige?.statut || 'officiel'))}</p>
-          {open ? <p>{item.explication}</p> : <button type="button" className="text-button" onClick={() => setOpen(true)}>{t('revise.explain')}</button>}
+          {open ? <p>{publicExplanation(item.explication)}</p> : <button type="button" className="text-button" onClick={() => setOpen(true)}>{t('revise.explain')}</button>}
           {item.fiche ? (
             <p>
               <a href={`/revise/library?fiche=${encodeURIComponent(item.fiche)}`} onClick={(e) => { e.preventDefault(); navigate(`/revise/library?fiche=${encodeURIComponent(item.fiche)}`) }}>{t('revise.seeFiche')}</a>

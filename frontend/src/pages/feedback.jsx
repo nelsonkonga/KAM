@@ -29,7 +29,7 @@ export function FeedbackForm({ user }) {
   }
 
   return (
-    <section className="narrow rise">
+    <section className="narrow rise page-titled">
       <h1>{t('feedback.title')}</h1>
       <p className="quiet">{t('feedback.lead')}</p>
       <MascotBubble state="encourage" kind="onboard" />

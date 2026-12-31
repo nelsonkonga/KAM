@@ -156,7 +156,7 @@ export function Settings({ user, onUser }) {
   }
 
   return (
-    <section className="narrow rise">
+    <section className="narrow rise page-titled">
       <h1>{t('settings.title')}</h1>
       <Notice error={error} fieldErrors={fields} />
       <Ok text={message} />

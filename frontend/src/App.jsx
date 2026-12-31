@@ -41,6 +41,7 @@ export function App() {
   const [help, setHelp] = useState(false)
   const [tourTick, setTourTick] = useState(0)
   const [errorTick, setErrorTick] = useState(0)
+  const [leaveTo, setLeaveTo] = useState('')
 
   useEffect(() => {
     const onPath = () => setPath(currentPath())
@@ -49,10 +50,20 @@ export function App() {
     window.addEventListener('kam-tour-step', onTour)
     const onErrors = () => setErrorTick((n) => n + 1)
     window.addEventListener('kam-revise-errors', onErrors)
+    const onLeave = (event) => setLeaveTo(event.detail || '/revise')
+    const onEscape = (event) => {
+      if (event.key !== 'Escape' || !window.kamQuizActive) return
+      event.preventDefault()
+      setLeaveTo('/revise')
+    }
+    window.addEventListener('kam-quiz-leave', onLeave)
+    window.addEventListener('keydown', onEscape)
     return () => {
       window.removeEventListener('popstate', onPath)
       window.removeEventListener('kam-tour-step', onTour)
       window.removeEventListener('kam-revise-errors', onErrors)
+      window.removeEventListener('kam-quiz-leave', onLeave)
+      window.removeEventListener('keydown', onEscape)
     }
   }, [])
 
@@ -218,7 +229,7 @@ export function App() {
         <div className="nav-foot">
           <p className="sync-pill" data-tour="offline">
             <span>{offline ? t('sync.offlineBanner') : t('b.synced')}</span>
-            <small>{syncLabel(t, syncedAt)}</small>
+            <small>{syncedAt ? t('sync.justNowShort') : t('sync.never')}</small>
           </p>
           {(!parts[0] || parts[0] === 'home') ? null : <button type="button" className="text-button shortcut" onClick={() => setHelp(true)}>{t('b.shortcut')}</button>}
         </div>
@@ -238,6 +249,18 @@ export function App() {
         ))}
       </nav>
       <GuidedTour active={tour} user={user} onDone={() => setTour(false)} />
+      {leaveTo ? (
+        <div className="help-sheet" role="dialog" aria-modal="true" aria-labelledby="leave-title">
+          <div className="card">
+            <h2 id="leave-title">{t('revise.quit')}</h2>
+            <p>{t('revise.quitConfirm')}</p>
+            <div className="actions">
+              <button type="button" className="button ghost" onClick={() => setLeaveTo('')}>{t('revise.stay')}</button>
+              <button type="button" className="button" onClick={() => { const next = leaveTo; setLeaveTo(''); window.kamQuizActive = false; navigate(next) }}>{t('revise.quit')}</button>
+            </div>
+          </div>
+        </div>
+      ) : null}
       {help ? (
         <div className="help-sheet" role="dialog" aria-modal="true" aria-labelledby="help-title">
           <div className="card">
@@ -451,7 +474,7 @@ function pageSubtitle(parts, t, user, unread, errorTick) {
   if (head === 'attendance') return t('l.attMobileSubReal')
   if (head === 'hors-ligne') return ''
   if (head === 'revise' && parts[1] === 'practice') return t('revise.delayedLead')
-  if (head === 'agenda') return user.className || ''
+  if (head === 'agenda') return ''
   if (head === 'inbox') return unread === 1 ? t('inbox.pageLeadOne') : t('inbox.pageLead', { n: String(unread || 0) })
   if (head === 'groups') return t('groups.promoLead')
   if (head === 'votes' && parts[1]) return t('r.resultsSub')
@@ -472,7 +495,7 @@ function pageSubtitle(parts, t, user, unread, errorTick) {
 function pageAction(parts, t, unread, user) {
   const head = parts[0] || 'home'
   if (head === 'revise' && ['practice', 'exam'].includes(parts[1])) {
-    return <button type="button" className="text-button" onClick={() => { if (window.confirm(t('revise.quitConfirm'))) navigate('/revise') }}>{t('revise.quit')}</button>
+    return <button type="button" className="text-button" onClick={() => window.dispatchEvent(new CustomEvent('kam-quiz-leave', { detail: '/revise' }))}>{t('revise.quit')}</button>
   }
   if (head === 'revise' && ['short', 'calc', 'table', 'paper'].includes(parts[1])) return <span className="quiet">{t('b.report')}</span>
   if (head === 'reminders') return <span className="quiet">{t('l.skipTour')}</span>

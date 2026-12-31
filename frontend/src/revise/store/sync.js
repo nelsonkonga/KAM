@@ -7,11 +7,11 @@ export async function enqueueEvent(event) {
     client_event_id: event.client_event_id || uuid(),
     client_at: event.client_at || new Date().toISOString(),
   }
-  await idbSet('queue', null, row)
   const local = { ...row, id: `local-${row.client_event_id}` }
-  await idbSet('events', null, local)
   const previous = recalledEvents(row.subject_id)
   rememberEvents(row.subject_id, [...previous.filter((event) => event.client_event_id !== row.client_event_id), local])
+  await idbSet('queue', null, row)
+  await idbSet('events', null, local)
   return local
 }
 

@@ -218,6 +218,10 @@ export function go(path) {
   return (event) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return
     event.preventDefault()
+    if (window.kamQuizActive) {
+      window.dispatchEvent(new CustomEvent('kam-quiz-leave', { detail: path }))
+      return
+    }
     navigate(path)
   }
 }

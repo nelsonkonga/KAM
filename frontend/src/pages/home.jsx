@@ -54,7 +54,7 @@ export function Home({ user, zone }) {
   const first = String(user.fullName || '').split(/\s+/)[0]
 
   return (
-    <section className="home rise">
+    <section className="home rise page-titled">
       <div className="home-heading">
         <div>
           <p className="eyebrow"><span className="eyebrow-dot" />{t('home.class', { name: user.className })}</p>
